@@ -6,7 +6,9 @@
     "scan": "node scan.js",
     "report": "node report.js",
     "sizes": "node scan.js --sizes",
-    "tail": "node scan.js --tail"
+    "tail": "node scan.js --tail",
+    "watch": "node watch.js",
+    "gaps": "node gaps-report.js"
   },
   "dependencies": {
     "viem": "^2.58.16"

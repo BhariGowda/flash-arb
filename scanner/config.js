@@ -137,4 +137,15 @@ export const settings = {
   flashFeeBps: 0, // Morpho on Base is free. Change this if your lender charges.
   tail: { minLiquidityUsd: 10_000, minVolumeUsd: 5_000, maxVolumeUsd: 3_000_000, maxTokens: 150 }, // what --tail looks for
   rediscoverMs: 60 * 60 * 1000,
+  watch: { // npm run watch only
+    chains: ['base', 'robinhood'],
+    maxTradeUsd: 250_000,
+    dailyCu: Number(process.env.DAILY_CU_BUDGET || 900_000), // Alchemy's free tier is 30M a month
+    holdMs: 40, // wait this long after a block's last log. Most blocks arrive within 1 ms
+    feeRefreshMs: 5 * 60 * 1000, // dynamic fees, and a check that no log was missed
+    fitAfterMs: 60_000, // first look at how much each pool costs
+    fitEveryMs: 2 * 60 * 1000,
+    settleMs: 3000, // a closed gap is written after this pause, in case its block is removed
+    sizers: 4, // gaps sized at the same time per chain
+  },
 };
