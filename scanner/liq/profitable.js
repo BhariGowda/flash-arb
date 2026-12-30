@@ -29,7 +29,7 @@ export async function profitableDelays(rpc, quoter, chain, rows, large, say) {
   const groups = new Map();
   for (const x of rows) { const k = `${x.block}|${x.m.collateralAsset.address}|${x.m.loanAsset.address}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
   const jobs = [...groups.values()].filter((l) => l.some((x) => x.win));
-  const events = jobs.flatMap((l) => l.filter((x) => x.win).map((x) => ({ x, l })));
+  const total = jobs.reduce((s, l) => s + l.filter((x) => x.win).length, 0);
   let n = 0;
   const states = new Map();
   const asked = new Map();
@@ -64,12 +64,13 @@ export async function profitableDelays(rpc, quoter, chain, rows, large, say) {
     if (out === null) return null;
     return ((Number(out) * Number(at.get(x).seized)) / Number(total) - Number(x.repaidAssets)) / 10 ** x.m.loanAsset.decimals * x.usd - x.gasUsd;
   };
-  await pool(events, 40, async ({ x, l }) => {
+  // Whole groups run side by side, because the events of one group mostly wait for the same answers.
+  await pool(jobs, 60, (l) => Promise.all(l.filter((x) => x.win).map(async (x) => {
     for (const [whole, d, v] of [[true, 'paidDelay', 'paidNet'], [false, 'openDelay', 'openNet']]) {
       const first = await firstPaying(candidates(x.block, x.delay), async (b) => (await net(x, l, b, whole)) > 0);
       x[d] = first === null ? 0 : x.block - first;
       x[v] = await net(x, l, x.block - 1, whole);
     }
-    if (++n % 200 === 0) say(chain, `profitable delay ${n}/${events.length}`);
-  });
+    if (++n % 200 === 0) say(chain, `profitable delay ${n}/${total}`);
+  })));
 }

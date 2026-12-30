@@ -1,7 +1,6 @@
+import './support/liq-dir.js';
 import assert from 'node:assert/strict';
-import { appendFileSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { appendFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
@@ -12,7 +11,6 @@ import { Cache } from '../liq/rpc.js';
 import { candidates, firstPaying } from '../liq/profitable.js';
 import { analyse, keptUsd } from '../liq/report.js';
 
-process.env.LIQ_DIR = mkdtempSync(join(tmpdir(), 'liq-')); // study.js opens the cache when it loads
 const { kept } = await import('../liq/study.js');
 const pct = (x) => BigInt(Math.round(x * 1000)) * 10n ** 15n;
 
