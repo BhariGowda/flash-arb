@@ -142,13 +142,14 @@ export async function run(chain, { minutes = 1e9 } = {}) {
   let stopped = null;
   let sources = null;
   let wallets = [];
+  let funderOf = [];
   const save = () => {
     const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
       liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
-      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null }));
+      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paysGas: x.paysGas, pools: x.pools, others: x.others, gap: x.gap, rest: x.rest, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null }));
     const res = { chain, check, spot, sources, stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
       markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
-      firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets, ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
+      firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets, funderOf, ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
     writeFileSync(join(DIR, `results-${chain}.json`), JSON.stringify(res));
     return res;
   };
@@ -253,17 +254,30 @@ export async function run(chain, { minutes = 1e9 } = {}) {
   // Profit kept, once all transactions are known, because shared addresses give away who is who.
   const [st, nat] = [cfg.tokens[cfg.stable].toLowerCase(), cfg.tokens[cfg.native].toLowerCase()];
   const price = (x, token) => {
+    if (token === x.m.collateralAsset.address.toLowerCase() && (x.implied !== null || (token !== st && token !== nat))) return x.implied === null ? null : (Number(x.implied) / 10 ** (36 + x.m.loanAsset.decimals)) * (x.usd ?? 0);
     if (token === st) return 1e-6;
     if (token === nat) return ethUsd(x.ts) / 1e18;
     if (token === x.m.loanAsset.address.toLowerCase()) return (x.usd ?? 0) / 10 ** x.m.loanAsset.decimals;
-    // Collateral that was kept instead of sold counts at the oracle price.
-    if (token === x.m.collateralAsset.address.toLowerCase()) return x.implied === null ? null : (Number(x.implied) / 10 ** (36 + x.m.loanAsset.decimals)) * (x.usd ?? 0);
     return null;
   };
   const real = done.filter((x) => !x.self);
   const cached = new Map();
   await pool([...new Set(real.map((x) => x.tx))], 40, async (t) => cached.set(t, await rpc.request('eth_getTransactionReceipt', [t], { slim })));
-  wallets = [...(await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price, ethUsd }))].map(([w, l]) => [w, [...l]]);
+  // What the pools pay for about $1,000 of the collateral at the end of the liquidation block, per raw unit.
+  const smallSale = new Map();
+  const market = (x, oracle) => {
+    const k = `${x.block}|${x.m.collateralAsset.address}|${x.m.loanAsset.address}`;
+    if (!smallSale.has(k)) smallSale.set(k, (async () => {
+      const some = BigInt(Math.floor(1000 / oracle));
+      const out = some > 0n && x.usd ? await quoter.sell(x.m.collateralAsset.address, x.m.loanAsset.address, some, BigInt(x.block), false).catch((e) => { if (e instanceof BudgetError) throw e; return null; }) : null;
+      const p = out === null ? null : (Number(out) / 10 ** x.m.loanAsset.decimals * x.usd) / Number(some);
+      return p !== null && p > 0.9 * oracle && p < 1.1 * oracle ? p : null; // anything else is a dead pool, not a price
+    })());
+    return smallSale.get(k);
+  };
+  const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price, ethUsd, market });
+  wallets = [...found.wallets].map(([w, l]) => [w, [...l]]);
+  funderOf = [...found.funder];
   save();
   say(chain, 'kept profit done');
   try { await profitableDelays(rpc, quoter, chain, real, LARGE_USD, say); } catch (e) { if (!(e instanceof BudgetError)) throw e; stopped = e.message; }

@@ -1,7 +1,7 @@
 // Cached, budgeted JSON-RPC and HTTP access for the liquidation study. Read-only.
 // Every answer is appended to data/liq/, so a rerun costs nothing.
 import { createHash } from 'node:crypto';
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Budget, methodCu } from '../budget.js';
@@ -18,10 +18,19 @@ export class Cache {
     this.file = join(DIR, `${name}.jsonl`);
     this.map = new Map();
     if (!existsSync(this.file)) return;
-    for (const line of readFileSync(this.file, 'utf8').split('\n')) {
-      if (!line) continue;
-      try { const { k, v } = JSON.parse(line); this.map.set(k, v); } catch { /* a line cut off by a crash */ }
+    // Read in pieces, because the file outgrows the longest string Node allows.
+    const add = (line) => { if (line.length) try { const { k, v } = JSON.parse(line.toString('utf8')); this.map.set(k, v); } catch { /* a line cut off by a crash */ } };
+    const fd = openSync(this.file, 'r');
+    const buf = Buffer.alloc(1 << 26);
+    let rest = Buffer.alloc(0);
+    for (let n; (n = readSync(fd, buf, 0, buf.length, null)) > 0;) {
+      const all = Buffer.concat([rest, buf.subarray(0, n)]);
+      let at = 0;
+      for (let end; (end = all.indexOf(10, at)) >= 0; at = end + 1) add(all.subarray(at, end));
+      rest = Buffer.from(all.subarray(at));
     }
+    add(rest);
+    closeSync(fd);
   }
   static key(x) { return createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 32); }
   has(k) { return this.map.has(k); }

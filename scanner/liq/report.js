@@ -246,6 +246,20 @@ function habits(rows) {
   return [rows.length, l.length, usd(median(l.map((x) => x.repaidUsd))), share(l, (x) => x.bidUsd > 0), share(l, (x) => x.trigger === 'oracle'), share(l, (x) => x.trigger === 'interest'), share(l, (x) => x.trigger === 'user'), share(l, (x) => x.delay === 0), usd(median(l.map((x) => x.gasUsd))), pairs.map(([k, v, n]) => `${k} ${usd(v)} (${n})`).join(', ')];
 }
 
+/// Where the gross bonus went. The parts add up to the bonus, `rest` is what does not.
+export function whereItWent(events) {
+  const l = events.filter((x) => !x.self && x.bonusUsd !== null && x.seenUsd !== undefined);
+  const gas = (x) => (x.paysGas ? x.gasUsd : 0);
+  const unread = l.filter((x) => keptUsd(x) === null);
+  const read = l.filter((x) => keptUsd(x) !== null);
+  const parts = {
+    bonus: sum(l, (x) => x.bonusUsd), bids: sum(read, (x) => x.bidUsd), pools: sum(read, (x) => x.pools), gap: sum(read, (x) => x.gap), gas: sum(read, gas),
+    others: sum(read, (x) => x.others), kept: sum(read, (x) => x.seenUsd), unread: sum(unread, (x) => x.bonusUsd),
+  };
+  parts.rest = sum(read, (x) => x.rest);
+  return parts;
+}
+
 export function baseExtra(res, rows, grouping) {
   const out = [];
   const p = (...x) => out.push(...x, '');
@@ -267,18 +281,39 @@ export function baseExtra(res, rows, grouping) {
   p(table(['Originally winnable events by `profitableDelay`', 'All 60 days', 'Calm'], [['never profitable before the block it was taken', (x) => !(x.paidDelay > 0)], ['1 or 2 blocks', (x) => x.paidDelay === 1 || x.paidDelay === 2], ['3 to 9', (x) => x.paidDelay > 2 && x.paidDelay < 10], ['10 to 99', (x) => x.paidDelay > 9 && x.paidDelay < 100], ['100 and more', (x) => x.paidDelay > 99]].map(([t, f]) => [t, was(res.events).filter(f).length, was(calm).filter(f).length])));
   if (r.w.n) p(table(['Largest calm events, revised rule', 'Market', 'Repaid', 'Net', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], r.w.list.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), x.delay, x.paidDelay, x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
 
+  p('### Where the bonus went');
+  const [w60, wc] = [whereItWent(res.events), whereItWent(calm)];
+  const part = (t, k) => [t, usd(w60[k]), pct(w60[k] / w60.bonus), usd(wc[k]), pct(wc[k] / wc.bonus)];
+  p(table(['', 'All 60 days', 'Share', 'Calm', 'Share'], [part('Gross bonus at the oracle price', 'bonus'), part('Auction bids', 'bids'), part('Swap fees, slippage and pools paying less than the oracle price', 'pools'), part('Stock kept, worth less in the pools than at the oracle price', 'gap'), part('Gas', 'gas'), part('Went to another address that is not clearly the winner\'s', 'others'), part('**Kept by the winners**', 'kept'), part('Events whose logs do not show the profit', 'unread'), part('Does not add up', 'rest')]));
+  const op = [...groups(res.events.filter((x) => !x.self), (x) => x.liquidator.toLowerCase())].map(([k, l]) => ({ k, bonus: sum(l, (x) => x.bonusUsd), bid: sum(l, (x) => x.bidUsd), kept: sum(l, keptUsd), calm: sum(l.filter((x) => !inCrash(x.ts)), keptUsd), events: l.length })).sort((x, y) => y.kept - x.kept);
+  const all = sum(op.filter((x) => x.kept > 0), (x) => x.kept);
+  p(table(['Kept the most', 'Events', 'Gross bonus', 'Bids', 'Kept', 'Share of all kept', 'Kept, calm'], op.slice(0, 8).map((x) => [`\`${x.k}\``, x.events.toLocaleString('en-US'), usd(x.bonus), usd(x.bid), usd(x.kept), pct(x.kept / all), usd(x.calm)])));
+  p('The first line is a shell. `0x51c72848c68a965f66fa7a88855f9f7784502a7f` pays its debt and its bids and takes the collateral, so the shell itself ends with about a dollar. An early draft counted the bids as its profit, a second one missed the other address. Its profit is stock, not cash: collateral valued at what the pools paid for $1,000 of it at the end of the block. Selling all of it would have brought less.');
+
   p('### What newcomers really kept');
   const g = grouping;
   p(`${rows.length} independent operators have no address older than the window. ${[...groups(res.events.filter((x) => !x.self), (x) => x.liquidator)].length} liquidator addresses form ${g.groups.length} operators, joined by the same bytecode (${g.links.bytecode} joins), the same transaction sender (${g.links.sender}), the same receive-only wallet (${g.links.wallet}) or the same first funder (${g.links.funder}). A first funder that is a contract or sent more than 2,000 transactions is taken for an exchange or a bridge and joins nobody (${g.funders.service} of ${g.funders.found}).`);
   p('Profit is what stayed with the operator after auction bids, gas and failed transactions, per month since its first liquidation. Nobody with less than 30 days is projected upwards.');
   const col = (rows2, f) => { const s = newcomerStats(rows2, f); return [s.n, usd(s.median), usd(s.p75), usd(s.best), s.lost, s.won]; };
   const active = rows.filter((x) => x.calm.length);
+  // Transactions that are not a known liquidation, at the average fee of the calls in the sample.
+  const fee = sum(rows, (x) => x.calls) / (sum(rows, (x) => x.nCalls) || 1);
+  const spent = (x) => Math.max(0, (x.sent?.calm ?? 0) - new Set(x.calm.filter((y) => !(y.bidUsd > 0)).map((y) => y.tx)).size) * (x.nCalls ? x.calls / x.nCalls : fee);
   p(table(['Kept a month', 'Operators', 'Median', 'Top 25% starts at', 'Best', 'Lost money', 'At least $300'], [
     ['All 60 days', ...col(rows, (x) => x.month)], ['**Calm**', ...col(rows, (x) => x.monthCalm)],
     ['Calm, only those with a calm liquidation', ...col(active, (x) => x.monthCalm)],
+    ['Calm, every transaction their senders sent is charged', ...col(rows, (x) => x.monthCalm + ((x.failedCalm - spent(x)) * 30) / Math.max(30, daysBetween(x.start, res.end, true)))],
     ['Calm, gas of their other calls charged too', ...col(rows, (x) => x.monthCalm - (x.otherCalm * 30) / Math.max(30, daysBetween(x.start, res.end, true)))],
   ]));
-  p(`Failed transactions: ${rows.reduce((s, x) => s + x.nFailed, 0).toLocaleString('en-US')}, ${usd(sum(rows, (x) => x.failed))} of gas (${usd(sum(rows, (x) => x.failedCalm))} in the calm period). The logs do not show the profit of ${sum(rows, (x) => x.unknown).toLocaleString('en-US')} of ${sum(rows, (x) => x.events.length).toLocaleString('en-US')} newcomer events (${sum(rows, (x) => x.unknownCalm).toLocaleString('en-US')} calm). Those count as zero.`);
+  p(`Failed transactions: about ${Math.round(sum(rows, (x) => x.nFailed)).toLocaleString('en-US')}, ${usd(sum(rows, (x) => x.failed))} of gas (${usd(sum(rows, (x) => x.failedCalm))} in the calm period). This is scaled up from a sample of 94 slices of 15 minutes (longer in the first 5 days), because no free source lists them all. The row that charges every transaction uses exact counts from the nonces and the average fee in the sample. The logs do not show the profit of ${sum(rows, (x) => x.unknown).toLocaleString('en-US')} of ${sum(rows, (x) => x.events.length).toLocaleString('en-US')} newcomer events (${sum(rows, (x) => x.unknownCalm).toLocaleString('en-US')} calm). Those count as zero.`);
+  const good = rows.filter((x) => x.monthCalm >= 300);
+  p(`### The ${good.length} independent newcomers that kept $300 a month or more in the calm period`);
+  if (good.length) {
+    const age = (x) => (res.end - x.start) / 86_400;
+    const auc = (x) => x.calm.filter((y) => y.bidUsd > 0).length / (x.calm.length || 1);
+    p(`Median age at the end of the window ${Math.round(median(good.map(age)))} days (${Math.round(Math.min(...good.map(age)))} to ${Math.round(Math.max(...good.map(age)))}). ${good.filter((x) => auc(x) > 0.5).length} won mostly in auctions, ${good.filter((x) => auc(x) > 0 && auc(x) <= 0.5).length} sometimes, ${good.filter((x) => auc(x) === 0).length} never. ${good.filter((x) => x.calm.length < 5).length} of them had fewer than 5 calm liquidations. In ${good.filter((x) => Math.max(...x.calm.map((y) => keptUsd(y) ?? 0)) > x.quiet / 2).length} a single liquidation made more than half of the profit. ${good.filter((x) => x.calm.some((y) => y.ts > res.end - 14 * 86_400)).length} were still active in the last 14 days.`);
+    p(table(['Operator', 'Addresses', 'Age in days', 'Calm events', 'Kept a month', 'Median repaid', 'Largest event', 'Auctions', 'Markets', 'Last seen'], good.map((x) => [`\`${x.addresses[0]}\``, x.addresses.length, Math.round(age(x)), x.calm.length, usd(x.monthCalm), usd(median(x.calm.map((y) => y.repaidUsd))), usd(Math.max(...x.calm.map((y) => keptUsd(y) ?? 0))), pct(auc(x)), [...groups(x.calm, (y) => y.pair)].sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([k]) => k).join(', '), day(Math.max(...x.calm.map((y) => y.ts))).slice(0, 10)])));
+  }
   p('### What the best calm-period newcomers do');
   const cut = Math.max(1, Math.round(active.length / 4));
   const cols = [habits(rows.slice(0, 10)), habits(active.slice(0, cut)), habits(active.slice(cut))];

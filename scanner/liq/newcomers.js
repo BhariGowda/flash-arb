@@ -57,7 +57,7 @@ const FAST = 53_556_127;
 const FAST_TS = 1_793_901_600;
 export const blockAt = (ts) => FAST + (ts - FAST_TS) * 5;
 export const samples = (from, to) => [
-  ...plan(from, FAST - 1, 60), ...plan(FAST, blockAt(CRASH[0]) - 1, 220), ...plan(blockAt(CRASH[0]), blockAt(CRASH[1]) - 1, 60), ...plan(blockAt(CRASH[1]), to, 200),
+  ...plan(from, FAST - 1, 8), ...plan(FAST, blockAt(CRASH[0]) - 1, 40), ...plan(blockAt(CRASH[0]), blockAt(CRASH[1]) - 1, 10), ...plan(blockAt(CRASH[1]), to, 36),
 ];
 
 async function slice(contracts, senders, from, to) {
@@ -131,6 +131,18 @@ export async function group(rpc, res, end) {
   return { groups: [...groups.values()], links, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
 }
 
+/// How many transactions each operator's senders sent, from their nonces. Exact, unlike the sample, but it cannot tell a
+/// failed liquidation from anything else they did. Returns operator index -> { all, calm }.
+export async function sent(rpc, res, rows) {
+  const at = [res.firstBlock - 1, blockAt(CRASH[0]) - 1, blockAt(CRASH[1]) - 1, res.lastBlock];
+  return pool(rows, 12, async (r) => {
+    const who = [...new Set(r.events.filter((x) => !(x.bidUsd > 0)).map((x) => low(x.from)))];
+    const n = await Promise.all(who.map((a) => Promise.all(at.map((b) => rpc.request('eth_getTransactionCount', [a, hex(b)]).then(Number)))));
+    const span = (i, j) => n.reduce((s, x) => s + x[j] - x[i], 0);
+    return { all: span(0, 3), calm: span(0, 3) - span(1, 2) };
+  });
+}
+
 export const CRASH = [Date.UTC(2026, 11, 3) / 1000, Date.UTC(2026, 11, 6) / 1000]; // December 3 to 5
 export const inCrash = (ts) => ts >= CRASH[0] && ts < CRASH[1];
 
@@ -146,12 +158,14 @@ export function newcomerRows(res, groups, calls, kept) {
   const cost = new Map();
   for (const [who, ts, ok, eth, hash, weight = 1] of calls) {
     if (done.has(hash)) continue;
-    const c = cost.get(who) ?? { failed: 0, failedCalm: 0, nFailed: 0, other: 0, otherCalm: 0 };
+    const c = cost.get(who) ?? { nCalls: 0, calls: 0, failed: 0, failedCalm: 0, nFailed: 0, other: 0, otherCalm: 0 };
     const usd = weight * eth * res.ethUsd[new Date(ts * 1000).toISOString().slice(0, 10)];
     const bad = Number(ok) === 0;
     c[bad ? 'failed' : 'other'] += usd;
     if (!inCrash(ts)) c[bad ? 'failedCalm' : 'otherCalm'] += usd;
     if (bad) c.nFailed += weight;
+    c.nCalls += weight;
+    c.calls += usd;
     cost.set(who, c);
   }
   const mine = new Map();
@@ -168,7 +182,7 @@ export function newcomerRows(res, groups, calls, kept) {
     const month = (v, c) => (v * 30) / Math.max(30, daysBetween(start, res.end, c));
     const all = total(events) - add('failed');
     const quiet = total(calm) - add('failedCalm');
-    rows.push({ addresses: g, start, events, calm, all, quiet, month: month(all, false), monthCalm: month(quiet, true), nFailed: add('nFailed'), failed: add('failed'), failedCalm: add('failedCalm'), other: add('other'), otherCalm: add('otherCalm'), unknown: events.filter((x) => kept(x) === null).length, unknownCalm: calm.filter((x) => kept(x) === null).length });
+    rows.push({ nCalls: add('nCalls'), calls: add('calls'), addresses: g, start, events, calm, all, quiet, month: month(all, false), monthCalm: month(quiet, true), nFailed: add('nFailed'), failed: add('failed'), failedCalm: add('failedCalm'), other: add('other'), otherCalm: add('otherCalm'), unknown: events.filter((x) => kept(x) === null).length, unknownCalm: calm.filter((x) => kept(x) === null).length });
   }
   return rows.sort((p, q) => q.monthCalm - p.monthCalm);
 }

@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { appendFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
-import { BID, flows, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
+import { BID, flows, funders, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
 import { TRANSFER } from '../liq/measure.js';
 import { newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
+import { Cache } from '../liq/rpc.js';
 import { candidates, firstPaying } from '../liq/profitable.js';
 import { analyse, keptUsd } from '../liq/report.js';
 
@@ -218,4 +219,21 @@ test('newcomers: gas of failed calls is charged, crash days drop out, old addres
   assert.equal(more.length, 0);
   assert.equal(row.quiet, 30);
   assert.equal(row.all, 830);
+});
+
+test('an address that carries a liquidator is part of it, a market maker many use is not', () => {
+  const t = (L, logs) => ({ liquidator: L, f: flows({ logs }, weth) });
+  const shell = Array.from({ length: 9 }, () => t(bot, [send(dollar, purse, lender, 100), send(coin, lender, purse, 10)]));
+  const other = t(sender, [send(dollar, purse, sender, 100), send(coin, sender, purse, 10)]);
+  assert.deepEqual([...funders([...shell, other], new Set([lender]))], [[bot, [purse]]]);
+  assert.equal(funders([shell[0], other], new Set([lender])).size, 0);
+});
+
+test('the cache survives a line that was cut off and pieces that end inside a line', () => {
+  const c = new Cache('cut');
+  c.set('a', { ok: 'é'.repeat(100) });
+  appendFileSync(c.file, '{"k":"b","v":');
+  const again = new Cache('cut');
+  assert.equal(again.get('a').ok.length, 100);
+  assert.equal(again.has('b'), false);
 });
