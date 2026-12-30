@@ -8,7 +8,8 @@
     "sizes": "node scan.js --sizes",
     "tail": "node scan.js --tail",
     "watch": "node watch.js",
-    "gaps": "node gaps-report.js"
+    "gaps": "node gaps-report.js",
+    "liq-study": "node liq-study.js"
   },
   "dependencies": {
     "viem": "^2.58.16"

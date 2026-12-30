@@ -1,0 +1,256 @@
+// Runs steps 1 to 5 for one chain and writes data/liq/results-<chain>.json.
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { toFunctionSelector } from 'viem';
+import { chains } from '../core.js';
+import { nyseSession } from '../session.js';
+import { collect, history, MORPHO } from './collect.js';
+import { isSelf } from './filters.js';
+import { bonusFactor, impliedPrice, MIN_DELAY, winnable } from './math.js';
+import { delays, slim, slimBlock, TRANSFER } from './measure.js';
+import { filterMarkets, multicall } from './oracles.js';
+import { Quoter } from './quoter.js';
+import { BudgetError, budget, DIR, hex, http, pool, Rpc } from './rpc.js';
+
+export const END = Date.UTC(2026, 11, 30, 18) / 1000; // the window is fixed, so a rerun sees the same events
+export const DAYS = 60;
+export const START = END - DAYS * 86_400;
+const LIQUIDATE = '0xa4946ede45d0c6f06a0f5ce92c9ad3b4751452d2fe0e25010783bcab57a67e41';
+const CHUNK = 300; // blocks measured together. Must stay fixed, because it decides how requests are grouped in the cache
+const LARGE_USD = 5_000;
+
+export const say = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+/// First block at or after a timestamp.
+async function blockAt(rpc, ts, lo, hi) {
+  while (lo < hi) {
+    const m = Math.floor((lo + hi) / 2);
+    const b = await rpc.request('eth_getBlockByNumber', [hex(m), false], { slim: slimBlock });
+    if (Number(b.timestamp) >= ts) hi = m; else lo = m + 1;
+  }
+  return lo;
+}
+const RANGE = { base: [[53_330_000, 53_350_000], [77_310_000, 77_325_000]], robinhood: [[102_730_000, 102_760_000], [149_940_000, 149_952_000]] };
+
+/// Hourly dollar prices from DefiLlama, as a function of time.
+async function priceSeries(id) {
+  const points = [];
+  for (let t = START - 7200; t < END; t += 400 * 3600) {
+    const r = await http(`https://coins.llama.fi/chart/${id}?start=${t}&span=400&period=1h&searchWidth=1800`);
+    points.push(...(Object.values(r.coins ?? {})[0]?.prices ?? []));
+  }
+  points.sort((a, b) => a.timestamp - b.timestamp);
+  return (ts) => {
+    let best = null;
+    for (const p of points) { if (best && Math.abs(p.timestamp - ts) > Math.abs(best.timestamp - ts)) break; best = p; }
+    return best && Math.abs(best.timestamp - ts) < 6 * 3600 ? best.price : null;
+  };
+}
+
+const word = (data, i) => BigInt(`0x${data.slice(2 + 64 * i, 66 + 64 * i)}`);
+const fromLog = (l) => ({ tx: l.transactionHash, logIndex: Number(l.logIndex), block: Number(l.blockNumber), market: l.topics[1], liquidator: `0x${l.topics[2].slice(26)}`, borrower: `0x${l.topics[3].slice(26)}`,
+  repaidAssets: word(l.data, 0).toString(), repaidShares: word(l.data, 1).toString(), seizedAssets: word(l.data, 2).toString(), badDebtAssets: word(l.data, 3).toString(), badDebtShares: word(l.data, 4).toString() });
+const same = (x) => [x.tx, x.market, x.borrower, x.liquidator, x.repaidAssets, x.repaidShares, x.seizedAssets, x.badDebtAssets, x.badDebtShares].join().toLowerCase();
+
+/// Step 1. The chain's own logs are the source. The API adds the market details and is compared with them.
+async function events(chain, rpc) {
+  const id = chains[chain].chainId;
+  const api = await collect(id, START, END);
+  const [lo, hi] = RANGE[chain];
+  const [first, end] = [await blockAt(rpc, START, ...lo), await blockAt(rpc, END, ...hi)];
+  const logs = (await rpc.logs({ address: MORPHO[chain], topics: [LIQUIDATE] }, first, end - 1)).map(fromLog);
+  const known = new Map(api.events.map((x) => [same(x), x]));
+  const onChain = new Set(logs.map(same));
+  const markets = new Map(api.events.map((x) => [x.market, x.m]));
+  const missingMarket = [];
+  const rows = logs.map((l) => { const a = known.get(same(l)); const m = markets.get(l.market); if (!m) missingMarket.push(l.market); return { ...l, ts: a?.ts ?? null, m }; });
+  const check = { api: api.events.length, apiCount: api.expected, chain: logs.length, onlyChain: logs.filter((l) => !known.has(same(l))).length, onlyApi: [...known.keys()].filter((k) => !onChain.has(k)).length, noMarket: missingMarket.length, first, last: end - 1 };
+  return { rows: rows.filter((x) => x.m), check, end: end - 1 };
+}
+
+/// Takes 20 random events and compares every field with the receipt that Alchemy returns.
+async function spotCheck(rpc, rows) {
+  let seed = 20261230;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const picks = Array.from({ length: Math.min(20, rows.length) }, () => rows[Math.floor(rnd() * rows.length)]);
+  let ok = 0;
+  for (const x of picks) {
+    const r = await rpc.request('eth_getTransactionReceipt', [x.tx, 'main'].slice(0, 1), { via: 'main', fresh: true });
+    if (r.logs.some((l) => l.topics[0] === LIQUIDATE && l.address.toLowerCase() === MORPHO[rpc.chain].toLowerCase() && same(fromLog(l)) === same(x))) ok++;
+  }
+  return { asked: picks.length, ok };
+}
+
+/// What the winning side kept, by token, from the Transfer logs. Pools and lenders both give and take, so the profit is
+/// whatever went to addresses that only received. That includes payments for the right to go first.
+export function kept(receipt, morpho) {
+  const net = new Map();
+  for (const [address, topics, data] of receipt.logs) {
+    if (topics[0] !== TRANSFER || topics.length !== 3 || data.length < 66) continue;
+    const v = BigInt(data.slice(0, 66));
+    [[topics[1], -v], [topics[2], v]].forEach(([t, d]) => {
+      const who = `0x${t.slice(26)}`;
+      if (!net.has(who)) net.set(who, new Map());
+      const m = net.get(who);
+      m.set(address.toLowerCase(), (m.get(address.toLowerCase()) ?? 0n) + d);
+    });
+  }
+  const sum = new Map();
+  for (const [who, m] of net) {
+    if (/^0x0+$/.test(who) || who === morpho.toLowerCase() || [...m.values()].some((v) => v < 0n)) continue;
+    for (const [token, v] of m) if (v > 0n) sum.set(token, (sum.get(token) ?? 0n) + v);
+  }
+  return sum;
+}
+
+export async function run(chain, { minutes = 1e9 } = {}) {
+  const until = Date.now() + minutes * 60_000;
+  const rpc = new Rpc(chain);
+  const cfg = chains[chain];
+  const { rows: all, check, end } = await events(chain, rpc);
+  say(chain, 'events', JSON.stringify(check));
+  const spot = await spotCheck(rpc, all).catch((e) => ({ error: e.message }));
+  say(chain, 'random events confirmed on Alchemy', JSON.stringify(spot));
+
+  const markets = [...new Map(all.map((x) => [x.market, x.m])).values()];
+  const { excluded, facts } = await filterMarkets(chain, rpc, markets, end);
+  const rowsIn = all.filter((x) => !excluded[x.market] && x.m.collateralAsset);
+  say(chain, `markets ${markets.length}, excluded ${Object.keys(excluded).length}, events left ${rowsIn.length}`);
+
+  // Stock tokens have uiMultiplier(), a split factor. Coinbase's wrapped coins (cb...) have it too and are not stocks.
+  const coins = [...new Map(rowsIn.map((x) => [x.m.collateralAsset.address, x.m.collateralAsset.symbol])).entries()];
+  const split = await multicall(rpc, coins.map(([a]) => [a, toFunctionSelector('uiMultiplier()')]), end);
+  const stocks = new Set(coins.filter(([, sym], i) => split[i] && !sym.startsWith('cb')).map(([a]) => a));
+  say(chain, `stock collateral: ${coins.filter(([a]) => stocks.has(a)).map(([, sym]) => sym).join(', ') || 'none'}`);
+
+  // Prices: the stablecoin counts as one dollar, everything else is looked up by the hour.
+  const usdOf = new Map();
+  for (const a of new Set(rowsIn.map((x) => x.m.loanAsset.address))) usdOf.set(a, a.toLowerCase() === cfg.tokens[cfg.stable].toLowerCase() ? () => 1 : await priceSeries(`${chain}:${a}`));
+  const ethUsd = await priceSeries('coingecko:ethereum');
+
+  // Measure by block, the blocks with the most repaid value first.
+  const perBlock = new Map();
+  for (const x of rowsIn) {
+    x.ts ??= Number((await rpc.request('eth_getBlockByNumber', [hex(x.block), false], { slim: slimBlock })).timestamp);
+    const usd = usdOf.get(x.m.loanAsset.address)(x.ts);
+    x.usd = usd;
+    x.repaidUsd = usd === null ? null : (Number(x.repaidAssets) / 10 ** x.m.loanAsset.decimals) * usd;
+    x.badDebtUsd = usd === null ? null : (Number(x.badDebtAssets) / 10 ** x.m.loanAsset.decimals) * usd;
+    x.bonusUsd = usd === null ? null : x.repaidUsd * (Number(bonusFactor(BigInt(x.m.lltv))) / 1e18 - 1);
+    if (!perBlock.has(x.block)) perBlock.set(x.block, []);
+    perBlock.get(x.block).push(x);
+  }
+  const worth = (list) => list.reduce((s, x) => s + (x.repaidUsd ?? 0), 0);
+  const order = [...perBlock.values()].sort((a, b) => worth(b) - worth(a) || a[0].block - b[0].block);
+
+  const quoter = new Quoter(chain, rpc, [...new Map(rowsIn.flatMap((x) => [x.m.loanAsset, x.m.collateralAsset]).map((t) => [t.address, t])).values()], end);
+  await quoter.start();
+  const done = [];
+  let stopped = null;
+  try {
+    for (let i = 0; i < order.length; i += CHUNK) {
+      if (Date.now() > until) { stopped = 'time limit'; break; }
+      const rows = order.slice(i, i + CHUNK).flat();
+      await measure(rows);
+      done.push(...rows);
+      const n = done.length;
+      say(chain, `${n}/${rowsIn.length} events, ${((100 * worth(done)) / worth(rowsIn)).toFixed(1)}% of repaid value, ${Math.round(budget.used)} CU today, free lanes ${rpc.free.map((l) => `${l.ok}/${l.slow}`).join(' ')}`);
+    }
+  } catch (e) {
+    if (!(e instanceof BudgetError)) throw e;
+    stopped = e.message;
+  }
+  budget.save();
+
+  async function measure(rows) {
+    const txs = [...new Set(rows.map((x) => x.tx))];
+    const receipts = new Map();
+    const heads = new Map();
+    await Promise.all([
+      pool(txs, 40, async (t) => receipts.set(t, await rpc.request('eth_getTransactionReceipt', [t], { slim }))),
+      pool([...new Set(rows.map((x) => x.block))], 20, async (b) => heads.set(b, await rpc.request('eth_getBlockByNumber', [hex(b), false], { slim: slimBlock }))),
+    ]);
+    for (const x of rows) { x.from = receipts.get(x.tx).from; x.self = isSelf(x); }
+    const mine = rows.filter((x) => !x.self);
+
+    // Delay and trigger, once per position and block.
+    const items = new Map();
+    for (const x of mine) {
+      const k = `${x.block}|${x.market}|${x.borrower}`;
+      const at = items.get(k);
+      const seized = BigInt(x.seizedAssets);
+      if (!at || seized > at.seized) items.set(k, { block: x.block, m: x.m, borrower: x.borrower, seized, repaid: BigInt(x.repaidAssets) });
+      x.item = k;
+    }
+    await delays(rpc, chain, [...items.values()]);
+
+    // Seized collateral is sold per transaction, because that is how it was sold.
+    const sales = new Map();
+    for (const x of mine) {
+      const k = `${x.tx}|${x.m.collateralAsset.address}|${x.m.loanAsset.address}`;
+      const s = sales.get(k) ?? { block: x.block, m: x.m, seized: 0n, value: 0 };
+      s.seized += BigInt(x.seizedAssets);
+      s.value += (x.repaidUsd ?? 0) + (x.bonusUsd ?? 0);
+      sales.set(k, s);
+      x.sale = k;
+    }
+    await pool([...sales.values()], 40, async (s) => {
+      try { s.out = await quoter.sell(s.m.collateralAsset.address, s.m.loanAsset.address, s.seized, BigInt(s.block - 1), s.value >= LARGE_USD); } catch (e) { if (e instanceof BudgetError) throw e; s.out = null; }
+    });
+
+    const repaidPerTx = new Map();
+    for (const x of mine) repaidPerTx.set(x.tx, (repaidPerTx.get(x.tx) ?? 0) + (x.repaidUsd ?? 0));
+    const keptBy = new Map(txs.map((t) => [t, kept(receipts.get(t), MORPHO[chain])]));
+    const count = new Map();
+    for (const x of mine) count.set(x.tx, (count.get(x.tx) ?? 0) + 1);
+    for (const x of mine) {
+      const r = receipts.get(x.tx);
+      const item = items.get(x.item);
+      const s = sales.get(x.sale);
+      const part = repaidPerTx.get(x.tx) > 0 ? x.repaidUsd / repaidPerTx.get(x.tx) : 1 / count.get(x.tx);
+      const eth = ethUsd(x.ts);
+      const gasWei = BigInt(r.gasUsed) * BigInt(r.price) + BigInt(r.l1Fee ?? 0);
+      const tipWei = BigInt(r.gasUsed) * (BigInt(r.price) > BigInt(heads.get(x.block).baseFee ?? 0) ? BigInt(r.price) - BigInt(heads.get(x.block).baseFee ?? 0) : 0n);
+      x.gasUsd = (Number(gasWei) / 1e18) * eth * part;
+      x.tipUsd = (Number(tipWei) / 1e18) * eth * part;
+      const scale = 10 ** x.m.loanAsset.decimals;
+      const outShare = s.out === null || s.seized === 0n ? null : (Number(s.out) / scale) * (Number(x.seizedAssets) / Number(s.seized));
+      x.netUsd = outShare === null || x.usd === null ? null : (outShare - Number(x.repaidAssets) / scale) * x.usd - x.gasUsd;
+      x.delay = item.delay;
+      x.capped = item.capped;
+      x.trigger = item.trigger;
+      x.paused = item.before?.paused ?? null;
+      const sources = new Set(facts.get(x.m.oracle.address.toLowerCase()).reads.filter((q) => !q.isToken && !q.isPool).map((q) => q.address));
+      x.sameTx = r.logs.some((l) => sources.has(l[0].toLowerCase()));
+      x.implied = impliedPrice(BigInt(x.repaidAssets), BigInt(x.seizedAssets), BigInt(x.m.lltv));
+      const loan = x.m.loanAsset;
+      const got = keptBy.get(x.tx);
+      const val = (addr, dec, usd) => (Number(got.get(addr.toLowerCase()) ?? 0n) / 10 ** dec) * usd;
+      const [st, nat] = [cfg.tokens[cfg.stable], cfg.tokens[cfg.native]];
+      const tokens = new Map([[st.toLowerCase(), [6, 1]], [nat.toLowerCase(), [18, eth]], [loan.address.toLowerCase(), [loan.decimals, x.usd ?? 0]]]);
+      // Collateral that was kept instead of sold counts at the oracle price.
+      if (x.implied !== null && !tokens.has(x.m.collateralAsset.address.toLowerCase())) tokens.set(x.m.collateralAsset.address.toLowerCase(), [36 + loan.decimals, Number(x.implied) * (x.usd ?? 0)]);
+      x.seenUsd = [...tokens].reduce((s, [a, [dec, usd]]) => s + val(a, dec, usd), 0) * part - x.gasUsd;
+      x.session = nyseSession(x.ts * 1000);
+      x.stock = stocks.has(x.m.collateralAsset.address);
+      x.win = winnable(chain, x.netUsd, x.delay);
+    }
+    // Was it already worth taking when a newcomer would have had to act? Same sale, that many blocks earlier.
+    await pool(mine.filter((x) => x.win), 20, async (x) => {
+      const block = BigInt(x.block - 1 - MIN_DELAY[chain]);
+      const out = await quoter.sell(x.m.collateralAsset.address, x.m.loanAsset.address, BigInt(x.seizedAssets), block, x.repaidUsd >= LARGE_USD).catch((e) => { if (e instanceof BudgetError) throw e; return null; });
+      x.early = out === null ? null : (Number(out - BigInt(x.repaidAssets)) / 10 ** x.m.loanAsset.decimals) * x.usd - x.gasUsd;
+    });
+  }
+
+  const hist = await history(cfg.chainId, END);
+  const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
+    liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
+    delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, implied: x.implied?.toString() ?? null }));
+  const res = { chain, check, spot, stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
+    markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
+    firstSeen: hist, events: out };
+  writeFileSync(join(DIR, `results-${chain}.json`), JSON.stringify(res));
+  say(chain, `done${stopped ? `, stopped early: ${stopped}` : ''}. ${Math.round(budget.used)} CU used today`);
+  return res;
+}
