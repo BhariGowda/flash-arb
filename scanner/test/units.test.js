@@ -142,7 +142,7 @@ test('reachable needs one more block than the reaction', () => {
   assert.equal(reachable(gap({ reactionBlocks: undefined })), false);
 });
 test('histogram buckets and median', () => {
-  assert.deepEqual([0, 1, 2, 3, 5, 6, 20, 21].map(bucket), ['same block', '1', '2', '3 to 5', '3 to 5', '6 to 20', '6 to 20', 'more than 20']);
+  assert.deepEqual([0, 1, 2, 3, 5, 6, 20, 21].map(bucket), ['same block', '1 block', '2 blocks', '3 to 5', '3 to 5', '6 to 20', '6 to 20', 'more than 20']);
   assert.equal(histogram([gap(), gap()])['6 to 20'], 2);
   assert.equal(median([5, undefined, 1, 2]), 2);
   assert.equal(median([]), null);

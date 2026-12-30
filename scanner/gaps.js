@@ -128,7 +128,7 @@ export function mergeGaps(rows) {
   });
 }
 
-export const BUCKETS = ['same block', '1', '2', '3 to 5', '6 to 20', 'more than 20'];
+export const BUCKETS = ['same block', '1 block', '2 blocks', '3 to 5', '6 to 20', 'more than 20'];
 export const bucket = (n) => BUCKETS[n < 1 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 5 ? 3 : n <= 20 ? 4 : 5];
 export const histogram = (gaps) => {
   const h = Object.fromEntries(BUCKETS.map((b) => [b, 0]));
