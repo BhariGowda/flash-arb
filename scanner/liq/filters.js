@@ -29,7 +29,7 @@ export function exclusion({ loan, genuineLoans, oracle, reviewed = {} }) {
   const reader = all.filter((x) => !x.isPool && !x.isToken);
   const readsPool = oracle.reads.some((x) => x.isPool) || reader.some((x) => x.spot.length);
   if (readsPool && !reader.some((x) => x.average.length)) return { why: 'DEX spot price', detail: `${reader.find((x) => x.spot.length)?.address ?? oracle.address} reads a pool's current state` };
-  if (!oracle.reads.some((x) => (!x.isToken || x.rate) && x.address !== oracle.address)) return { why: 'owner-settable price', detail: 'the oracle reads no outside source, so its price is stored or fixed by whoever deployed it' };
+  if (!oracle.reads.some((x) => (!x.isToken || x.rate) && x.address !== oracle.address)) return { why: 'owner-settable price', detail: 'no outside price source found, so the price is stored, fixed or configured in the oracle itself' };
   return null;
 }
 

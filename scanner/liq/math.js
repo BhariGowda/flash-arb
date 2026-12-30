@@ -90,3 +90,14 @@ export function topShare(values, n) {
   const all = p.reduce((s, x) => s + x, 0);
   return all ? p.slice(0, n).reduce((s, x) => s + x, 0) / all : null;
 }
+
+/// Puts liquidator contracts that were called by the same sender together: address -> operator.
+export function operators(events) {
+  const up = new Map();
+  const root = (a) => { while (up.has(a) && up.get(a) !== a) a = up.get(a); return a; };
+  for (const x of events) {
+    const [a, b] = [root(x.liquidator.toLowerCase()), root(`from:${x.from.toLowerCase()}`)];
+    up.set(b, a);
+  }
+  return new Map(events.map((x) => [x.liquidator.toLowerCase(), root(x.liquidator.toLowerCase())]));
+}

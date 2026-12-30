@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { exclusion, isSelf, readCode } from '../liq/filters.js';
-import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
+import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
+import { analyse, keptUsd } from '../liq/report.js';
 
 process.env.LIQ_DIR = mkdtempSync(join(tmpdir(), 'liq-')); // study.js opens the cache when it loads
 const { kept } = await import('../liq/study.js');
@@ -124,11 +125,37 @@ test('self-liquidation', () => {
   assert.equal(isSelf({ borrower: '0xAb', liquidator: '0x2', from: '0x1' }), false);
 });
 
-test('kept profit is what went to addresses that only received', () => {
+test('kept profit counts the winner, its wallets and its inventory, not the pools', () => {
   const T = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
   const a = (n) => `0x${n.toString(16).padStart(40, '0')}`;
   const t = (token, from, to, v) => [token, [T, `0x${from.slice(2).padStart(64, '0')}`, `0x${to.slice(2).padStart(64, '0')}`], `0x${v.toString(16).padStart(64, '0')}`];
   const [morpho, bot, pool, owner, usd, coin] = [1, 2, 3, 4, 5, 6].map(a);
-  const logs = [t(coin, morpho, bot, 10), t(coin, bot, pool, 10), t(usd, pool, bot, 120), t(usd, bot, morpho, 100), t(usd, bot, owner, 20)];
-  assert.deepEqual([...kept({ logs }, morpho)], [[usd, 20n]]);
+  const run = (logs) => Object.fromEntries(kept({ logs, from: a(9), to: bot }, bot, morpho));
+  assert.deepEqual(run([t(coin, morpho, bot, 10), t(coin, bot, pool, 10), t(usd, pool, bot, 120), t(usd, bot, morpho, 100), t(usd, bot, owner, 20)]), { [usd]: 20n });
+  assert.deepEqual(run([t(coin, morpho, bot, 10), t(usd, bot, morpho, 100)]), { [coin]: 10n, [usd]: -100n }, 'paid from its own balance');
+  assert.deepEqual(run([t(usd, owner, bot, 100), t(coin, morpho, bot, 10), t(usd, bot, morpho, 100)]), { [coin]: 10n, [usd]: -100n }, 'paid from another wallet');
+});
+
+test('contracts called by the same sender are one operator', () => {
+  const op = operators([{ liquidator: '0xA', from: '0x1' }, { liquidator: '0xB', from: '0x2' }, { liquidator: '0xB', from: '0x1' }, { liquidator: '0xC', from: '0x3' }]);
+  assert.equal(op.get('0xa'), op.get('0xb'));
+  assert.notEqual(op.get('0xa'), op.get('0xc'));
+});
+
+test('kept profit that cannot come from the liquidation is unknown', () => {
+  const x = { bonusUsd: 100, gasUsd: 1 };
+  assert.equal(keptUsd({ ...x, seenUsd: 50 }), 50);
+  assert.equal(keptUsd({ ...x, seenUsd: -1 }), -1, 'nothing left but the gas bill');
+  assert.equal(keptUsd({ ...x, seenUsd: -500 }), null);
+  assert.equal(keptUsd({ ...x, seenUsd: 5000 }), null);
+});
+
+test('the verdict needs all three conditions', () => {
+  const ev = (liquidator, netUsd, delay) => ({ liquidator, from: liquidator, netUsd, delay, win: netUsd > 0 && delay >= 3, ts: 1000, repaidUsd: 1, bonusUsd: 1, gasUsd: 0, seenUsd: 0, trigger: 'oracle' });
+  const run = (events, first = 500) => analyse({ chain: 'base', start: 100, end: 2000, events, firstSeen: Object.fromEntries(events.map((x) => [x.liquidator, first])) });
+  const four = ['0x1', '0x2', '0x3', '0x4'].map((a) => ev(a, 1000, 5));
+  assert.equal(run(four).go, true);
+  assert.equal(run(four, 50).go, false, 'no newcomer');
+  assert.equal(run(four.slice(0, 3)).go, false, 'three share everything');
+  assert.equal(run([ev('0x1', 9000, 5), ...four.slice(1).map((x) => ({ ...x, win: false }))]).go, false, 'one event is all of it');
 });

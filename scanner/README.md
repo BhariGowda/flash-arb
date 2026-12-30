@@ -12,6 +12,7 @@ npm run report          # summary of what was logged
 npm run sizes           # best route right now at each size, $25 to $250,000
 npm run watch           # Base and Robinhood Chain, driven by logs instead of polling
 npm run gaps            # how long the watched gaps lived, and which ones we could have reached
+npm run liq-study       # what past Morpho Blue liquidations left for a newcomer
 ```
 
 It reads `ETH_RPC_URL`, `BASE_RPC_URL`, `ROBINHOOD_RPC_URL` and `BSC_RPC_URL` from `../.env`.
@@ -53,6 +54,10 @@ Every pool is watched, and the watcher stops as soon as the budget is used. Both
 ### Known gaps in the measurement
 
 Aerodrome CL fees move by several bps within minutes, often without a log. They are read every 10 seconds (every five minutes with `--fit`), so a crossing near zero on such a pool can still be off by a fraction of a bp and its lifetime is not exact. Gaps on other pools are not affected. The sizing always uses the real quoter. Stock tokens are recognised by `oraclePaused()`, or by `uiMultiplier()` on Base unless the symbol starts with `cb`. The NYSE holiday list ends in 2028.
+
+## Liquidation study
+
+`npm run liq-study` reads the last 60 days of Morpho Blue liquidations on Base and Robinhood Chain and writes `../docs/liquidation-study.md`. Add `-- base` for one chain and `-- --minutes=30` to stop early. Largest events go first, and every answer is cached in `data/liq/`, so a second run costs nothing. Most Base calls use public endpoints. `DAILY_CU_BUDGET` caps the Alchemy part (default 200000 here). Run one chain at a time, the counter is shared.
 
 ## Limits
 

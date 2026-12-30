@@ -75,15 +75,28 @@ async function spotCheck(rpc, rows) {
   const picks = Array.from({ length: Math.min(20, rows.length) }, () => rows[Math.floor(rnd() * rows.length)]);
   let ok = 0;
   for (const x of picks) {
-    const r = await rpc.request('eth_getTransactionReceipt', [x.tx, 'main'].slice(0, 1), { via: 'main', fresh: true });
+    const r = await rpc.request('eth_getTransactionReceipt', [x.tx], { via: 'main', tag: 'alchemy' });
     if (r.logs.some((l) => l.topics[0] === LIQUIDATE && l.address.toLowerCase() === MORPHO[rpc.chain].toLowerCase() && same(fromLog(l)) === same(x))) ok++;
   }
   return { asked: picks.length, ok };
 }
 
-/// What the winning side kept, by token, from the Transfer logs. Pools and lenders both give and take, so the profit is
-/// whatever went to addresses that only received. That includes payments for the right to go first.
-export function kept(receipt, morpho) {
+/// Reads position, market and oracle price of random events again on Alchemy and compares them with the bytes used.
+async function sourceCheck(rpc, rows) {
+  if (!rpc.free.length) return null; // everything came from Alchemy already
+  const picks = Array.from({ length: Math.min(40, rows.length) }, (_, i) => rows[Math.floor(((i + 0.5) * rows.length) / 40)]);
+  const same = await pool(picks, 4, async (x) => {
+    const calls = [[MORPHO[rpc.chain], `0x93c52062${x.market.slice(2)}${x.borrower.slice(2).padStart(64, '0')}`], [MORPHO[rpc.chain], `0x5c60e39a${x.market.slice(2)}`], [x.m.oracle.address, '0xa035b1fe']];
+    const [a, b] = await Promise.all([multicall(rpc, calls, x.block - 1), multicall(rpc, calls, x.block - 1, { via: 'main', tag: 'alchemy' })]);
+    return JSON.stringify(a) === JSON.stringify(b);
+  });
+  return { asked: picks.length, ok: same.filter(Boolean).length };
+}
+
+/// What the winning side kept, by token, from the Transfer logs. Its own addresses count in full. Others count when they
+/// only received (the profit, or payments for the right to go first) or only paid in (an inventory wallet). Pools and
+/// lenders do both, so they drop out.
+export function kept(receipt, liquidator, morpho) {
   const net = new Map();
   for (const [address, topics, data] of receipt.logs) {
     if (topics[0] !== TRANSFER || topics.length !== 3 || data.length < 66) continue;
@@ -95,10 +108,13 @@ export function kept(receipt, morpho) {
       m.set(address.toLowerCase(), (m.get(address.toLowerCase()) ?? 0n) + d);
     });
   }
+  const own = new Set([liquidator, receipt.from, receipt.to].filter(Boolean).map((a) => a.toLowerCase()));
   const sum = new Map();
   for (const [who, m] of net) {
-    if (/^0x0+$/.test(who) || who === morpho.toLowerCase() || [...m.values()].some((v) => v < 0n)) continue;
-    for (const [token, v] of m) if (v > 0n) sum.set(token, (sum.get(token) ?? 0n) + v);
+    if (/^0x0+$/.test(who) || who === morpho.toLowerCase()) continue;
+    const values = [...m.values()];
+    if (!own.has(who) && values.some((v) => v < 0n) && values.some((v) => v > 0n)) continue;
+    for (const [token, v] of m) if (v !== 0n) sum.set(token, (sum.get(token) ?? 0n) + v);
   }
   return sum;
 }
@@ -145,14 +161,27 @@ export async function run(chain, { minutes = 1e9 } = {}) {
 
   const quoter = new Quoter(chain, rpc, [...new Map(rowsIn.flatMap((x) => [x.m.loanAsset, x.m.collateralAsset]).map((t) => [t.address, t])).values()], end);
   await quoter.start();
+  const hist = await history(cfg.chainId, END);
   const done = [];
   let stopped = null;
+  let sources = null;
+  const save = () => {
+    const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
+      liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
+      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, implied: x.implied?.toString() ?? null }));
+    const res = { chain, check, spot, sources, stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
+      markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
+      firstSeen: hist, events: out };
+    writeFileSync(join(DIR, `results-${chain}.json`), JSON.stringify(res));
+    return res;
+  };
   try {
     for (let i = 0; i < order.length; i += CHUNK) {
       if (Date.now() > until) { stopped = 'time limit'; break; }
       const rows = order.slice(i, i + CHUNK).flat();
       await measure(rows);
       done.push(...rows);
+      save(); // a stopped run still leaves a usable result
       const n = done.length;
       say(chain, `${n}/${rowsIn.length} events, ${((100 * worth(done)) / worth(rowsIn)).toFixed(1)}% of repaid value, ${Math.round(budget.used)} CU today, free lanes ${rpc.free.map((l) => `${l.ok}/${l.slow}`).join(' ')}`);
     }
@@ -200,7 +229,7 @@ export async function run(chain, { minutes = 1e9 } = {}) {
 
     const repaidPerTx = new Map();
     for (const x of mine) repaidPerTx.set(x.tx, (repaidPerTx.get(x.tx) ?? 0) + (x.repaidUsd ?? 0));
-    const keptBy = new Map(txs.map((t) => [t, kept(receipts.get(t), MORPHO[chain])]));
+    const keptBy = new Map(mine.map((x) => [x.tx, kept(receipts.get(x.tx), x.liquidator, MORPHO[chain])]));
     const count = new Map();
     for (const x of mine) count.set(x.tx, (count.get(x.tx) ?? 0) + 1);
     for (const x of mine) {
@@ -235,6 +264,16 @@ export async function run(chain, { minutes = 1e9 } = {}) {
       x.stock = stocks.has(x.m.collateralAsset.address);
       x.win = winnable(chain, x.netUsd, x.delay);
     }
+    // Many liquidations in one block sell into the same pools. Here they all share the price of one combined sale.
+    const crowds = new Map();
+    for (const x of mine.filter((y) => y.win)) crowds.set(`${x.block}|${x.m.collateralAsset.address}|${x.m.loanAsset.address}`, null);
+    await pool([...crowds.keys()], 20, async (k) => {
+      const list = mine.filter((x) => `${x.block}|${x.m.collateralAsset.address}|${x.m.loanAsset.address}` === k);
+      const seized = list.reduce((t, x) => t + BigInt(x.seizedAssets), 0n);
+      const out = await quoter.sell(list[0].m.collateralAsset.address, list[0].m.loanAsset.address, seized, BigInt(list[0].block - 1), true).catch((e) => { if (e instanceof BudgetError) throw e; return null; });
+      if (out === null) return;
+      for (const x of list) x.crowd = ((Number(out) * (Number(x.seizedAssets) / Number(seized)) - Number(x.repaidAssets)) / 10 ** x.m.loanAsset.decimals) * x.usd - x.gasUsd;
+    });
     // Was it already worth taking when a newcomer would have had to act? Same sale, that many blocks earlier.
     await pool(mine.filter((x) => x.win), 20, async (x) => {
       const block = BigInt(x.block - 1 - MIN_DELAY[chain]);
@@ -243,14 +282,9 @@ export async function run(chain, { minutes = 1e9 } = {}) {
     });
   }
 
-  const hist = await history(cfg.chainId, END);
-  const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
-    liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
-    delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, implied: x.implied?.toString() ?? null }));
-  const res = { chain, check, spot, stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
-    markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
-    firstSeen: hist, events: out };
-  writeFileSync(join(DIR, `results-${chain}.json`), JSON.stringify(res));
+  sources = await sourceCheck(rpc, done).catch((e) => ({ error: e.message }));
+  say(chain, 'state compared with Alchemy', JSON.stringify(sources));
+  const res = save();
   say(chain, `done${stopped ? `, stopped early: ${stopped}` : ''}. ${Math.round(budget.used)} CU used today`);
   return res;
 }

@@ -32,7 +32,7 @@ export class Cache {
 export const budget = new Budget({ daily: Number(process.env.DAILY_CU_BUDGET || 200_000), file: join(DIR, 'cu.json') });
 
 // Free public archive endpoints for Base. They cost no Alchemy compute units, so they serve the bulk of the
-// historical reads, and check-sources compares a random sample of their answers with Alchemy.
+// historical reads, and sourceCheck in study.js compares a sample of their answers with Alchemy.
 const PUBLIC = {
   base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
   robinhood: { call: [], logs: ['https://rpc.mainnet.chain.robinhood.com'] },
@@ -84,9 +84,10 @@ export class Rpc {
     this.forLogs = PUBLIC[chain].logs.map(open);
   }
 
+  /// tag keeps a second answer to the same question apart, to compare two endpoints.
   /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones.
-  async request(method, params = [], { via = 'free', fresh = moves(method, params), slim } = {}) {
-    const k = Cache.key([method, params]);
+  async request(method, params = [], { via = 'free', fresh = moves(method, params), slim, tag } = {}) {
+    const k = Cache.key(tag ? [method, params, tag] : [method, params]);
     if (!fresh && this.cache.has(k)) return this.open(this.cache.get(k));
     if (this.flying.has(k)) return this.flying.get(k);
     const job = this.ask(method, params, via, fresh ? null : k, slim).finally(() => this.flying.delete(k));
