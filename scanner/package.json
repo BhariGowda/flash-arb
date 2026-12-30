@@ -1,0 +1,14 @@
+{
+  "name": "scanner",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "scan": "node scan.js",
+    "report": "node report.js",
+    "sizes": "node scan.js --sizes"
+  },
+  "dependencies": {
+    "viem": "^2.58.16"
+  },
+  "type": "module"
+}
