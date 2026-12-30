@@ -76,13 +76,19 @@ export class Watcher extends Scanner {
     this.byKey = new Map(this.pairs.flatMap((pair) => pair.pools.map((pool) => [pool.addr.toLowerCase(), { pool, pair }])));
   }
 
-  async start() {
+  /// Finds the pools. This makes many calls, so all chains do it before any of them starts to watch:
+  /// otherwise one chain's startup uses up the RPC's throughput and slows the other's quotes.
+  async prepare() {
     mkdirSync(OUT, { recursive: true });
     await this.init();
     this.refPair = { ...this.pairs[0], pools: [this.refPool] }; // still used for the native price if its pool is dropped
     this.pairs = this.pairs.filter((p) => p.pools.length >= 2);
     await this.markStocks();
     this.index();
+  }
+
+  async run() {
+    if (this.stopped) return;
     this.minute.from = Date.now();
     this.budget.start(this.name);
     this.every(W.feeRefreshMs, () => this.refreshFees());
@@ -427,13 +433,19 @@ export async function main(args = process.argv.slice(2)) {
   const onSignal = () => stopAll('interrupted');
   process.once('SIGINT', onSignal);
   process.once('SIGTERM', onSignal);
-  const timer = process.env.WATCH_MINUTES && setTimeout(() => stopAll('WATCH_MINUTES is over'), Number(process.env.WATCH_MINUTES) * 60_000);
   for (const name of picked) {
     const cfg = chains[name];
     if (!wssUrl(cfg)) { console.log(`[${name}] skipped: ${cfg.rpcEnv} is not set in .env`); continue; }
     watchers.push(new Watcher(name, cfg, { tail: args.includes('--tail'), budget, share: W.dailyCu / picked.length, fit: !args.includes('--no-fit') }));
   }
-  await Promise.all(watchers.map((w) => w.start().catch((e) => { w.stop('error'); console.log(`[${w.name}] stopped:`, clean(e)); process.exitCode = 1; return w.finish().catch(() => {}); })));
+  const guard = (w, job) => job.catch(async (e) => {
+    w.stop('error');
+    console.log(`[${w.name}] stopped:`, clean(e));
+    process.exitCode = 1;
+  });
+  await Promise.all(watchers.map((w) => guard(w, w.prepare())));
+  const timer = process.env.WATCH_MINUTES && setTimeout(() => stopAll('WATCH_MINUTES is over'), Number(process.env.WATCH_MINUTES) * 60_000);
+  await Promise.all(watchers.map((w) => guard(w, w.run())));
   clearTimeout(timer);
   budget.save();
 }

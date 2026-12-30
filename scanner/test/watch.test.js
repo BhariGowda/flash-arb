@@ -40,7 +40,7 @@ async function setup(t, { daily = 1e9 } = {}) {
   const w = box.w = new Watcher('base', chains.base, { budget, fit: false });
   const rows = [];
   w.save = (r) => rows.push(r);
-  const run = w.start();
+  const run = w.prepare().then(() => w.run());
   t.after(async () => { w.stop('test over'); await run.catch(() => {}); node.stop(); });
   await until('first snapshot', () => w.ready || w.stopped);
   return { node, w, run, budget, gaps: () => rows.filter((r) => r.type === 'gap'), rows };
