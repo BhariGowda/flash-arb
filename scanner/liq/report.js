@@ -210,16 +210,16 @@ const METHOD = `## Method
 3. **When it became liquidatable.** One call at a past block first accrues the interest, then reads the market, the position and the oracle price, and applies Morpho's own health check. Blocks B-1 to B-6 are checked one by one, then the search doubles its step and closes in on the first unhealthy block. \`delayBlocks\` is the liquidation block minus that block, so 0 means the position was still healthy at the end of the block before. An oracle that reverts counts as not liquidatable.
 4. **Trigger.** Oracle if the price moved between the last healthy and the first unhealthy block, interest if only the debt grew, user if the borrower changed the position. For a delay of 0 the price comes from the liquidation itself.
 5. **Net profit by our quotes.** The seized collateral sold at the block before, with the scanner's own quoters, straight or through one other token, split over routes from $5,000 up, minus the debt repaid and the gas the winner paid. No pool means unknown, not zero.
-6. **Kept on chain.** What the winner's addresses had more of afterwards, from the Transfer logs, minus the auction bid and gas. Bids come from the event of the auction contract. ETH that was wrapped or unwrapped is followed through native balances. Collateral that was kept counts at the oracle price. It decides the newcomer condition of the revised Base verdict, not the profit in the others.
+6. **Kept on chain.** What the winner's addresses had more of afterwards, from the Transfer logs, minus the auction bid and gas. Bids come from the event of the auction contract. ETH that was wrapped or unwrapped is followed through native balances. Collateral that was kept, as a balance or as a new Morpho position, counts at what the pools paid for $1,000 of it at the end of the block, or at the oracle price where they gave no usable quote. It decides the newcomer condition of the revised Base verdict, not the profit in the others.
 7. **Share of profit** counts only liquidators with a profit by our quotes. **First ever** is the first liquidation of that address since Morpho was deployed on that chain.
-8. A month is half of the ${DAYS} days.
+8. A month is the total times 30 divided by the days covered: ${DAYS}, or 57 in the calm period. For a newcomer it is the days since its first liquidation, at least 30.
 
 Checked by hand during the study, not repeated by the script:
 
 - Morpho Blue has code and answers \`owner()\` at both addresses. USDG at \`0x5fc5...d168\` is Global Dollar with 6 decimals. A copy at \`0x8C86...3988796\` is excluded.
 - The bonus formula matches the oracle price of 14 Robinhood Chain liquidations to within 2 parts in a billion.
 - The delays were tested a second way, by simulating Morpho's own \`liquidate()\` at the blocks around the first unhealthy one: 28 of 28 on Base and 16 of 16 on Robinhood Chain agree. The sample holds the largest winnable events and the largest ones with a delay of 0.
-- Several oracles read Chainlink SVR feeds, which auction the right to act on a new price before anyone else. That fits the many liquidations in the same block, often in the same transaction, as the price update. Who won each auction was not checked.`;
+- Several oracles read Chainlink SVR feeds, which auction the right to act on a new price before anyone else. That fits the many liquidations in the same block, often in the same transaction, as the price update. Bids are read from the event of the auction contract, and the winner is the liquidator in the \`Liquidate\` log, because a relay sends the transaction.`;
 
 const SUPERSEDED = `This verdict followed the first set of rules and is kept for the record. It was replaced for three reasons:
 
@@ -232,10 +232,10 @@ The profit kept on chain was also wrong in the first draft: auction bids are pai
 const LIMITS = `## Unknowns and limits
 
 - **Winnable is a ceiling, not a forecast.** It says a liquidation stood open for some blocks. It does not say a newcomer would have beaten the address that took it, or the others who tried and failed.
-- **The gas is the winner's.** Outbidding them costs more. Failed attempts are not counted.
+- **The gas is the winner's.** Outbidding them costs more. Failed attempts are charged only in the newcomer tables of the revised Base verdict, from a sample.
 - **Quotes are too low for big trades and too high in a crowd.** We only know the pools the scanner covers (Uniswap V2 to V4 without hooks, PancakeSwap, SushiSwap, Aerodrome concentrated), the best six per pair, listed as of the end of the window. Winners also use other venues and their own stock, so large sales look worse here than they were. The other way round, liquidations in one block are each quoted as if they were alone. The row "sold as one trade" corrects that.
 - **Base changed its block time.** Blocks took 2 seconds until block 53,556,127 (2026-11-05 18:00 UTC) and 200 ms since. The 3 block rule means 6 seconds before that and 0.6 seconds after.
-- **A new address is not always a new operator.** Old ones deploy new contracts, so the newcomer numbers are an upper limit.
+- **A new address is not always a new operator.** Old ones deploy new contracts, so the newcomer numbers are an upper limit. The revised Base verdict groups addresses by operator, but two contracts of one person with no link on chain still count as two, and only the busiest sender of each liquidator was traced to its first funder.
 - **NYSE session** uses the regular calendar.
 - **Alchemy CU** are counted from the published price of each call, not read from the bill.`;
 
