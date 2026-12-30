@@ -20,7 +20,7 @@ console.log = (...a) => { printed.push(a.join(' ')); };
 after(() => { console.log = print; });
 
 const { Watcher, wssUrl } = await import('../watch.js');
-const { chains } = await import('./watch-config.js');
+const { chains, settings: { watch: W } } = await import('./watch-config.js');
 const { Budget } = await import('../budget.js');
 const { clean } = await import('../core.js');
 
@@ -29,7 +29,7 @@ const until = async (what, fn) => {
   assert.fail(`timed out: ${what}`);
 };
 
-async function setup(t, { daily = 1e9 } = {}) {
+async function setup(t, { daily = 1e9, ...options } = {}) {
   const node = new MockNode();
   node.set(POOL_A, 2000);
   node.set(POOL_B, 2000);
@@ -37,7 +37,7 @@ async function setup(t, { daily = 1e9 } = {}) {
   process.env.MOCK_RPC_URL = node.url;
   const box = {};
   const budget = new Budget({ daily, onStop: () => box.w.stop('daily CU budget reached') });
-  const w = box.w = new Watcher('base', chains.base, { budget, fit: false });
+  const w = box.w = new Watcher('base', chains.base, { budget, ...options });
   const rows = [];
   w.save = (r) => rows.push(r);
   const run = w.prepare().then(() => w.run());
@@ -95,7 +95,7 @@ test('out of order arrival gives the same result as ordered arrival', async (t) 
 });
 
 test('a late log fixes the price and voids only what it makes uncertain', async (t) => {
-  const { node, w, gaps } = await setup(t);
+  const { node, w, gaps, rows } = await setup(t);
   node.sync(POOL_A, 2100, 1010);
   await until('gap opened', () => w.tracker.open().length === 1);
   node.sync(POOL_B, 2100, 1015, { logIndex: 1 });
@@ -111,6 +111,9 @@ test('a late log fixes the price and voids only what it makes uncertain', async 
   assert.equal(gaps().length, 0);
   assert.equal(w.tracker.open().length, 0);
   assert.equal(w.total.resnapshots, 0);
+  const lost = rows.filter((r) => r.type === 'discarded');
+  assert.ok(lost.length >= 1 && lost.every((r) => r.why === 'late log'));
+  assert.deepEqual([lost[0].openBlock, lost[0].livedAtLeast], [1010, 5]);
   node.sync(POOL_B, 2100, 1020);
   node.sync(POOL_A, 2200, 1030);
   node.sync(POOL_B, 2200, 1033);
@@ -182,6 +185,34 @@ test('waits for a node that does not have the block yet', async (t) => {
   node.sync(POOL_A, 2100, 1010);
   await until('gap sized', () => w.tracker.open()[0]?.netUsd > 0);
   assert.equal(w.total.errors, 0);
+});
+
+test('a moving CL fee is applied, and never counts as an opening or closing', async (t) => {
+  const { node, w, gaps, rows } = await setup(t);
+  const { pool } = w.byKey.get(POOL_A.toLowerCase());
+  node.sync(POOL_A, 2100, 1010);
+  await until('gap opened', () => w.tracker.open().length === 1);
+  pool.venue = { ...pool.venue, type: 'cl' };
+  w.multi = async (calls) => calls.map(() => 90_000);
+  await w.refreshClFees();
+  assert.equal(pool.feePpm, 90_000);
+  assert.equal(w.tracker.open().length, 0);
+  await until('logged apart', () => rows.some((r) => r.type === 'discarded' && r.why === 'fee change'));
+  w.multi = async (calls) => calls.map(() => 3000);
+  await w.refreshClFees();
+  assert.equal(w.tracker.open().length + gaps().length, 0);
+});
+
+test('every pool stays watched by default, and only --fit drops the busy ones', async (t) => {
+  for (const [options, expected] of [[{}, undefined], [{ fit: true, share: 1 }, 'no pools are left that fit the budget']]) {
+    W.fitAfterMs = 60;
+    const { node, w, rows } = await setup(t, options);
+    for (let i = 0; i < 12; i++) { if (!w.stopped) node.sync(POOL_A, 2000 + i / 100, 1010 + i); await new Promise((r) => setTimeout(r, 10)); }
+    assert.equal(w.stopped, expected);
+    assert.equal(rows.filter((r) => r.type === 'drop').length, options.fit ? 1 : 0);
+    assert.equal(w.byKey.size, options.fit ? 0 : 2);
+  }
+  W.fitAfterMs = 3_600_000;
 });
 
 test('stops cleanly when the daily budget is gone', async (t) => {

@@ -10,5 +10,5 @@ export const chains = {
 };
 export const settings = {
   intervalMs: 50, minPoolUsd: 1, maxTradeUsd: 100_000, minTradeUsd: 25, gasUnits: 450_000n, flashFeeBps: 0, rediscoverMs: 3_600_000, tail: {},
-  watch: { chains: ['base'], maxTradeUsd: 250_000, dailyCu: Number(process.env.DAILY_CU_BUDGET || 1e9), holdMs: 15, feeRefreshMs: 3_600_000, fitAfterMs: 3_600_000, fitEveryMs: 3_600_000, settleMs: 30, sizers: 4 },
+  watch: { chains: ['base'], maxTradeUsd: 250_000, dailyCu: Number(process.env.DAILY_CU_BUDGET || 1e9), holdMs: 15, feeRefreshMs: 3_600_000, clFeeMs: 3_600_000, fitAfterMs: 3_600_000, fitEveryMs: 3_600_000, settleMs: 30, sizers: 4 },
 };

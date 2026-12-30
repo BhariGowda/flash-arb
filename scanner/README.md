@@ -39,18 +39,20 @@ The websocket URL is `BASE_WSS_URL` or `ROBINHOOD_WSS_URL` when set, otherwise t
 - **Reaction** is the newest block when our quote was ready minus the opening block.
 - **Reachable** counts a gap only if its lifetime is above reaction + 1.
 - **Still paid when quoted** prices the same trade again at the block where our quote was ready. A route can stay a hair above zero after somebody took the profit, which makes its lifetime look long, so trust this number over reachable when they disagree.
-- Gaps that were open before the snapshot, or during a lost connection, are not measured. About one block in twenty has a log that arrives late, and gaps of that pair are thrown away too. Gaps still open at the end are not counted either.
+- Gaps that were open before the snapshot, or during a lost connection, are not measured. About one block in twenty has a log that arrives late, and gaps of that pair are thrown away too. Gaps still open at the end are not counted either. The report compares the ones thrown away with the ones kept.
 - At most three routes per pair are sized per block, and a route that just lost money is not sized again for a minute unless its edge changed. The rest show up as never sized.
 
 ### Compute units
 
 Alchemy bills 0.04 CU per byte of logs, about 40 CU per log, and 26 CU per `eth_call`. `DAILY_CU_BUDGET` (default 900000, shared by all chains, UTC day) warns at 80 percent and stops at 100. Only this program is counted, not a poller running next to it.
 
-The busy pools alone cost 5 to 40 million CU a day per chain. After a minute the watcher therefore drops the busiest pools until each chain fits in its share, and prints which ones. Dropping the quiet pools would save almost nothing. `-- --no-fit` keeps every pool and runs until the daily budget is gone, which gives a better picture in a short time.
+Every pool is watched, and the watcher stops as soon as the budget is used. Both tail lists together cost about 60 million CU a day at a normal pace, so the default budget lasts roughly 20 minutes. Use short runs at different hours: `WATCH_MINUTES=20 npm run watch -- --tail`. The count is kept in `data/watch/cu.json`, so a second run on the same day only gets what is left.
+
+`-- --fit` runs all day instead. It drops the busiest pools until each chain fits in its share of the budget, and prints which ones. Quiet pools cost almost nothing, so dropping those would not help. The catch is that the pools left over rarely move, so it sees very few gaps.
 
 ### Known gaps in the measurement
 
-Aerodrome CL fees can move with every swap, but they are only read every five minutes, so a crossing near zero can be off by that difference. The sizing always uses the real quoter. Stock tokens are recognised by `oraclePaused()`, or by `uiMultiplier()` on Base unless the symbol starts with `cb`. The NYSE holiday list ends in 2028.
+Aerodrome CL fees move by several bps within minutes, often without a log. They are read every 10 seconds (every five minutes with `--fit`), so a crossing near zero on such a pool can still be off by a fraction of a bp and its lifetime is not exact. Gaps on other pools are not affected. The sizing always uses the real quoter. Stock tokens are recognised by `oraclePaused()`, or by `uiMultiplier()` on Base unless the symbol starts with `cb`. The NYSE holiday list ends in 2028.
 
 ## Limits
 

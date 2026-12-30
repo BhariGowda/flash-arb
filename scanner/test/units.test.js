@@ -115,7 +115,7 @@ test('a gap that was there before the snapshot is not measured', () => {
   assert.deepEqual(t.update(p, 6, 'y').closed, []);
   p.pools[0].rate = rates(1.1, 0);
   assert.equal(t.update(p, 7, 'z').opened.length, 1);
-  assert.equal(t.seed([p]), 1, 'a new snapshot throws the open gap away');
+  assert.equal(t.seed([p]).length, 1, 'a new snapshot throws the open gap away');
 });
 test('a fee change alone never counts as an opening or closing', () => {
   const p = pair(), t = new GapTracker();

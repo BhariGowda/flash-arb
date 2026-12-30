@@ -36,6 +36,12 @@ for (const chain of new Set(rows.map((r) => r.chain))) {
     if (g.length) table[`stocks, NYSE ${s}`] = line(g);
   }
   console.table(table);
+  const lost = mine.filter((r) => r.type === 'discarded');
+  if (lost.length) {
+    const row = (xs, blocks) => ({ routes: xs.length, sized: xs.filter((g) => g.netUsd !== undefined).length, 'net above zero': xs.filter((g) => g.netUsd > 0).length, 'best net $': Math.max(...xs.map((g) => g.netUsd ?? -Infinity)), 'median blocks': median(xs.map((g) => g[blocks])) });
+    console.log('Thrown away against kept, before merging. For the thrown away ones the lifetime is a minimum.');
+    console.table({ kept: row(raw, 'lifetimeBlocks'), ...Object.fromEntries([...new Set(lost.map((g) => g.why))].map((w) => [`thrown away: ${w}`, row(lost.filter((g) => g.why === w), 'livedAtLeast')])) });
+  }
   const top = gaps.filter((g) => g.netUsd > 0).sort((a, b) => b.netUsd - a.netUsd).slice(0, 10);
   if (top.length) console.table(top.map((g) => ({ route: g.route, openBlock: g.openBlock, lifetime: g.lifetimeBlocks, reaction: g.reactionBlocks, sizeUsd: g.sizeUsd, netUsd: g.netUsd, netAtReaction: g.netAtReaction, reachable: g.reachableNet > 0 })));
 }

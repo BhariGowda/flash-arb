@@ -142,8 +142,9 @@ export const settings = {
     maxTradeUsd: 250_000,
     dailyCu: Number(process.env.DAILY_CU_BUDGET || 900_000), // Alchemy's free tier is 30M a month
     holdMs: 40, // wait this long after a block's last log. Most blocks arrive within 1 ms
-    feeRefreshMs: 5 * 60 * 1000, // dynamic fees, and a check that no log was missed
-    fitAfterMs: 60_000, // first look at how much each pool costs
+    feeRefreshMs: 5 * 60 * 1000, // all dynamic fees, and a check that no log was missed
+    clFeeMs: 10_000, // Aerodrome CL fees, not with --fit
+    fitAfterMs: 60_000, // with --fit: first look at how much each pool costs
     fitEveryMs: 2 * 60 * 1000,
     settleMs: 3000, // a closed gap is written after this pause, in case its block is removed
     sizers: 4, // gaps sized at the same time per chain

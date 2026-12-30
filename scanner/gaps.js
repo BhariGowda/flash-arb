@@ -60,9 +60,9 @@ export class GapTracker {
   constructor() { this.pairs = new Map(); }
 
   /// Starts from a snapshot. Routes that are already crossed have an unknown opening block, so they are
-  /// ignored until they close once. Returns how many open gaps were thrown away.
+  /// ignored until they close once. Returns the open gaps that were thrown away.
   seed(pairs) {
-    const lost = this.open().length;
+    const lost = this.open();
     this.pairs = new Map(pairs.map((p) => [p, new Map(crossings(p.pools).routes.map((r) => [routeKey(p, r), null]))]));
     return lost;
   }
@@ -77,9 +77,9 @@ export class GapTracker {
   }
 
   /// Something happened to this pair at an unknown moment. Open gaps are lost, and crossed routes have to
-  /// close once before they count again. Returns how many gaps were lost.
+  /// close once before they count again. Returns the lost gaps.
   forget(pair) {
-    const lost = [...(this.pairs.get(pair)?.values() ?? [])].filter(Boolean).length;
+    const lost = [...(this.pairs.get(pair)?.values() ?? [])].filter(Boolean);
     this.pairs.set(pair, new Map(crossings(pair.pools).routes.map((r) => [routeKey(pair, r), null])));
     return lost;
   }

@@ -13,8 +13,10 @@ import { nyseSession } from './session.js';
 const W = S.watch;
 const OUT = join(DATA, 'watch'); // apart from the poller's files, so `npm run report` never reads these
 const stockAbi = parseAbi(['function oraclePaused() view returns (bool)', 'function uiMultiplier() view returns (uint256)']);
+const feeAbi = parseAbi(['function fee() view returns (uint24)']);
 const ask = (target, functionName) => ({ target, functionName, args: [], a: stockAbi });
 const posOf = (log) => Number(log.blockNumber) * 1e6 + Number(log.logIndex);
+const usd = (x) => (x === undefined ? undefined : +x.toFixed(4));
 const mega = (n) => `${(n / 1e6).toFixed(2)}M`;
 
 export function wssUrl(cfg, env = process.env) {
@@ -23,7 +25,7 @@ export function wssUrl(cfg, env = process.env) {
 }
 
 export class Watcher extends Scanner {
-  constructor(name, cfg, { tail = false, budget, share = W.dailyCu, fit = true } = {}) {
+  constructor(name, cfg, { tail = false, budget, share = W.dailyCu, fit = false } = {}) {
     super(name, cfg, tail);
     this.budget = budget;
     this.share = share; // CU per day this chain may use
@@ -92,6 +94,7 @@ export class Watcher extends Scanner {
     this.minute.from = Date.now();
     this.budget.start(this.name);
     this.every(W.feeRefreshMs, () => this.refreshFees());
+    if (!this.fitting) this.every(W.clFeeMs, () => this.refreshClFees()); // too expensive to run all day
     if (this.fitting) this.fitTimer = setTimeout(() => { this.fit(); this.every(W.fitEveryMs, () => this.fit()); }, W.fitAfterMs);
     this.every(60_000, () => this.heartbeat());
 
@@ -99,7 +102,7 @@ export class Watcher extends Scanner {
       const began = Date.now();
       try { await this.connection(); } catch (e) { if (!this.stopped) this.fail('websocket', e); }
       this.ready = false;
-      this.discard(this.tracker.seed([]));
+      this.discard(this.tracker.seed([]), this.stopped ? 'open at the end' : this.planned ? 'pools dropped' : 'connection lost');
       if (this.stopped) break;
       if (this.planned) { this.planned = false; wait = 0; continue; }
       // Exponential backoff, forgotten after a connection that held for a minute.
@@ -171,7 +174,7 @@ export class Watcher extends Scanner {
   /// Reads every pool at one block. Logs keep collecting meanwhile, and the ones after that block are replayed.
   async snapshot() {
     this.ready = false;
-    this.discard(this.tracker.seed([]));
+    this.discard(this.tracker.seed([]), 'new snapshot');
     // A lagging node can report an old head. Never go back behind logs we already have.
     const head = Math.max(Number(await this.client.getBlockNumber({ cacheTime: 0 })), this.seen);
     const id = ++this.snapId;
@@ -196,9 +199,19 @@ export class Watcher extends Scanner {
     this.snapshot().catch((e) => { this.fail('snapshot', e); this.drop?.(); });
   }
 
-  discard(n) {
-    this.total.discarded += n;
-    this.minute.discarded += n;
+  /// These gaps have no exact lifetime, so they are logged apart and never counted. What is known about them
+  /// shows whether throwing them away skews the result.
+  discard(gaps, why) {
+    this.total.discarded += gaps.length;
+    this.minute.discarded += gaps.length;
+    for (const g of gaps) {
+      const atLeast = (g.closeBlock ?? Math.max(this.seen, g.openBlock)) - g.openBlock;
+      this.settling.add(g);
+      Promise.resolve(g.sizing).then(() => {
+        this.settling.delete(g);
+        this.save({ type: 'discarded', why, route: g.key, token: g.pair.token.addr, openBlock: g.openBlock, livedAtLeast: atLeast, reactionBlocks: g.reactionBlocks, sizeUsd: usd(g.sizeUsd), netUsd: usd(g.netUsd), skipped: g.skipped });
+      }).catch((e) => this.fail('saving a discarded gap', e));
+    }
   }
 
   onLog(log) {
@@ -209,7 +222,7 @@ export class Watcher extends Scanner {
     if (!this.ready) return; // the snapshot in progress will include it
     if (state === 'removed') {
       const block = Number(log.blockNumber);
-      for (const g of this.settling) if (g.closeBlock >= block) g.dead = true;
+      for (const g of this.settling) if (g.closeBlock >= block) g.dead = 'removed block';
       this.resnapshot(`block ${block} was removed`);
     } else {
       if (Number(log.blockNumber) <= this.snapBlock) return; // the snapshot has it already
@@ -226,8 +239,8 @@ export class Watcher extends Scanner {
     if (!known) return;
     const block = Number(log.blockNumber);
     if (posOf(log) > known.pool.lastPos) this.apply(known, ev, log);
-    this.discard(this.tracker.forget(known.pair));
-    for (const g of this.settling) if (g.pair === known.pair && g.closeBlock >= block) g.dead = true;
+    this.discard(this.tracker.forget(known.pair), 'late log');
+    for (const g of this.settling) if (g.pair === known.pair && g.closeBlock >= block) g.dead = 'late log';
   }
 
   apply({ pool, pair }, ev, log) {
@@ -319,9 +332,8 @@ export class Watcher extends Scanner {
     this.settling.add(g);
     Promise.all([g.sizing, sleep(W.settleMs)]).then(() => {
       this.settling.delete(g);
-      if (g.dead) return this.discard(1);
+      if (g.dead) return this.discard([g], g.dead);
       const { pair, route } = g;
-      const usd = (x) => (x === undefined ? undefined : +x.toFixed(4));
       this.total.gaps++;
       this.minute.gaps++;
       if (g.netUsd > 0) this.total.paying++;
@@ -333,6 +345,24 @@ export class Watcher extends Scanner {
         skipped: g.skipped, session: pair.token.stock ? nyseSession(g.at) : undefined, oraclePaused: g.oraclePaused,
       });
     }).catch((e) => this.fail('saving a gap', e));
+  }
+
+  /// Aerodrome CL fees follow the price's distance from its recent average, so they move within seconds.
+  async refreshClFees() {
+    if (!this.ready) return;
+    const cl = [...this.byKey.values()].filter((x) => ['cl', 'meta'].includes(x.pool.venue.type));
+    if (!cl.length) return;
+    const id = this.snapId;
+    const fees = await this.multi(cl.map(({ pool }) => ({ target: pool.addr, functionName: 'fee', args: [], a: feeAbi })));
+    if (!this.ready || id !== this.snapId) return;
+    const pairs = new Set();
+    cl.forEach(({ pool, pair }, i) => {
+      if (fees[i] === null || Number(fees[i]) === pool.feePpm) return;
+      pool.feePpm = Number(fees[i]);
+      if (pool.rate) pool.rate = rateOf(pool);
+      pairs.add(pair);
+    });
+    for (const pair of pairs) this.discard(this.tracker.reseed(pair), 'fee change');
   }
 
   /// Dynamic fees can change without a log. The same read shows whether any price in memory went wrong.
@@ -367,11 +397,11 @@ export class Watcher extends Scanner {
       this.total.drift += wrong.length;
       return this.resnapshot(`${wrong.length} pools did not match the chain (${wrong.slice(0, 3).join(', ')})`);
     }
-    for (const pair of this.pairs) this.discard(this.tracker.reseed(pair).length);
+    for (const pair of this.pairs) this.discard(this.tracker.reseed(pair), 'fee change');
     this.log(`fees refreshed, ${reads.length} pools match the chain at block ${block}`);
   }
 
-  /// Drops the pools that cost the most when the chain does not fit in its share of the budget.
+  /// Only with --fit. Drops the pools that cost the most when the chain does not fit in its share of the budget.
   fit() {
     const p = this.budget.projected(this.name);
     if (!this.ready || p.total <= this.share) return;
@@ -436,7 +466,7 @@ export async function main(args = process.argv.slice(2)) {
   for (const name of picked) {
     const cfg = chains[name];
     if (!wssUrl(cfg)) { console.log(`[${name}] skipped: ${cfg.rpcEnv} is not set in .env`); continue; }
-    watchers.push(new Watcher(name, cfg, { tail: args.includes('--tail'), budget, share: W.dailyCu / picked.length, fit: !args.includes('--no-fit') }));
+    watchers.push(new Watcher(name, cfg, { tail: args.includes('--tail'), budget, share: W.dailyCu / picked.length, fit: args.includes('--fit') }));
   }
   const guard = (w, job) => job.catch(async (e) => {
     w.stop('error');
