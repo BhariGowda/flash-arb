@@ -94,6 +94,7 @@ export class Scanner {
     this.client = createPublicClient({ transport: http(process.env[cfg.rpcEnv] || cfg.publicRpc, { retryCount: 2, timeout: 15_000, onFetchRequest: (_, init) => this.onRequest(init) }) });
     this.pairs = [];
     this.maxTradeUsd = S.maxTradeUsd;
+    this.minPools = 2; // an arbitrage needs two pools, selling a token needs only one
     this.nativeUsd = 0;
     this.cooldown = new Map();
     this.lost = 0; // quotes the RPC could not serve
@@ -295,7 +296,7 @@ export class Scanner {
     this.setNative(deep, pairs[0]);
     this.refPool = deep;
     for (const p of pairs) p.pools = p.pools.filter((x) => x === deep || this.usd(x.bal, p.loan) >= S.minPoolUsd);
-    this.pairs = pairs.filter((p) => p === pairs[0] || p.pools.length >= 2);
+    this.pairs = pairs.filter((p) => p === pairs[0] || p.pools.length >= this.minPools);
     this.discoveredAt = Date.now();
   }
 
