@@ -8,7 +8,9 @@ import { collect, history, MORPHO } from './collect.js';
 import { isSelf } from './filters.js';
 import { bonusFactor, impliedPrice, MIN_DELAY, winnable } from './math.js';
 import { delays, slim, slimBlock, TRANSFER } from './measure.js';
+import { keptProfit } from './kept.js';
 import { filterMarkets, multicall } from './oracles.js';
+import { profitableDelays } from './profitable.js';
 import { Quoter } from './quoter.js';
 import { BudgetError, budget, DIR, hex, http, pool, Rpc } from './rpc.js';
 
@@ -93,32 +95,6 @@ async function sourceCheck(rpc, rows) {
   return { asked: picks.length, ok: same.filter(Boolean).length };
 }
 
-/// What the winning side kept, by token, from the Transfer logs. Its own addresses count in full. Others count when they
-/// only received (the profit, or payments for the right to go first) or only paid in (an inventory wallet). Pools and
-/// lenders do both, so they drop out.
-export function kept(receipt, liquidator, morpho) {
-  const net = new Map();
-  for (const [address, topics, data] of receipt.logs) {
-    if (topics[0] !== TRANSFER || topics.length !== 3 || data.length < 66) continue;
-    const v = BigInt(data.slice(0, 66));
-    [[topics[1], -v], [topics[2], v]].forEach(([t, d]) => {
-      const who = `0x${t.slice(26)}`;
-      if (!net.has(who)) net.set(who, new Map());
-      const m = net.get(who);
-      m.set(address.toLowerCase(), (m.get(address.toLowerCase()) ?? 0n) + d);
-    });
-  }
-  const own = new Set([liquidator, receipt.from, receipt.to].filter(Boolean).map((a) => a.toLowerCase()));
-  const sum = new Map();
-  for (const [who, m] of net) {
-    if (/^0x0+$/.test(who) || who === morpho.toLowerCase()) continue;
-    const values = [...m.values()];
-    if (!own.has(who) && values.some((v) => v < 0n) && values.some((v) => v > 0n)) continue;
-    for (const [token, v] of m) if (v !== 0n) sum.set(token, (sum.get(token) ?? 0n) + v);
-  }
-  return sum;
-}
-
 export async function run(chain, { minutes = 1e9 } = {}) {
   const until = Date.now() + minutes * 60_000;
   const rpc = new Rpc(chain);
@@ -165,13 +141,14 @@ export async function run(chain, { minutes = 1e9 } = {}) {
   const done = [];
   let stopped = null;
   let sources = null;
+  let wallets = [];
   const save = () => {
     const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
       liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
-      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, implied: x.implied?.toString() ?? null }));
+      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null }));
     const res = { chain, check, spot, sources, stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
       markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
-      firstSeen: hist, events: out };
+      firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets, ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
     writeFileSync(join(DIR, `results-${chain}.json`), JSON.stringify(res));
     return res;
   };
@@ -229,7 +206,6 @@ export async function run(chain, { minutes = 1e9 } = {}) {
 
     const repaidPerTx = new Map();
     for (const x of mine) repaidPerTx.set(x.tx, (repaidPerTx.get(x.tx) ?? 0) + (x.repaidUsd ?? 0));
-    const keptBy = new Map(mine.map((x) => [x.tx, kept(receipts.get(x.tx), x.liquidator, MORPHO[chain])]));
     const count = new Map();
     for (const x of mine) count.set(x.tx, (count.get(x.tx) ?? 0) + 1);
     for (const x of mine) {
@@ -252,14 +228,6 @@ export async function run(chain, { minutes = 1e9 } = {}) {
       const sources = new Set(facts.get(x.m.oracle.address.toLowerCase()).reads.filter((q) => !q.isToken && !q.isPool).map((q) => q.address));
       x.sameTx = r.logs.some((l) => sources.has(l[0].toLowerCase()));
       x.implied = impliedPrice(BigInt(x.repaidAssets), BigInt(x.seizedAssets), BigInt(x.m.lltv));
-      const loan = x.m.loanAsset;
-      const got = keptBy.get(x.tx);
-      const val = (addr, dec, usd) => (Number(got.get(addr.toLowerCase()) ?? 0n) / 10 ** dec) * usd;
-      const [st, nat] = [cfg.tokens[cfg.stable], cfg.tokens[cfg.native]];
-      const tokens = new Map([[st.toLowerCase(), [6, 1]], [nat.toLowerCase(), [18, eth]], [loan.address.toLowerCase(), [loan.decimals, x.usd ?? 0]]]);
-      // Collateral that was kept instead of sold counts at the oracle price.
-      if (x.implied !== null && !tokens.has(x.m.collateralAsset.address.toLowerCase())) tokens.set(x.m.collateralAsset.address.toLowerCase(), [36 + loan.decimals, Number(x.implied) * (x.usd ?? 0)]);
-      x.seenUsd = [...tokens].reduce((s, [a, [dec, usd]]) => s + val(a, dec, usd), 0) * part - x.gasUsd;
       x.session = nyseSession(x.ts * 1000);
       x.stock = stocks.has(x.m.collateralAsset.address);
       x.win = winnable(chain, x.netUsd, x.delay);
@@ -282,6 +250,24 @@ export async function run(chain, { minutes = 1e9 } = {}) {
     });
   }
 
+  // Profit kept, once all transactions are known, because shared addresses give away who is who.
+  const [st, nat] = [cfg.tokens[cfg.stable].toLowerCase(), cfg.tokens[cfg.native].toLowerCase()];
+  const price = (x, token) => {
+    if (token === st) return 1e-6;
+    if (token === nat) return ethUsd(x.ts) / 1e18;
+    if (token === x.m.loanAsset.address.toLowerCase()) return (x.usd ?? 0) / 10 ** x.m.loanAsset.decimals;
+    // Collateral that was kept instead of sold counts at the oracle price.
+    if (token === x.m.collateralAsset.address.toLowerCase()) return x.implied === null ? null : (Number(x.implied) / 10 ** (36 + x.m.loanAsset.decimals)) * (x.usd ?? 0);
+    return null;
+  };
+  const real = done.filter((x) => !x.self);
+  const cached = new Map();
+  await pool([...new Set(real.map((x) => x.tx))], 40, async (t) => cached.set(t, await rpc.request('eth_getTransactionReceipt', [t], { slim })));
+  wallets = [...(await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price, ethUsd }))].map(([w, l]) => [w, [...l]]);
+  save();
+  say(chain, 'kept profit done');
+  try { await profitableDelays(rpc, quoter, chain, real, LARGE_USD, say); } catch (e) { if (!(e instanceof BudgetError)) throw e; stopped = e.message; }
+  say(chain, 'profitable delay done');
   sources = await sourceCheck(rpc, done).catch((e) => ({ error: e.message }));
   say(chain, 'state compared with Alchemy', JSON.stringify(sources));
   const res = save();

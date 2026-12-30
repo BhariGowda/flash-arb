@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { median, MIN_DELAY, operators, topShare } from './math.js';
+import { daysBetween, inCrash, quantile } from './newcomers.js';
 
 const DAYS = 60;
 
@@ -20,12 +21,13 @@ export const BANDS = [['same block (0)', (d) => d === 0], ['1', (d) => d === 1],
 /// or the transaction did other business too. Nobody earns much more than the full bonus from a liquidation.
 export function keptUsd(x) {
   if (x.seenUsd === null || x.seenUsd === undefined || x.bonusUsd === null) return null;
-  const before = x.seenUsd + (x.gasUsd ?? 0);
-  return before < 0 || before > 1.5 * x.bonusUsd + 1 ? null : x.seenUsd;
+  const before = x.seenUsd + (x.bidUsd ? 0 : x.gasUsd ?? 0);
+  return before < -0.5 * x.bonusUsd - 1 || before > 1.5 * x.bonusUsd + 1 ? null : x.seenUsd;
 }
 
 /// Everything the verdict and the tables need, from one chain's results.
 export function analyse(res) {
+  const DAYS = res.days ?? 60;
   const all = res.events.filter((x) => !x.self).map((x) => ({ ...x, seenUsd: keptUsd(x) }));
   const known = all.filter((x) => x.netUsd !== null);
   const win = known.filter((x) => x.win).sort((a, b) => b.netUsd - a.netUsd);
@@ -53,6 +55,30 @@ export function analyse(res) {
   return { quoted, shares, worst, byOperator, all, known, win, perMonth, byLiquidator, active, fresh, freshActive: active.filter((x) => x.first >= res.start), freshProfit, total, largest, top, checks, go: checks.every((c) => c.ok) };
 }
 
+/// Winnable by the time it was profitable, not just possible. One sale for everything seized in a block.
+export function repriced(events, days, d = MIN_DELAY.base, delay = 'paidDelay', net = 'paidNet') {
+  const l = events.filter((x) => !x.self && x.win && x[delay] >= d && x[net] > 0).sort((x, y) => y[net] - x[net]);
+  const total = sum(l, (x) => x[net]);
+  return { list: l, n: l.length, total, month: (total * 30) / days, largest: l[0]?.[net] ?? 0, without: ((total - (l[0]?.[net] ?? 0)) * 30) / days, median: median(l.map((x) => x[net])) };
+}
+
+export function newcomerStats(rows, f) {
+  const v = rows.map(f);
+  return { n: v.length, median: median(v), p75: quantile(v, 0.75), best: v.length ? Math.max(...v) : null, lost: v.filter((x) => x < 0).length, won: v.filter((x) => x >= 300).length };
+}
+
+/// The verdict that counts for Base. Calm days only.
+export function revised(res, rows) {
+  const days = daysBetween(res.start, res.end, true);
+  const w = repriced(res.events.filter((x) => !inCrash(x.ts)), days);
+  const s = newcomerStats(rows, (r) => r.monthCalm);
+  const checks = [
+    { ok: w.without > 300, text: `winnable profit, counted from the first profitable block, is ${usd(w.without)} a month without the largest event (needs more than $300)` },
+    { ok: s.p75 !== null && s.p75 >= 300, text: `the top 25% of the ${s.n} independent newcomers starts at ${usd(s.p75)} kept a month (needs at least $300)` },
+  ];
+  return { w, s, checks, go: checks.every((c) => c.ok) };
+}
+
 /// The same three questions with other assumptions, to see whether the answer hangs on one of them.
 export function variants(res, a) {
   const month = (list, f = (x) => x.netUsd) => { const v = list.map(f).sort((x, y) => y - x); return [v.reduce((s, x) => s + x, 0) * a.perMonth, (v.reduce((s, x) => s + x, 0) - (v[0] ?? 0)) * a.perMonth, v.length]; };
@@ -72,7 +98,8 @@ export function variants(res, a) {
   return rows;
 }
 
-export function chainReport(res) {
+export function chainReport(res, title) {
+  const DAYS = res.days ?? 60;
   const a = analyse(res);
   const name = NAMES[res.chain];
   const { all, known, win } = a;
@@ -80,11 +107,11 @@ export function chainReport(res) {
   const p = (...x) => out.push(...x, '');
   const repaid = sum(all, (x) => x.repaidUsd);
 
-  p(`## ${name}: ${a.go ? 'GO' : 'NO-GO'}`);
-  p(a.checks.map((c) => `- ${c.ok ? 'Holds' : '**Fails**'}: ${c.text}.`).join('\n'));
+  p(title ?? `## ${name}: ${a.go ? 'GO' : 'NO-GO'}`);
+  if (!title) p(a.checks.map((c) => `- ${c.ok ? 'Holds' : '**Fails**'}: ${c.text}.`).join('\n'));
 
-  p('### Coverage');
-  p(table(['', 'Events'], [
+  if (!res.days) p('### Coverage');
+  if (!res.days) p(table(['', 'Events'], [
     ['`Liquidate` logs on chain', res.check.chain.toLocaleString('en-US')],
     ['same events returned by the Morpho API', `${res.check.api.toLocaleString('en-US')} (${res.check.onlyChain} missing, ${res.check.onlyApi} extra)`],
     ['random events confirmed field by field on a second RPC', `${res.spot.ok} of ${res.spot.asked}`],
@@ -103,6 +130,7 @@ export function chainReport(res) {
     ['Bad debt', usd(sum(all, (x) => x.badDebtUsd)), usd(median(all.map((x) => x.badDebtUsd)))],
     ['Gas, all of it', usd(sum(all, (x) => x.gasUsd)), usd(median(all.map((x) => x.gasUsd)))],
     [res.chain === 'base' ? 'of which priority fee' : 'of which above the base fee', usd(sum(all, (x) => x.tipUsd)), usd(median(all.map((x) => x.tipUsd)))],
+    ['Auction bids paid by the winners', usd(sum(all, (x) => x.bidUsd)), usd(median(all.map((x) => x.bidUsd ?? 0)))],
     ['Net profit by our quotes', usd(sum(known, (x) => x.netUsd)), usd(median(known.map((x) => x.netUsd)))],
     [`Net profit kept on chain, ${all.filter((x) => x.seenUsd !== null).length.toLocaleString('en-US')} events where the logs show it`, usd(sum(all, (x) => x.seenUsd)), usd(median(all.map((x) => x.seenUsd).filter((x) => x !== null)))],
   ]));
@@ -182,7 +210,7 @@ const METHOD = `## Method
 3. **When it became liquidatable.** One call at a past block first accrues the interest, then reads the market, the position and the oracle price, and applies Morpho's own health check. Blocks B-1 to B-6 are checked one by one, then the search doubles its step and closes in on the first unhealthy block. \`delayBlocks\` is the liquidation block minus that block, so 0 means the position was still healthy at the end of the block before. An oracle that reverts counts as not liquidatable.
 4. **Trigger.** Oracle if the price moved between the last healthy and the first unhealthy block, interest if only the debt grew, user if the borrower changed the position. For a delay of 0 the price comes from the liquidation itself.
 5. **Net profit by our quotes.** The seized collateral sold at the block before, with the scanner's own quoters, straight or through one other token, split over routes from $5,000 up, minus the debt repaid and the gas the winner paid. No pool means unknown, not zero.
-6. **Kept on chain.** What the winner's addresses had more of afterwards, from the Transfer logs, minus gas. It is a cross-check and never enters the verdict.
+6. **Kept on chain.** What the winner's addresses had more of afterwards, from the Transfer logs, minus the auction bid and gas. Bids come from the event of the auction contract. ETH that was wrapped or unwrapped is followed through native balances. Collateral that was kept counts at the oracle price. It decides the newcomer condition of the revised Base verdict, not the profit in the others.
 7. **Share of profit** counts only liquidators with a profit by our quotes. **First ever** is the first liquidation of that address since Morpho was deployed on that chain.
 8. A month is half of the ${DAYS} days.
 
@@ -191,7 +219,15 @@ Checked by hand during the study, not repeated by the script:
 - Morpho Blue has code and answers \`owner()\` at both addresses. USDG at \`0x5fc5...d168\` is Global Dollar with 6 decimals. A copy at \`0x8C86...3988796\` is excluded.
 - The bonus formula matches the oracle price of 14 Robinhood Chain liquidations to within 2 parts in a billion.
 - The delays were tested a second way, by simulating Morpho's own \`liquidate()\` at the blocks around the first unhealthy one: 28 of 28 on Base and 16 of 16 on Robinhood Chain agree. The sample holds the largest winnable events and the largest ones with a delay of 0.
-- Several oracles read Chainlink SVR feeds, which sell the right to liquidate first inside the transaction that brings the new price. That is why so many events have a delay of 0.`;
+- Several oracles read Chainlink SVR feeds, which auction the right to act on a new price before anyone else. That fits the many liquidations in the same block, often in the same transaction, as the price update. Who won each auction was not checked.`;
+
+const SUPERSEDED = `This verdict followed the first set of rules and is kept for the record. It was replaced for three reasons:
+
+- It started the clock when a position became unhealthy. Bots act when it becomes profitable, so an event could look open for a long time while nobody could earn anything.
+- It quoted liquidations in the same block one by one, though they all sell into the same pools.
+- Most of its profit came from the crash of December 3 to 5.
+
+The profit kept on chain was also wrong in the first draft: auction bids are paid in ETH, which leaves no Transfer log, so they were counted as profit. All numbers here are corrected.`;
 
 const LIMITS = `## Unknowns and limits
 
@@ -203,15 +239,70 @@ const LIMITS = `## Unknowns and limits
 - **NYSE session** uses the regular calendar.
 - **Alchemy CU** are counted from the published price of each call, not read from the bill.`;
 
-export function writeReport(results, file) {
-  const parts = results.map((r) => ({ r, ...chainReport(r) }));
+const share = (l, f) => pct(l.length ? l.filter(f).length / l.length : null);
+function habits(rows) {
+  const l = rows.flatMap((r) => r.calm);
+  const pairs = [...groups(l, (x) => x.pair)].map(([k, v]) => [k, sum(v, (x) => keptUsd(x)), v.length]).sort((x, y) => y[1] - x[1]).slice(0, 5);
+  return [rows.length, l.length, usd(median(l.map((x) => x.repaidUsd))), share(l, (x) => x.bidUsd > 0), share(l, (x) => x.trigger === 'oracle'), share(l, (x) => x.trigger === 'interest'), share(l, (x) => x.trigger === 'user'), share(l, (x) => x.delay === 0), usd(median(l.map((x) => x.gasUsd))), pairs.map(([k, v, n]) => `${k} ${usd(v)} (${n})`).join(', ')];
+}
+
+export function baseExtra(res, rows, grouping) {
+  const out = [];
+  const p = (...x) => out.push(...x, '');
+  const r = revised(res, rows);
+  const calmDays = daysBetween(res.start, res.end, true);
+  const calm = res.events.filter((x) => !inCrash(x.ts));
+  p(`## Base, revised verdict: ${r.go ? 'GO' : 'NO-GO'}`);
+  p('Calm period only: the 60 days without December 3 to 5 (UTC). This is the verdict that counts.');
+  p(r.checks.map((c) => `- ${c.ok ? 'Holds' : '**Fails**'}: ${c.text}.`).join('\n'));
+  p('### Winnable from the first profitable block');
+  p('`profitableDelay` is the liquidation block minus the first block at whose end the liquidation would have paid after swap fees, slippage, the gas and L1 fee of the real winner, and its priority fee. Everything seized in one block with the same collateral and loan token is one sale.');
+  const line = (t, l, d, a, b) => { const w = repriced(l, d, 3, a, b); return [t, w.n.toLocaleString('en-US'), usd(w.total), usd(w.month), usd(w.largest), usd(w.without), usd(w.median)]; };
+  const old = (t, l, d) => { const w = repriced(l, d, 3, 'delay', 'netUsd'); return [t, w.n.toLocaleString('en-US'), usd(w.total), usd(w.month), usd(w.largest), usd(w.without), usd(w.median)]; };
+  p(table(['', 'Events', 'Total', 'A month', 'Largest', 'A month without it', 'Median'], [
+    old('All 60 days, original rule', res.events, 60), line('All 60 days, revised rule', res.events, 60), line('All 60 days, only positions already open share the sale', res.events, 60, 'openDelay', 'openNet'),
+    old('Calm, original rule', calm, calmDays), line('**Calm, revised rule**', calm, calmDays), line('Calm, only positions already open share the sale', calm, calmDays, 'openDelay', 'openNet'),
+  ]));
+  const was = (l) => l.filter((x) => !x.self && x.win);
+  p(table(['Originally winnable events by `profitableDelay`', 'All 60 days', 'Calm'], [['never profitable before the block it was taken', (x) => !(x.paidDelay > 0)], ['1 or 2 blocks', (x) => x.paidDelay === 1 || x.paidDelay === 2], ['3 to 9', (x) => x.paidDelay > 2 && x.paidDelay < 10], ['10 to 99', (x) => x.paidDelay > 9 && x.paidDelay < 100], ['100 and more', (x) => x.paidDelay > 99]].map(([t, f]) => [t, was(res.events).filter(f).length, was(calm).filter(f).length])));
+  if (r.w.n) p(table(['Largest calm events, revised rule', 'Market', 'Repaid', 'Net', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], r.w.list.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), x.delay, x.paidDelay, x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
+
+  p('### What newcomers really kept');
+  const g = grouping;
+  p(`${rows.length} independent operators have no address older than the window. ${[...groups(res.events.filter((x) => !x.self), (x) => x.liquidator)].length} liquidator addresses form ${g.groups.length} operators, joined by the same bytecode (${g.links.bytecode} joins), the same transaction sender (${g.links.sender}), the same receive-only wallet (${g.links.wallet}) or the same first funder (${g.links.funder}). A first funder that is a contract or sent more than 2,000 transactions is taken for an exchange or a bridge and joins nobody (${g.funders.service} of ${g.funders.found}).`);
+  p('Profit is what stayed with the operator after auction bids, gas and failed transactions, per month since its first liquidation. Nobody with less than 30 days is projected upwards.');
+  const col = (rows2, f) => { const s = newcomerStats(rows2, f); return [s.n, usd(s.median), usd(s.p75), usd(s.best), s.lost, s.won]; };
+  const active = rows.filter((x) => x.calm.length);
+  p(table(['Kept a month', 'Operators', 'Median', 'Top 25% starts at', 'Best', 'Lost money', 'At least $300'], [
+    ['All 60 days', ...col(rows, (x) => x.month)], ['**Calm**', ...col(rows, (x) => x.monthCalm)],
+    ['Calm, only those with a calm liquidation', ...col(active, (x) => x.monthCalm)],
+    ['Calm, gas of their other calls charged too', ...col(rows, (x) => x.monthCalm - (x.otherCalm * 30) / Math.max(30, daysBetween(x.start, res.end, true)))],
+  ]));
+  p(`Failed transactions: ${rows.reduce((s, x) => s + x.nFailed, 0).toLocaleString('en-US')}, ${usd(sum(rows, (x) => x.failed))} of gas (${usd(sum(rows, (x) => x.failedCalm))} in the calm period). The logs do not show the profit of ${sum(rows, (x) => x.unknown).toLocaleString('en-US')} of ${sum(rows, (x) => x.events.length).toLocaleString('en-US')} newcomer events (${sum(rows, (x) => x.unknownCalm).toLocaleString('en-US')} calm). Those count as zero.`);
+  p('### What the best calm-period newcomers do');
+  const cut = Math.max(1, Math.round(active.length / 4));
+  const cols = [habits(rows.slice(0, 10)), habits(active.slice(0, cut)), habits(active.slice(cut))];
+  p(table(['Calm period', 'Best 10', 'Top quarter', 'The rest'], ['Operators', 'Liquidations', 'Median repaid', 'Won in an auction', 'Oracle trigger', 'Interest trigger', 'User trigger', 'Same block as it became possible', 'Median gas', 'Markets by profit kept (events)'].map((t, i) => [t, ...cols.map((c) => c[i])])));
+  p(table(['Best newcomers, calm', 'Addresses', 'Since', 'Events', 'Kept', 'A month', 'Failed', 'Median repaid', 'Auctions', 'Unknown'], rows.slice(0, 12).map((x) => [`\`${x.addresses[0]}\``, x.addresses.length, day(x.start).slice(0, 10), x.calm.length, usd(x.quiet), usd(x.monthCalm), usd(x.failedCalm), usd(median(x.calm.map((y) => y.repaidUsd))), share(x.calm, (y) => y.bidUsd > 0), x.unknownCalm])));
+  return { text: out.join('\n'), r };
+}
+
+export function writeReport(results, file, extra) {
   const res = results[0];
+  const base = results.find((r) => r.chain === 'base');
+  const more = extra && baseExtra(base, extra.rows, extra.grouping);
+  const calm = { ...base, events: base.events.filter((x) => !inCrash(x.ts)), days: daysBetween(base.start, base.end, true) };
+  const parts = results.map((r) => ({ r, ...chainReport(r) }));
+  const say = (a) => a.checks.map((c) => `- ${c.ok ? 'Holds' : '**Fails**'}: ${c.text}.`).join('\n');
+  for (const x of parts) if (x.r.chain === 'base' && more) x.text = [more.text, `## Base, original verdict: ${x.a.go ? 'GO' : 'NO-GO'} (superseded)`, '', say(x.a), '', SUPERSEDED, '',
+    chainReport(base, '## Base, all 60 days').text, chainReport(calm, '## Base, calm period (without December 3 to 5)').text].join('\n');
   const partial = results.filter((r) => r.stopped).map((r) => `**${NAMES[r.chain]} is incomplete** (${r.stopped}): ${pct(r.doneRepaidUsd / r.keptRepaidUsd)} of the repaid value measured, largest blocks first.`);
   const text = [
     '# Could a new Morpho Blue liquidator win anything?', '',
     `Read-only study of the liquidations between ${day(res.start)} and ${day(res.end)} UTC (${DAYS} days). Written by \`npm run liq-study\`.`, '',
-    table(['Chain', 'Verdict', 'Winnable a month', 'Without the largest', 'Top 3 share, highest measure', 'Profitable newcomers'], parts.map(({ r, a }) => [NAMES[r.chain], `**${a.go ? 'GO' : 'NO-GO'}**`, usd(a.total * a.perMonth), usd((a.total - a.largest) * a.perMonth), pct(a.worst), a.freshProfit.length])), '',
-    'GO needs all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.', '',
+    table(['Chain', 'Verdict', 'Winnable a month', 'Without the largest', 'Top 3 share, highest measure', 'Profitable newcomers'], parts.map(({ r, a }) => [NAMES[r.chain], `**${a.go ? 'GO' : 'NO-GO'}**${more && r.chain === 'base' ? ' (superseded)' : ''}`, usd(a.total * a.perMonth), usd((a.total - a.largest) * a.perMonth), pct(a.worst), a.freshProfit.length])), '',
+    ...(more ? [`**Base, revised: ${more.r.go ? 'GO' : 'NO-GO'}.** ${more.r.checks.map((c) => `${c.ok ? 'Holds' : 'Fails'}: ${c.text}`).join('. ')}.`, ''] : []),
+    'The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.', '',
     ...partial.flatMap((x) => [x, '']),
     ...parts.map((x) => x.text),
     '## Excluded markets', '',
@@ -220,5 +311,7 @@ export function writeReport(results, file) {
   ].join('\n');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, text);
-  return parts.map(({ r, a }) => ({ chain: r.chain, go: a.go, checks: a.checks }));
+  const out = parts.map(({ r, a }) => ({ chain: more && r.chain === 'base' ? 'base, original rule (superseded)' : r.chain, go: a.go, checks: a.checks }));
+  if (more) out.push({ chain: 'base, revised, calm period', go: more.r.go, checks: more.r.checks });
+  return out;
 }

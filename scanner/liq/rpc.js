@@ -34,7 +34,7 @@ export const budget = new Budget({ daily: Number(process.env.DAILY_CU_BUDGET || 
 // Free public archive endpoints for Base. They cost no Alchemy compute units, so they serve the bulk of the
 // historical reads, and sourceCheck in study.js compares a sample of their answers with Alchemy.
 const PUBLIC = {
-  base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
+  base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app', 'https://rpc.sentio.xyz/base', 'https://base.rpc.thirdweb.com', 'https://base-pokt.nodies.app'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
   robinhood: { call: [], logs: ['https://rpc.mainnet.chain.robinhood.com'] },
 };
 export const LOG_SPAN = { base: 10_000, robinhood: 400_000 };
@@ -77,7 +77,7 @@ export class Rpc {
     this.cache = new Cache(`rpc-${chain}`);
     this.flying = new Map();
     let n = 0;
-    this.main = new Lane(process.env[this.cfg.rpcEnv] || this.cfg.publicRpc, 70, (m) => { budget.add(chain, 'calls', methodCu(m)); if (++n % 10 === 0) budget.save(); });
+    this.main = new Lane(process.env[this.cfg.rpcEnv] || this.cfg.publicRpc, 70, (m) => { budget.add(chain, 'calls', m === 'alchemy_getAssetTransfers' ? 150 : methodCu(m)); if (++n % 10 === 0) budget.save(); });
     const lanes = new Map();
     const open = (u) => { if (!lanes.has(u)) lanes.set(u, new Lane(u, 90)); return lanes.get(u); };
     this.free = PUBLIC[chain].call.map(open);

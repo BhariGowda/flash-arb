@@ -5,6 +5,10 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
+import { BID, flows, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
+import { TRANSFER } from '../liq/measure.js';
+import { quantile, shape } from '../liq/newcomers.js';
+import { candidates, firstPaying } from '../liq/profitable.js';
 import { analyse, keptUsd } from '../liq/report.js';
 
 process.env.LIQ_DIR = mkdtempSync(join(tmpdir(), 'liq-')); // study.js opens the cache when it loads
@@ -125,15 +129,53 @@ test('self-liquidation', () => {
   assert.equal(isSelf({ borrower: '0xAb', liquidator: '0x2', from: '0x1' }), false);
 });
 
-test('kept profit counts the winner, its wallets and its inventory, not the pools', () => {
-  const T = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
-  const a = (n) => `0x${n.toString(16).padStart(40, '0')}`;
-  const t = (token, from, to, v) => [token, [T, `0x${from.slice(2).padStart(64, '0')}`, `0x${to.slice(2).padStart(64, '0')}`], `0x${v.toString(16).padStart(64, '0')}`];
-  const [morpho, bot, pool, owner, usd, coin] = [1, 2, 3, 4, 5, 6].map(a);
-  const run = (logs) => Object.fromEntries(kept({ logs, from: a(9), to: bot }, bot, morpho));
-  assert.deepEqual(run([t(coin, morpho, bot, 10), t(coin, bot, pool, 10), t(usd, pool, bot, 120), t(usd, bot, morpho, 100), t(usd, bot, owner, 20)]), { [usd]: 20n });
-  assert.deepEqual(run([t(coin, morpho, bot, 10), t(usd, bot, morpho, 100)]), { [coin]: 10n, [usd]: -100n }, 'paid from its own balance');
-  assert.deepEqual(run([t(usd, owner, bot, 100), t(coin, morpho, bot, 10), t(usd, bot, morpho, 100)]), { [coin]: 10n, [usd]: -100n }, 'paid from another wallet');
+const addr = (n) => `0x${n.toString(16).padStart(40, '0')}`.replace('0x00', '0xaa');
+const topic = (a) => `0x${a.slice(2).padStart(64, '0')}`;
+const num = (v) => `0x${v.toString(16).padStart(64, '0')}`;
+const [lender, bot, amm, purse, dollar, coin, weth, sender] = [1, 2, 3, 4, 5, 6, 7, 9].map(addr);
+const send = (token, from, to, v) => [token, [TRANSFER, topic(from), topic(to)], num(v)];
+const swapLog = [amm, ['0x01'], '0x'];
+const ownOf = (logs, users = 1) => {
+  const f = flows({ logs }, weth);
+  const all = new Map([...f.net.keys()].map((k) => [k, { size: users }]));
+  return ownAddresses({ liquidator: bot, receipt: { from: sender } }, f, all, new Set([lender, weth]));
+};
+
+test('own addresses are the winner and its wallets, not pools or shared market makers', () => {
+  const logs = [send(coin, lender, bot, 10), send(coin, bot, amm, 10), send(dollar, amm, bot, 120), swapLog, send(dollar, bot, lender, 100), send(dollar, bot, purse, 20)];
+  assert.deepEqual([...ownOf(logs)], [bot, sender, purse]);
+  const stock = [send(dollar, purse, bot, 100), send(coin, bot, purse, 10)];
+  assert.ok(ownOf(stock, 1).has(purse), 'an inventory wallet only this winner uses');
+  assert.ok(!ownOf(stock, 3).has(purse), 'one that several liquidators trade with');
+});
+
+test('unwrapping ETH and the auction bid leave the winner with less', () => {
+  const f = flows({ logs: [[weth, [WITHDRAWAL, topic(bot)], num(30)], [amm, [BID, topic(sender), topic(purse)], num(28)]] }, weth);
+  assert.equal(f.net.get(bot).get(weth), -30n);
+  assert.equal(f.wrapped.get(bot), 30n);
+  assert.equal(f.bid, 28n);
+  assert.ok(!ownAddresses({ liquidator: bot, receipt: { from: sender } }, f, new Map([[bot, { size: 1 }]]), new Set()).has(sender), 'the relay is not the winner');
+});
+
+test('the first paying block is found with every block priced near the end and a grid further back', async () => {
+  assert.deepEqual(candidates(100, 4), [96, 97, 98, 99]);
+  const far = candidates(10_000, 5000);
+  assert.equal(far[0], 5000);
+  assert.ok(far.length < 60 && far.includes(9999) && far.includes(9976));
+  assert.equal(await firstPaying([10, 20, 40], async (b) => b >= 33), 33);
+  assert.equal(await firstPaying([10, 20], async (b) => b === 10), 10, 'it pays at once, later blocks do not matter');
+  assert.equal(await firstPaying([10, 20], async () => false), null);
+});
+
+test('bytecode that differs only in embedded addresses and metadata is the same', () => {
+  const a = (x, meta) => `0x73${x.repeat(20)}5b00a1${meta}0002`;
+  assert.equal(shape(a('11', 'aa')), shape(a('22', 'bb')));
+  assert.notEqual(shape(a('11', 'aa')), shape('0x73' + '11'.repeat(20) + '5b01a1aa0002'));
+});
+
+test('quartile and days since the start', () => {
+  assert.equal(quantile([1, 2, 3, 4, 5], 0.75), 4);
+  assert.equal(quantile([], 0.5), null);
 });
 
 test('contracts called by the same sender are one operator', () => {

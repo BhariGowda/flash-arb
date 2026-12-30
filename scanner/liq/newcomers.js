@@ -1,0 +1,160 @@
+// What addresses that started inside the window really earned, one row per operator.
+import { Cache, hex, pool } from './rpc.js';
+import { MORPHO } from './collect.js';
+
+const SQD = 'https://portal.sqd.dev/datasets/base-mainnet/finalized-stream';
+const SERVICE_NONCE = 2000; // a funder that sent more transactions than this is taken for an exchange or a bridge
+const SLICE = 200_000; // blocks per request, about 11 hours
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const low = (a) => a.toLowerCase();
+
+/// Runtime bytecode with pushed constants of 5 bytes and more blanked and the compiler metadata cut off.
+export function shape(code) {
+  const b = Buffer.from(code.slice(2), 'hex');
+  const meta = b.length > 2 ? b.readUInt16BE(b.length - 2) + 2 : 0;
+  const end = meta < b.length ? b.length - meta : b.length;
+  let out = '';
+  for (let i = 0; i < end; i++) {
+    out += b[i].toString(16).padStart(2, '0');
+    const n = b[i] >= 0x60 && b[i] <= 0x7f ? b[i] - 0x5f : 0;
+    out += n >= 5 ? '#' : b.subarray(i + 1, i + 1 + n).toString('hex');
+    i += n;
+  }
+  return out;
+}
+
+export function quantile(xs, q) {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const at = (s.length - 1) * q;
+  return s[Math.floor(at)] + (s[Math.ceil(at)] - s[Math.floor(at)]) * (at % 1);
+}
+
+/// Every transaction sent to these contracts, failed ones included, from SQD's free archive.
+/// Returns [contract, timestamp, ok, fee in ETH, hash].
+export async function callsTo(contracts, senders, from, to, say = () => {}) {
+  const cache = new Cache('sqd');
+  const slices = [];
+  for (let a = from; a <= to; a += SLICE) slices.push([a, Math.min(a + SLICE - 1, to)]);
+  let n = 0;
+  const got = await pool(slices, 4, async ([a, b]) => {
+    const key = Cache.key([contracts, senders, a, b]);
+    if (!cache.has(key)) cache.set(key, await slice(contracts, senders, a, b));
+    say(++n, slices.length);
+    return cache.get(key);
+  });
+  return got.flat();
+}
+
+async function slice(contracts, senders, from, to) {
+  const rows = [];
+  const mine = new Set(contracts);
+  const filters = [{ to: contracts }];
+  if (senders.length) filters.push({ from: senders, to: [low(MORPHO.base)] });
+  for (let at = from, tries = 0; at <= to;) {
+    let lines;
+    try {
+      const res = await fetch(SQD, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(90_000), body: JSON.stringify({ type: 'evm', fromBlock: at, toBlock: to, fields: { block: { number: true, timestamp: true }, transaction: { hash: true, from: true, to: true, status: true, gasUsed: true, effectiveGasPrice: true, l1Fee: true } }, transactions: filters }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      lines = (await res.text()).trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+      if (!lines.length) throw new Error('empty answer'); // the last block of a range always comes back
+    } catch (e) {
+      if (++tries > 60) throw new Error(`transaction archive: ${e.message}`);
+      await sleep(10_000); // what the archive asks for when it is overloaded, which is often
+      continue;
+    }
+    tries = 0;
+    for (const b of lines) for (const t of b.transactions ?? []) {
+      rows.push([mine.has(low(t.to)) ? low(t.to) : low(t.from), b.header.timestamp, t.status, (Number(t.gasUsed) * Number(t.effectiveGasPrice) + Number(t.l1Fee ?? 0)) / 1e18, t.hash]);
+    }
+    at = lines.at(-1).header.number + 1;
+  }
+  return rows;
+}
+
+/// Groups liquidators into operators. Links: same bytecode, same sender, same receive-only wallet, same first funder.
+export async function group(rpc, res, end) {
+  const events = res.events.filter((x) => !x.self);
+  const all = [...new Set(events.map((x) => low(x.liquidator)))];
+  const up = new Map(all.map((a) => [a, a]));
+  const root = (a) => { while (up.get(a) !== a) a = up.get(a); return a; };
+  const links = { bytecode: 0, sender: 0, wallet: 0, funder: 0 };
+  const join = (list, why) => { for (const b of list.slice(1)) { const [p, q] = [root(list[0]), root(b)]; if (p !== q) { up.set(q, p); links[why]++; } } };
+  const by = (pairs) => { const m = new Map(); for (const [k, v] of pairs) { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v); } return [...m].map(([k, s]) => [k, [...s]]); };
+
+  const code = new Map();
+  await pool(all, 20, async (a) => code.set(a, await rpc.request('eth_getCode', [a, hex(end)])));
+  // Tiny code is a proxy or a delegated wallet, which says nothing about who runs it.
+  for (const [, l] of by(all.filter((a) => code.get(a).length > 600).map((a) => [shape(code.get(a)), a]))) join(l, 'bytecode');
+
+  const own = events.filter((x) => !x.sameTx); // auction transactions are sent by a relay
+  for (const [, l] of by(own.map((x) => [low(x.from), low(x.liquidator)]))) join(l, 'sender');
+  const service = new Set();
+  const plain = async (f) => { // a person's wallet: no code, and not as busy as an exchange, a bridge or a fee collector
+    const [c, n] = await Promise.all([rpc.request('eth_getCode', [f, hex(end)]), rpc.request('eth_getTransactionCount', [f, hex(end)])]);
+    if ((c !== '0x' && !c.startsWith('0xef0100')) || Number(n) > SERVICE_NONCE) service.add(f);
+  };
+  const shared = res.wallets.filter(([, l]) => l.length > 1);
+  await pool(shared, 20, ([w]) => plain(w));
+  for (const [w, l] of shared) if (!service.has(w)) join(l, 'wallet');
+
+  const count = new Map();
+  for (const x of own) { const k = `${low(x.liquidator)}|${low(x.from)}`; count.set(k, (count.get(k) ?? 0) + 1); }
+  const senders = [];
+  for (const a of all) {
+    const l = [...count].filter(([k]) => k.startsWith(a)).sort((p, q) => q[1] - p[1]).slice(0, 1).map(([k]) => k.split('|')[1]);
+    for (const s of l.length ? l : [a]) senders.push([a, s]); // only seen in auctions: who first funded the contract
+  }
+  const funded = await pool(senders, 6, async ([a, s]) => {
+    const got = await rpc.request('alchemy_getAssetTransfers', [{ fromBlock: '0x0', toBlock: hex(end), toAddress: s, category: ['external', 'internal'], maxCount: '0x1', order: 'asc', excludeZeroValue: true }], { via: 'main' });
+    return [got.transfers[0] ? low(got.transfers[0].from) : null, a];
+  });
+  const known = funded.filter(([f]) => f);
+  await pool([...new Set(known.map(([f]) => f))], 20, plain);
+  for (const [f, l] of by(known)) if (!service.has(f)) join(l, 'funder');
+  const groups = new Map();
+  for (const a of all) { const r = root(a); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(a); }
+  return { groups: [...groups.values()], links, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
+}
+
+export const CRASH = [Date.UTC(2026, 11, 3) / 1000, Date.UTC(2026, 11, 6) / 1000]; // December 3 to 5
+export const inCrash = (ts) => ts >= CRASH[0] && ts < CRASH[1];
+
+/// Days between the start and the end, with or without the crash days.
+export function daysBetween(start, end, calm) {
+  const overlap = Math.max(0, Math.min(end, CRASH[1]) - Math.max(start, CRASH[0]));
+  return (end - start - (calm ? overlap : 0)) / 86_400;
+}
+
+/// One row per operator without an address older than the window. kept(x) is the profit of an event or null.
+export function newcomerRows(res, groups, calls, kept) {
+  const done = new Set(res.events.map((x) => x.tx));
+  const cost = new Map();
+  for (const [who, ts, ok, eth, hash] of calls) {
+    if (done.has(hash)) continue;
+    const c = cost.get(who) ?? { failed: 0, failedCalm: 0, nFailed: 0, other: 0, otherCalm: 0 };
+    const usd = eth * res.ethUsd[new Date(ts * 1000).toISOString().slice(0, 10)];
+    const bad = Number(ok) === 0;
+    c[bad ? 'failed' : 'other'] += usd;
+    if (!inCrash(ts)) c[bad ? 'failedCalm' : 'otherCalm'] += usd;
+    if (bad) c.nFailed++;
+    cost.set(who, c);
+  }
+  const mine = new Map();
+  for (const x of res.events) { if (x.self) continue; const k = low(x.liquidator); if (!mine.has(k)) mine.set(k, []); mine.get(k).push(x); }
+  const rows = [];
+  for (const g of groups) {
+    const start = Math.min(...g.map((a) => res.firstSeen[a] ?? Infinity));
+    if (start < res.start) continue;
+    const events = g.flatMap((a) => mine.get(a) ?? []);
+    const add = (f) => g.reduce((s, a) => s + (cost.get(a)?.[f] ?? 0), 0);
+    const total = (l) => l.reduce((s, x) => s + (kept(x) ?? 0), 0);
+    const calm = events.filter((x) => !inCrash(x.ts));
+    // Somebody who began two weeks ago is not projected to a month.
+    const month = (v, c) => (v * 30) / Math.max(30, daysBetween(start, res.end, c));
+    const all = total(events) - add('failed');
+    const quiet = total(calm) - add('failedCalm');
+    rows.push({ addresses: g, start, events, calm, all, quiet, month: month(all, false), monthCalm: month(quiet, true), nFailed: add('nFailed'), failed: add('failed'), failedCalm: add('failedCalm'), other: add('other'), otherCalm: add('otherCalm'), unknown: events.filter((x) => kept(x) === null).length, unknownCalm: calm.filter((x) => kept(x) === null).length });
+  }
+  return rows.sort((p, q) => q.monthCalm - p.monthCalm);
+}

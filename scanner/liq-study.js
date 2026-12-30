@@ -3,8 +3,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clean } from './core.js';
-import { writeReport } from './liq/report.js';
-import { DIR } from './liq/rpc.js';
+import { keptUsd, writeReport } from './liq/report.js';
+import { BudgetError, DIR, Rpc } from './liq/rpc.js';
+import { callsTo, group, newcomerRows } from './liq/newcomers.js';
 import { run } from './liq/study.js';
 
 const args = process.argv.slice(2);
@@ -16,8 +17,21 @@ for (const chain of picked.length ? picked : ['robinhood', 'base']) {
 
 const files = ['robinhood', 'base'].map((c) => join(DIR, `results-${c}.json`));
 if (files.every((f) => existsSync(f))) {
+  const results = files.map((f) => JSON.parse(readFileSync(f)));
+  const base = results[1];
+  let extra;
+  try {
+    const rpc = new Rpc('base');
+    const grouping = await group(rpc, base, base.lastBlock);
+    const fresh = [...new Set(base.events.map((x) => x.liquidator.toLowerCase()))].filter((a) => base.firstSeen[a] >= base.start).sort();
+    const calls = await callsTo(fresh, fresh, base.firstBlock, base.lastBlock);
+    extra = { grouping, rows: newcomerRows(base, grouping.groups, calls, keptUsd) };
+  } catch (e) {
+    console.log(e instanceof BudgetError ? `newcomers not done: ${e.message}` : clean(e));
+    process.exitCode = 1;
+  }
   const out = fileURLToPath(new URL('../docs/liquidation-study.md', import.meta.url));
-  for (const v of writeReport(files.map((f) => JSON.parse(readFileSync(f))), out)) {
+  for (const v of writeReport(results, out, extra)) {
     console.log(`\n${v.chain}: ${v.go ? 'GO' : 'NO-GO'}`);
     for (const c of v.checks) console.log(`  ${c.ok ? 'holds' : 'fails'}: ${c.text}`);
   }
