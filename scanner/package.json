@@ -5,7 +5,8 @@
     "test": "node --test test/*.test.js",
     "scan": "node scan.js",
     "report": "node report.js",
-    "sizes": "node scan.js --sizes"
+    "sizes": "node scan.js --sizes",
+    "tail": "node scan.js --tail"
   },
   "dependencies": {
     "viem": "^2.58.16"

@@ -2,6 +2,10 @@
 // To hunt long-tail pairs, add tokens here: that is where less competition is.
 const uniV3 = (factory, quoter) => ({ name: 'uni-v3', type: 'v3', factory, quoter, tiers: [100, 500, 3000, 10000] });
 const aeroCl = (name, factory, quoter) => ({ name, type: 'cl', factory, quoter, tiers: [1, 10, 50, 100, 200, 2000] });
+// Aero, the 2026 merger of Aerodrome and Velodrome. One quoter address on every chain.
+const aeroNew = (factory) => ({ name: 'aero', type: 'meta', factory, quoter: '0x1dDfeC5058180C207F55BB77D95AcDd0d8227868', tiers: [1, 10, 50, 100, 150, 200, 250] });
+// Standard Uniswap V4 pools without hooks. Pools with hooks can change fees mid-swap, so they are left out.
+const uniV4 = (manager, view, quoter) => ({ name: 'uni-v4', type: 'v4', manager, view, quoter, tiers: [[100, 1], [500, 10], [3000, 60], [10000, 200]] });
 const cakeV3 = {
   name: 'cake-v3', type: 'v3', tiers: [100, 500, 2500, 10000],
   factory: '0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865',
@@ -11,6 +15,7 @@ const cakeV3 = {
 export const chains = {
   ethereum: {
     chainId: 1,
+    paprika: 'ethereum', // network name on DexPaprika
     rpcEnv: 'ETH_RPC_URL',
     native: 'WETH',
     stable: 'USDC',
@@ -34,6 +39,7 @@ export const chains = {
       ONDO: '0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3',
     },
     venues: [
+      uniV4('0x000000000004444c5dc75cB358380D2e3dE08A90', '0x7fFE42C4a5DEeA5b0feC41C94C136Cf115597227', '0x99bd42B2B22e531f283b7F8a86dFf631EB16A9D1'),
       uniV3('0x1F98431c8aD98523631AE4a59f267346ea31F984', '0x61fFE014bA17989E743c5F6cB21bF9697530B21e'),
       cakeV3,
       { name: 'uni-v2', type: 'v2', factory: '0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f', feePpm: 3000 },
@@ -42,6 +48,7 @@ export const chains = {
   },
   base: {
     chainId: 8453,
+    paprika: 'base', // network name on DexPaprika
     rpcEnv: 'BASE_RPC_URL',
     native: 'WETH',
     stable: 'USDC',
@@ -60,6 +67,8 @@ export const chains = {
       MORPHO: '0xBAa5CC21fd487B8Fcc2F632f3F4E8D37262a0842',
     },
     venues: [
+      uniV4('0x498581fF718922c3f8e6A244956aF099B2652b2b', '0xA3c0c9b65baD0b08107Aa264b0f3dB444b867A71', '0xE1A6C5803e3c44368b171BD680c7D32dfc92CA47'),
+      aeroNew('0x9CB220581b91b0C83223012FE69688b92aD07a76'),
       uniV3('0x33128a8fC17869897dcE68Ed026d694621f6FDfD', '0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a'),
       cakeV3,
       { name: 'uni-v2', type: 'v2', factory: '0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6', feePpm: 3000 },
@@ -70,8 +79,29 @@ export const chains = {
       aeroCl('aero-cl3', '0xf8f2eB4940CFE7d13603DDDD87f123820Fc061Ef', '0x514c8B5f54112481E28028F1166Bd78501089259'),
     ],
   },
+  robinhood: {
+    chainId: 4663,
+    paprika: 'robinhood', // network name on DexPaprika
+    rpcEnv: 'ROBINHOOD_RPC_URL',
+    publicRpc: 'https://rpc.mainnet.chain.robinhood.com', // rate limited, used only if the variable is missing
+    native: 'WETH',
+    stable: 'USDG',
+    l1Fee: false,
+    arbitrum: true, // block.number inside a contract is Ethereum's block here, so ask the RPC instead
+    tokens: {
+      WETH: '0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73',
+      USDG: '0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168',
+    },
+    venues: [
+      uniV4('0x8366a39CC670B4001A1121B8F6A443A643e40951', '0xF3334192D15450CdD385c8B70e03f9A6bD9E673b', '0x8Dc178eFB8111BB0973Dd9d722ebeFF267c98F94'),
+      uniV3('0x1f7d7550B1b028f7571E69A784071F0205FD2EfA', '0x33e885eD0Ec9bF04EcfB19341582aADCb4c8A9E7'),
+      { name: 'uni-v2', type: 'v2', factory: '0x8bcEaA40B9AcdfAedF85AdF4FF01F5Ad6517937f', feePpm: 3000 },
+      aeroNew('0xc63d7338c178e805c544B8f897066bD3BBcBE136'),
+    ],
+  },
   bsc: {
     chainId: 56,
+    paprika: 'bsc', // network name on DexPaprika
     rpcEnv: 'BSC_RPC_URL',
     native: 'WBNB',
     stable: 'USDT',
@@ -89,6 +119,7 @@ export const chains = {
       LINK: '0xF8A0BF9cF54Bb92F17374d9e9A321E6a111a51bD',
     },
     venues: [
+      uniV4('0x28e2Ea090877bF75740558f6BFB36A5ffeE9e9dF', '0xd13Dd3D6E93f276FAfc9Db9E6BB47C1180aeE0c4', '0x95C086d7fE28AdD842ee220fef225a777474d781'),
       uniV3('0xdB1d10011AD0Ff90774D0C6Bb92e5C5c8b4461F7', '0x78D78E420Da98ad378D7799bE8f4AF69033EB077'),
       cakeV3,
       { name: 'cake-v2', type: 'v2', factory: '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73', feePpm: 2500 },
@@ -104,5 +135,6 @@ export const settings = {
   minTradeUsd: 25,
   gasUnits: 450_000n, // flash loan plus two swaps, rough
   flashFeeBps: 0, // Morpho on Base is free. Change this if your lender charges.
+  tail: { minLiquidityUsd: 10_000, minVolumeUsd: 5_000, maxVolumeUsd: 3_000_000, maxTokens: 150 }, // what --tail looks for
   rediscoverMs: 60 * 60 * 1000,
 };

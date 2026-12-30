@@ -2,8 +2,9 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createPublicClient, decodeFunctionResult, encodeFunctionData, http, isAddressEqual, parseAbi, zeroAddress } from 'viem';
-import { crossings, geomSizes, midFromSqrt, rates, v2Out } from './math.js';
+import { createPublicClient, decodeFunctionResult, encodeAbiParameters, encodeFunctionData, http, isAddressEqual, keccak256, parseAbi, parseAbiParameters, zeroAddress } from 'viem';
+import { crossings, geomSizes, midFromSqrt, rates, v2Out, v4Fee } from './math.js';
+import { findTokens, safeSymbol, transferProblem } from './tail.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const envFile = join(HERE, '..', '.env');
@@ -47,6 +48,19 @@ const clAbi = parseAbi([
   'function getPool(address,address,int24) view returns (address)',
   'function quoteExactInputSingle((address tokenIn, address tokenOut, uint256 amountIn, int24 tickSpacing, uint160 limit)) returns (uint256, uint160, uint32, uint256)',
 ]);
+const metaAbi = parseAbi([
+  'function factoryRegistry() view returns (address)',
+  'function quoteExactInputSingleV3(address, address, uint256, uint160) returns (uint256, uint160, uint32)',
+]);
+const v4Abi = parseAbi([
+  'function poolManager() view returns (address)',
+  'function getSlot0(bytes32) view returns (uint160, int24, uint24, uint24)',
+  'function getLiquidity(bytes32) view returns (uint128)',
+  'struct PoolKey { address currency0; address currency1; uint24 fee; int24 tickSpacing; address hooks; }',
+  'struct Params { PoolKey poolKey; bool zeroForOne; uint128 exactAmount; bytes hookData; }',
+  'function quoteExactInputSingle(Params) returns (uint256, uint256)',
+]);
+const v4Id = (k) => keccak256(encodeAbiParameters(parseAbiParameters('address, address, uint24, int24, address'), [k.currency0, k.currency1, k.fee, k.tickSpacing, k.hooks]));
 const aeroAbi = parseAbi([
   'function getPool(address,address,bool) view returns (address)',
   'function getFee(address,bool) view returns (uint256)',
@@ -72,10 +86,12 @@ const isRateLimit = (e) => {
 const call = (target, functionName, args = [], a = abi) => ({ target, functionName, args, a });
 
 class Scanner {
-  constructor(name, cfg) {
-    this.name = name;
+  constructor(name, cfg, tail = false) {
+    this.name = tail ? `${name}-tail` : name; // separate logs, so the two lists never mix in the report
     this.cfg = cfg;
-    this.client = createPublicClient({ transport: http(process.env[cfg.rpcEnv], { retryCount: 2, timeout: 15_000 }) });
+    this.tail = tail;
+    this.checked = new Map(); // token and pool -> transfer problem, '' when clean
+    this.client = createPublicClient({ transport: http(process.env[cfg.rpcEnv] || cfg.publicRpc, { retryCount: 2, timeout: 15_000 }) });
     this.pairs = [];
     this.nativeUsd = 0;
     this.cooldown = new Map();
@@ -142,15 +158,67 @@ class Scanner {
     this.stable = this.tokens[this.cfg.stable];
     if (!this.native || !this.stable) throw new Error('native or stable token failed the on-chain check');
 
-    const quoted = this.cfg.venues.filter((v) => v.quoter);
-    const f = await this.multi(quoted.map((v) => call(v.quoter, 'factory')));
-    this.venues = this.cfg.venues.filter((v) => {
-      const i = quoted.indexOf(v);
-      if (i < 0 || (f[i] && isAddressEqual(f[i], v.factory))) return true;
-      this.log(`WARN dropped venue ${v.name}: quoter and factory do not match`);
-      return false;
+    const ask = this.cfg.venues.flatMap((v) => {
+      if (v.type === 'v4') return [call(v.quoter, 'poolManager', [], v4Abi), call(v.view, 'poolManager', [], v4Abi)];
+      if (v.type === 'meta') return [call(v.quoter, 'factoryRegistry', [], metaAbi), null];
+      return [v.quoter ? call(v.quoter, 'factory') : null, null];
     });
+    const answers = await this.multi(ask.filter(Boolean));
+    const got = ask.map((c) => (c ? answers.shift() : undefined));
+    this.venues = this.cfg.venues.filter((v, i) => {
+      const [a, b] = [got[2 * i], got[2 * i + 1]];
+      const same = (x, y) => x && isAddressEqual(x, y);
+      const ok = v.type === 'v4' ? same(a, v.manager) && same(b, v.manager) : v.type === 'meta' ? !!a : !v.quoter || same(a, v.factory);
+      if (!ok) this.log(`WARN dropped venue ${v.name}: its contracts do not match on-chain`);
+      return ok;
+    });
+    await this.reload();
+  }
+
+  async reload() {
+    if (this.tail) await this.loadTail();
     await this.discover();
+    if (this.tail) await this.dropBadTokens();
+    this.log(`watching ${this.pairs.reduce((n, p) => n + p.pools.length, 0)} pools in ${this.pairs.length} pairs, ${this.native.sym} = $${this.nativeUsd.toFixed(2)}`);
+  }
+
+  async loadTail() {
+    const { native, stable } = this;
+    const majors = new Set(Object.values(this.cfg.tokens).map((a) => a.toLowerCase()));
+    const addrs = (await findTokens(this.cfg.paprika, S.tail)).filter((a) => !majors.has(a)).slice(0, S.tail.maxTokens);
+    const res = await this.multi(addrs.flatMap((a) => [call(a, 'symbol'), call(a, 'decimals')]));
+    this.tokens = { [native.sym]: native, [stable.sym]: stable };
+    addrs.forEach((a, i) => {
+      if (res[2 * i + 1] === null) return;
+      const sym = `${safeSymbol(res[2 * i])}.${a.slice(2, 6)}`; // names repeat, so tag each with its address
+      this.tokens[a] = { sym, addr: a, dec: Number(res[2 * i + 1]) };
+    });
+    this.log(`${Object.keys(this.tokens).length - 2} candidate tokens found, looking for ones with two or more pools...`);
+  }
+
+  /// Transfer taxes and blocked sells make fake gaps that never close. Remove those tokens.
+  async dropBadTokens() {
+    const reasons = {};
+    this.log('testing transfers on every pool, this can take a minute the first time...');
+    for (const p of this.pairs.slice(1)) {
+      // A trap can sit on a single pool, so test each one. V4 pools share the manager contract.
+      const holders = new Set(p.pools.map((x) => (x.id ? x.venue.manager : x.addr)));
+      for (const holder of holders) {
+        const key = `${p.token.addr}|${holder}`;
+        if (!this.checked.has(key)) {
+          let problem;
+          try {
+            const [bal] = await this.multi([call(p.token.addr, 'balanceOf', [holder])]);
+            problem = await transferProblem((tx) => this.send(tx), p.token.addr, holder, bal ?? 0n);
+          } catch (e) { problem = `not testable: ${clean(e)}`; }
+          this.checked.set(key, problem);
+        }
+        if (this.checked.get(key)) { reasons[p.token.sym] = this.checked.get(key); break; }
+      }
+    }
+    this.pairs = this.pairs.filter((p, k) => k === 0 || !reasons[p.token.sym]);
+    const list = Object.entries(reasons);
+    if (list.length) this.log(`rejected ${list.length} tokens: ${list.slice(0, 8).map(([k, v]) => `${k} (${v})`).join(', ')}${list.length > 8 ? ', ...' : ''}`);
   }
 
   async discover() {
@@ -164,21 +232,45 @@ class Scanner {
       const add = (label, extra, c) => want.push({ p, pool: { label, venue: v, ...extra }, c });
       if (v.type === 'v2') add(v.name, { feePpm: v.feePpm }, call(v.factory, 'getPair', [a, b]));
       if (v.type === 'v3') for (const t of v.tiers) add(`${v.name}-${t}`, { tier: t, feePpm: t }, call(v.factory, 'getPool', [a, b, t], v3Abi));
+      if (v.type === 'meta') for (const t of v.tiers) add(`${v.name}-${t}`, { tier: t }, call(v.factory, 'getPool', [a, b, t], clAbi));
+      if (v.type === 'v4') {
+        // V4 can hold plain ETH/BNB as well as the wrapped token, and those are separate pools.
+        const nat = p.loan === native || p.token === native;
+        for (const [fee, tickSpacing] of v.tiers) for (const raw of nat ? [false, true] : [false]) {
+          const [la, ta] = [p.loan, p.token].map((t) => (raw && t === native ? zeroAddress : t.addr));
+          const loanIs0 = BigInt(la) < BigInt(ta);
+          const key = { currency0: loanIs0 ? la : ta, currency1: loanIs0 ? ta : la, fee, tickSpacing, hooks: zeroAddress };
+          add(`${v.name}-${fee}${raw ? '-eth' : ''}`, { key, id: v4Id(key), loanIs0 }, call(v.view, 'getSlot0', [v4Id(key)], v4Abi));
+        }
+      }
       if (v.type === 'cl') for (const t of v.tiers) add(`${v.name}-${t}`, { tier: t }, call(v.factory, 'getPool', [a, b, t], clAbi));
       if (v.type === 'aero') for (const st of [false, true]) add(`${v.name}-${st ? 's' : 'v'}`, { isStable: st }, call(v.factory, 'getPool', [a, b, st], aeroAbi));
     }
     const addrs = await this.multi(want.map((w) => w.c));
-    const live = want.filter((w, i) => { w.pool.addr = addrs[i]; return addrs[i] && addrs[i] !== zeroAddress; });
+    const live = want.filter((w, i) => {
+      if (w.pool.id) { w.pool.addr = w.pool.id; w.sqrt = addrs[i]?.[0]; return w.sqrt > 0n; }
+      w.pool.addr = addrs[i];
+      return addrs[i] && addrs[i] !== zeroAddress;
+    });
 
     const probe = (t) => 10n ** BigInt(t.dec) / (t === native ? 10n : 1n); // small amount for stable-curve pools
-    const info = await this.multi(live.flatMap(({ p, pool }) => [
+    const info = await this.multi(live.flatMap(({ p, pool }) => (pool.id ? [
+      call(pool.venue.view, 'getLiquidity', [pool.id], v4Abi), ...Array(3).fill(call(MULTICALL, 'getBlockNumber')),
+    ] : [
       call(pool.addr, 'token0'),
       call(p.loan.addr, 'balanceOf', [pool.addr]),
       pool.venue.type === 'aero' ? call(pool.venue.factory, 'getFee', [pool.addr, pool.isStable], aeroAbi) : call(pool.addr, 'fee'),
       call(pool.addr, 'getAmountOut', [probe(p.loan) * 100n, p.loan.addr]),
-    ]));
-    live.forEach(({ p, pool }, i) => {
+    ])));
+    live.forEach(({ p, pool, sqrt }, i) => {
       const [t0, bal, fee, out] = info.slice(4 * i, 4 * i + 4);
+      if (pool.id) {
+        if (!t0) return; // no liquidity in range
+        // All V4 tokens sit in one contract, so size the pool from its liquidity instead of a balance.
+        pool.bal = pool.loanIs0 ? (t0 << 96n) / sqrt : (t0 * sqrt) >> 96n;
+        p.pools.push(pool);
+        return;
+      }
       if (!t0 || bal === null) return;
       pool.loanIs0 = isAddressEqual(t0, p.loan.addr);
       pool.bal = bal;
@@ -194,14 +286,13 @@ class Scanner {
 
     // Price the native token from the deepest stable/native pool.
     await this.refresh(pairs.slice(0, 1));
-    const deep = pairs[0].pools.filter((x) => x.rate).sort((x, y) => (y.bal > x.bal ? 1 : -1))[0];
+    const deep = pairs[0].pools.filter((x) => x.rate && !x.id).sort((x, y) => (y.bal > x.bal ? 1 : -1))[0];
     if (!deep) throw new Error('no stable/native pool found, cannot price gas');
     this.setNative(deep, pairs[0]);
     this.refPool = deep;
     for (const p of pairs) p.pools = p.pools.filter((x) => x === deep || this.usd(x.bal, p.loan) >= S.minPoolUsd);
     this.pairs = pairs.filter((p) => p === pairs[0] || p.pools.length >= 2);
     this.discoveredAt = Date.now();
-    this.log(`watching ${this.pairs.reduce((n, p) => n + p.pools.length, 0)} pools in ${this.pairs.length} pairs, ${native.sym} = $${this.nativeUsd.toFixed(2)}`);
   }
 
   setNative(pool, pair) {
@@ -212,24 +303,29 @@ class Scanner {
 
   /// Reads every pool in one block snapshot and returns that block number.
   async refresh(pairs) {
+    const at0 = this.cfg.arbitrum ? await this.client.getBlockNumber({ cacheTime: 0 }) : undefined;
     const calls = [call(MULTICALL, 'getBlockNumber')];
     const read = [];
     for (const p of pairs) for (const x of p.pools) {
       const at = calls.length;
       const type = x.venue.type;
       if (type === 'v3') calls.push(call(x.addr, 'slot0'));
-      else if (type === 'cl') calls.push(call(x.addr, 'slot0'), call(x.addr, 'fee'));
+      else if (type === 'v4') calls.push(call(x.venue.view, 'getSlot0', [x.id], v4Abi));
+      else if (type === 'cl' || type === 'meta') calls.push(call(x.addr, 'slot0'), call(x.addr, 'fee'));
       else if (x.isStable) calls.push(call(x.addr, 'getAmountOut', [x.probeLoan, p.loan.addr]), call(x.addr, 'getAmountOut', [x.probeTok, p.token.addr]));
       else calls.push(call(x.addr, 'getReserves'));
       read.push([x, at]);
     }
-    const r = await this.multi(calls);
+    const r = await this.multi(calls, at0);
     for (const [x, at] of read) {
       x.rate = null;
       const a = r[at];
       if (a === null) continue;
-      if (x.venue.type === 'v3' || x.venue.type === 'cl') {
-        if (x.venue.type === 'cl') { if (r[at + 1] === null) continue; x.feePpm = Number(r[at + 1]); }
+      if (x.venue.type === 'v4') {
+        const [sqrt, , pf, lp] = a;
+        if (sqrt > 0n) x.rate = rates(midFromSqrt(sqrt, x.loanIs0), v4Fee(pf, lp, x.loanIs0), v4Fee(pf, lp, !x.loanIs0));
+      } else if (['v3', 'cl', 'meta'].includes(x.venue.type)) {
+        if (x.venue.type !== 'v3') { if (r[at + 1] === null) continue; x.feePpm = Number(r[at + 1]); }
         if (a > 0n) x.rate = rates(midFromSqrt(a, x.loanIs0), x.feePpm);
       } else if (x.isStable) {
         if (a > 0n && r[at + 1]) x.rate = { buy: Number(a) / Number(x.probeLoan), sell: Number(r[at + 1]) / Number(x.probeTok) };
@@ -238,7 +334,7 @@ class Scanner {
         if (rl > 0n && rt > 0n) x.rate = rates(Number(rt) / Number(rl), x.feePpm);
       }
     }
-    return r[0];
+    return at0 ?? r[0];
   }
 
   /// Exact output for each [amountIn] on one pool, using the DEX's own quoter.
@@ -253,6 +349,8 @@ class Scanner {
     }
     const r = await this.multi(amounts.map((a) => (type === 'aero'
       ? call(pool.addr, 'getAmountOut', [a, i.addr])
+      : type === 'meta' ? call(pool.venue.quoter, 'quoteExactInputSingleV3', [pool.addr, i.addr, a, 0n], metaAbi)
+      : type === 'v4' ? call(pool.venue.quoter, 'quoteExactInputSingle', [{ poolKey: pool.key, zeroForOne: isBuy === pool.loanIs0, exactAmount: a, hookData: '0x' }], v4Abi)
       : call(pool.venue.quoter, 'quoteExactInputSingle', [type === 'v3'
         ? { tokenIn: i.addr, tokenOut: o.addr, amountIn: a, fee: pool.tier, limit: 0n }
         : { tokenIn: i.addr, tokenOut: o.addr, amountIn: a, tickSpacing: pool.tier, limit: 0n }], type === 'v3' ? v3Abi : clAbi))), block, true);
@@ -322,7 +420,7 @@ class Scanner {
         if (netUsd <= 0) { this.cooldown.set(key, { at: Date.now(), edge: route.edge }); continue; }
         this.cooldown.delete(key);
         this.stats.found++;
-        this.save({ type: 'gap', block: Number(block), route: key, sizeUsd: +best1.sizeUsd.toFixed(2), grossUsd: +best1.grossUsd.toFixed(4), gasUsd: +gasUsd.toFixed(4), netUsd: +netUsd.toFixed(4), edgeBps: +(route.edge * 1e4).toFixed(2), buy: route.buy.addr, sell: route.sell.addr });
+        this.save({ type: 'gap', block: Number(block), route: key, sizeUsd: +best1.sizeUsd.toFixed(2), grossUsd: +best1.grossUsd.toFixed(4), gasUsd: +gasUsd.toFixed(4), netUsd: +netUsd.toFixed(4), edgeBps: +(route.edge * 1e4).toFixed(2), token: pair.token.addr, buy: route.buy.addr, sell: route.sell.addr });
         this.log(`GAP ${key} size $${best1.sizeUsd.toFixed(0)} net $${netUsd.toFixed(3)} (gas $${gasUsd.toFixed(4)}) block ${block}`);
       }
     }
@@ -384,7 +482,7 @@ class Scanner {
     for (;;) {
       const t = Date.now();
       try {
-        if (t - this.discoveredAt > S.rediscoverMs) await this.discover();
+        if (t - this.discoveredAt > S.rediscoverMs) await this.reload();
         await this.round();
       } catch (e) {
         this.stats.errors++;
@@ -400,13 +498,14 @@ class Scanner {
 
 const args = process.argv.slice(2);
 const sizesOnly = args.includes('--sizes');
+const tail = args.includes('--tail');
 const names = args.filter((a) => !a.startsWith('--'));
 const picked = names.length ? names : Object.keys(chains);
 const runOne = async (name) => {
   const cfg = chains[name];
   if (!cfg) return console.log(`unknown chain ${name}, use: ${Object.keys(chains).join(', ')}`);
-  if (!process.env[cfg.rpcEnv]) return console.log(`[${name}] skipped: ${cfg.rpcEnv} is not set in .env`);
-  try { await (sizesOnly ? new Scanner(name, cfg).sizeTable() : new Scanner(name, cfg).run()); } catch (e) { console.log(`[${name}] stopped:`, clean(e)); process.exitCode = 1; }
+  if (!process.env[cfg.rpcEnv] && !cfg.publicRpc) return console.log(`[${name}] skipped: ${cfg.rpcEnv} is not set in .env`);
+  try { await (sizesOnly ? new Scanner(name, cfg, tail).sizeTable() : new Scanner(name, cfg, tail).run()); } catch (e) { console.log(`[${name}] stopped:`, clean(e)); process.exitCode = 1; }
 };
 // The size check is heavy, so do one chain at a time. The scanner watches chains side by side.
 if (sizesOnly) for (const name of picked) await runOne(name);
