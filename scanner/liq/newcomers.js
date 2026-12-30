@@ -4,7 +4,7 @@ import { MORPHO } from './collect.js';
 
 const SQD = 'https://portal.sqd.dev/datasets/base-mainnet/finalized-stream';
 const SERVICE_NONCE = 2000; // a funder that sent more transactions than this is taken for an exchange or a bridge
-const SLICE = 200_000; // blocks per request, about 11 hours
+const SLICE = 4500; // blocks the archive answers in one go, 15 minutes
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const low = (a) => a.toLowerCase();
 
@@ -30,21 +30,35 @@ export function quantile(xs, q) {
   return s[Math.floor(at)] + (s[Math.ceil(at)] - s[Math.floor(at)]) * (at % 1);
 }
 
-/// Every transaction sent to these contracts, failed ones included, from SQD's free archive.
-/// Returns [contract, timestamp, ok, fee in ETH, hash].
-export async function callsTo(contracts, senders, from, to, say = () => {}) {
+/// Evenly spaced slices of a block range, and how much each one stands for.
+export function plan(from, to, n) {
+  const all = Math.ceil((to - from + 1) / SLICE);
+  if (all <= n) return Array.from({ length: all }, (_, i) => ({ from: from + i * SLICE, to: Math.min(to, from + (i + 1) * SLICE - 1), weight: 1 }));
+  const step = (to - from + 1) / n;
+  return Array.from({ length: n }, (_, i) => { const at = Math.floor(from + (i + 0.5) * step - SLICE / 2); return { from: at, to: at + SLICE - 1, weight: step / SLICE }; });
+}
+
+/// Transactions sent to these contracts, failed ones included, from SQD's free archive. The archive is too busy to
+/// read the whole window, so this is a sample. Returns [contract, timestamp, ok, fee in ETH, hash, weight].
+export async function callsTo(contracts, senders, parts, say = () => {}) {
   const cache = new Cache('sqd');
-  const slices = [];
-  for (let a = from; a <= to; a += SLICE) slices.push([a, Math.min(a + SLICE - 1, to)]);
   let n = 0;
-  const got = await pool(slices, 4, async ([a, b]) => {
-    const key = Cache.key([contracts, senders, a, b]);
-    if (!cache.has(key)) cache.set(key, await slice(contracts, senders, a, b));
-    say(++n, slices.length);
-    return cache.get(key);
+  const got = await pool(parts, 4, async (p) => {
+    const key = Cache.key([contracts, senders, p.from, p.to]);
+    if (!cache.has(key)) cache.set(key, await slice(contracts, senders, p.from, p.to));
+    say(++n, parts.length);
+    return cache.get(key).map((r) => [...r, p.weight]);
   });
   return got.flat();
 }
+
+// Base made a block every 200 ms from this one on, so the crash days have fixed block numbers.
+const FAST = 53_556_127;
+const FAST_TS = 1_793_901_600;
+export const blockAt = (ts) => FAST + (ts - FAST_TS) * 5;
+export const samples = (from, to) => [
+  ...plan(from, FAST - 1, 60), ...plan(FAST, blockAt(CRASH[0]) - 1, 220), ...plan(blockAt(CRASH[0]), blockAt(CRASH[1]) - 1, 60), ...plan(blockAt(CRASH[1]), to, 200),
+];
 
 async function slice(contracts, senders, from, to) {
   const rows = [];
@@ -130,14 +144,14 @@ export function daysBetween(start, end, calm) {
 export function newcomerRows(res, groups, calls, kept) {
   const done = new Set(res.events.map((x) => x.tx));
   const cost = new Map();
-  for (const [who, ts, ok, eth, hash] of calls) {
+  for (const [who, ts, ok, eth, hash, weight = 1] of calls) {
     if (done.has(hash)) continue;
     const c = cost.get(who) ?? { failed: 0, failedCalm: 0, nFailed: 0, other: 0, otherCalm: 0 };
-    const usd = eth * res.ethUsd[new Date(ts * 1000).toISOString().slice(0, 10)];
+    const usd = weight * eth * res.ethUsd[new Date(ts * 1000).toISOString().slice(0, 10)];
     const bad = Number(ok) === 0;
     c[bad ? 'failed' : 'other'] += usd;
     if (!inCrash(ts)) c[bad ? 'failedCalm' : 'otherCalm'] += usd;
-    if (bad) c.nFailed++;
+    if (bad) c.nFailed += weight;
     cost.set(who, c);
   }
   const mine = new Map();

@@ -7,7 +7,7 @@ import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
 import { BID, flows, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
 import { TRANSFER } from '../liq/measure.js';
-import { quantile, shape } from '../liq/newcomers.js';
+import { newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
 import { candidates, firstPaying } from '../liq/profitable.js';
 import { analyse, keptUsd } from '../liq/report.js';
 
@@ -200,4 +200,22 @@ test('the verdict needs all three conditions', () => {
   assert.equal(run(four, 50).go, false, 'no newcomer');
   assert.equal(run(four.slice(0, 3)).go, false, 'three share everything');
   assert.equal(run([ev('0x1', 9000, 5), ...four.slice(1).map((x) => ({ ...x, win: false }))]).go, false, 'one event is all of it');
+});
+
+test('sample slices stand for the whole range', () => {
+  const p = plan(1000, 1000 + 4500 * 100 - 1, 10);
+  assert.equal(p.length, 10);
+  assert.equal(p.reduce((s, x) => s + x.weight * (x.to - x.from + 1), 0), 450_000);
+  assert.ok(p[0].from >= 1000 && p.at(-1).to < 451_000);
+  assert.deepEqual(plan(0, 5000, 10).map((x) => [x.from, x.to, x.weight]), [[0, 4499, 1], [4500, 5000, 1]]);
+});
+
+test('newcomers: gas of failed calls is charged, crash days drop out, old addresses are no newcomers', () => {
+  const day = (d) => Date.UTC(2026, 11, d) / 1000;
+  const res = { start: day(1) - 86_400 * 30, end: day(30), firstSeen: { '0xa': day(1), '0xb': 1 }, ethUsd: { '2026-12-02': 1000, '2026-12-04': 1000 }, events: [
+    { liquidator: '0xA', tx: 't1', ts: day(2), k: 50 }, { liquidator: '0xA', tx: 't2', ts: day(4), k: 900 }, { liquidator: '0xB', tx: 't3', ts: day(2), k: 9 }] };
+  const [row, ...more] = newcomerRows(res, [['0xa'], ['0xb']], [['0xa', day(2), 0, 0.01, 'f1', 2], ['0xa', day(4), 0, 0.1, 'f2'], ['0xa', day(2), 1, 1, 't1']], (x) => x.k);
+  assert.equal(more.length, 0);
+  assert.equal(row.quiet, 30);
+  assert.equal(row.all, 830);
 });

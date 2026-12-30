@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { clean } from './core.js';
 import { keptUsd, writeReport } from './liq/report.js';
 import { BudgetError, DIR, Rpc } from './liq/rpc.js';
-import { callsTo, group, newcomerRows } from './liq/newcomers.js';
+import { callsTo, group, newcomerRows, samples } from './liq/newcomers.js';
 import { run } from './liq/study.js';
 
 const args = process.argv.slice(2);
@@ -24,7 +24,7 @@ if (files.every((f) => existsSync(f))) {
     const rpc = new Rpc('base');
     const grouping = await group(rpc, base, base.lastBlock);
     const fresh = [...new Set(base.events.map((x) => x.liquidator.toLowerCase()))].filter((a) => base.firstSeen[a] >= base.start).sort();
-    const calls = await callsTo(fresh, fresh, base.firstBlock, base.lastBlock);
+    const calls = await callsTo(fresh, fresh, samples(base.firstBlock, base.lastBlock));
     extra = { grouping, rows: newcomerRows(base, grouping.groups, calls, keptUsd) };
   } catch (e) {
     console.log(e instanceof BudgetError ? `newcomers not done: ${e.message}` : clean(e));
