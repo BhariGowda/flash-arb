@@ -44,10 +44,11 @@ export async function callsTo(contracts, senders, parts, say = () => {}) {
   const cache = new Cache('sqd');
   let n = 0;
   const got = await pool(parts, 4, async (p) => {
-    const key = Cache.key([contracts, senders, p.from, p.to]);
+    const key = Cache.key(['part', contracts, senders, p.from, p.to]);
     if (!cache.has(key)) cache.set(key, await slice(contracts, senders, p.from, p.to));
     say(++n, parts.length);
-    return cache.get(key).map((r) => [...r, p.weight]);
+    const { rows, covered } = cache.get(key);
+    return rows.map((r) => [...r, (p.weight * (p.to - p.from + 1)) / covered]);
   });
   return got.flat();
 }
@@ -65,7 +66,8 @@ async function slice(contracts, senders, from, to) {
   const mine = new Set(contracts);
   const filters = [{ to: contracts }];
   if (senders.length) filters.push({ from: senders, to: [low(MORPHO.base)] });
-  for (let at = from, tries = 0; at <= to;) {
+  let at = from;
+  for (let tries = 0; at <= to;) {
     let lines;
     try {
       const res = await fetch(SQD, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(90_000), body: JSON.stringify({ type: 'evm', fromBlock: at, toBlock: to, fields: { block: { number: true, timestamp: true }, transaction: { hash: true, from: true, to: true, status: true, gasUsed: true, effectiveGasPrice: true, l1Fee: true } }, transactions: filters }) });
@@ -82,8 +84,10 @@ async function slice(contracts, senders, from, to) {
       rows.push([mine.has(low(t.to)) ? low(t.to) : low(t.from), b.header.timestamp, t.status, (Number(t.gasUsed) * Number(t.effectiveGasPrice) + Number(t.l1Fee ?? 0)) / 1e18, t.hash]);
     }
     at = lines.at(-1).header.number + 1;
+    // One answer ends where an archive file ends. That is enough for a sample, the weight follows the blocks it covered.
+    if (at - from >= 500) break;
   }
-  return rows;
+  return { rows, covered: Math.min(at, to + 1) - from };
 }
 
 /// Groups liquidators into operators. Links: same bytecode, same sender, same receive-only wallet, same first funder.

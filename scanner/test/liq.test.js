@@ -7,7 +7,7 @@ import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
 import { BID, flows, funders, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
 import { TRANSFER } from '../liq/measure.js';
-import { newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
+import { callsTo, newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
 import { Cache } from '../liq/rpc.js';
 import { candidates, firstPaying } from '../liq/profitable.js';
 import { analyse, keptUsd } from '../liq/report.js';
@@ -236,4 +236,17 @@ test('the cache survives a line that was cut off and pieces that end inside a li
   const again = new Cache('cut');
   assert.equal(again.get('a').ok.length, 100);
   assert.equal(again.has('b'), false);
+});
+
+test('a sample slice is weighted by the blocks the archive really covered', async () => {
+  const real = globalThis.fetch;
+  const line = (number, transactions) => JSON.stringify({ header: { number, timestamp: 5 }, transactions });
+  const tx = { hash: 'h', from: '0xE', to: '0xC', status: 0, gasUsed: '0x5208', effectiveGasPrice: '0x3b9aca00', l1Fee: '0x0' };
+  let asked = 0;
+  globalThis.fetch = async () => { asked++; return new Response([line(100, [tx]), line(1099)].join('\n')); };
+  try {
+    const rows = await callsTo(['0xc'], [], [{ from: 100, to: 2099, weight: 3 }]);
+    assert.equal(asked, 1);
+    assert.deepEqual(rows, [['0xc', 5, 0, 0.000021, 'h', 6]]); // 1,000 of 2,000 blocks covered: twice the weight
+  } finally { globalThis.fetch = real; }
 });
