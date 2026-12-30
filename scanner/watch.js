@@ -279,23 +279,34 @@ export class Watcher extends Scanner {
         for (const g of closed) this.settle(g);
       }
     }
-    // Size what is still open at the end of the block, best edges first, at most three routes per pair.
-    const perPair = new Map();
+    // Every gap that outlives its opening block gets a quote. One that closed inside it cannot: the quoter
+    // only sees the state at the end of a block.
     for (const g of fresh.sort((a, b) => b.edge - a.edge)) {
       if (g.closeBlock !== undefined) { g.skipped = 'closed in the same block'; continue; }
-      const n = (perPair.get(g.pair) ?? 0) + 1;
-      perPair.set(g.pair, n);
-      if (n > 3) { g.skipped = 'more than three routes'; continue; }
-      const cd = this.cooldown.get(g.key);
-      if (cd && Date.now() - cd.at < 60_000 && Math.abs(cd.edge - g.edge) < 1e-4) { g.skipped = 'same as a recent loser'; continue; }
       g.sizing = new Promise((done) => this.queue.push({ g, done }));
     }
     this.pump();
   }
 
+  /// The next gap to size. When the budget gets tight, stock tokens go first, and the last bit is theirs alone.
+  next() {
+    const share = this.budget.used / this.budget.daily;
+    if (share >= W.stockFirstAt) {
+      const i = this.queue.findIndex((x) => x.g.pair.token.stock);
+      if (i >= 0) return this.queue.splice(i, 1)[0];
+      if (share >= W.stockOnlyAt) {
+        for (const { g, done } of this.queue.splice(0)) { g.skipped = 'budget kept for stock tokens'; done(); }
+        return null;
+      }
+    }
+    return this.queue.shift();
+  }
+
   pump() {
     while (this.active < W.sizers && this.queue.length) {
-      const { g, done } = this.queue.shift();
+      const job = this.next();
+      if (!job) return;
+      const { g, done } = job;
       this.active++;
       this.sizeGap(g).catch((e) => { g.skipped = 'rpc error'; this.fail(`sizing ${g.key}`, e); })
         .finally(() => { this.active--; done(); this.pump(); });
@@ -303,7 +314,7 @@ export class Watcher extends Scanner {
   }
 
   async sizeGap(g) {
-    if (this.stopped) { g.skipped = 'stopped'; return; }
+    if (this.stopped) { g.skipped = 'the run ended first'; return; }
     const block = BigInt(g.openBlock);
     const [best, paused] = await Promise.all([
       this.size(g.route, g.pair, block),
@@ -314,13 +325,12 @@ export class Watcher extends Scanner {
     g.reactionBlocks = latest - g.openBlock;
     this.minute.sized++;
     this.minute.reaction.push(g.reactionBlocks);
-    if (best.failed) { g.skipped = `quoter failed on ${best.failed}`; this.cooldown.set(g.key, { at: Date.now(), edge: g.edge }); return; }
+    if (best.failed) { g.skipped = `quoter failed on ${best.failed}`; return; }
     g.gasUsd = await this.gasUsd();
     g.sizeUsd = best.sizeUsd;
     g.grossUsd = best.grossUsd;
     g.netUsd = best.grossUsd - g.gasUsd;
-    if (g.netUsd <= 0) { this.cooldown.set(g.key, { at: Date.now(), edge: g.edge }); return; }
-    this.cooldown.delete(g.key);
+    if (g.netUsd <= 0) return;
     this.log(`GAP ${g.key} size $${g.sizeUsd.toFixed(0)} net $${g.netUsd.toFixed(3)} block ${g.openBlock}, quoted ${g.reactionBlocks} blocks later`);
     // The edge can stay slightly positive after somebody took the profit, so ask what the same trade pays now.
     const [again] = await this.tryUsd(g.route, g.pair, [g.sizeUsd], BigInt(latest));
@@ -435,7 +445,7 @@ export class Watcher extends Scanner {
   async finish() {
     clearTimeout(this.fitTimer);
     for (const t of this.timers ?? []) clearInterval(t);
-    for (const { g, done } of this.queue.splice(0)) { g.skipped = 'stopped'; done(); }
+    for (const { g, done } of this.queue.splice(0)) { g.skipped = 'the run ended first'; done(); }
     for (let i = 0; i < 100 && (this.settling.size || this.active); i++) await sleep(100);
     this.heartbeat();
   }

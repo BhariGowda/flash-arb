@@ -40,11 +40,11 @@ The websocket URL is `BASE_WSS_URL` or `ROBINHOOD_WSS_URL` when set, otherwise t
 - **Reachable** counts a gap only if its lifetime is above reaction + 1.
 - **Still paid when quoted** prices the same trade again at the block where our quote was ready. A route can stay a hair above zero after somebody took the profit, which makes its lifetime look long, so trust this number over reachable when they disagree.
 - Gaps that were open before the snapshot, or during a lost connection, are not measured. About one block in twenty has a log that arrives late, and gaps of that pair are thrown away too. Gaps still open at the end are not counted either. The report compares the ones thrown away with the ones kept.
-- At most three routes per pair are sized per block, and a route that just lost money is not sized again for a minute unless its edge changed. The rest show up as never sized.
+- Every gap that outlives its opening block is sized. One that closes inside it cannot be, because the quoter only sees the end of a block. The report counts the gaps without a quote by reason. (`scan` and `tail` still size at most three routes per pair and skip recent losers for a minute.)
 
 ### Compute units
 
-Alchemy bills 0.04 CU per byte of logs, about 40 CU per log, and 26 CU per `eth_call`. `DAILY_CU_BUDGET` (default 900000, shared by all chains, UTC day) warns at 80 percent and stops at 100. Only this program is counted, not a poller running next to it.
+Alchemy bills 0.04 CU per byte of logs, about 40 CU per log, and 26 CU per `eth_call`. `DAILY_CU_BUDGET` (default 900000, shared by all chains, UTC day) warns at 80 percent and stops at 100. From 80 percent on, stock tokens are sized first, and from 95 percent on only they are. Only this program is counted, not a poller running next to it.
 
 Every pool is watched, and the watcher stops as soon as the budget is used. Both tail lists together cost about 60 million CU a day at a normal pace, so the default budget lasts roughly 20 minutes. Use short runs at different hours: `WATCH_MINUTES=20 npm run watch -- --tail`. The count is kept in `data/watch/cu.json`, so a second run on the same day only gets what is left.
 

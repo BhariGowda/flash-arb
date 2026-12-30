@@ -148,5 +148,7 @@ export const settings = {
     fitEveryMs: 2 * 60 * 1000,
     settleMs: 3000, // a closed gap is written after this pause, in case its block is removed
     sizers: 4, // gaps sized at the same time per chain
+    stockFirstAt: 0.8, // from this part of the daily budget on, stock tokens are sized first
+    stockOnlyAt: 0.95, // and from here on nothing else is
   },
 };

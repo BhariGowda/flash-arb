@@ -22,7 +22,7 @@ after(() => { console.log = print; });
 const { Watcher, wssUrl } = await import('../watch.js');
 const { chains, settings: { watch: W } } = await import('./watch-config.js');
 const { Budget } = await import('../budget.js');
-const { clean } = await import('../core.js');
+const { clean, Scanner } = await import('../core.js');
 
 const until = async (what, fn) => {
   for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 10)); }
@@ -201,6 +201,66 @@ test('a moving CL fee is applied, and never counts as an opening or closing', as
   w.multi = async (calls) => calls.map(() => 3000);
   await w.refreshClFees();
   assert.equal(w.tracker.open().length + gaps().length, 0);
+});
+
+const quiet = () => ({ addr: '0x01', dec: 18 });
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+test('every route that outlives its block is sized, also right after a loss', async (t) => {
+  const { node, w, gaps } = await setup(t);
+  const [pair] = w.pairs;
+  const a = w.byKey.get(POOL_A.toLowerCase()).pool;
+  for (let i = 1; i <= 4; i++) pair.pools.push({ ...a, label: `dex-${i}`, addr: `0x${String(i).padStart(40, '0')}` });
+  w.index();
+  const sized = [];
+  w.sizeGap = async (g) => { sized.push(g.key); g.netUsd = -1; };
+  node.sync(POOL_A, 2100, 1010);
+  await until('all five routes sized', () => sized.length === 5);
+  node.sync(POOL_A, 2000, 1012);
+  await until('closed', () => gaps().length === 5);
+  node.sync(POOL_A, 2100, 1014);
+  await until('all five sized again', () => sized.length === 10);
+  assert.ok(gaps().every((g) => g.netUsd === -1 && g.skipped === undefined));
+});
+
+test('a gap that closes in its opening block is saved with the reason', async (t) => {
+  const { node, w, gaps } = await setup(t);
+  w.sizeGap = () => assert.fail('must not be sized');
+  node.sync(POOL_A, 2100, 1010, { tx: 1, logIndex: 0 });
+  node.sync(POOL_A, 2000, 1010, { tx: 2, logIndex: 1 });
+  await until('gap saved', () => gaps().length === 1);
+  assert.deepEqual([gaps()[0].lifetimeBlocks, gaps()[0].skipped], [0, 'closed in the same block']);
+});
+
+test('stock tokens are sized first when the budget is tight, and alone at the end of it', async () => {
+  for (const [used, order, skipped] of [[0.5, ['x', 'stock', 'y'], []], [0.8, ['stock', 'x', 'y'], []], [0.95, ['stock'], ['x', 'y']]]) {
+    const w = new Watcher('base', chains.base, { budget: { used, daily: 1 } });
+    const done = [];
+    w.sizeGap = async (g) => { done.push(g.key); await tick(); };
+    w.active = W.sizers - 1; // one at a time
+    const all = ['x', 'stock', 'y'].map((key) => ({ key, pair: { token: { stock: key === 'stock' } } }));
+    await Promise.all(all.map((g) => new Promise((r) => { w.queue.push({ g, done: r }); if (g === all.at(-1)) w.pump(); })));
+    assert.deepEqual(done, order);
+    assert.deepEqual(all.filter((g) => g.skipped === 'budget kept for stock tokens').map((g) => g.key), skipped);
+  }
+});
+
+test('the poller keeps its limit of three routes and its pause after a loss', async () => {
+  const s = new Scanner('base', chains.base);
+  const token = (sym) => ({ ...quiet(), sym });
+  const pool = (label, buy, sell) => ({ label, addr: label, rate: { buy, sell } });
+  s.pairs = [{ loan: token('L'), token: token('T'), pools: [pool('a', 1.1, 0.9), pool('b', 1, 1), pool('c', 1, 1), pool('d', 1, 1), pool('e', 1, 1), pool('f', 1, 1)] }];
+  s.refPool = {};
+  s.refresh = async () => 1;
+  s.gasUsd = async () => 1;
+  let n = 0;
+  s.size = async () => { n++; return { grossUsd: 0, sizeUsd: 25 }; };
+  await s.round();
+  assert.equal(n, 3);
+  await s.round();
+  assert.equal(n, 5, 'only the two routes that were not tried yet');
+  await s.round();
+  assert.equal(n, 5);
 });
 
 test('every pool stays watched by default, and only --fit drops the busy ones', async (t) => {

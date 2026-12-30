@@ -128,6 +128,21 @@ export function mergeGaps(rows) {
   });
 }
 
+/// Why gaps have no quote: { reason: { gaps, routes } }. A merged gap only counts when none of its routes has one.
+export function unsized(rows) {
+  const out = {};
+  const count = (list, k) => {
+    for (const r of list) {
+      if (r.netUsd !== undefined) continue;
+      const why = (r.skipped ?? 'unknown').replace(/ on .*/, '');
+      (out[why] ??= { gaps: 0, routes: 0 })[k]++;
+    }
+  };
+  count(rows, 'routes');
+  count(mergeGaps(rows), 'gaps');
+  return out;
+}
+
 export const BUCKETS = ['same block', '1 block', '2 blocks', '3 to 5', '6 to 20', 'more than 20'];
 export const bucket = (n) => BUCKETS[n < 1 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 5 ? 3 : n <= 20 ? 4 : 5];
 export const histogram = (gaps) => {

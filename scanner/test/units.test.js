@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { encodeAbiParameters, parseAbiParameters } from 'viem';
 import { Budget, chooseDrops } from '../budget.js';
 import { applyEvent, decode, TOPICS } from '../events.js';
-import { bucket, byTx, GapTracker, histogram, LogBuffer, median, mergeGaps, reachable } from '../gaps.js';
+import { bucket, byTx, GapTracker, histogram, LogBuffer, median, mergeGaps, reachable, unsized } from '../gaps.js';
 import { rates, stableOut } from '../math.js';
 import { nyseSession } from '../session.js';
 
@@ -140,6 +140,13 @@ test('reachable needs one more block than the reaction', () => {
   assert.equal(reachable(gap({ lifetimeBlocks: 5 })), true);
   assert.equal(reachable(gap({ netUsd: -1 })), false);
   assert.equal(reachable(gap({ reactionBlocks: undefined })), false);
+});
+test('unsized gaps are counted by reason, before and after merging', () => {
+  const no = (o) => gap({ netUsd: undefined, ...o });
+  assert.deepEqual(unsized([
+    gap(), no({ skipped: 'rpc error' }), // same gap, and one route has a quote
+    no({ openBlock: 2, skipped: 'quoter failed on uni-v3-100' }), no({ openBlock: 2, skipped: 'quoter failed on aero-v' }),
+  ]), { 'rpc error': { gaps: 0, routes: 1 }, 'quoter failed': { gaps: 1, routes: 2 } });
 });
 test('histogram buckets and median', () => {
   assert.deepEqual([0, 1, 2, 3, 5, 6, 20, 21].map(bucket), ['same block', '1 block', '2 blocks', '3 to 5', '3 to 5', '6 to 20', '6 to 20', 'more than 20']);
