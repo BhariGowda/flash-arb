@@ -16,7 +16,9 @@ Research on whether a newcomer can earn money with flash loans on Base, Robinhoo
 | Liquidations | Robinhood Chain | NO-GO | $0.00 a month winnable without the largest event, needs more than $300 |
 | Liquidations | Ethereum | NO-GO | Top 25% of newcomers starts at $0.00 a month, realized cash only, needs $300 |
 
-Stock tokens were the only group with a pass rule for arbitrage. The liquidation numbers are for the calm period, [without the crash of December 3 to 5](#the-crash-on-base).
+NO-GO means the result missed our bar of $300 a month. $14.30 is that bar for one trading session, $300 spread over 21 trading days.
+
+Stock tokens were the only group with a pass rule for arbitrage. The liquidation numbers for Base and Ethereum are for the calm period, [without the crash of December 3 to 5](#the-crash-on-base). The one for Robinhood Chain covers all 60 days.
 
 ## What you can use here
 
@@ -31,7 +33,7 @@ Stock tokens were the only group with a pass rule for arbitrage. The liquidation
 2. **Many gaps are gone before a quote can start.** 4,175 of the 21,666 closed in the block they opened in. In the last run our median reaction was 2 blocks on Base and 4 on Robinhood Chain.
 3. **Stock tokens looked better on paper, not in practice.** In the last run they showed $13.18 on Robinhood Chain and $0.65 on Base, during regular US market hours. Both still paid $0.00 when quoted.
 4. **A liquidation bonus is mostly decided within one block.** On calm days 93.8% of the bonus was taken in the same block it became possible on Ethereum, 95.5% on Robinhood Chain and 98.6% on Base.
-5. **The bonus is not the profit.** On calm days, payments to block builders were 87.2% of the bonus on Ethereum, and auction bids were 75.7% on Base. On Base, $1,206,344 of the $1,372,963 newcomers kept before failed transactions was collateral they had not sold in the liquidation transaction.
+5. **The bonus is not the profit.** On calm days, payments to block builders were 87.2% of the bonus on Ethereum, and auction bids were 75.7% on Base. Some builder payments may also cover other trades in the same transaction, so 87.2% is not a clean share of the bonus. On Base, $1,206,344 of the $1,372,963 newcomers kept before failed transactions was collateral they had not sold in the liquidation transaction.
 6. **Look at what one event does to an average.** Winnable profit on Base was $7,797 a month on calm days, $3,790 without the largest event, and $448.98 without the best remaining minute too.
 
 ## How the watcher works
