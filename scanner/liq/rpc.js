@@ -48,7 +48,7 @@ export const budget = new Budget({ daily: Number(total || process.env.DAILY_CU_B
 // historical reads, and sourceCheck in study.js compares a sample of their answers with Alchemy.
 const PUBLIC = {
   ethereum: { call: ['https://rpc.sentio.xyz/mainnet', 'https://eth-mainnet.public.blastapi.io', 'https://ethereum.rpc.thirdweb.com', 'https://mainnet.gateway.tenderly.co'], logs: ['https://rpc.mevblocker.io', 'https://public-eth.nownodes.io'], trace: ['https://eth.drpc.org'], sim: ['https://mainnet.gateway.tenderly.co'] },
-  base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app', 'https://rpc.sentio.xyz/base', 'https://base.rpc.thirdweb.com', 'https://base-pokt.nodies.app'], sim: ['https://base.gateway.tenderly.co'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
+  base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app', 'https://rpc.sentio.xyz/base', 'https://base.rpc.thirdweb.com', 'https://base-pokt.nodies.app'], sim: ['https://base.gateway.tenderly.co'], late: ['https://mainnet.base.org', 'https://base-rpc.publicnode.com'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
   robinhood: { call: [], logs: ['https://rpc.mainnet.chain.robinhood.com'] },
 };
 export const LOG_SPAN = { ethereum: 10_000, base: 10_000, robinhood: 400_000 };
@@ -107,11 +107,12 @@ export class Rpc {
     this.free = PUBLIC[chain].call.map(open);
     this.forLogs = PUBLIC[chain].logs.map(open);
     this.forSims = (PUBLIC[chain].sim ?? []).map(open);
+    this.forLater = (PUBLIC[chain].late ?? PUBLIC[chain].sim ?? []).map(open);
     this.forTraces = (PUBLIC[chain].trace ?? []).map(open);
   }
 
   /// tag keeps a second answer to the same question apart, to compare two endpoints.
-  /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones, 'check' only the last of those, to compare it with the rest, 'trace' the ones that replay transactions, 'sim' the one that runs simulations with replaced code.
+  /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones, 'check' only the last of those, to compare it with the rest, 'trace' the ones that replay transactions, 'sim' the one that runs simulations, 'late' the ones that simulate a later block with replaced code.
   async request(method, params = [], { via = 'free', fresh = moves(method, params), slim, tag } = {}) {
     const k = Cache.key(tag ? [method, params, tag] : [method, params]);
     const again = DOUBTED.has(this.chain) && !fresh && this.cache.has(k) && isEmpty(method, this.cache.get(k).ok) ? Cache.key([k, 'asked again']) : null;
@@ -128,7 +129,7 @@ export class Rpc {
   }
 
   async ask(method, params, via, k, slim = (x) => x) {
-    const lanes = via === 'check' ? this.forLogs.slice(-1) : via === 'logs' ? this.forLogs : via === 'sim' && this.forSims.length ? this.forSims : via === 'trace' && this.forTraces.length ? this.forTraces : via === 'free' && this.free.length ? this.free : [this.main];
+    const lanes = via === 'check' ? this.forLogs.slice(-1) : via === 'logs' ? this.forLogs : via === 'sim' && this.forSims.length ? this.forSims : via === 'late' && this.forLater.length ? this.forLater : via === 'trace' && this.forTraces.length ? this.forTraces : via === 'free' && this.free.length ? this.free : [this.main];
     let msg = '';
     for (let n = 0; n < 9; n++) {
       if (lanes[0] === this.main && budget.spent) { budget.save(); throw new BudgetError(`the ${budget.daily} CU budget for today is used`); }
@@ -144,6 +145,12 @@ export class Rpc {
       if (lanes.length === 1 || n >= lanes.length) await sleep(Math.min(8000, 300 * 2 ** n));
     }
     throw Object.assign(new Error(msg), { details: msg });
+  }
+
+  /// Transactions an address had sent up to a block. The node that is gone from the Ethereum list also answered with counts from some
+  /// other block, which nothing in the answer shows. So there every count is read again from one endpoint that agreed with Alchemy.
+  async nonce(address, block) {
+    return Number(await this.request('eth_getTransactionCount', [address, hex(block)], DOUBTED.has(this.chain) ? { via: 'sim', tag: 'nonce' } : {}));
   }
 
   /// Logs over any range, split into pieces the endpoint accepts.

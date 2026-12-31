@@ -3,7 +3,7 @@ import { decodeFunctionResult, encodeFunctionData, toFunctionSelector } from 'vi
 import { chains } from '../core.js';
 import { mcAbi, MULTICALL } from './abi.js';
 import { MORPHO } from './collect.js';
-import { simulate, SWAP } from './control.js';
+import { proxiesOf, simulate, SWAP } from './control.js';
 import { exclusion, readCode, suspectsOf, WHY } from './filters.js';
 import { hex, http, pool } from './rpc.js';
 
@@ -47,7 +47,17 @@ async function controls(chain, rpc, markets, facts, last, block) {
     const feeds = oracle.reads.filter((y) => y.address !== x.address && y.feedOwnerOk !== undefined).map((y) => y.address);
     const sources = [...feeds, ...others.filter((a) => a !== oracle.address).slice(0, 12), m.collateralAsset?.address].filter(Boolean);
     const setters = [...x.setters, ...(x.feedOwnerOk === false ? [SWAP] : [])];
-    const at = (b) => simulate(rpc, { oracle: oracle.address, contract: x.address, setters, block: b, sources });
+    const proxies = await proxiesOf(rpc, x.address, oracle.reads.map((y) => y.address), block);
+    const at = async (b) => {
+      let first;
+      for (const contract of proxies.length ? proxies : [x.address]) {
+        const got = await simulate(rpc, { oracle: oracle.address, contract, setters, block: b, sources, morpho: MORPHO[chain] });
+        if (proxies.length) got.proxy = contract;
+        if (got.who || got.burned) return got;
+        first ??= got;
+      }
+      return first;
+    };
     const then = await at(last(m.marketId) - 1);
     // A limit in the contract can block the change at one moment and not at another.
     const later = then.who || then.burned ? then : await at(block);

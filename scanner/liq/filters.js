@@ -43,11 +43,12 @@ export function exclusion({ loan, genuineLoans, oracle, reviewed = {}, control =
     const what = (x) => (x.setters.length ? `${x.address} has ${x.setters.join(', ')}` : `feed ${x.address} looks like Chainlink but is not run by Chainlink`);
     for (const [x, c] of found) {
       if (c?.by) return { why: WHY.owner, detail: `${what(x)}. By its published source ${c.by}` };
-      if (c?.who) return { why: WHY.owner, detail: `${what(x)}. A simulated ${c.setter} from ${c.role === 'anyone' ? 'any address' : `${c.who} (${c.role})`} changed price()` };
+      if (c?.who) return { why: WHY.owner, detail: `${what(x)}. A simulated ${c.setter} from ${c.role === 'anyone' ? 'any address' : `${c.who} (${c.role})`} changed price()${c.proxy ? `, called through the proxy ${c.proxy}` : ''}${c.how === 'delay' ? ', not at once but after a delay' : c.how === 'morpho' ? `, in the answer Morpho gets${c.sender ? ` in a transaction from ${c.sender}` : ''}` : ''}` };
     }
     const [x, c] = found[0];
     const end = c?.burned ? `. Only ${c.burned} may call it, and nobody has its key` : c?.accepted?.length ? `. A simulated ${c.accepted.join(', ')} went through and price() stayed the same` : '. No simulated call changed price()';
-    return { why: outside ? WHY.unclear : WHY.fixed, detail: `${what(x)}${end}` };
+    // A setter that somebody can call without a visible effect leaves the question open, whether or not there is an outside source.
+    return { why: outside || c?.accepted?.length ? WHY.unclear : WHY.fixed, detail: `${what(x)}${end}` };
   }
   // A pool that is read through an average is fine. A pool read through its current state is not.
   const reader = all.filter((x) => !x.isPool && !x.isToken);
