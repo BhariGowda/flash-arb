@@ -12,7 +12,9 @@ npm run report          # summary of what was logged
 npm run sizes           # best route right now at each size, $25 to $250,000
 npm run watch           # Base and Robinhood Chain, driven by logs instead of polling
 npm run gaps            # how long the watched gaps lived, and which ones we could have reached
+npm run arb-study       # writes ../docs/arbitrage-study.md from saved runs
 npm run liq-study       # what past Morpho Blue liquidations left for a newcomer
+npm run liq-study-eth   # the same for Ethereum
 ```
 
 It reads `ETH_RPC_URL`, `BASE_RPC_URL`, `ROBINHOOD_RPC_URL` and `BSC_RPC_URL` from `../.env`.
@@ -39,7 +41,8 @@ The websocket URL is `BASE_WSS_URL` or `ROBINHOOD_WSS_URL` when set, otherwise t
 - **Lifetime** is the closing block minus the opening block, both from logs. Prices are compared between transactions, so half of somebody's arbitrage never looks like a gap. 0 means it closed in the block it opened in.
 - **Reaction** is the newest block when our quote was ready minus the opening block.
 - **Reachable** counts a gap only if its lifetime is above reaction + 1.
-- **Still paid when quoted** prices the same trade again at the block where our quote was ready. A route can stay a hair above zero after somebody took the profit, which makes its lifetime look long, so trust this number over reachable when they disagree.
+- **Still paid when quoted** prices the same trade again at the block where our quote was ready. A route can stay a hair above zero after somebody took the profit, which makes its lifetime look long, so trust this number over reachable when they disagree. A gap without that second price is counted apart with its paper profit, never as $0.
+- The list of the largest gaps shows the best route of each gap. `reachable` is about that route, `reachable $, any route` is the best reachable route of the same gap.
 - Gaps that were open before the snapshot, or during a lost connection, are not measured. About one block in twenty has a log that arrives late, and gaps of that pair are thrown away too. Gaps still open at the end are not counted either. The report compares the ones thrown away with the ones kept.
 - Every gap that outlives its opening block is sized. One that closes inside it cannot be, because the quoter only sees the end of a block. The report counts the gaps without a quote by reason. (`scan` and `tail` still size at most three routes per pair and skip recent losers for a minute.)
 
