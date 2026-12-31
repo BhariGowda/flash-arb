@@ -47,11 +47,21 @@ export const budget = new Budget({ daily: Number(total || process.env.DAILY_CU_B
 // Free public archive endpoints for Base and Ethereum. They cost no Alchemy compute units, so they serve the bulk of the
 // historical reads, and sourceCheck in study.js compares a sample of their answers with Alchemy.
 const PUBLIC = {
-  ethereum: { call: ['https://rpc.sentio.xyz/mainnet', 'https://eth-mainnet.public.blastapi.io', 'https://ethereum.rpc.thirdweb.com', 'https://mainnet.gateway.tenderly.co', 'https://cloudflare-eth.com'], logs: ['https://rpc.mevblocker.io', 'https://public-eth.nownodes.io'], trace: ['https://eth.drpc.org'] },
-  base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app', 'https://rpc.sentio.xyz/base', 'https://base.rpc.thirdweb.com', 'https://base-pokt.nodies.app'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
+  ethereum: { call: ['https://rpc.sentio.xyz/mainnet', 'https://eth-mainnet.public.blastapi.io', 'https://ethereum.rpc.thirdweb.com', 'https://mainnet.gateway.tenderly.co'], logs: ['https://rpc.mevblocker.io', 'https://public-eth.nownodes.io'], trace: ['https://eth.drpc.org'], sim: ['https://mainnet.gateway.tenderly.co'] },
+  base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app', 'https://rpc.sentio.xyz/base', 'https://base.rpc.thirdweb.com', 'https://base-pokt.nodies.app'], sim: ['https://base.gateway.tenderly.co'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
   robinhood: { call: [], logs: ['https://rpc.mainnet.chain.robinhood.com'] },
 };
 export const LOG_SPAN = { ethereum: 10_000, base: 10_000, robinhood: 400_000 };
+
+// A public node that was used for Ethereum answered with nothing (no code, a nonce of zero, an empty access list) where it had no state.
+// It is gone from the list. Such an answer in the cache counts only when it has been asked for again since.
+const DOUBTED = new Set(['ethereum']);
+export const isEmpty = (method, v) => ((method === 'eth_getCode' || method === 'eth_call') && v === '0x') || (method === 'eth_getTransactionCount' && BigInt(v ?? 1) === 0n) || (method === 'eth_createAccessList' && v?.accessList?.length === 0);
+
+/// Milliseconds the paid endpoint waits after a request, so that it never spends more than rate CU in a second.
+export const paidGap = (cu, rate) => Math.ceil((1000 * cu) / rate);
+const CU_RATE = Number(process.env.LIQ_CU_RATE || 100);
+const cuOf = (method) => (method === 'alchemy_getAssetTransfers' ? 150 : methodCu(method));
 
 // The newest block changes all the time, so those answers are not cached.
 const moves = (method, params) => method === 'eth_blockNumber' || method === 'eth_gasPrice' || /"(latest|pending|safe|finalized)"/.test(JSON.stringify(params ?? []));
@@ -60,10 +70,10 @@ export const isRevert = (msg) => /revert|out of gas|invalid opcode|stack (under|
 
 /// One endpoint with its own pace. It slows down when told to and speeds up again slowly.
 class Lane {
-  constructor(url, gap, onSend) { Object.assign(this, { url, gap, min: gap, next: 0, onSend, ok: 0, slow: 0 }); }
+  constructor(url, gap, onSend, cost = () => 0) { Object.assign(this, { url, gap, min: gap, next: 0, onSend, cost, ok: 0, slow: 0 }); }
   async send(method, params) {
     const wait = this.next - Date.now();
-    this.next = Math.max(Date.now(), this.next) + this.gap;
+    this.next = Math.max(Date.now(), this.next) + Math.max(this.gap, this.cost(method));
     if (wait > 0) await sleep(wait);
     this.onSend?.(method);
     let status = 0, body;
@@ -91,21 +101,23 @@ export class Rpc {
     this.cache = new Cache(`rpc-${chain}`);
     this.flying = new Map();
     let n = 0;
-    this.main = new Lane(process.env[this.cfg.rpcEnv] || this.cfg.publicRpc, 70, (m) => { budget.add(chain, 'calls', m === 'alchemy_getAssetTransfers' ? 150 : methodCu(m)); if (total || ++n % 10 === 0) budget.save(); });
+    this.main = new Lane(process.env[this.cfg.rpcEnv] || this.cfg.publicRpc, 70, (m) => { budget.add(chain, 'calls', cuOf(m)); if (total || ++n % 10 === 0) budget.save(); }, (m) => paidGap(cuOf(m), CU_RATE));
     const lanes = new Map();
     const open = (u) => { if (!lanes.has(u)) lanes.set(u, new Lane(u, 90)); return lanes.get(u); };
     this.free = PUBLIC[chain].call.map(open);
     this.forLogs = PUBLIC[chain].logs.map(open);
+    this.forSims = (PUBLIC[chain].sim ?? []).map(open);
     this.forTraces = (PUBLIC[chain].trace ?? []).map(open);
   }
 
   /// tag keeps a second answer to the same question apart, to compare two endpoints.
-  /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones, 'check' only the last of those, to compare it with the rest, 'trace' the ones that replay transactions.
+  /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones, 'check' only the last of those, to compare it with the rest, 'trace' the ones that replay transactions, 'sim' the one that runs simulations with replaced code.
   async request(method, params = [], { via = 'free', fresh = moves(method, params), slim, tag } = {}) {
     const k = Cache.key(tag ? [method, params, tag] : [method, params]);
-    if (!fresh && this.cache.has(k)) return this.open(this.cache.get(k));
+    const again = DOUBTED.has(this.chain) && !fresh && this.cache.has(k) && isEmpty(method, this.cache.get(k).ok) ? Cache.key([k, 'asked again']) : null;
+    if (!fresh && this.cache.has(k) && (!again || this.cache.has(again))) return this.open(this.cache.get(k));
     if (this.flying.has(k)) return this.flying.get(k);
-    const job = this.ask(method, params, via, fresh ? null : k, slim).finally(() => this.flying.delete(k));
+    const job = this.ask(method, params, via, fresh ? null : k, slim).then((v) => { if (DOUBTED.has(this.chain) && !fresh && isEmpty(method, v)) this.cache.set(Cache.key([k, 'asked again']), true); return v; }).finally(() => this.flying.delete(k));
     this.flying.set(k, job);
     return job;
   }
@@ -116,7 +128,7 @@ export class Rpc {
   }
 
   async ask(method, params, via, k, slim = (x) => x) {
-    const lanes = via === 'check' ? this.forLogs.slice(-1) : via === 'logs' ? this.forLogs : via === 'trace' && this.forTraces.length ? this.forTraces : via === 'free' && this.free.length ? this.free : [this.main];
+    const lanes = via === 'check' ? this.forLogs.slice(-1) : via === 'logs' ? this.forLogs : via === 'sim' && this.forSims.length ? this.forSims : via === 'trace' && this.forTraces.length ? this.forTraces : via === 'free' && this.free.length ? this.free : [this.main];
     let msg = '';
     for (let n = 0; n < 9; n++) {
       if (lanes[0] === this.main && budget.spent) { budget.save(); throw new BudgetError(`the ${budget.daily} CU budget for today is used`); }
