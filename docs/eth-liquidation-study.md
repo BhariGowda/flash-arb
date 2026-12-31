@@ -191,7 +191,7 @@ The same question with other assumptions. None of these decides:
 | Stock kept, worth less in the pools than at the oracle price | $26.44 | 0.0% | $97,436 | 2.2% |
 | Gas, priority fee included | $1,067 | 0.1% | $54,433 | 1.2% |
 | **Kept by the winners, unsold collateral included** | $22.5K to $23.7K | 2.6% to 2.7% | $181,971 | 4.1% |
-| of which unsold collateral at pool prices, not realized | $404.34 | 0.0% | -$26,305 | -0.6% |
+| of which unsold collateral at pool prices, not realized in the transaction | $404.34 | 0.0% | -$26,305 | -0.6% |
 | Events whose profit is unknown | $48,202 | 5.5% | $473,835 | 10.6% |
 | Does not add up | -$524.94 | -0.1% | -$17,759 | -0.4% |
 
@@ -199,7 +199,7 @@ The same question with other assumptions. None of these decides:
 
 **Why the builders' share has two values.** The table shows 78.9%, the payments of the 489 events with a known profit. All 591 events together paid $765,229, 87.2%. The difference, $73,567, was paid in the 102 events with an unknown profit and sits inside their line. 93 payments are larger than the bonus of their liquidation, by $125,983 in total, because the same transaction may include other trades that paid for them.
 
-Realized in cash by the winners, calm: $19,786.
+Realized in cash by the winners in the liquidation transactions, calm: $19,786.
 
 ### Costs of a liquidation
 
@@ -344,7 +344,7 @@ A sender joins two liquidators only when it called both itself. Relays, bundlers
 | Paid to builders by the winners | $765,229 | $0.00 |
 | Net profit by our quotes, after payments | -$1,068,601 | -$0.09 |
 | Profit kept on chain after payments, unsold collateral included, 489 events where the logs show it | $22,483 | $0.01 |
-| of which unsold collateral at pool prices, not realized | $404.34 |  |
+| of which unsold collateral at pool prices, not realized in the transaction | $404.34 |  |
 
 "Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.
 
@@ -527,7 +527,7 @@ The same question with other assumptions:
 | Paid to builders by the winners | $2,588,864 | $36.49 |
 | Net profit by our quotes, after payments | -$11,965,200 | -$8.35 |
 | Profit kept on chain after payments, unsold collateral included, 1,578 events where the logs show it | $181,971 | $3.25 |
-| of which unsold collateral at pool prices, not realized | -$26,305 |  |
+| of which unsold collateral at pool prices, not realized in the transaction | -$26,305 |  |
 
 "Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.
 
@@ -788,7 +788,7 @@ The method of the Base and Robinhood Chain study (docs/liquidation-study.md) wit
 
 1. **Payments to the builder.** Every ETH transfer of a liquidation block, internal ones included, was read from Alchemy's transfer index. A payment is ETH, WETH or a priced token that reached the fee recipient of any studied block, inside the liquidation, as a separate transfer, or in another transaction of the same sender in that block. The payment is a cost like gas. It is zero only when all of that was read and nothing was found. If anything is missing, the payment and every profit of that event are unknown.
 2. **Kept profit** follows ETH transfer by transfer instead of through balances, so two transactions in one block cannot be mixed up. Collateral that was kept and that no known pool prices makes the kept profit unknown.
-3. **Realized** is the cash left after the liquidation, without collateral still held. If the cash is negative but the held collateral covers it, realized is zero. If the total is a loss, it is that loss. The kinder formula of phase 2 (kept profit times the share sold) is shown next to it.
+3. **Realized** is the cash left right after the liquidation transaction, without collateral still held. "Unsold" means not sold in that transaction. What happened to it later is not known. If the cash is negative but the held collateral covers it, realized is zero. If the total is a loss, it is that loss. The kinder formula of phase 2 (kept profit times the share sold) is shown next to it.
 4. **Usable quote.** Our quoter answered for the sale, and a sale of $1,000 at the same moment paid within 10% of the oracle price. Otherwise the pool is dead or the token trades somewhere we do not look.
 5. **profitableDelay** is the liquidation block minus the first block at whose end the liquidation paid after swap costs, gas and the payment the real winner made. Everything seized in one block with the same collateral and loan token is one sale. Winnable means a profit and a delay of at least 1.
 6. **Loan tokens.** Mainnet has many small markets in real tokens that Morpho does not list. A loan token is genuine when a listed market uses it, or when Morpho does not mark it as unrecognized and DefiLlama prices exactly that address with a confidence of 0.9 or more.

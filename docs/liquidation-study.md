@@ -33,7 +33,7 @@ December 3 to 5 (UTC) is left out of the calm period. That cut was made after th
 
 **The GO with the crash depends on how profit is counted.** The rule counts what newcomers kept, unsold collateral included, in the main count, and that decides: $380.53. 4 of the 6 other ways of counting are under $300: realized by the phase 2 formula, low end $209.08; realized by the phase 2 formula, high end $270.45; realized as the Ethereum study defines it, low end $147.51; realized as the Ethereum study defines it, high end $168.35. At $300 or more: kept, unsold collateral included, low end $300.57; kept, unsold collateral included, high end $378.38. The phase 2 formula takes the share of the collateral that was sold as the share of the profit that was realized. The Ethereum study counts only the cash left over once the unsold collateral is taken out.
 
-**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is $3,849,077 of $5.31M to $5.50M in 60 days and $1,315,843 of $1.59M to $1.64M in the calm period.
+**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they did not sell in the liquidation transaction counts at pool prices. That is what "unsold" means here. What happened to it later is not known. On Base the unsold part is $3,849,077 of $5.31M to $5.50M in 60 days and $1,315,843 of $1.59M to $1.64M in the calm period.
 
 ## Kept profit is a range
 
@@ -139,7 +139,7 @@ A wallet that several liquidators pay into can join them to one operator and can
 | Auction bids paid by the winners | $0.00 | $0.00 |
 | Net profit by our quotes, before auction bids | $41,261 | $0.43 |
 | Profit kept on chain after bids, unsold collateral included, 138 events where the logs show it | $35.9K to $37.8K | $0.14 |
-| of which unsold collateral at pool prices, not realized | $27.80 |  |
+| of which unsold collateral at pool prices, not realized in the transaction | $27.80 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
@@ -362,7 +362,7 @@ The first condition leans on one moment. 94.2% of the calm profit ($13,961, 124 
 | Gas | $515,196 | 1.9% | $168,349 | 1.5% |
 | Went to another address that is not clearly the winner's | $392,227 | 1.4% | $94,922 | 0.9% |
 | **Kept by the winners, unsold collateral included** | $5.31M to $5.50M | 19.2% to 19.9% | $1.59M to $1.64M | 14.5% to 15.0% |
-| of which unsold collateral at pool prices, not realized | $3,849,077 | 13.9% | $1,315,843 | 12.0% |
+| of which unsold collateral at pool prices, not realized in the transaction | $3,849,077 | 13.9% | $1,315,843 | 12.0% |
 | Events whose logs do not show the profit | $39,810 | 0.1% | $30,955 | 0.3% |
 | Does not add up | -$270.60 | -0.0% | -$2,837 | -0.0% |
 
@@ -402,7 +402,7 @@ The ten operators that kept the most in the calm period:
 
 Profit is what stayed with the operator after auction bids, gas and failed transactions, per month since its first liquidation. Nobody with less than 30 days is projected upwards.
 
-It is not all realized. Before failed transactions, $3,451,296 of the $4,659,239 newcomers kept in 60 days was unsold collateral valued at pool prices, and $1,206,344 of $1,372,963 in the calm period.
+Not all of it was realized in the liquidation transaction. Before failed transactions, $3,451,296 of the $4,659,239 newcomers kept in 60 days was unsold collateral valued at pool prices, and $1,206,344 of $1,372,963 in the calm period.
 
 | Kept a month, unsold collateral included | Operators | Median | Top 25% starts at | Best | Lost money | At least $300 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -525,7 +525,7 @@ The tables below follow the original rule, in which a liquidation counts from th
 | Auction bids paid by the winners | $14,547,664 | $0.00 |
 | Net profit by our quotes, before auction bids | -$11,506,846 | $1.07 |
 | Profit kept on chain after bids, unsold collateral included, 41,324 events where the logs show it | $5.31M to $5.50M | $0.99 |
-| of which unsold collateral at pool prices, not realized | $3,849,077 |  |
+| of which unsold collateral at pool prices, not realized in the transaction | $3,849,077 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
@@ -701,7 +701,7 @@ The same question with other assumptions:
 | Auction bids paid by the winners | $8,282,357 | $0.00 |
 | Net profit by our quotes, before auction bids | $1,568,529 | $2.29 |
 | Profit kept on chain after bids, unsold collateral included, 16,160 events where the logs show it | $1.59M to $1.64M | $1.05 |
-| of which unsold collateral at pool prices, not realized | $1,315,843 |  |
+| of which unsold collateral at pool prices, not realized in the transaction | $1,315,843 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
@@ -861,7 +861,7 @@ The same question with other assumptions:
 
 ## Why our quotes show a loss while the winners kept millions
 
-On Base our quotes add up to -$11.51M in 60 days, while the logs show $5.49M kept. Of that, $3.85M was unsold collateral valued at pool prices, not realized profit. The quotes ask what a seller would have got by selling everything at once, one block earlier, in the pools we know. Most of the value was never sold that way.
+On Base our quotes add up to -$11.51M in 60 days, while the logs show $5.49M kept. Of that, $3.85M was collateral not sold in the liquidation transaction, valued at pool prices. The quotes ask what a seller would have got by selling everything at once, one block earlier, in the pools we know. Most of the value was not sold that way in the liquidation transaction.
 
 | Sales on Base | Number | Value | Net by our quotes, before bids | Selling cost, our quotes | Selling cost, really paid | Kept on chain, after bids | of which unsold | Net by our quotes, before bids, calm |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
