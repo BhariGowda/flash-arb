@@ -2,16 +2,30 @@
 
 Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:00 UTC (60 days). Written by `npm run liq-study`.
 
-| Chain | Verdict | Winnable a month | Without the largest | Top 3 share, highest measure | Profitable newcomers |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | **NO-GO** | $0.28 | $0.00 | 93.1% to 97.2% | 22 |
-| Base | **GO** (superseded) | $204,305 | $197,396 | 72.4% to 74.3% | 432 |
+| Chain | Final verdict | Period that decides | Why |
+| --- | ---: | ---: | ---: |
+| Robinhood Chain | **NO-GO** | all 60 days | **Fails**: winnable profit without the largest event is $0.00 a month (needs more than $300). **Fails**: the top 3 liquidators take 92.3% of profit by our quotes, 93.1% to 97.2% of the profit kept on chain, unsold collateral included, and 89.9% of the gross bonus (the highest of the three must be under 90%). Holds: 22 addresses that started in the last 60 days are profitable (needs at least one) |
+| Base | **NO-GO** | calm period, without December 3 to 5 | Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300). **Fails**: the top 25% of the 337 independent newcomers starts at $18.73 kept a month, unsold collateral included (needs at least $300) |
 
-**Base, revised: NO-GO.** Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300). Fails: the top 25% of the 318 independent newcomers starts at $19.05 kept a month, unsold collateral included (needs at least $300).
+Robinhood Chain needs all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window. Base follows a revised rule with two conditions. An earlier GO for Base is in the section "History".
 
-The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.
+## The crash was cut out after the data was read
 
-**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is $3,849,077 of $5.34M to $5.50M in 60 days and $1,315,843 of $1.59M to $1.64M in the calm period.
+December 3 to 5 (UTC) is left out of the calm period. That cut was made after the Base data showed that the crash held most of the profit: 92.3% of what the revised rule finds winnable on Base fell on those three days. The revised rule for Base was written at that point too. So the calm verdict is a judgement about ordinary days, not a test that was fixed in advance.
+
+| Condition | Needed | Without December 3 to 5 | With the crash |
+| --- | ---: | ---: | ---: |
+| Base: winnable a month without the largest event | more than $300 | $3,790, holds | $92,173, holds |
+| Base: top 25% of newcomers starts at, a month | at least $300 | $18.73, **fails** | $380.53, holds |
+| **Base, all conditions**, the first column decides |  | **NO-GO** | **GO** |
+| Robinhood Chain: winnable a month without the largest event | more than $300 | $0.00, **fails** | $0.00, **fails** |
+| Robinhood Chain: top 3 share, highest measure | under 90% | 95.3%, **fails** | 93.1%, **fails** |
+| Robinhood Chain: profitable newcomers | at least one | 21, holds | 22, holds |
+| **Robinhood Chain, all conditions**, the second column decides |  | **NO-GO** | **NO-GO** |
+
+**With the crash included, Base passes both conditions of the revised rule.** The NO-GO for Base therefore rests on leaving those days out. The newcomer condition holds only because of what was earned on those three days.
+
+**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is $3,849,077 of $5.30M to $5.50M in 60 days and $1,315,843 of $1.59M to $1.64M in the calm period.
 
 ## Kept profit is a range
 
@@ -23,14 +37,14 @@ It is a range because several liquidators pay into the same address and nobody c
 | Robinhood Chain, kept, calm | $36,825 | $13.3K to $36.8K |
 | Robinhood Chain, top 3 of the kept profit, 60 days | 93.1% | 93.1% to 97.2% |
 | Robinhood Chain, top 3 of the kept profit, calm | 95.3% | 95.3% to 98.7% |
-| Base, kept, 60 days | $5,486,629 | $5.34M to $5.50M |
+| Base, kept, 60 days | $5,486,629 | $5.30M to $5.50M |
 | Base, kept, calm | $1,637,590 | $1.59M to $1.64M |
-| Base, top 3 of the kept profit, 60 days | 72.6% | 72.4% to 74.3% |
-| Base, top 3 of the kept profit, calm | 82.3% | 82.3% to 84.0% |
+| Base, top 3 of the kept profit, 60 days | 72.6% | 72.4% to 74.8% |
+| Base, top 3 of the kept profit, calm | 82.3% | 82.3% to 84.1% |
 | Base, `0x9cBb` kept, 60 days | $3,194,746 | $3,194,746 |
 | Base, `0x9cBb` kept, calm | $958,214 | $958,214 |
 | Base, newcomers, median a month, calm | $0.00 | $0.00 |
-| Base, newcomers, top 25% starts at, calm | $19.05 | $16.51 to $19.05 |
+| Base, newcomers, top 25% starts at, calm | $18.73 | $11.11 to $18.73 |
 
 **The verdicts at both ends.** Robinhood Chain: NO-GO at both ends, and every condition comes out the same. Base: NO-GO at both ends, and every condition comes out the same.
 
@@ -39,17 +53,17 @@ Tables that list single liquidators, newcomers or events show the first publishe
 | Shared addresses behind the largest differences | What it is | Transactions | Liquidators | Kept profit that depends on it |
 | --- | ---: | ---: | ---: | ---: |
 | Base `0xd69719a8bda1cc82b2c2fb4ce84493689759cee4` | plain wallet, unclear | 108 | 3 | $85,772 |
+| Base `0x05ec4c0436b777a15c0641916889a40ce120d053` | plain wallet, unclear | 135 | 2 | $33,714 |
 | Robinhood Chain `0x47ab6215a85e1765625460ac324261a709a9d72d` | contract without published source, unclear | 2 | 2 | $22,306 |
 | Base `0xf896f346caaeb19086d61fcaf21f9acbeffa69de` | plain wallet, unclear | 27 | 5 | $16,056 |
 | Base `0x76e8d5c2fcb95dcd8e72e86022be76eab02c2160` | plain wallet, unclear | 14 | 4 | $15,638 |
+| Base `0xd73154dedbf378e479a6be2e5bee0b65483d760b` | plain wallet, unclear | 9 | 3 | $7,160 |
 | Base `0xd9d8179e3ff0c342753ce2edf15650fba305b1f7` | plain wallet, unclear | 11 | 4 | $6,366 |
 | Base `0x1f9c7415526c0796f8ee29b59da830e101fe9cc3` | plain wallet, unclear | 209 | 5 | $4,855 |
 | Base `0x4d999a83d7f9d250b8d5f6e063f65dcb8db2e7c0` | plain wallet, unclear | 4 | 3 | $2,644 |
 | Base `0x2d25a5edfd27e1f71652477e1a204726883ba402` | contract PoolFees, not the winner's | 41 | 14 | $2,211 |
 | Base `0xc6e2501239a46089b4accf2188cdfc760ab2d0ba` | plain wallet, unclear | 28 | 3 | $2,129 |
 | Base `0xe97a97f2e4b191fbf2860d8cc18e48a029fb531c` | contract PoolFees, not the winner's | 145 | 10 | $1,817 |
-| Base `0x1c6e6db469419167b42cb08bf19745549bb1bb07` | plain wallet, unclear | 21 | 4 | $1,779 |
-| Base `0xbb6939f00f3db644a52cfab604f70947acec0ff8` | plain wallet, unclear | 8 | 3 | $1,659 |
 
 ## Robinhood Chain: NO-GO
 
@@ -131,7 +145,7 @@ Of the liquidations an oracle update caused, 95.7% by value landed in the same b
 | Started in the last 60 days and profitable | 22 |
 | Share of profit kept on chain, unsold collateral included, top 3 | 93.1% to 97.2% |
 | Share of the gross bonus, top 3 | 89.9% |
-| Operators, when contracts called by the same sender count as one | 45 |
+| Operators, when contracts called by the same sender count as one | 46 |
 | Share of profit, top 1 / 3 / 10 operators | 47.3% / 92.3% / 99.8% |
 | Operators with no address older than 60 days and a profit | 18 |
 
@@ -226,12 +240,37 @@ The same question with other assumptions:
 | already profitable 5 blocks before it was taken | $0.28 | $0.00 | 2 |
 | everything seized in one block sold as one trade | $0.28 | $0.00 | 2 |
 
+### Who belongs together
+
+52 addresses form 41 operators (4 joins by bytecode, 5 by sender, 2 by wallet, 0 by first funder). A sender joins two liquidators only when it called both itself. Relays, bundlers and shared executors send for many people, so what comes through them joins nobody. A receive-only wallet joins only those that paid it themselves, because pools and routers pay their own fees to addresses that every trader then seems to share. The verdict counts addresses. The table shows both ways, and 96.3% is the highest top 3 share by operator, against a limit of 90%.
+
+| Top 3 share | By address | By operator |
+| --- | ---: | ---: |
+| of the profit by our quotes | 92.3% | 95.3% |
+| of the profit kept on chain | 93.1% | 96.3% |
+| of the gross bonus | 89.9% | 92.4% |
+
+The ten operators that kept the most:
+
+| Operator | Kept, 60 days | Share | Addresses | Transactions sent through another contract | Evidence for each join |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0x6dda328e07455f833ab75acfe0f115f858a1c7da` | $22,305 | 59.0% | 2 | 0 of 2 | `0x6dda32`, `0xa8c446`: same bytecode without constants; `0x6dda32`, `0xa8c446`: first funded by `0xe29dad966a73e2462a57b9db39fb54901217c4b0` |
+| `0x7961e142750f3b44bf8b844d433c387b8cbb316f` | $12,787 | 33.8% | 1 | 3 of 3 | one address, no join |
+| `0x4db48c31b679a3e57c9125f88175bcdfe4783177` | $1,306 | 3.5% | 1 | 5 of 5 | one address, no join |
+| `0x1aa6af3a4a4354aacc3cbeb50e04cb27a690163c` | $510.25 | 1.3% | 1 | 0 of 2 | one address, no join |
+| `0xa7a0a4e2dbaf9f3494fefdb606d5d8ec4d80ba94` | $365.11 | 1.0% | 3 | 0 of 8 | `0xa7a0a4`, `0x8ca036`: same bytecode without constants; `0xd408ff`, `0x8ca036`, `0xa7a0a4`: sender `0x6eaf1a2ee4d64d729ad931680d196f71f766b1af` called all; `0xa7a0a4`, `0x8ca036`, `0xd408ff`: all paid into `0xbf96adc19f702d7af2acb736d871a4992d3a02a7` |
+| `0xd479c241d33db067bd75cc359ce910237f150532` | $154.28 | 0.4% | 1 | 0 of 1 | one address, no join |
+| `0x60d99b952a3e5e4bc847a997fb51ce386c79c19d` | $62.29 | 0.2% | 1 | 0 of 1 | one address, no join |
+| `0x095628ab4624c4b614f63e96bd175e7610b610be` | $61.03 | 0.2% | 2 | 0 of 3 | `0x095628`, `0x2f9e55`: same bytecode without constants; `0x095628`, `0x2f9e55`: both paid into `0xe25b1245fe8bf6d44423c686c1c59670edbd02d8` |
+| `0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28` | $40.91 | 0.1% | 2 | 0 of 6 | `0x151969`, `0x5e7699`: sender `0xc7753bbec76adbd02cbfb89202dd6c22f3c394ca` called both |
+| `0x7e7e5a5643123e8f343dc5bf7faba990769a9f67` | $37.21 | 0.1% | 3 | 8 of 8 | `0x7e7e5a`, `0xfa4757`, `0x475b99`: all paid into `0xafc987783151bfa81a97d358145d0fce6a9a43fd` |
+
 ## Base, revised verdict: NO-GO
 
 Calm period only: the 60 days without December 3 to 5 (UTC). This is the verdict that counts.
 
 - Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300).
-- **Fails**: the top 25% of the 318 independent newcomers starts at $19.05 kept a month, unsold collateral included (needs at least $300).
+- **Fails**: the top 25% of the 337 independent newcomers starts at $18.73 kept a month, unsold collateral included (needs at least $300).
 
 ### Winnable from the first profitable block
 
@@ -279,7 +318,7 @@ The first condition leans on one moment. 94.2% of the calm profit ($13,961, 124 
 | Stock kept, worth less in the pools than at the oracle price | $477,725 | 1.7% | $125,096 | 1.1% |
 | Gas | $515,196 | 1.9% | $168,349 | 1.5% |
 | Went to another address that is not clearly the winner's | $392,227 | 1.4% | $94,922 | 0.9% |
-| **Kept by the winners, unsold collateral included** | $5.34M to $5.50M | 19.3% to 19.9% | $1.59M to $1.64M | 14.5% to 15.0% |
+| **Kept by the winners, unsold collateral included** | $5.30M to $5.50M | 19.2% to 19.9% | $1.59M to $1.64M | 14.5% to 15.0% |
 | of which unsold collateral at pool prices, not realized | $3,849,077 | 13.9% | $1,315,843 | 12.0% |
 | Events whose logs do not show the profit | $39,810 | 0.1% | $30,955 | 0.3% |
 | Does not add up | -$270.60 | -0.0% | -$2,837 | -0.0% |
@@ -299,33 +338,50 @@ The first line is a shell. `0x51c72848c68a965f66fa7a88855f9f7784502a7f` pays its
 
 ### What newcomers really kept
 
-318 independent operators have no address older than the window. 631 liquidator addresses form 372 operators, joined by the same bytecode (44 joins), the same transaction sender (160), the same receive-only wallet (45) or the same first funder (10). A first funder that is a contract or sent more than 2,000 transactions is taken for an exchange or a bridge and joins nobody (325 of 625).
+337 independent operators have no address older than the window. 631 liquidator addresses form 396 operators, joined by the same bytecode (44 joins), the same sender (157), the same receive-only wallet (24) or the same first funder (10). A first funder that is a contract or sent more than 2,000 transactions is taken for an exchange or a bridge and joins nobody (323 of 622).
+
+A sender joins two liquidators only when it called both itself. Relays, bundlers and shared executors send for many people, so what comes through them joins nobody. A receive-only wallet joins only those that paid it themselves, because pools and routers pay their own fees to addresses that every trader then seems to share.
+
+The ten operators that kept the most in the calm period:
+
+| Operator | Kept, calm | Share | Addresses | Transactions sent through another contract | Evidence for each join |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0x9cbb82b990ed997d440db1119d07519777c00005` | $958,214 | 58.5% | 1 | 309 of 309 | one address, no join |
+| `0x91d682699cf4dbfb8a5ea4e860bf29f76ede99cd` | $240,855 | 14.7% | 3 | 34 of 265 | `0x71b20e`, `0xa78a5b`: same bytecode without constants; `0x71b20e`, `0x91d682`: sender `0x12f8b13b0407fb57ff8c59e73c4c76326b216621` called both and 3 more like it |
+| `0xd12810b19b596347a3afac206d3ca65d08594b3f` | $149,463 | 9.1% | 1 | 147 of 163 | one address, no join |
+| `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | $28,399 | 1.7% | 3 | 0 of 9 | `0x6e2f09`, `0x51152e`: sender `0xd997e986778fbd8c640466ac97bd1e60ab55b102` called both; `0x6e2f09`, `0xd41418`, `0x51152e`: sender `0xa341d3ab5b26f01ac71e02a1a7af993eed30b8ae` called all and 3 more like it; `0x6e2f09`, `0xd41418`: sender `0xf5961bc91bbadb53641a98515f14de31223813b9` called both and 1 more like it; `0x6e2f09`, `0xd41418`, `0x51152e`: all paid into `0xc71d88d49be153654aaafe689325bde719c94d2f` |
+| `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | $23,781 | 1.5% | 8 | 0 of 43 | `0x4131c1`, `0xab8202`, `0xf1116c`, `0x0268e8`, `0x69db5c`: sender `0xa182387eaf43d21affdf00fd9a69a54b8ba5091e` called all; `0x0268e8`, `0x374c27`, `0x452ce4`: sender `0x99f171a1042119c520bd09a1aff24fba3ca0af9b` called all; `0x0268e8`, `0x374c27`, `0x4ce67f`, `0x69db5c`: sender `0x00befef6df0aa38e024f964097b2bf1e7163f597` called all; `0x0268e8`, `0x374c27`: sender `0x6ff2d3bc60a5548ac1030592a7ea4e666b911e0e` called both; `0x452ce4`, `0x0268e8`: sender `0x8a98c9542dbb99ab1c584fede70fe1d2479ad775` called both; `0xf1116c`, `0x0268e8`: sender `0x905f171b861b0ec8d914641aeb45c291de315d9d` called both; `0x0268e8`, `0x452ce4`, `0x69db5c`, `0x4131c1`: sender `0xe92b1b95c378bab8c17121cb3d64d85293f2cb38` called all; `0x4131c1`, `0xab8202`, `0xf1116c`, `0x0268e8`, `0x69db5c`, `0x374c27`, `0x452ce4`, `0x4ce67f`: all paid into `0xcd47b2e415935a8c2a38d232b10ad0ab40c9bcb0` |
+| `0x759915f8e7b07a5c0a3a3a7ee52ee3643feea0d3` | $23,357 | 1.4% | 1 | 6 of 32 | one address, no join |
+| `0x7372825fd055d2ed613283419af846a53cdcbfb6` | $20,951 | 1.3% | 4 | 0 of 37 | `0x737282`, `0x83fb56`: sender `0xab15a90f37b5719d14ac0a88a6b7adbd37b43059` called both and 3 more like it; `0x1dc680`, `0x83fb56`: sender `0xd65e660c2580622d0f88efa2e315cbd7739e9b92` called both; `0x1dc680`, `0xb64aac`, `0x737282`: sender `0x4535fa612a57360738dc3e5a77cee116ce704211` called all |
+| `0xe32997ff0a142f2cda06c4bc06ade8dbf4b6832a` | $19,035 | 1.2% | 3 | 0 of 43 | `0xe32997`, `0xf5882a`: sender `0x418f344f0df5248c158a3c2b2c4cf6c3d1c0a32d` called both; `0x83557c`, `0xf5882a`: sender `0x0f646659914da93edd34954d2da278e0e81e62b4` called both |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | $16,916 | 1.0% | 6 | 14 of 14 | `0x58f03b`, `0xaf9ad7`, `0x7f4d48`, `0xe4d797`, `0x6b97d4`: all paid into `0xf896f346caaeb19086d61fcaf21f9acbeffa69de`; `0xe4d797`, `0xc1c357`: first funded by `0xede071d107f84696bb4cb1d87d667312df3dac38` |
+| `0xecd48b7dc7862f5d529121f6e5d6ed4b0774f2ca` | $16,483 | 1.0% | 4 | 0 of 13 | `0xecd48b`, `0x45ea1c`: sender `0x8c0fdd02aed2f55d1d0e5e3d90d9e20c62ae635f` called both; `0xecd48b`, `0xeb0752`: sender `0x7bc88c62637eb21d360bfc7891d334caad789781` called both; `0xecd48b`, `0xf70136`, `0x45ea1c`, `0xeb0752`: all paid into `0x6f9214ab5b98aaec55b584a3aac07fd43b7cde6f`; `0xecd48b`, `0x45ea1c`: first funded by `0x3c466815a0842df894e69366d14ac314bb85d613` |
 
 Profit is what stayed with the operator after auction bids, gas and failed transactions, per month since its first liquidation. Nobody with less than 30 days is projected upwards.
 
-It is not all realized. Before failed transactions, $3,451,238 of the $4,553,088 newcomers kept in 60 days was unsold collateral valued at pool prices, and $1,206,344 of $1,353,835 in the calm period.
+It is not all realized. Before failed transactions, $3,451,296 of the $4,659,239 newcomers kept in 60 days was unsold collateral valued at pool prices, and $1,206,344 of $1,372,963 in the calm period.
 
 | Kept a month, unsold collateral included | Operators | Median | Top 25% starts at | Best | Lost money | At least $300 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| All 60 days | 318 | $10.66 | $365.82 | $1,778,115 | 86 | 84 |
-| **Calm** | 318 | $0.00 | $19.05 | $564,750 | 56 | 34 |
-| Calm, only those with a calm liquidation | 207 | $3.32 | $106.67 | $564,750 | 49 | 34 |
-| Calm, only those with 5 or more calm liquidations | 97 | $89.25 | $565.93 | $564,750 | 12 | 32 |
-| Calm, unsold collateral not counted | 318 | $0.00 | $14.85 | $22,976 | 57 | 30 |
+| All 60 days | 337 | $13.05 | $380.53 | $1,778,115 | 91 | 90 |
+| **Calm** | 337 | $0.00 | $18.73 | $564,750 | 60 | 36 |
+| Calm, only those with a calm liquidation | 218 | $3.32 | $101.70 | $564,750 | 52 | 36 |
+| Calm, only those with 5 or more calm liquidations | 103 | $86.14 | $583.57 | $564,750 | 14 | 34 |
+| Calm, unsold collateral not counted | 337 | $0.00 | $14.67 | $22,976 | 61 | 32 |
 | Calm, every address on its own instead of grouped | 568 | $0.04 | $20.82 | $564,750 | 81 | 62 |
-| Calm, failed transactions not charged | 318 | $0.01 | $20.18 | $564,750 | 41 | 35 |
-| Calm, every transaction their senders sent is charged | 318 | -$0.76 | $11.41 | $564,750 | 182 | 32 |
-| Calm, gas of their other calls charged too | 318 | $0.00 | $19.05 | $564,750 | 59 | 34 |
+| Calm, failed transactions not charged | 337 | $0.02 | $20.52 | $564,750 | 41 | 37 |
+| Calm, every transaction their senders sent is charged | 337 | -$0.46 | $10.11 | $564,750 | 193 | 33 |
+| Calm, gas of their other calls charged too | 337 | $0.00 | $18.73 | $564,750 | 65 | 36 |
 
 Only the bold row decides. The row with 5 or more liquidations picks operators by how well they did, so it describes those who got in, not the chance of getting in.
 
-Failed transactions: about 939,473, $79,543 of gas ($5,885 in the calm period). This is scaled up from a sample of 94 slices of 15 minutes (longer in the first 5 days), because no free source lists them all. Failures come in bursts, so the sample says little about any single operator. The row that charges every transaction uses exact counts from the nonces and the average fee in the sample. The logs do not show the profit of 205 of 25,267 newcomer events (172 calm). Those count as zero.
+Failed transactions: about 3,759,868, $232,840 of gas ($8,056 in the calm period). This is scaled up from a sample of 94 slices of 15 minutes (longer in the first 5 days), because no free source lists them all. Failures come in bursts, so the sample says little about any single operator. The row that charges every transaction uses exact counts from the nonces and the average fee in the sample. The logs do not show the profit of 251 of 32,459 newcomer events (194 calm). Those count as zero.
 
-### The 34 independent newcomers that kept $300 a month or more in the calm period
+### The 36 independent newcomers that kept $300 a month or more in the calm period
 
-Unsold collateral counts here. It is $1,205,153 of the $1,345,659 they kept.
+Unsold collateral counts here. It is $1,205,153 of the $1,364,547 they kept.
 
-Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions, 1 sometimes, 28 never. 2 of them had fewer than 5 calm liquidations. In 7 a single liquidation made more than half of the profit. With a liquidation in the last 14 days: 1.
+Median age at the end of the window 52 days (40 to 59). 6 won mostly in auctions, 1 sometimes, 29 never. 2 of them had fewer than 5 calm liquidations. In 7 a single liquidation made more than half of the profit. With a liquidation in the last 14 days: 1.
 
 | Operator | Addresses | Age in days | Calm events | Kept a month | Unsold share | Median repaid | Largest event | Auctions | Markets | Last calm event |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -333,6 +389,7 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 | `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 3 | 54 | 1795 | $140,477 | 99.9% | $10.61 | $22,196 | 38.1% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-12-01 |
 | `0x6e2f09e6eb9c5c685125a4d049c9bc6aadb4b869` | 3 | 40 | 95 | $22,976 | 0.0% | $3,956 | $8,785 | 0.0% | cbBTC/USDC, cbBTC/EURC, cbDOGE/USDC | 2026-11-21 |
 | `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | 8 | 57 | 305 | $13,304 | 0.0% | $799.79 | $1,713 | 0.0% | cbBTC/USDC, cbXRP/USDC, cbETH/USDC | 2026-11-14 |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 6 | 51 | 136 | $10,473 | 0.0% | $22,509 | $1,923 | 100.0% | cbBTC/USDC, WETH/USDC, SOL/USDC | 2026-11-21 |
 | `0xe0f20d134fdcefba62244b4ad7610ca620a1ba1f` | 3 | 46 | 63 | $10,114 | 0.0% | $626.98 | $1,178 | 0.0% | cbXRP/USDC, cbBTC/USDC, SOL/USDC | 2026-11-21 |
 | `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 1 | 42 | 103 | $6,407 | 3.0% | $251.96 | $2,747 | 100.0% | cbZEC/USDC, WETH/USDC, cbBTC/USDC | 2026-12-16 |
 | `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 1 | 52 | 404 | $5,940 | 1.0% | $598.88 | $1,832 | 100.0% | SOL/USDC, WETH/USDC, cbBTC/USDC | 2026-11-15 |
@@ -346,6 +403,7 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 | `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 2 | 54 | 4 | $1,613 | 0.0% | $12,271 | $2,152 | 0.0% | cbXRP/USDC, cbBTC/USDC | 2026-12-15 |
 | `0x61f1f40743df27b6c500880941aab1e4510379c8` | 3 | 48 | 107 | $1,569 | 0.7% | $7.25 | $1,151 | 0.0% | cbBTC/USDC, WETH/USDC, cbXRP/USDC | 2026-12-19 |
 | `0x550dac308c410203c11a695bccf28f242456628b` | 2 | 48 | 173 | $1,429 | 0.0% | $419.73 | $347.94 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
+| `0x1da8f0817311f4e4c8a9d3fd756c8757d566e5fd` | 2 | 46 | 414 | $1,372 | 0.0% | $3.11 | $237.37 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
 | `0xabdad13f37fb8a586a07d06250e0fb7b53534fc8` | 1 | 52 | 6 | $1,269 | 0.0% | $3,690 | $894.68 | 0.0% | cbETH/USDC | 2026-11-10 |
 | `0x93d33ae25d728da6f2632d7b040b146ccda3b628` | 3 | 48 | 42 | $1,032 | 0.0% | $643.89 | $297.74 | 0.0% | cbBTC/USDC | 2026-11-21 |
 | `0x5451c4b4ea335bfb71f75316594bb68d26d30917` | 1 | 55 | 514 | $1,015 | 0.0% | $61.12 | $35.34 | 0.0% | cbBTC/USDC, cbXRP/USDC, SOL/USDC | 2026-11-21 |
@@ -368,16 +426,16 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 
 | Calm period | Best 10 | Top quarter | The rest |
 | --- | ---: | ---: | ---: |
-| Operators | 10 | 52 | 155 |
-| Liquidations | 6535 | 10197 | 1761 |
-| Median repaid | $1,258 | $400.08 | $13.96 |
-| Won in an auction | 73.2% | 56.3% | 8.5% |
-| Oracle trigger | 94.8% | 96.0% | 88.9% |
-| Interest trigger | 0.0% | 0.0% | 6.0% |
-| User trigger | 0.0% | 0.0% | 0.4% |
-| Same block as it became possible | 98.3% | 91.6% | 65.1% |
-| Median gas | $0.77 | $0.78 | $0.37 |
-| Markets by profit kept, unsold included (events) | cbBTC/USDC $868,597 (3735), cbXRP/USDC $353,028 (1185), WETH/USDC $24,026 (853), cbDOGE/USDC $19,781 (146), cbZEC/USDC $10,374 (90) | cbBTC/USDC $888,624 (5851), cbXRP/USDC $360,682 (1530), WETH/USDC $24,881 (1161), cbDOGE/USDC $20,061 (191), cbETH/USDC $17,892 (523) | cbXRP/USDC $960.02 (154), cbBTC/USDC $759.61 (741), cbETH/USDC $278.22 (169), cbDOGE/USDC $188.27 (79), SOL/USDC $165.33 (53) |
+| Operators | 10 | 55 | 163 |
+| Liquidations | 6609 | 10754 | 2086 |
+| Median repaid | $1,374 | $349.63 | $10.98 |
+| Won in an auction | 74.4% | 54.6% | 7.2% |
+| Oracle trigger | 94.9% | 96.2% | 90.0% |
+| Interest trigger | 0.0% | 0.0% | 5.3% |
+| User trigger | 0.0% | 0.0% | 0.3% |
+| Same block as it became possible | 98.4% | 88.4% | 57.0% |
+| Median gas | $0.76 | $0.70 | $0.29 |
+| Markets by profit kept, unsold included (events) | cbBTC/USDC $884,950 (3848), cbXRP/USDC $352,109 (1180), WETH/USDC $24,065 (863), cbDOGE/USDC $19,781 (146), cbZEC/USDC $10,413 (91) | cbBTC/USDC $906,898 (6353), cbXRP/USDC $360,714 (1534), WETH/USDC $24,913 (1172), cbDOGE/USDC $20,061 (191), cbETH/USDC $17,898 (548) | cbXRP/USDC $1,074 (180), cbBTC/USDC $643.24 (965), cbETH/USDC $279.32 (195), cbDOGE/USDC $191.92 (86), SOL/USDC $161.16 (55) |
 
 | Best newcomers, calm | Addresses | Since | Events | Kept | of which unsold | A month | Failed | Median repaid | Auctions | Unknown |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -385,6 +443,7 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 | `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 3 | 2026-11-06 | 1795 | $240,855 | $240,579 | $140,477 | $0.00 | $10.61 | 38.1% | 60 |
 | `0x6e2f09e6eb9c5c685125a4d049c9bc6aadb4b869` | 3 | 2026-11-20 | 95 | $28,399 | $0.00 | $22,976 | $0.00 | $3,956 | 0.0% | 0 |
 | `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | 8 | 2026-11-04 | 305 | $23,781 | $0.07 | $13,304 | $0.00 | $799.79 | 0.0% | 0 |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 6 | 2026-11-09 | 136 | $16,916 | $0.00 | $10,473 | $0.00 | $22,509 | 100.0% | 0 |
 | `0xe0f20d134fdcefba62244b4ad7610ca620a1ba1f` | 3 | 2026-11-14 | 63 | $14,456 | $0.00 | $10,114 | $0.00 | $626.98 | 0.0% | 0 |
 | `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 1 | 2026-11-18 | 103 | $8,286 | $252.02 | $6,407 | $0.00 | $251.96 | 100.0% | 0 |
 | `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 1 | 2026-11-08 | 404 | $9,670 | $101.26 | $5,940 | $0.00 | $598.88 | 100.0% | 0 |
@@ -392,21 +451,8 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 | `0xa30d6eb3a2575981f34e133540c23605adb2aa65` | 3 | 2026-11-13 | 35 | $7,243 | $9.02 | $4,878 | $0.00 | $7,228 | 0.0% | 0 |
 | `0xba277aa7f19b157eb1c21229ea27191cd0e9c9a5` | 1 | 2026-11-08 | 62 | $5,581 | $5,581 | $3,428 | $0.00 | $480.35 | 0.0% | 0 |
 | `0x80d79dcf42f2608e4ccc0642fbebff6f6dfbc8d0` | 2 | 2026-11-08 | 49 | $5,177 | $0.00 | $3,180 | $0.00 | $1,848 | 0.0% | 0 |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 4 | 2026-11-01 | 836 | $5,004 | $0.00 | $2,672 | $0.00 | $512.82 | 100.0% | 0 |
 
-## Base, original verdict: GO (superseded)
-
-- Holds: winnable profit without the largest event is $197,396 a month (needs more than $300).
-- Holds: the top 3 liquidators take 26.2% of profit by our quotes, 72.4% to 74.3% of the profit kept on chain, unsold collateral included, and 63.0% of the gross bonus (the highest of the three must be under 90%).
-- Holds: 432 addresses that started in the last 60 days are profitable (needs at least one).
-
-This verdict followed the first set of rules and is kept for the record. It was replaced for three reasons:
-
-- It started the clock when a position became unhealthy. Bots act when it becomes profitable, so an event could look open for a long time while nobody could earn anything.
-- It quoted liquidations in the same block one by one, though they all sell into the same pools.
-- Most of its profit came from the crash of December 3 to 5.
-
-The profit kept on chain was also wrong in the first draft: auction bids are paid in ETH, which leaves no Transfer log, so they were counted as profit. All numbers here are corrected.
+The tables below follow the original rule, in which a liquidation counts from the block the position became unhealthy. They describe the market and do not decide.
 
 ## Base, all 60 days
 
@@ -435,12 +481,12 @@ The profit kept on chain was also wrong in the first draft: auction bids are pai
 | of which priority fee | $568,387 | $0.36 |
 | Auction bids paid by the winners | $14,547,664 | $0.00 |
 | Net profit by our quotes, before auction bids | -$11,506,846 | $1.07 |
-| Profit kept on chain after bids, unsold collateral included, 41,324 events where the logs show it | $5.34M to $5.50M | $0.99 |
+| Profit kept on chain after bids, unsold collateral included, 41,324 events where the logs show it | $5.30M to $5.50M | $0.99 |
 | of which unsold collateral at pool prices, not realized | $3,849,077 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
-Our quotes add up to a loss although the winners kept a profit, much of it as unsold collateral. The section "Why our quotes show a loss" explains it.
+Our quotes add up to -$11,506,846 although the winners kept $5,486,629. $3,849,077 of that, 70.2%, was unsold collateral at pool prices. The section "Why our quotes show a loss" explains it.
 
 ### How long they were available
 
@@ -484,18 +530,18 @@ Of the liquidations an oracle update caused, 83.6% by value landed in the same b
 | Active in the last 30 days | 376 |
 | of which made their first liquidation ever in the last 60 days | 348 |
 | Started in the last 60 days and profitable | 432 |
-| Share of profit kept on chain, unsold collateral included, top 3 | 72.4% to 74.3% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 72.4% to 74.8% |
 | Share of the gross bonus, top 3 | 63.0% |
-| Operators, when contracts called by the same sender count as one | 362 |
-| Share of profit, top 1 / 3 / 10 operators | 8.1% / 23.6% / 58.9% |
-| Operators with no address older than 60 days and a profit | 230 |
+| Operators, when contracts called by the same sender count as one | 459 |
+| Share of profit, top 1 / 3 / 10 operators | 14.4% / 27.5% / 53.7% |
+| Operators with no address older than 60 days and a profit | 284 |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
 | Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | $0.00 | 2026-11-05 |
-| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 | $290.49 | $0.00 | 2026-11-18 |
+| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 (3 unknown) | $290.49 (3 unknown) | $0.00 | 2026-11-18 |
 | `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $101.26 | $0.00 | 2026-11-08 |
 | `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
 | `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 356 | $3,988,231 | $137,466 | -$535.91 | $0.00 | $3,656 | 2026-12-01 |
@@ -510,7 +556,7 @@ Best of the ones that started in the last 60 days:
 | Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | $0.00 | 2026-11-05 |
-| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 | $290.49 | $0.00 | 2026-11-18 |
+| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 (3 unknown) | $290.49 (3 unknown) | $0.00 | 2026-11-18 |
 | `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $101.26 | $0.00 | 2026-11-08 |
 | `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
 | `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 356 | $3,988,231 | $137,466 | -$535.91 | $0.00 | $3,656 | 2026-12-01 |
@@ -658,11 +704,11 @@ Of the liquidations an oracle update caused, 98.5% by value landed in the same b
 | Active in the last 30 days | 94 |
 | of which made their first liquidation ever in the last 57 days | 87 |
 | Started in the last 57 days and profitable | 282 |
-| Share of profit kept on chain, unsold collateral included, top 3 | 82.3% to 84.0% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 82.3% to 84.1% |
 | Share of the gross bonus, top 3 | 78.1% |
-| Operators, when contracts called by the same sender count as one | 259 |
-| Share of profit, top 1 / 3 / 10 operators | 76.6% / 83.7% / 93.4% |
-| Operators with no address older than 57 days and a profit | 154 |
+| Operators, when contracts called by the same sender count as one | 322 |
+| Share of profit, top 1 / 3 / 10 operators | 32.1% / 59.7% / 84.8% |
+| Operators with no address older than 57 days and a profit | 188 |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
@@ -677,7 +723,7 @@ Of the liquidations an oracle update caused, 98.5% by value landed in the same b
 | `0x6109bc698ffd20de8114ec4c9291052a6ceff9f7` | 46 | $1,783,678 | $72,493 | $1,218 | $0.86 | $0.00 | 2026-10-08 |
 | `0x7372825fd055d2ed613283419af846a53cdcbfb6` | 25 | $1,533,541 | $67,742 | $20,444 | $0.11 | $0.00 | 2026-06-24 |
 | `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | 95 | $1,203,097 | $36,964 | $28,399 | $0.00 | $0.00 | 2026-11-20 |
-| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 | $16.12 | $1.03 | 2026-11-08 |
+| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 (1 unknown) | $16.12 (1 unknown) | $1.03 | 2026-11-08 |
 
 Best of the ones that started in the last 57 days:
 
@@ -690,7 +736,7 @@ Best of the ones that started in the last 57 days:
 | `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
 | `0xe4d797c8a24d531c8ee3e21d6cfa9605eae54e4b` | 14 | $2,426,706 | $80,061 | $2,518 | $0.00 | $0.00 | 2026-11-10 |
 | `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | 95 | $1,203,097 | $36,964 | $28,399 | $0.00 | $0.00 | 2026-11-20 |
-| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 | $16.12 | $1.03 | 2026-11-08 |
+| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 (1 unknown) | $16.12 (1 unknown) | $1.03 | 2026-11-08 |
 
 ### By market
 
@@ -805,141 +851,170 @@ A sale is what one transaction seized of one collateral. Selling cost is what is
 
 **Could better quotes change a verdict?**
 
-- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at $19.05 a month, and if every newcomer had sold everything at the oracle price for free, at $25.95. Both are far below $300.
-- **Base, original (superseded): no.** It is a GO already, and the top 3 share is 72.4% to 74.3% by its highest measure, which does not come from the quotes.
+- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at $18.73 a month, and if every newcomer had sold everything at the oracle price for free, at $26.49. Both are far below $300.
+- **Base, original (superseded): no.** It is a GO already, and the top 3 share is 72.4% to 74.8% by its highest measure, which does not come from the quotes.
 - **Robinhood Chain: no.** The top 3 kept 93.1% to 97.2% of the on-chain profit ($27.80 of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all 28 liquidations that stood open for 5 blocks or more is $1,345 a month, or $6.92 without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.
+
+## History: the first verdict for Base was GO and is superseded
+
+This was the first verdict for Base. It does not count any more and is kept for the record. It was replaced for three reasons:
+
+- It started the clock when a position became unhealthy. Bots act when it becomes profitable, so an event could look open for a long time while nobody could earn anything.
+- It quoted liquidations in the same block one by one, though they all sell into the same pools.
+- Most of its profit came from the crash of December 3 to 5.
+
+The profit kept on chain was also wrong in the first draft: auction bids are paid in ETH, which leaves no Transfer log, so they were counted as profit. All numbers here are corrected.
+
+What the original rule said, over all 60 days:
+
+- Holds: winnable profit without the largest event is $197,396 a month (needs more than $300).
+- Holds: the top 3 liquidators take 26.2% of profit by our quotes, 72.4% to 74.8% of the profit kept on chain, unsold collateral included, and 63.0% of the gross bonus (the highest of the three must be under 90%).
+- Holds: 432 addresses that started in the last 60 days are profitable (needs at least one).
 
 ## Excluded markets
 
 ### Robinhood Chain
 
-| Reason | Markets | Events |
-| --- | ---: | ---: |
-| owner-settable price | 10 | 60 |
-| DEX spot price | 2 | 3 |
-| fake or unverified loan token | 1 | 4 |
+| Reason | Markets | Events | Repaid | Full bonus at the oracle price |
+| --- | ---: | ---: | ---: | ---: |
+| DEX spot price | 2 | 3 | $650.81 | $97.62 |
+| an owner or role can change the price or its source | 5 | 43 | $89.29 | $11.32 |
+| fixed price or no outside source found | 5 | 17 | $287.95 | $21.33 |
+| loan token not verified by our rule | 1 | 4 | unknown | unknown |
+
+**Can the function really change the price?** A telling name is not enough, so every such function was called in a simulation, right before the last liquidation of the market, by the owner and every other address the contract gives away. In 5 markets price() changed, or the published source names who may change it. 5 markets have a fixed price or no source outside the oracle. None stays unclear. No market turned out to be left out for a function that is known not to touch its price, so nothing was measured again and the verdict before and after this check is the same.
+
+A loan token that is not verified by our rule is not a fake. The rule only knows tokens that a market listed by Morpho lends, and real ones such as DAI on Base fall outside it. 4 events there have no price, so their size is unknown.
 
 <details><summary>All 13 excluded markets</summary>
 
-| Market | Id | Events | Reason | Detail |
-| --- | ---: | ---: | ---: | ---: |
-| STEERUV417/USDG | `0x9eb06167` | 2 | DEX spot price | 0xd5272d94f0c88d4876750588c56bce604f42fdd6 reads a pool's current state |
-| NOTHING/USDG | `0x071fb8a9` | 1 | DEX spot price | 0x0f932e0fe68b0219820ffcb4c2b1906e29bedacc reads a pool's current state |
-| WETH/USDG | `0x2c3b7d9d` | 4 | fake or unverified loan token | 0x8C864e587D054CBA3fC8d79054A700DC93988796 |
-| WETH/WETH | `0x3113568b` | 28 | owner-settable price | 0x2408b49bfacb54e0e74d91e72952209668e88cb2 has set(int256) |
-| WETH/WETH | `0x71c22374` | 8 | owner-settable price | feed 0x05619529fc70accbdc407005f7000bb551163817 looks like Chainlink but is not run by Chainlink |
-| sbUSDG/USDG | `0x88735c42` | 7 | owner-settable price | 0xfb3b72f3477023899d2814199e7c32f89f4e6d9a has setPrice(uint256) |
-| WETH/WETH | `0x175b6477` | 6 | owner-settable price | 0x18c13c6b780bd8cb752cc71673a068283b3b0a21 has set(int256) |
-| WETH/WETH | `0x3e6f541b` | 6 | owner-settable price | 0x31c1e013addc9a7701151c1f472aa36f9f6de31e has set(int256) |
-| WETH/USDG | `0x715035e1` | 1 | owner-settable price | 0xfb3b72f3477023899d2814199e7c32f89f4e6d9a has setPrice(uint256) |
-| WETH/WETH | `0xca2e82e7` | 1 | owner-settable price | 0xd163216ef681f27708dcbef1dfeef166fb902a1e has set(uint256) |
-| sc-Uni V3 WETH/USDG/USDG | `0xfb2801d7` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| sc-Aero WETH/USDG/WETH | `0xa9eaf47e` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| sc-Aero SPY/USDG/SPY | `0x8fab4fb0` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| Market | Id | Events | Repaid | Reason | Detail |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| STEERUV417/USDG | `0x9eb06167` | 2 | $526.60 | DEX spot price | 0xd5272d94f0c88d4876750588c56bce604f42fdd6 reads a pool's current state |
+| NOTHING/USDG | `0x071fb8a9` | 1 | $124.21 | DEX spot price | 0x0f932e0fe68b0219820ffcb4c2b1906e29bedacc reads a pool's current state |
+| WETH/WETH | `0x3113568b` | 28 | $70.54 | an owner or role can change the price or its source | 0x2408b49bfacb54e0e74d91e72952209668e88cb2 has set(int256). A simulated set(int256) from 0xc332112de56a3898a46b3ab0a3d64aa08fc1bead (owner()) changed price() |
+| sbUSDG/USDG | `0x88735c42` | 7 | $0.76 | an owner or role can change the price or its source | 0xfb3b72f3477023899d2814199e7c32f89f4e6d9a has setPrice(uint256). A simulated setPrice(uint256) from 0x0eef3de94ce083e5a0cd2b614647ca028580aa6c (owner()) changed price() |
+| WETH/WETH | `0x175b6477` | 6 | $15.44 | an owner or role can change the price or its source | 0x18c13c6b780bd8cb752cc71673a068283b3b0a21 has set(int256). A simulated set(int256) from 0xc332112de56a3898a46b3ab0a3d64aa08fc1bead (owner()) changed price() |
+| WETH/USDG | `0x715035e1` | 1 | $0.00 | an owner or role can change the price or its source | 0xfb3b72f3477023899d2814199e7c32f89f4e6d9a has setPrice(uint256). A simulated setPrice(uint256) from 0x0eef3de94ce083e5a0cd2b614647ca028580aa6c (owner()) changed price() |
+| WETH/WETH | `0xca2e82e7` | 1 | $2.55 | an owner or role can change the price or its source | 0xd163216ef681f27708dcbef1dfeef166fb902a1e has set(uint256). A simulated set(uint256) from 0xf1086efa6eaca70c6c540273b7c133e34ddf5771 (owner()) changed price() |
+| WETH/WETH | `0x71c22374` | 8 | $3.63 | fixed price or no outside source found | feed 0x05619529fc70accbdc407005f7000bb551163817 looks like Chainlink but is not run by Chainlink. No simulated call changed price() |
+| WETH/WETH | `0x3e6f541b` | 6 | $14.54 | fixed price or no outside source found | 0x31c1e013addc9a7701151c1f472aa36f9f6de31e has set(int256). A simulated set(int256) went through and price() stayed the same |
+| sc-Uni V3 WETH/USDG/USDG | `0xfb2801d7` | 1 | $32.03 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| sc-Aero WETH/USDG/WETH | `0xa9eaf47e` | 1 | $193.55 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| sc-Aero SPY/USDG/SPY | `0x8fab4fb0` | 1 | $44.20 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| WETH/USDG | `0x2c3b7d9d` | 4 | unknown | loan token not verified by our rule | 0x8C864e587D054CBA3fC8d79054A700DC93988796 |
 
 </details>
 
 ### Base
 
-| Reason | Markets | Events |
-| --- | ---: | ---: |
-| owner-settable price | 52 | 277 |
-| fake or unverified loan token | 29 | 82 |
-| DEX spot price | 8 | 37 |
+| Reason | Markets | Events | Repaid | Full bonus at the oracle price |
+| --- | ---: | ---: | ---: | ---: |
+| DEX spot price | 8 | 37 | $1,592,089,164 | $71,256,891 |
+| an owner or role can change the price or its source | 43 | 252 | $243,375 | $7,754 |
+| fixed price or no outside source found | 7 | 23 | $413,168,014 | $18,113,838 |
+| loan token not verified by our rule | 29 | 82 | $30,108 (14 events unknown) | $1,291 (14 events unknown) |
+| unclear whether anyone can change the price | 2 | 2 | $5.98 | $0.23 |
+
+$1,737,654,585 of the $2,005,530,667 repaid in excluded markets, 86.6%, are positions of one borrower, `0x176f97bee02c981415621a2d58e82d7d05d92c70`, in 8 markets with fixed price or no outside source found or DEX spot price. Those markets had 4 borrowers in all and hold 97.8% of the repaid value. The bonus is a number at the price of those oracles, not money somebody could earn.
+
+**Can the function really change the price?** A telling name is not enough, so every such function was called in a simulation, right before the last liquidation of the market, by the owner and every other address the contract gives away. In 43 markets price() changed, or the published source names who may change it. In 6 of them the function is setDelegate(address). There it is no voting or endpoint delegate: it swaps the contract that price() is read from. 7 markets have a fixed price or no source outside the oracle. 2 stay unclear, with $5.98 repaid and a full bonus of $0.23, too little to matter for any condition. No market turned out to be left out for a function that is known not to touch its price, so nothing was measured again and the verdict before and after this check is the same.
+
+A loan token that is not verified by our rule is not a fake. The rule only knows tokens that a market listed by Morpho lends, and real ones such as DAI on Base fall outside it. These markets were not measured. Their full bonus, before any cost, was $1,291 in 60 days, plus 14 events without a price. That is enough to lift at most 2 operators to $300 a month.
 
 <details><summary>All 89 excluded markets</summary>
 
-| Market | Id | Events | Reason | Detail |
-| --- | ---: | ---: | ---: | ---: |
-| COPS/USDC | `0xc7acdf59` | 11 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| GUARD/USDC | `0xac26ed5f` | 8 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| REMIT/USDC | `0x691dc50d` | 8 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| sUSDX/USDC | `0x4c8e1349` | 3 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| sUSDX/USDC | `0x6bf5f3fc` | 3 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| PROOF/USDC | `0xe34f81ce` | 2 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| USDC/WETH | `0x11ef9e11` | 1 | DEX spot price | 0x2a74700dc4847056655310fe770cd78b0cc93e36 reads a pool's current state |
-| sUSDX/EURC | `0xd3899386` | 1 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
-| USDC/LCAP | `0x151f3d9d` | 12 | fake or unverified loan token | 0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8 |
-| cbBTC/eUSD | `0xc9658cac` | 7 | fake or unverified loan token | 0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4 |
-| wstDIEM/DIEM | `0xdd6b9f10` | 7 | fake or unverified loan token | 0xF4d97F2da56e8c3098f3a8D538DB630A2606a024 |
-| mTBILL/verUSDC | `0xca2e6f87` | 6 | fake or unverified loan token | 0x59aaF835D34b1E3dF2170e4872B785f11E2a964b |
-| cbETH/jEUR | `0xad2f9c62` | 5 | fake or unverified loan token | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
-| wstETH/jEUR | `0x24671820` | 5 | fake or unverified loan token | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
-| stUSD/jEUR | `0x995caf62` | 4 | fake or unverified loan token | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
-| WETH/wUSDM | `0x1791920d` | 4 | fake or unverified loan token | 0x57F5E098CaD7A3D1Eed53991D4d66C45C9AF7812 |
-| cbBTC/jEUR | `0x842e1344` | 4 | fake or unverified loan token | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
-| bsdETH/eUSD | `0xf9ed1dba` | 4 | fake or unverified loan token | 0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4 |
-| wstETH/MAI | `0x0b3bdf86` | 2 | fake or unverified loan token | 0xbf1aeA8670D2528E08334083616dD9C5F3B087aE |
-| COL/USD | `0x4d7b39af` | 2 | fake or unverified loan token | 0x07E913936DC5Bdb319Eb7DE75c2E961BE4C81563 |
-| COL/USD | `0xcaa5e27f` | 2 | fake or unverified loan token | 0x2c2C9Cc11b7aEd2e21CCC8c06E992875A883790a |
-| COL/USD | `0x2fdd25f9` | 2 | fake or unverified loan token | 0xb6e715a9a748247e9bF2bb91550ad5d9f26FE327 |
-| VVV/FXUSD | `0x87c7d652` | 2 | fake or unverified loan token | 0x55380fe7A1910dFf29A47B622057ab4139DA42C5 |
-| WETH/USDA | `0x395ec7a4` | 1 | fake or unverified loan token | 0x0000206329b97DB379d5E1Bf586BbDB969C63274 |
-| VIRTUAL/FXUSD | `0x0915250e` | 1 | fake or unverified loan token | 0x55380fe7A1910dFf29A47B622057ab4139DA42C5 |
-| cbETH/eUSD | `0xb5d424e4` | 1 | fake or unverified loan token | 0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4 |
-| COL/USD | `0x27628c7b` | 1 | fake or unverified loan token | 0xCaa48373e6D30f9782d8DB28af5FEA1Bdb3E38ea |
-| WETH/DAI | `0x2b2dce84` | 1 | fake or unverified loan token | 0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb |
-| cbBTC/OUSD | `0xe3d83fef` | 1 | fake or unverified loan token | 0xB2000000000000000000002fEb517dFeC7415344 |
-| mwUSDC/USDA | `0x51fdf2a6` | 1 | fake or unverified loan token | 0x0000206329b97DB379d5E1Bf586BbDB969C63274 |
-| cbBTC/LCAP | `0x0eff8d33` | 1 | fake or unverified loan token | 0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8 |
-| LBTC/LCAP | `0x4d999edc` | 1 | fake or unverified loan token | 0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8 |
-| WETH/EURA | `0x738a7290` | 1 | fake or unverified loan token | 0xA61BeB4A3d02decb01039e378237032B351125B4 |
-| wstETH/sUSDS | `0xb003f1ed` | 1 | fake or unverified loan token | 0x5875eEE11Cf8398102FdAd704C9E96607675467a |
-| cbBTC/sUSDS | `0x680f4dfd` | 1 | fake or unverified loan token | 0x5875eEE11Cf8398102FdAd704C9E96607675467a |
-| RXX/X | `0xb2436aa5` | 1 | fake or unverified loan token | 0xeEFab2B43dE9C88c17904201B66d79A9880c3eFB |
-| BNKR/FXUSD | `0xc353d0ad` | 1 | fake or unverified loan token | 0x55380fe7A1910dFf29A47B622057ab4139DA42C5 |
-| KTA/USDC | `0x6b526941` | 88 | owner-settable price | 0x550efc70b2d683fe8981224395b8989a452d1384 has setDelegate(address) |
-| yoUSD/USDC | `0x1a3e69d0` | 57 | owner-settable price | 0x6e879d0ccc85085a709ebf5539224f53d0d396b0 has updateSharePrice(address,uint256) |
-| TOSHI/USDC | `0x758ac82c` | 32 | owner-settable price | 0x830af61716777a735978e51ee7393a37cb20587a has setDelegate(address) |
-| WETH/USDC | `0x790fa4b6` | 17 | owner-settable price | 0x6d95c47e75f79c1cc029c85abee56b6d26160b4b has setPrice(uint256) |
-| sUSDX/WETH | `0x9cc1248e` | 10 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| WETH/USDC | `0x2ec70547` | 7 | owner-settable price | 0xbfd4d1a405319d240289db8cb575dcab08cea054 has setPrice(uint256) |
-| TOSHI/USDC | `0x9250dd85` | 6 | owner-settable price | 0x7f346db03db020d092a19aa8ece27c16c34d3da0 has setDelegate(address) |
-| WETH/USDC | `0xaba5a716` | 5 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| WETH/USDC | `0x65150415` | 4 | owner-settable price | 0xbba8880ef40fd1356ee957f3460cb31b4be06bd8 has setPrice(uint256) |
-| WMTX/USDC | `0x85bafa41` | 3 | owner-settable price | 0x1c1e58d096dfff526b8ab1feca4fdf204b4d2012 has setDelegate(address) |
-| WETH/USDC | `0x386718a1` | 3 | owner-settable price | feed 0x7c4005aa7fa5c4ec7c46805f5c4cc9f1911bf75c looks like Chainlink but is not run by Chainlink |
-| USDC/USDC | `0xa5b8eadb` | 2 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| RSS/USDC | `0x40ac09f3` | 2 | owner-settable price | 0x284ec3a9674e6c62ea552bf75bdee9b799627d2e has setPrice(uint256) |
-| WETH/USDC | `0x51f8288d` | 2 | owner-settable price | 0x5bea03e3446461f2adb0ef4c8b138e4b48607793 has setPrice(uint256) |
-| doginme/USDC | `0xf4254bb9` | 2 | owner-settable price | 0x68a8f1f81f74f4d77e8e329c059171476a2e879a has setDelegate(address) |
-| WETH/USDC | `0x1807bea1` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| WETH/USDC | `0x609a478c` | 1 | owner-settable price | 0x8bc4d9556a367b96ac36f805d10b71fe06663bdc has set(uint256) |
-| WETH/USDC | `0x06cae2ed` | 1 | owner-settable price | 0x4c0e9082df1c8133f40cbc7ecfa55777303ad2d8 has set(uint256) |
-| WETH/USDC | `0x0fc8f54c` | 1 | owner-settable price | 0x8398bee6eb0c050afb011328216ed10101fb3843 has set(uint256) |
-| WETH/USDC | `0xc4c66087` | 1 | owner-settable price | 0xad1b4cc28366d17926b4d226f8e319626464bb31 has set(uint256) |
-| WETH/USDC | `0xd6f12965` | 1 | owner-settable price | 0x0927a1e12e0f377610bc67c7e172a2ea369ca79a has set(uint256) |
-| WETH/USDC | `0xeae0cdee` | 1 | owner-settable price | 0x9871c51a81d2df38c9230591182628886b75db65 has set(uint256) |
-| WETH/USDC | `0x38f96e9b` | 1 | owner-settable price | 0x1bdbbe776a32e32b081cc40fc0ed44fd1a6aa0ea has setPrice(uint256) |
-| WETH/USDC | `0xa7d5f162` | 1 | owner-settable price | 0x35c0ed7ffed993b2de2c443fa758723d9f2b3d72 has setPrice(uint256) |
-| WETH/USDC | `0x94d0f9a6` | 1 | owner-settable price | 0xa22851b7ef9e5432e3f0b9448a9b032cad7b4123 has setBasePrice(uint256) |
-| WETH/USDC | `0x242e6819` | 1 | owner-settable price | 0xa40a44d6980585520fb3eca37d489dfc321ac79c has setPrice(uint256) |
-| WETH/USDC | `0x9ae20bca` | 1 | owner-settable price | 0xe993c2d62804d0ae1ce41af38cadac2bb6606de4 has setPrice(uint256) |
-| WETH/USDC | `0x8a9bd63b` | 1 | owner-settable price | 0x9bbe0d80e926139ecb28134938de9f738e34f2cb has setPrice(uint256) |
-| WETH/USDC | `0x249f9056` | 1 | owner-settable price | 0xf9a647f7eafcff166db7c30219aa4456a13f9092 has setPrice(uint256) |
-| WETH/USDC | `0xcc82e698` | 1 | owner-settable price | 0x935dd35eb01e6d259f2c2d8cd015a5288a031655 has setPrice(uint256) |
-| WETH/USDC | `0x02796c62` | 1 | owner-settable price | 0x5ec4f85e773474b670395c79f9e25bd71cba8e65 has setPrice(uint256) |
-| WETH/USDC | `0x94deaa56` | 1 | owner-settable price | 0xdf65cb8a3b67c225cc68181eaaab3afb606732b8 has setBasePrice(uint256) |
-| WETH/USDC | `0xc06d95c1` | 1 | owner-settable price | 0xc9875792b922e7a5252c6459f7291a5510133d2c has set(uint256) |
-| USDC/USDC | `0x2cd8dc29` | 1 | owner-settable price | 0xca822ee70aa6d2993ad8df834b2fdb460d0adbd9 has setPrice(uint256) |
-| DEGEN/USDC | `0x8e671236` | 1 | owner-settable price | 0x55d2b52ab6d10298403cd499aea5f34ec42db39f has setDelegate(address) |
-| WETH/USDC | `0x3bda5ef6` | 1 | owner-settable price | 0x70d407e2a769c4f0672d0e6e404766292888f594 has setKnob(uint256) |
-| sUSDX/cbBTC | `0x7dc2510d` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| WETH/USDC | `0xea5bd97a` | 1 | owner-settable price | 0xd58e225f2fe6b1eb736bd7a3e9b1af74b49719ef has arm(uint256) |
-| WETH/USDC | `0x55953738` | 1 | owner-settable price | 0x0e24e1f209276232177cc6b187446a302ee0615f has setBasePrice(uint256) |
-| WETH/USDC | `0x48aefffd` | 1 | owner-settable price | 0xafa60b6277a4d5941353f2ac8cdfda3fcd3d7d1f has setBasePrice(uint256) |
-| wstETH/WETH | `0x7f697811` | 1 | owner-settable price | 0xa97f07403fd41637fd6e59ea871b58c153700566 has lower(uint256) |
-| wstETH/WETH | `0xb90fec87` | 1 | owner-settable price | 0x2da5dc9a2937d5e0ebd2ab536de4148a18de350f has lower(uint256) |
-| USDai/USDC | `0x9c9b5caf` | 1 | owner-settable price | 0x4d3d52cb5a56e3df28535cd3eb5ef130e084c8e2 has setAnswer(int256) |
-| wstETH/WETH | `0x6716fed8` | 1 | owner-settable price | 0x840affdf25848c55bb311d366799d0c9b576aa17 has lower(uint256) |
-| wstETH/WETH | `0xe66e0766` | 1 | owner-settable price | 0x9f35cf735c112fac05aeb3067ae89c523bc89ae7 has lower(uint256) |
-| wstETH/WETH | `0xd377aff2` | 1 | owner-settable price | 0xd7f4d53022727e8d9dea4d6af324286da79d2821 has lower(uint256) |
-| wstETH/WETH | `0x47f8b228` | 1 | owner-settable price | 0xf947c60b38a3ca546ed464fd69e00e1e21c60011 has lower(uint256) |
-| wstETH/WETH | `0xd1451848` | 1 | owner-settable price | 0x689099db42619c93d1aa1143d97414e99b4504f5 has lower(uint256) |
-| wstETH/WETH | `0x0db7465c` | 1 | owner-settable price | 0x1dadfaef72b570f2f4152b7c949738d169d1adca has lower(uint256) |
-| wstETH/WETH | `0x3b881a4c` | 1 | owner-settable price | 0x3280a3025e906e838c6f8248b953a7a449962c09 has lower(uint256) |
-| wstETH/WETH | `0x379928ab` | 1 | owner-settable price | 0xfe62767dce89cee933dbe2bc06f9cb8b03841c68 has lower(uint256) |
-| wstETH/WETH | `0xbc897e77` | 1 | owner-settable price | 0xaa7fbd5eaa523b6f59fa292ec6597b5503a951a3 has lower(uint256) |
+| Market | Id | Events | Repaid | Reason | Detail |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| COPS/USDC | `0xc7acdf59` | 11 | $691,300,960 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| GUARD/USDC | `0xac26ed5f` | 8 | $360,910,345 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| REMIT/USDC | `0x691dc50d` | 8 | $360,920,348 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| sUSDX/USDC | `0x4c8e1349` | 3 | $87,108,363 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| sUSDX/USDC | `0x6bf5f3fc` | 3 | $48,148,439 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| PROOF/USDC | `0xe34f81ce` | 2 | $43,554,181 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| USDC/WETH | `0x11ef9e11` | 1 | $0.07 | DEX spot price | 0x2a74700dc4847056655310fe770cd78b0cc93e36 reads a pool's current state |
+| sUSDX/EURC | `0xd3899386` | 1 | $146,527 | DEX spot price | 0xcd2a60bf300792d246357c2415778b99521658b4 reads a pool's current state |
+| KTA/USDC | `0x6b526941` | 88 | $23,728 | an owner or role can change the price or its source | 0x550efc70b2d683fe8981224395b8989a452d1384 has setDelegate(address). A simulated setDelegate(address) from 0x06f6e840d718202bea0e3239cd6db3513fc09e50 (owner()) changed price() |
+| yoUSD/USDC | `0x1a3e69d0` | 57 | $213,713 | an owner or role can change the price or its source | 0x6e879d0ccc85085a709ebf5539224f53d0d396b0 has updateSharePrice(address,uint256). By its published source an updater sets the share price with updateSharePrice(), within a limit per time window |
+| TOSHI/USDC | `0x758ac82c` | 32 | $4,288 | an owner or role can change the price or its source | 0x830af61716777a735978e51ee7393a37cb20587a has setDelegate(address). A simulated setDelegate(address) from 0x05324573250a1ea61249ac04f0cf9208bade4950 (owner()) changed price() |
+| WETH/USDC | `0x790fa4b6` | 17 | $4.76 | an owner or role can change the price or its source | 0x6d95c47e75f79c1cc029c85abee56b6d26160b4b has setPrice(uint256). A simulated setPrice(uint256) from 0xd7a05b112da0c8b1f896c808b6fb352a0e4943fc (owner()) changed price() |
+| WETH/USDC | `0x2ec70547` | 7 | $3.19 | an owner or role can change the price or its source | 0xbfd4d1a405319d240289db8cb575dcab08cea054 has setPrice(uint256). A simulated setPrice(uint256) from any address changed price() |
+| TOSHI/USDC | `0x9250dd85` | 6 | $0.34 | an owner or role can change the price or its source | 0x7f346db03db020d092a19aa8ece27c16c34d3da0 has setDelegate(address). A simulated setDelegate(address) from 0x0c9a76cfbe062389064aedb9d9cc9058a254d86e (owner()) changed price() |
+| WETH/USDC | `0x65150415` | 4 | $144.40 | an owner or role can change the price or its source | 0xbba8880ef40fd1356ee957f3460cb31b4be06bd8 has setPrice(uint256). A simulated setPrice(uint256) from 0x12d593de9ec0ca4395699c2dda995b3028b9a638 (owner()) changed price() |
+| WMTX/USDC | `0x85bafa41` | 3 | $8.65 | an owner or role can change the price or its source | 0x1c1e58d096dfff526b8ab1feca4fdf204b4d2012 has setDelegate(address). A simulated setDelegate(address) from 0x06f6e840d718202bea0e3239cd6db3513fc09e50 (owner()) changed price() |
+| WETH/USDC | `0x386718a1` | 3 | $185.24 | an owner or role can change the price or its source | feed 0x7c4005aa7fa5c4ec7c46805f5c4cc9f1911bf75c looks like Chainlink but is not run by Chainlink. A simulated proposeAggregator(address), confirmAggregator(address) from 0x5334957f3b9dc80f61c6f835a4961aa60a76a5f5 (owner()) changed price() |
+| doginme/USDC | `0xf4254bb9` | 2 | $211.57 | an owner or role can change the price or its source | 0x68a8f1f81f74f4d77e8e329c059171476a2e879a has setDelegate(address). A simulated setDelegate(address) from 0x06f6e840d718202bea0e3239cd6db3513fc09e50 (owner()) changed price() |
+| WETH/USDC | `0x609a478c` | 1 | $3.96 | an owner or role can change the price or its source | 0x8bc4d9556a367b96ac36f805d10b71fe06663bdc has set(uint256). A simulated set(uint256) from 0xc7e06ab5abb2d7e5df64b77924292beca9350788 (owner()) changed price() |
+| WETH/USDC | `0x06cae2ed` | 1 | $4.00 | an owner or role can change the price or its source | 0x4c0e9082df1c8133f40cbc7ecfa55777303ad2d8 has set(uint256). A simulated set(uint256) from 0xc7e06ab5abb2d7e5df64b77924292beca9350788 (owner()) changed price() |
+| WETH/USDC | `0x0fc8f54c` | 1 | $3.96 | an owner or role can change the price or its source | 0x8398bee6eb0c050afb011328216ed10101fb3843 has set(uint256). A simulated set(uint256) from 0xc7e06ab5abb2d7e5df64b77924292beca9350788 (owner()) changed price() |
+| WETH/USDC | `0xc4c66087` | 1 | $3.96 | an owner or role can change the price or its source | 0xad1b4cc28366d17926b4d226f8e319626464bb31 has set(uint256). A simulated set(uint256) from 0xc7e06ab5abb2d7e5df64b77924292beca9350788 (owner()) changed price() |
+| WETH/USDC | `0xd6f12965` | 1 | $2.50 | an owner or role can change the price or its source | 0x0927a1e12e0f377610bc67c7e172a2ea369ca79a has set(uint256). A simulated set(uint256) from 0xc7e06ab5abb2d7e5df64b77924292beca9350788 (owner()) changed price() |
+| WETH/USDC | `0xeae0cdee` | 1 | $2.50 | an owner or role can change the price or its source | 0x9871c51a81d2df38c9230591182628886b75db65 has set(uint256). A simulated set(uint256) from 0xc7e06ab5abb2d7e5df64b77924292beca9350788 (owner()) changed price() |
+| WETH/USDC | `0x38f96e9b` | 1 | $37.96 | an owner or role can change the price or its source | 0x1bdbbe776a32e32b081cc40fc0ed44fd1a6aa0ea has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0xa7d5f162` | 1 | $37.56 | an owner or role can change the price or its source | 0x35c0ed7ffed993b2de2c443fa758723d9f2b3d72 has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0x94d0f9a6` | 1 | $78.61 | an owner or role can change the price or its source | 0xa22851b7ef9e5432e3f0b9448a9b032cad7b4123 has setBasePrice(uint256). A simulated setBasePrice(uint256) from 0x2f9e49af43f7a715c15de3ea72d67e7238aa0d61 (owner()) changed price() |
+| WETH/USDC | `0x242e6819` | 1 | $37.96 | an owner or role can change the price or its source | 0xa40a44d6980585520fb3eca37d489dfc321ac79c has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0x9ae20bca` | 1 | $37.96 | an owner or role can change the price or its source | 0xe993c2d62804d0ae1ce41af38cadac2bb6606de4 has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0x8a9bd63b` | 1 | $37.96 | an owner or role can change the price or its source | 0x9bbe0d80e926139ecb28134938de9f738e34f2cb has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0x249f9056` | 1 | $3.01 | an owner or role can change the price or its source | 0xf9a647f7eafcff166db7c30219aa4456a13f9092 has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0xcc82e698` | 1 | $48.40 | an owner or role can change the price or its source | 0x935dd35eb01e6d259f2c2d8cd015a5288a031655 has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0x02796c62` | 1 | $42.71 | an owner or role can change the price or its source | 0x5ec4f85e773474b670395c79f9e25bd71cba8e65 has setPrice(uint256). A simulated setPrice(uint256) from 0x696778b83a0087cbe3a2715d07a843b7780b7cbb (owner()) changed price() |
+| WETH/USDC | `0x94deaa56` | 1 | $68.86 | an owner or role can change the price or its source | 0xdf65cb8a3b67c225cc68181eaaab3afb606732b8 has setBasePrice(uint256). A simulated setBasePrice(uint256) from 0x2f9e49af43f7a715c15de3ea72d67e7238aa0d61 (owner()) changed price() |
+| WETH/USDC | `0xc06d95c1` | 1 | $0.02 | an owner or role can change the price or its source | 0xc9875792b922e7a5252c6459f7291a5510133d2c has set(uint256). A simulated set(uint256) from any address changed price() |
+| USDC/USDC | `0x2cd8dc29` | 1 | $0.29 | an owner or role can change the price or its source | 0xca822ee70aa6d2993ad8df834b2fdb460d0adbd9 has setPrice(uint256). A simulated setPrice(uint256) from 0xc9e2a96d0c9d5b1e0656862dfef849c95b8afa4c (owner()) changed price() |
+| DEGEN/USDC | `0x8e671236` | 1 | $5.90 | an owner or role can change the price or its source | 0x55d2b52ab6d10298403cd499aea5f34ec42db39f has setDelegate(address). A simulated setDelegate(address) from 0x06f6e840d718202bea0e3239cd6db3513fc09e50 (owner()) changed price() |
+| WETH/USDC | `0x3bda5ef6` | 1 | $0.79 | an owner or role can change the price or its source | 0x70d407e2a769c4f0672d0e6e404766292888f594 has setKnob(uint256). A simulated setKnob(uint256) from 0xd6a6d26341f1c2568b16fa7f3d8ed2b8207dc267 (owner()) changed price() |
+| WETH/USDC | `0x55953738` | 1 | $46.91 | an owner or role can change the price or its source | 0x0e24e1f209276232177cc6b187446a302ee0615f has setBasePrice(uint256). A simulated setBasePrice(uint256) from 0x2f9e49af43f7a715c15de3ea72d67e7238aa0d61 (owner()) changed price() |
+| WETH/USDC | `0x48aefffd` | 1 | $61.16 | an owner or role can change the price or its source | 0xafa60b6277a4d5941353f2ac8cdfda3fcd3d7d1f has setBasePrice(uint256). A simulated setBasePrice(uint256) from 0x2f9e49af43f7a715c15de3ea72d67e7238aa0d61 (owner()) changed price() |
+| wstETH/WETH | `0x7f697811` | 1 | $43.48 | an owner or role can change the price or its source | 0xa97f07403fd41637fd6e59ea871b58c153700566 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0xb90fec87` | 1 | $94.09 | an owner or role can change the price or its source | 0x2da5dc9a2937d5e0ebd2ab536de4148a18de350f has lower(uint256). A simulated lower(uint256) from 0xb7d1895fce554ef7af386c3b492919c7fb306070 (owner()) changed price() |
+| wstETH/WETH | `0x6716fed8` | 1 | $42.06 | an owner or role can change the price or its source | 0x840affdf25848c55bb311d366799d0c9b576aa17 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0xe66e0766` | 1 | $42.40 | an owner or role can change the price or its source | 0x9f35cf735c112fac05aeb3067ae89c523bc89ae7 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0xd377aff2` | 1 | $42.46 | an owner or role can change the price or its source | 0xd7f4d53022727e8d9dea4d6af324286da79d2821 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0x47f8b228` | 1 | $43.17 | an owner or role can change the price or its source | 0xf947c60b38a3ca546ed464fd69e00e1e21c60011 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0xd1451848` | 1 | $43.02 | an owner or role can change the price or its source | 0x689099db42619c93d1aa1143d97414e99b4504f5 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0x0db7465c` | 1 | $42.10 | an owner or role can change the price or its source | 0x1dadfaef72b570f2f4152b7c949738d169d1adca has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0x3b881a4c` | 1 | $42.97 | an owner or role can change the price or its source | 0x3280a3025e906e838c6f8248b953a7a449962c09 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0x379928ab` | 1 | $42.97 | an owner or role can change the price or its source | 0xfe62767dce89cee933dbe2bc06f9cb8b03841c68 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| wstETH/WETH | `0xbc897e77` | 1 | $42.97 | an owner or role can change the price or its source | 0xaa7fbd5eaa523b6f59fa292ec6597b5503a951a3 has lower(uint256). A simulated lower(uint256) from 0x68bc037a5d2f3b844a3fb8fffd1550e9fb76ebc6 (owner()) changed price() |
+| sUSDX/WETH | `0x9cc1248e` | 10 | $142,945,358 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| WETH/USDC | `0xaba5a716` | 5 | $0.28 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| USDC/USDC | `0xa5b8eadb` | 2 | $0.11 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| RSS/USDC | `0x40ac09f3` | 2 | $0.00 | fixed price or no outside source found | 0x284ec3a9674e6c62ea552bf75bdee9b799627d2e has setPrice(uint256). Only 0x000000000000000000000000000000000000dead may call it, and nobody has its key |
+| WETH/USDC | `0x51f8288d` | 2 | $9.08 | fixed price or no outside source found | 0x5bea03e3446461f2adb0ef4c8b138e4b48607793 has setPrice(uint256). No simulated call changed price() |
+| WETH/USDC | `0x1807bea1` | 1 | $0.00 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| sUSDX/cbBTC | `0x7dc2510d` | 1 | $270,222,647 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| USDC/LCAP | `0x151f3d9d` | 12 | $1,638 | loan token not verified by our rule | 0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8 |
+| cbBTC/eUSD | `0xc9658cac` | 7 | $2,218 | loan token not verified by our rule | 0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4 |
+| wstDIEM/DIEM | `0xdd6b9f10` | 7 | $1.12 | loan token not verified by our rule | 0xF4d97F2da56e8c3098f3a8D538DB630A2606a024 |
+| mTBILL/verUSDC | `0xca2e6f87` | 6 | $0.00 | loan token not verified by our rule | 0x59aaF835D34b1E3dF2170e4872B785f11E2a964b |
+| cbETH/jEUR | `0xad2f9c62` | 5 | $4,652 | loan token not verified by our rule | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
+| wstETH/jEUR | `0x24671820` | 5 | $1,410 | loan token not verified by our rule | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
+| stUSD/jEUR | `0x995caf62` | 4 | $1.91 | loan token not verified by our rule | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
+| WETH/wUSDM | `0x1791920d` | 4 | unknown | loan token not verified by our rule | 0x57F5E098CaD7A3D1Eed53991D4d66C45C9AF7812 |
+| cbBTC/jEUR | `0x842e1344` | 4 | $19,307 | loan token not verified by our rule | 0x4154550f4Db74Dc38d1FE98e1F3F28ed6daD627d |
+| bsdETH/eUSD | `0xf9ed1dba` | 4 | $641.34 | loan token not verified by our rule | 0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4 |
+| wstETH/MAI | `0x0b3bdf86` | 2 | $4.20 | loan token not verified by our rule | 0xbf1aeA8670D2528E08334083616dD9C5F3B087aE |
+| COL/USD | `0x4d7b39af` | 2 | unknown | loan token not verified by our rule | 0x07E913936DC5Bdb319Eb7DE75c2E961BE4C81563 |
+| COL/USD | `0xcaa5e27f` | 2 | unknown | loan token not verified by our rule | 0x2c2C9Cc11b7aEd2e21CCC8c06E992875A883790a |
+| COL/USD | `0x2fdd25f9` | 2 | unknown | loan token not verified by our rule | 0xb6e715a9a748247e9bF2bb91550ad5d9f26FE327 |
+| VVV/FXUSD | `0x87c7d652` | 2 | $0.00 | loan token not verified by our rule | 0x55380fe7A1910dFf29A47B622057ab4139DA42C5 |
+| WETH/USDA | `0x395ec7a4` | 1 | unknown | loan token not verified by our rule | 0x0000206329b97DB379d5E1Bf586BbDB969C63274 |
+| VIRTUAL/FXUSD | `0x0915250e` | 1 | $0.01 | loan token not verified by our rule | 0x55380fe7A1910dFf29A47B622057ab4139DA42C5 |
+| cbETH/eUSD | `0xb5d424e4` | 1 | $0.02 | loan token not verified by our rule | 0xCfA3Ef56d303AE4fAabA0592388F19d7C3399FB4 |
+| COL/USD | `0x27628c7b` | 1 | unknown | loan token not verified by our rule | 0xCaa48373e6D30f9782d8DB28af5FEA1Bdb3E38ea |
+| WETH/DAI | `0x2b2dce84` | 1 | $0.01 | loan token not verified by our rule | 0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb |
+| cbBTC/OUSD | `0xe3d83fef` | 1 | $1.80 | loan token not verified by our rule | 0xB2000000000000000000002fEb517dFeC7415344 |
+| mwUSDC/USDA | `0x51fdf2a6` | 1 | unknown | loan token not verified by our rule | 0x0000206329b97DB379d5E1Bf586BbDB969C63274 |
+| cbBTC/LCAP | `0x0eff8d33` | 1 | $0.76 | loan token not verified by our rule | 0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8 |
+| LBTC/LCAP | `0x4d999edc` | 1 | $0.75 | loan token not verified by our rule | 0x4dA9A0f397dB1397902070f93a4D6ddBC0E0E6e8 |
+| WETH/EURA | `0x738a7290` | 1 | $229.62 | loan token not verified by our rule | 0xA61BeB4A3d02decb01039e378237032B351125B4 |
+| wstETH/sUSDS | `0xb003f1ed` | 1 | $1.15 | loan token not verified by our rule | 0x5875eEE11Cf8398102FdAd704C9E96607675467a |
+| cbBTC/sUSDS | `0x680f4dfd` | 1 | $0.01 | loan token not verified by our rule | 0x5875eEE11Cf8398102FdAd704C9E96607675467a |
+| RXX/X | `0xb2436aa5` | 1 | unknown | loan token not verified by our rule | 0xeEFab2B43dE9C88c17904201B66d79A9880c3eFB |
+| BNKR/FXUSD | `0xc353d0ad` | 1 | $0.00 | loan token not verified by our rule | 0x55380fe7A1910dFf29A47B622057ab4139DA42C5 |
+| WETH/USDC | `0xea5bd97a` | 1 | $5.00 | unclear whether anyone can change the price | 0xd58e225f2fe6b1eb736bd7a3e9b1af74b49719ef has arm(uint256). No simulated call changed price() |
+| USDai/USDC | `0x9c9b5caf` | 1 | $0.98 | unclear whether anyone can change the price | 0x4d3d52cb5a56e3df28535cd3eb5ef130e084c8e2 has setAnswer(int256). A simulated setAnswer(int256) went through and price() stayed the same |
 
 </details>
 

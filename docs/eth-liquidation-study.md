@@ -1,17 +1,32 @@
 # Could a new Morpho Blue liquidator earn $300 a month on Ethereum?
 
-Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:00 UTC (60 days). Written by `npm run liq-study-eth`. The calm period is that window without December 3 to 5, 2026 (57 days). The gates were fixed before the data was read.
+Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:00 UTC (60 days). Written by `npm run liq-study-eth`. The calm period is that window without December 3 to 5, 2026 (57 days). December 3 to 5 was cut out after the Base data had been read and showed that the crash held most of the profit there. The limits below were written down before the Ethereum results were known, with that cut already in them. One status, NOT PROVEN for winnable profit that hangs on unquoted collateral, was added after the results were known.
 
-**Ethereum: NO-GO.** Not proven: winnable profit without the largest event and the best remaining minute is $0.25 a month (needs more than $300). The number only covers what we can quote. 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Holds: the top 3 operators hold 79.3% by our quotes, 85.8% to 88.2% of the profit kept on chain and 65.0% of the gross bonus (the highest must be under 90%). Fails: the top 25% of all 141 independent newcomers starts at $0.00 a month, realized, after failed gas (needs at least $300).
+**Ethereum: NO-GO.** Not proven: winnable profit without the largest event and the best remaining minute is $0.25 a month (needs more than $300). The number only covers what we can quote. 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Holds: the top 3 operators hold 79.3% by our quotes, 84.5% to 85.8% of the profit kept on chain and 65.0% of the gross bonus (the highest must be under 90%). Fails: the top 25% of all 144 independent newcomers starts at $0.00 a month, realized, after failed gas (needs at least $300).
 
 | Final gate, calm period | Result | Status |
 | --- | ---: | ---: |
 | Winnable a month, without the largest event and the best minute | $0.25 | NOT PROVEN |
-| Top 3 operators, highest of three measures | 85.8% to 88.2% | HOLDS |
+| Top 3 operators, highest of three measures | 84.5% to 85.8% | HOLDS |
 | Top 25% of all independent newcomers starts at, realized | $0.00 | FAILS |
 | Calm gross bonus with a usable quote | 90.2% | enough |
 
-GO needs all three. NOT PROVEN counts as a no. By the rule fixed in advance, 70% of the bonus quoted, the first condition was a plain fail. It was moved to NOT PROVEN after the results were known, because the answer hangs on collateral we cannot quote. That does not change the verdict.
+GO needs all three. NOT PROVEN counts as a no. By the rule written down before the Ethereum results, 70% of the bonus quoted, the first condition was a plain fail. It was moved to NOT PROVEN after the results were known, because the answer hangs on collateral we cannot quote. That does not change the verdict.
+
+### With and without the crash
+
+| Condition | Needed | Without December 3 to 5 | With the crash |
+| --- | ---: | ---: | ---: |
+| Ethereum: winnable a month, without the largest event and the best minute | more than $300 | $0.25, **not proven** | $1,706, **not proven** |
+| Ethereum: top 3 operators, highest measure, low end | under 90% | 85.8%, holds | 57.5%, **not proven** |
+| Ethereum: top 25% of newcomers starts at, realized a month | at least $300 | $0.00, **fails** | $56.54, **fails** |
+| **Ethereum, all conditions**, the first column decides |  | **NO-GO** | **NO-GO** |
+
+With the crash only 67.6% of the bonus has a usable quote, and 70.0% is needed. That is why the first two conditions are not proven there.
+
+Leaving the crash out does not change this verdict. Even with it included the top 25% of newcomers starts at $56.54 a month realized, and $300.00 is needed.
+
+**90.2% quote coverage means that a quote exists, not that it is good.** Our quotes for the calm liquidations add up to -$1,068,601, while the winners kept $22,483. Quotes that show a loss where the winners made a profit are too low for large sales, so the shares and winnable amounts that rest on them are weak evidence.
 
 ### Events whose kept profit the liquidation cannot explain
 
@@ -58,7 +73,7 @@ It is a range because several liquidators pay into the same address and nobody c
 | Calm | Kept a month | Top 3 by kept profit |  | Newcomers, median | Top 25% from |  | Winnable, stripped |  | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Low end**, every shared address left out | $11,833 | 85.8% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
-| High end, only known contracts left out | $12,491 | 88.2% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
+| High end, only known contracts left out | $12,491 | 84.5% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
 
 The verdict is NO-GO at both ends, and no condition changes.
 
@@ -71,25 +86,28 @@ The verdict is NO-GO at both ends, and no condition changes.
 | Gross bonus a month | $461,661 | $5,757,918 | $31,890 |
 | Paid to builders or auctions, share of the bonus | 87.2% | 75.7% | 0.0% |
 | Bonus taken in the same block it became possible | 93.8% | 98.6% | 95.5% |
-| Kept by the winners a month, unsold collateral included | $11.8K to $12.5K | $835.6K to $861.9K | $7.0K to $19.4K |
-| Kept share of the bonus, only events where both are known | 2.7% to 2.9% | 14.6% to 15.0% | 21.9% to 61.6% |
+| Kept by the winners a month, unsold collateral included | $11.8K to $12.5K | $834.3K to $861.9K | $7.0K to $19.4K |
+| Bonus that went through pools, market makers or unidentified addresses | $114,241, 13.0% | $698,545, 6.4% | -$10,361, -17.1% |
+| Kept share of the bonus, a lower limit, only events where both are known | 2.7% to 2.9% | 14.5% to 15.0% | 21.9% to 61.6% |
 | Bonus of the events left out there, kept profit unknown | 5.5% | 0.3% | 0.0% to 1.3% |
 | Bonus with any quote | 90.2% | 98.1% | 94.7% |
 | Winnable needs a delay of at least | 1 block | 3 blocks | 5 blocks |
 | Winnable a month | $1.45 (NOT PROVEN) | $7,797 | $0.00 |
 | without the largest event | $0.58 (NOT PROVEN) | $3,790 | $0.00 |
 | and without the best remaining minute | $0.25 (NOT PROVEN) | $448.98 | $0.00 |
-| Top 3 share by our quotes | 79.3% | 67.8% | 94.3% |
-| Top 3 share of kept profit | 85.8% to 88.2% | 82.3% to 84.0% | 95.3% to 98.7% |
+| Top 3 share by our quotes | 79.3% | 67.5% | 94.3% |
+| Top 3 share of kept profit | 84.5% to 85.8% | 82.3% to 84.2% | 95.3% to 98.7% |
 | Top 3 share of the gross bonus | 65.0% | 78.1% | 91.8% |
 | Liquidator addresses | 182 | 426 | 50 |
-| Operators with a calm liquidation | 129 | 257 | not measured |
-| Independent newcomers, all 60 days | 141 | 318 | not measured |
-| Top 25% of newcomers starts at, realized a month | $0.00 | $9.99 to $14.85 | not measured |
+| Operators with a calm liquidation | 131 | 272 | not measured |
+| Independent newcomers, all 60 days | 144 | 337 | not measured |
+| Top 25% of newcomers starts at, realized a month | $0.00 | $6.91 to $14.67 | not measured |
+
+The kept share is a lower limit. On Ethereum: Another $114,241, 13.0% of the bonus, went through pools, market makers or addresses nobody can identify. Some of those may belong to the winners, so their true share could be higher. The payments to builders are 87.2% of the bonus over all events here. "Where the bonus went" shows a smaller share, because it lists only events with a known profit.
 
 Events whose kept profit is unknown add nothing to "kept by the winners", but their bonus is inside the gross bonus. Dividing one by the other makes the kept share too small, so the share is given over the events where both are known.
 
-Kept profit is a range where nobody can tell whose wallet a shared address is. All figures are for the calm period and were computed again for this table with one method, so some differ from the headline numbers of the older study. The shares count operators on Ethereum and Base. Robinhood Chain was never grouped, there every address stands for itself. Quotes on Ethereum are after the payment to the builder, on Base they are before auction bids. Realized newcomer profit uses the phase 2 formula on Base, which is kinder than the one used for Ethereum. A verdict follows the rules of its own study.
+Kept profit is a range where nobody can tell whose wallet a shared address is. All figures are for the calm period and were computed again for this table with one method, so some differ from the headline numbers of the older study. The shares count operators on Ethereum and Base. On Robinhood Chain every address stands for itself here, its grouping is in the other study. Quotes on Ethereum are after the payment to the builder, on Base they are before auction bids. Realized newcomer profit uses the phase 2 formula on Base, which is kinder than the one used for Ethereum. A verdict follows the rules of its own study.
 
 ## Stage 1: pre-screen
 
@@ -114,7 +132,7 @@ Passed. This is not a verdict on its own, because the gross bonus is counted bef
 | self-liquidations left out | 2 |
 | left, of which calm | 1,832, 591 |
 
-Morpho Blue at `0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb` has 15,623 bytes of code and answers `owner()` with `0xcba28b38103307ec8da98377fff9816c164f9afa`. Left out: 17 markets for owner-settable price, 5 markets for fake or unverified loan token. The full list is at the end. Self-liquidations: `0x1a99355838` (XAUt/USDT, $11.79 repaid), `0x410382641c` (stakedao-frxUsDOLA/frxUSD, $13.43 repaid).
+Morpho Blue at `0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb` has 15,623 bytes of code and answers `owner()` with `0xcba28b38103307ec8da98377fff9816c164f9afa`. Left out: 6 markets for fixed price or no outside source found, 5 markets for loan token not verified by our rule, 11 markets for an owner or role can change the price or its source. The full list is at the end. Self-liquidations: `0x1a99355838` (XAUt/USDT, $11.79 repaid), `0x410382641c` (stakedao-frxUsDOLA/frxUSD, $13.43 repaid).
 
 ## Stage 2: winnable profit, NOT PROVEN
 
@@ -166,16 +184,21 @@ The same question with other assumptions. None of these decides:
 | --- | ---: | ---: | ---: | ---: |
 | Gross bonus at the oracle price | $877,157 | 100.0% | $4,450,725 | 100.0% |
 | Paid to block builders | $691,662 | 78.9% | $2,061,636 | 46.3% |
-| Swap fees, slippage and pools paying less than the oracle price | -$334,935 | -38.2% | -$178,199 | -4.0% |
+| **Through pools, market makers or unidentified addresses, net** | $114,241 | 13.0% | $1,599,173 | 35.9% |
+| of which swap fees, slippage and pools paying less than the oracle price | -$334,935 | -38.2% | -$178,199 | -4.0% |
+| of which went to another address that is not clearly the winner's | $449,177 | 51.2% | $1,777,372 | 39.9% |
 | Stock kept, worth less in the pools than at the oracle price | $26.44 | 0.0% | $97,436 | 2.2% |
 | Gas, priority fee included | $1,067 | 0.1% | $54,433 | 1.2% |
-| Went to another address that is not clearly the winner's | $449,177 | 51.2% | $1,777,372 | 39.9% |
 | **Kept by the winners, unsold collateral included** | $22.5K to $23.7K | 2.6% to 2.7% | $181,971 | 4.1% |
 | of which unsold collateral at pool prices, not realized | $404.34 | 0.0% | -$26,305 | -0.6% |
 | Events whose profit is unknown | $48,202 | 5.5% | $473,835 | 10.6% |
 | Does not add up | -$524.94 | -0.1% | -$17,759 | -0.4% |
 
-Money that goes through market makers without an event looks like it left to another address and came back from a pool, so the lines for pools and for other addresses belong together: $114,241 in the calm period, 13.0% of the bonus. The payments of events with an unknown profit are inside the line for those events, all payments together are $765,229. Realized in cash by the winners, calm: $19,786.
+**The kept share is a lower limit.** Another $114,241, 13.0% of the bonus, went through pools, market makers or addresses nobody can identify. Some of those may belong to the winners, so their true share could be higher. Money that goes through market makers without an event looks like it left to another address and came back from a pool, so only the net of the two parts means something.
+
+**Why the builders' share has two values.** The table shows 78.9%, the payments of the 489 events with a known profit. All 591 events together paid $765,229, 87.2%. The difference, $73,567, was paid in the 102 events with an unknown profit and sits inside their line. 93 payments are larger than the bonus of their liquidation, by $125,983 in total, because the same transaction may include other trades that paid for them.
+
+Realized in cash by the winners, calm: $19,786.
 
 ### Costs of a liquidation
 
@@ -200,14 +223,16 @@ No event of the auction contract that carries the bids on Base appears on Ethere
 
 | Collateral, calm | Events | Gross bonus | Selling cost really paid | Selling cost by our quotes | Kept, unsold included | Realized |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| sold in the transaction (under 10% kept) | 399 | $832,218 | -$408,262 | $1,177,051 | $22,089 | $19,838 |
-| partly kept | 7 | $9,716 | $224,724 | $0.97 | -$3.82 | -$3.82 |
-| kept (90% or more) | 141 | $35,218 | $239,406 | $18.19 | $401.54 | -$44.34 |
-| unknown | 44 | $4.15 | -$105.42 | $0.18 | -$4.28 | -$4.28 |
+| sold in the transaction (under 10% kept) | 399 | $832,218 | -$408,262 | $1,177,051 | $22,089 (29 unknown) | $19,838 (29 unknown) |
+| partly kept | 7 | $9,716 | $224,724 | $0.97 | -$3.82 (6 unknown) | -$3.82 (6 unknown) |
+| kept (90% or more) | 141 | $35,218 | $239,406 | $18.19 | $401.54 (62 unknown) | -$44.34 (62 unknown) |
+| unknown | 44 | $4.15 | -$105.42 | $0.18 | -$4.28 (5 unknown) | -$4.28 (5 unknown) |
 
 Our quotes cost more than the winners paid, because they only know Uniswap V2 to V4 without hooks, PancakeSwap and SushiSwap. Large sales on Ethereum also go through Curve, Balancer, Pendle, market makers and redemptions.
 
 ### Quote coverage
+
+**90.2% quote coverage means that a quote exists, not that it is good.** Our quotes for the calm liquidations add up to -$1,068,601, while the winners kept $22,483. Quotes that show a loss where the winners made a profit are too low for large sales, so the shares and winnable amounts that rest on them are weak evidence.
 
 | Collateral, calm | Events | Gross bonus | With a usable quote | Any quote |
 | --- | ---: | ---: | ---: | ---: |
@@ -230,23 +255,23 @@ Our quotes cost more than the winners paid, because they only know Uniswap V2 to
 
 ## What newcomers really earned
 
-141 independent operators have no liquidation on Ethereum before the window. Profit is realized cash after builder payments, gas and failed transactions, per month since the first liquidation. Nobody with less than 30 days is projected upwards.
+144 independent operators have no liquidation on Ethereum before the window. Profit is realized cash after builder payments, gas and failed transactions, per month since the first liquidation. Nobody with less than 30 days is projected upwards.
 
 | A month | Operators | Median | Top 25% starts at | Best | Lost money | At least $300 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Calm, realized** | 141 | $0.00 | $0.00 | $9,264 | 58 | 3 |
-| Calm, kept, unsold collateral included | 141 | $0.00 | $0.61 | $9,264 | 53 | 4 |
-| Calm, realized by the phase 2 formula | 141 | $0.00 | $0.01 | $9,264 | 55 | 3 |
-| Calm, upper bound: everything sold at the oracle price for free, after payments and gas | 141 | $0.00 | $1.27 | $55,674 | 61 | 15 |
-| Calm, realized, only those with a calm liquidation | 102 | $0.00 | $0.40 | $9,264 | 48 | 3 |
-| Calm, realized, failed transactions not charged | 141 | $0.00 | $0.06 | $9,264 | 35 | 3 |
-| Calm, realized, every transaction their senders sent is charged | 141 | -$8.16 | $0.00 | $9,202 | 105 | 3 |
-| All 60 days, realized | 141 | $0.00 | $44.18 | $24,274 | 51 | 19 |
-| All 60 days, kept, unsold collateral included | 141 | $0.33 | $70.24 | $24,546 | 46 | 20 |
+| **Calm, realized** | 144 | $0.00 | $0.00 | $9,264 | 61 | 3 |
+| Calm, kept, unsold collateral included | 144 | $0.00 | $0.49 | $9,264 | 56 | 4 |
+| Calm, realized by the phase 2 formula | 144 | $0.00 | $0.01 | $9,264 | 58 | 3 |
+| Calm, upper bound: everything sold at the oracle price for free, after payments and gas | 144 | $0.00 | $1.31 | $55,674 | 63 | 15 |
+| Calm, realized, only those with a calm liquidation | 103 | $0.00 | $0.40 | $9,264 | 49 | 3 |
+| Calm, realized, failed transactions not charged | 144 | $0.00 | $0.05 | $9,264 | 36 | 3 |
+| Calm, realized, every transaction their senders sent is charged | 144 | -$75.86 | -$2.61 | $9,202 | 131 | 1 |
+| All 60 days, realized | 144 | $0.00 | $56.54 | $24,274 | 52 | 21 |
+| All 60 days, kept, unsold collateral included | 144 | $0.33 | $97.52 | $24,546 | 47 | 22 |
 
 Only the bold row decides.
 
-115 of 141 had no liquidation in the last 14 days. 39 never won one in the calm period. The archive shows 1,854 failed transactions to their contracts, $5,314 of gas, $469.33 of it calm. By their nonces the senders sent 139,950 transactions in the calm period, of which 304 are liquidations. The archive has 167,053 calm transactions to their contracts, for 62 operators more than the nonces of the senders we know, so they use other senders too. The rest went elsewhere and may include attempts through contracts we do not know. The row that charges all of them is the worst case. 46 of 352 calm newcomer events have an unknown profit and count as zero, they carry $34,240 of gross bonus.
+118 of 144 had no liquidation in the last 14 days. 41 never won one in the calm period. The archive shows 3,980 failed transactions to their contracts, $5,320 of gas, $475.36 of it calm. By their nonces the senders sent 152,830 transactions in the calm period, of which 304 are liquidations. The archive has 169,584 calm transactions to their contracts, for 34 operators more than the nonces of the senders we know, so they use other senders too. The rest went elsewhere and may include attempts through contracts we do not know. The row that charges all of them is the worst case. 46 of 352 calm newcomer events have an unknown profit and count as zero, they carry $34,240 of gross bonus.
 
 | Best newcomers, calm, realized | Addresses | Since | Events | Gross bonus | Paid to builders | Kept | Realized | A month | Failed gas | Median repaid | Markets |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -255,11 +280,11 @@ Only the bold row decides.
 | `0xe14c836bd3b0be1d4b52ac4d4f00c163926ff069` | 3 | 2026-11-01 | 10 | $324,010 | $220,248 | $803.44 | $802.98 | $430.86 | $0.00 | $1,766 | WETH/USDC, WBTC/USDT, beraSTONE/WETH |
 | `0x4900042433df62267bbbde5300084a9ae46aa14b` | 1 | 2026-11-08 | 2 | $4,720 | $3,970 | $443.84 | $443.84 | $272.65 | $0.00 | $53,828 | cbBTC/USDC, cbBTC/EURCV |
 | `0x17701ea4718c8228b26912d6dd81a64341a2d2b9` | 1 | 2026-11-14 | 5 | $4,966 | $4,143 | $358.19 | $358.19 | $246.20 | $21.27 | $681.66 | cbBTC/USDC, wstETH/USDT, WBTC/USDC |
-| `0xbc034f2327b1d2fc51fe9e197dbc35c17f592672` | 1 | 2026-11-07 | 23 | $99,093 | $99,362 | $357.40 | $357.40 | $213.75 | $0.00 | $5,743 | wstETH/USDT, WBTC/USDT, WETH/USDC |
+| `0xbc034f2327b1d2fc51fe9e197dbc35c17f592672` | 1 | 2026-11-07 | 23 | $99,093 | $99,362 | $357.40 (4 unknown) | $357.40 | $213.75 | $0.00 | $5,743 | wstETH/USDT, WBTC/USDT, WETH/USDC |
 | `0x91545c5aae69dbebd9fe1507a676541da5b58607` | 2 | 2026-11-14 | 1 | $14,429 | $14,338 | $217.95 | $217.95 | $152.49 | $0.00 | $194,688 | FXRP/RLUSD |
-| `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 1 | 2026-11-13 | 5 | $2,906 | $2,973 | $176.27 | $176.27 | $118.83 | $0.01 | $2,914 | WBTC/USDT, FXRP/RLUSD, stUSDS/USDC |
+| `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 1 | 2026-11-13 | 5 | $2,906 | $2,973 | $176.27 (3 unknown) | $176.27 | $118.83 | $0.01 | $2,914 | WBTC/USDT, FXRP/RLUSD, stUSDS/USDC |
 | `0x73e358017565ef1ca76bdd7822a1f1b585b8475b` | 2 | 2026-11-13 | 2 | $12,104 | $10,959 | $165.94 | $165.94 | $111.86 | $0.00 | $138,039 | wstETH/USDT |
-| `0x4ce5d1c500521e1651e3a1b01a4c23b8bab19e84` | 3 | 2026-11-20 | 14 | $14,812 | $46,791 | $127.63 | $127.63 | $103.26 | $0.00 | $5,985 | WBTC/USDT, cbBTC/USDC, WBTC/USDC |
+| `0x4ce5d1c500521e1651e3a1b01a4c23b8bab19e84` | 3 | 2026-11-20 | 14 | $14,812 | $46,791 | $127.63 (2 unknown) | $127.63 | $103.26 | $0.00 | $5,985 | WBTC/USDT, cbBTC/USDC, WBTC/USDC |
 | `0x429b6057c76da68c7d6e6143dad7fb1dfa992ec9` | 1 | 2026-11-11 | 4 | $63.28 | $0.00 | $49.47 | $49.47 | $32.20 | $8.79 | $0.07 | USD0++/USD0, ONDO/USDC, USD0++/USDC |
 | `0xfcf1e1d99ff7a48c28431e84252aa87f3a5602db` | 1 | 2026-11-21 | 1 | $500.03 | $492.03 | $33.52 | $33.52 | $27.48 | $0.00 | $11,405 | cbBTC/USDC |
 
@@ -267,26 +292,41 @@ Only the bold row decides.
 
 | Top 3 operators, calm | Share |
 | --- | ---: |
-| of the profit by our quotes, after payments | 79.3% |
-| of the profit kept on chain | 85.8% to 88.2% |
+| of the profit by our quotes, after payments, weak evidence | 79.3% |
+| of the profit kept on chain | 84.5% to 85.8% |
 | of the gross bonus | 65.0% |
 
-251 liquidator addresses form 179 operators, joined by the same bytecode (8 joins), sender (62), receive-only wallet (0) or first funder (2). A first funder that is a contract or sent more than 2,000 transactions joins nobody (111 of 251).
+251 liquidator addresses form 186 operators, joined by the same bytecode (8 joins), sender (55), receive-only wallet (0) or first funder (2). A first funder that is a contract or sent more than 2,000 transactions joins nobody (114 of 241).
+
+A sender joins two liquidators only when it called both itself. Relays, bundlers and shared executors send for many people, so what comes through them joins nobody. A receive-only wallet joins only those that paid it themselves, because pools and routers pay their own fees to addresses that every trader then seems to share.
+
+| Operator | Gross bonus, calm | Share | Addresses | Transactions sent through another contract | Evidence for each join |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0xe14c836bd3b0be1d4b52ac4d4f00c163926ff069` | $324,010 | 36.9% | 3 | 0 of 9 | `0xe14c83`, `0x7c0b10`, `0xf28307`: sender `0xbe6bbb45c0be7cba3087d345fab9a71ac88af200` called all |
+| `0xf000042d2b48921c234f15d167e7874f594f303e` | $141,136 | 16.1% | 2 | 0 of 4 | `0xf00004`, `0xa00004`: same bytecode without constants; `0xf00004`, `0xa00004`: sender `0x2059c8bc2d4e71d6e7ab7af11b34ca4e63f58a22` called both and 2 more like it |
+| `0x36d2572e326432d80b79ce3f1d404c7154d2237c` | $105,205 | 12.0% | 1 | 0 of 5 | one address, no join |
+| `0xbc034f2327b1d2fc51fe9e197dbc35c17f592672` | $99,093 | 11.3% | 1 | 0 of 17 | one address, no join |
+| `0xeef1b06e23a39f05b6b34ff1052d7a6ca3a00005` | $31,669 | 3.6% | 2 | 0 of 12 | `0xeef1b0`, `0x22330d`: sender `0x68e856ba729ba60d71c615257d002d97678aa3c9` called both and 6 more like it |
+| `0x3f84998bf3ad576d1c1406a4f50e208352a78f2a` | $21,616 | 2.5% | 6 | 0 of 38 | `0x3f8499`, `0xe399ba`, `0xdc29c5`, `0xe7f38e`, `0xe435cd`: sender `0x925ae0d9109a32f7bc29a095ea139145c808cf25` called all; `0xe7f38e`, `0x60f69c`: sender `0x6524bc74b2868fcccdddd92df3129b442aea1c92` called both; `0xe399ba`, `0x3f8499`, `0xe7f38e`: sender `0xcd7eab34cde3cf984157427c413fbdeb7832b10c` called all; `0xe399ba`, `0x3f8499`, `0x60f69c`, `0xe7f38e`: sender `0x055c671d7b7d9357b87c98381ef9e1df96f88c26` called all; `0x3f8499`, `0xe399ba`, `0xdc29c5`, `0xe7f38e`, `0x60f69c`, `0xe435cd`: first funded by `0x82ccba35ad0c7a62230ef8ff337ac67f4cce0ea5` |
+| `0x4ce5d1c500521e1651e3a1b01a4c23b8bab19e84` | $14,812 | 1.7% | 3 | 0 of 8 | `0x4ce5d1`, `0x2ae6a0`, `0xb34c6b`: sender `0x7113ac365e8f4470c477e4fec4dca2d34c9a5a33` called all; `0x4ce5d1`, `0x2ae6a0`, `0xb34c6b`: first funded by `0xdae89f69348264c5c38055cc9c084ac884a24c7e` |
+| `0x91545c5aae69dbebd9fe1507a676541da5b58607` | $14,429 | 1.6% | 2 | 0 of 1 | `0x91545c`, `0xebd941`: sender `0x2df04668d43ee305935cc60118ef799ea623bc2a` called both |
+| `0x73e358017565ef1ca76bdd7822a1f1b585b8475b` | $12,104 | 1.4% | 2 | 0 of 2 | `0x73e358`, `0x49b965`: same bytecode without constants; `0x73e358`, `0x49b965`: first funded by `0x5d2c4a9c9d0786833282502347b82ce4bba25554` |
+| `0xf35f9dedbe96fbc52b5beee1442da95e98e7f0ca` | $10,607 | 1.2% | 2 | 0 of 3 | `0xf35f9d`, `0x482cdc`: same bytecode without constants; `0xf35f9d`, `0x482cdc`: sender `0x4cdd90a94c7f19f7efda8159dbfbd63ef5d42aa2` called both; `0xf35f9d`, `0x482cdc`: first funded by `0x854c6767d3d3c3c77d5c66ac0479428d7b58a171` |
 
 | Largest operators, calm | Addresses | Events | Gross bonus | Paid to builders | Kept | of which unsold | Realized | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0xe14c836bd3b0be1d4b52ac4d4f00c163926ff069` | 3 | 10 | $324,010 | $220,248 | $803.44 | $0.00 | $802.98 | 2026-11-01 |
 | `0xf000042d2b48921c234f15d167e7874f594f303e` | 2 | 4 | $141,136 | $90,960 | $15,081 | $0.00 | $15,081 | 2026-11-08 |
 | `0x36d2572e326432d80b79ce3f1d404c7154d2237c` | 1 | 5 | $105,205 | $95,101 | $3,508 | $4.66 | $1,259 | 2026-11-14 |
-| `0xbc034f2327b1d2fc51fe9e197dbc35c17f592672` | 1 | 23 | $99,093 | $99,362 | $357.40 | $0.00 | $357.40 | 2026-11-07 |
+| `0xbc034f2327b1d2fc51fe9e197dbc35c17f592672` | 1 | 23 | $99,093 | $99,362 | $357.40 (4 unknown) | $0.00 (4 unknown) | $357.40 (4 unknown) | 2026-11-07 |
 | `0xeef1b06e23a39f05b6b34ff1052d7a6ca3a00005` | 2 | 13 | $31,669 | $30,305 | -$57.72 | -$35.38 | -$57.72 | 2026-10-24 |
 | `0x3f84998bf3ad576d1c1406a4f50e208352a78f2a` | 6 | 44 | $21,616 | $21,557 | $92.22 | -$0.00 | $92.22 | 2026-10-30 |
-| `0x4ce5d1c500521e1651e3a1b01a4c23b8bab19e84` | 3 | 14 | $14,812 | $46,791 | $127.63 | $0.00 | $127.63 | 2026-11-20 |
+| `0x4ce5d1c500521e1651e3a1b01a4c23b8bab19e84` | 3 | 14 | $14,812 | $46,791 | $127.63 (2 unknown) | $0.00 (2 unknown) | $127.63 (2 unknown) | 2026-11-20 |
 | `0x91545c5aae69dbebd9fe1507a676541da5b58607` | 2 | 1 | $14,429 | $14,338 | $217.95 | $0.00 | $217.95 | 2026-11-14 |
 | `0x73e358017565ef1ca76bdd7822a1f1b585b8475b` | 2 | 2 | $12,104 | $10,959 | $165.94 | $0.00 | $165.94 | 2026-11-13 |
-| `0xf35f9dedbe96fbc52b5beee1442da95e98e7f0ca` | 2 | 3 | $10,607 | $0.00 | $0.00 | $0.00 | $0.00 | 2026-11-25 |
-| `0x6b66d9a424268eaf3219d2873159bf55e94bc62a` | 2 | 32 | $9,781 | $0.00 | $0.00 | $0.00 | $0.00 | 2026-10-30 |
-| `0xc9b0c67bfd8d91ebfb03a810b57b6b36d9e662c3` | 1 | 1 | $9,643 | $0.00 | $0.00 | $0.00 | $0.00 | 2026-11-25 |
+| `0xf35f9dedbe96fbc52b5beee1442da95e98e7f0ca` | 2 | 3 | $10,607 | $0.00 | unknown | unknown | unknown | 2026-11-25 |
+| `0x6b66d9a424268eaf3219d2873159bf55e94bc62a` | 2 | 32 | $9,781 | $0.00 | unknown | unknown | unknown | 2026-10-30 |
+| `0xc9b0c67bfd8d91ebfb03a810b57b6b36d9e662c3` | 1 | 1 | $9,643 | $0.00 | unknown | unknown | unknown | 2026-11-25 |
 
 ## Ethereum, calm period (without December 3 to 5)
 
@@ -307,7 +347,7 @@ Only the bold row decides.
 
 "Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.
 
-Our quotes add up to a loss although the winners kept a profit, much of it as unsold collateral. Our quotes do not know the pools and market makers that take large sales here, see "Selling the collateral".
+Our quotes add up to -$1,068,601 although the winners kept $22,483. $404.34 of that, 1.8%, was unsold collateral at pool prices. Our quotes do not know the pools and market makers that take large sales here, see "Selling the collateral".
 
 ### How long they were available
 
@@ -348,7 +388,7 @@ Of the liquidations an oracle update caused, 98.4% by value landed in the same b
 | Started in the last 57 days and profitable | 22 |
 | Share of profit kept on chain, unsold collateral included, top 3 | 85.2% |
 | Share of the gross bonus, top 3 | 64.9% |
-| Operators, when contracts called by the same sender count as one | 135 |
+| Operators, when contracts called by the same sender count as one | 137 |
 | Share of profit, top 1 / 3 / 10 operators | 38.3% / 72.0% / 94.7% |
 | Operators with no address older than 57 days and a profit | 18 |
 
@@ -359,7 +399,7 @@ Of the liquidations an oracle update caused, 98.4% by value landed in the same b
 | `0xf4cd9ae58c6f57e7f75fc54b5037c874731cd2ae` | 2 | $58,386 | $2,448 | $19.95 | $0.00 | $0.00 | 2026-06-05 |
 | `0x41e8e31ee3f52c3b9f5a971c0c7be27950b9732e` | 9 | $19,449 | $1,727 | $12.55 | $0.00 | $0.00 | 2026-05-22 |
 | `0x17701ea4718c8228b26912d6dd81a64341a2d2b9` | 5 | $113,225 | $429.40 | $379.46 | $0.00 | $0.00 | 2026-11-14 |
-| `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 5 | $63,469 | $423.14 | $176.28 | $0.00 | $0.00 | 2026-11-13 |
+| `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 5 | $63,469 | $423.14 | $176.28 (3 unknown) | $0.00 (3 unknown) | $0.00 | 2026-11-13 |
 | `0x73b7bd185015f9485ba3640450e293add52fb038` | 2 | $6,660 | $273.09 | $170.23 | $0.00 | $0.00 | 2026-10-28 |
 | `0x37df210183484a7434d87ef611c682e419146dea` | 1 | $16,088 | $227.41 | $0.67 | $0.00 | $0.00 | 2026-11-08 |
 | `0xfe6e8f41f37e5ae914e830637260d4f222cb91b4` | 1 | $21,795 | $179.93 | $0.13 | $0.00 | $0.00 | 2026-11-21 |
@@ -372,7 +412,7 @@ Best of the ones that started in the last 57 days:
 | Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part (NOT PROVEN) | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0x17701ea4718c8228b26912d6dd81a64341a2d2b9` | 5 | $113,225 | $429.40 | $379.46 | $0.00 | $0.00 | 2026-11-14 |
-| `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 5 | $63,469 | $423.14 | $176.28 | $0.00 | $0.00 | 2026-11-13 |
+| `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 5 | $63,469 | $423.14 | $176.28 (3 unknown) | $0.00 (3 unknown) | $0.00 | 2026-11-13 |
 | `0x37df210183484a7434d87ef611c682e419146dea` | 1 | $16,088 | $227.41 | $0.67 | $0.00 | $0.00 | 2026-11-08 |
 | `0xfe6e8f41f37e5ae914e830637260d4f222cb91b4` | 1 | $21,795 | $179.93 | $0.13 | $0.00 | $0.00 | 2026-11-21 |
 | `0x4a00d2e63732932d00f3005c006141fe85000000` | 3 | $89,320 | $132.42 | $39.84 | $0.00 | $0.00 | 2026-11-08 |
@@ -490,7 +530,7 @@ The same question with other assumptions:
 
 "Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.
 
-Our quotes add up to a loss although the winners kept a profit, much of it as unsold collateral. Our quotes do not know the pools and market makers that take large sales here, see "Selling the collateral".
+Our quotes add up to -$11,965,200 although the winners kept $181,971. Unsold collateral at pool prices does not explain it, its part of that adds up to -$26,305. Our quotes do not know the pools and market makers that take large sales here, see "Selling the collateral".
 
 ### How long they were available
 
@@ -531,7 +571,7 @@ Of the liquidations an oracle update caused, 69.2% by value landed in the same b
 | Started in the last 60 days and profitable | 34 |
 | Share of profit kept on chain, unsold collateral included, top 3 | 40.7% |
 | Share of the gross bonus, top 3 | 33.4% |
-| Operators, when contracts called by the same sender count as one | 185 |
+| Operators, when contracts called by the same sender count as one | 193 |
 | Share of profit, top 1 / 3 / 10 operators | 22.5% / 51.2% / 91.3% |
 | Operators with no address older than 60 days and a profit | 28 |
 
@@ -648,12 +688,12 @@ Two mistakes were fixed for Ethereum: a token that nobody prices counted as noth
 
 | 60 days | Fix | Events with another kept profit | Now unknown | Kept, 60 days | Kept, calm | Top 3 by kept profit, calm | Newcomers, median | Top 25% from | Best | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Base | as published | 0 of 41,618 | 0 | $5,486,629 | $1,637,590 | 82.3% | $0.00 | $19.05 | $564,750 | NO-GO |
-| Base | unpriced tokens | 850 of 41,618 | 53 | $5,506,569 | $1,637,883 | 82.3% | $0.00 | $19.05 | $564,750 | NO-GO |
-| Base | shared addresses | 1,751 of 41,618 | 0 | $5,341,929 | $1,587,689 | 84.0% | $0.00 | $16.51 | $564,750 | NO-GO |
-| Base | both | 2,309 of 41,618 | 13 | $5,360,778 | $1,587,880 | 84.0% | $0.00 | $16.92 | $564,750 | NO-GO |
-| Base | only known contracts left out | 723 of 41,618 | 0 | $5,483,654 | $1,637,397 | 82.3% | $0.00 | $19.05 | $564,750 | NO-GO |
-| Base | the same, and unpriced tokens | 1,280 of 41,618 | 24 | $5,502,042 | $1,637,588 | 82.3% | $0.00 | $19.05 | $564,750 | NO-GO |
+| Base | as published | 0 of 41,618 | 0 | $5,486,629 | $1,637,590 | 82.3% | $0.00 | $18.73 | $564,750 | NO-GO |
+| Base | unpriced tokens | 850 of 41,618 | 53 | $5,506,569 | $1,637,883 | 82.3% | $0.00 | $18.73 | $564,750 | NO-GO |
+| Base | shared addresses | 1,808 of 41,618 | 0 | $5,299,225 | $1,585,127 | 84.2% | $0.00 | $11.11 | $564,750 | NO-GO |
+| Base | both | 2,366 of 41,618 | 13 | $5,318,075 | $1,585,317 | 84.2% | $0.00 | $11.11 | $564,750 | NO-GO |
+| Base | only known contracts left out | 723 of 41,618 | 0 | $5,483,654 | $1,637,397 | 82.3% | $0.00 | $18.73 | $564,750 | NO-GO |
+| Base | the same, and unpriced tokens | 1,280 of 41,618 | 24 | $5,502,042 | $1,637,588 | 82.3% | $0.00 | $18.73 | $564,750 | NO-GO |
 | Robinhood Chain | as published | 0 of 142 | 0 | $37,800 | $36,825 | 95.3% | not measured | not measured | not measured | NO-GO |
 | Robinhood Chain | unpriced tokens | 0 of 142 | 6 | $37,792 | $36,817 | 95.3% | not measured | not measured | not measured | NO-GO |
 | Robinhood Chain | shared addresses | 30 of 142 | 0 | $13,551 | $13,254 | 98.7% | not measured | not measured | not measured | NO-GO |
@@ -668,9 +708,11 @@ Is the shared-address fix right there? It is a range because several liquidators
 | Shared addresses that only receive | What it is | Transactions | Liquidators | Kept profit that depends on it |
 | --- | ---: | ---: | ---: | ---: |
 | Base `0xd69719a8bda1cc82b2c2fb4ce84493689759cee4` | plain wallet, unclear | 108 | 3 | $85,772 |
+| Base `0x05ec4c0436b777a15c0641916889a40ce120d053` | plain wallet, unclear | 135 | 2 | $33,714 |
 | Robinhood Chain `0x47ab6215a85e1765625460ac324261a709a9d72d` | contract without published source, unclear | 2 | 2 | $22,306 |
 | Base `0xf896f346caaeb19086d61fcaf21f9acbeffa69de` | plain wallet, unclear | 27 | 5 | $16,056 |
 | Base `0x76e8d5c2fcb95dcd8e72e86022be76eab02c2160` | plain wallet, unclear | 14 | 4 | $15,638 |
+| Base `0xd73154dedbf378e479a6be2e5bee0b65483d760b` | plain wallet, unclear | 9 | 3 | $7,160 |
 | Base `0xd9d8179e3ff0c342753ce2edf15650fba305b1f7` | plain wallet, unclear | 11 | 4 | $6,366 |
 | Base `0x1f9c7415526c0796f8ee29b59da830e101fe9cc3` | plain wallet, unclear | 209 | 5 | $4,855 |
 | Base `0x4d999a83d7f9d250b8d5f6e063f65dcb8db2e7c0` | plain wallet, unclear | 4 | 3 | $2,644 |
@@ -681,52 +723,55 @@ Is the shared-address fix right there? It is a range because several liquidators
 | Base `0xbb6939f00f3db644a52cfab604f70947acec0ff8` | plain wallet, unclear | 8 | 3 | $1,659 |
 | Robinhood Chain `0x7f21763bc20d29325fbe8431a53da0b9fe391c62` | plain wallet, unclear | 10 | 2 | $1,310 |
 | Base `0x1111110f0f73c0b2ef09ec012eae758b3e03a902` | plain wallet, unclear | 19 | 11 | $526.35 |
-| Robinhood Chain `0xb3f8d0c709ead428cfc1fe919eabc4e72d559e9d` | plain wallet, unclear | 6 | 3 | $519.55 |
-| Base `0x903af0cb11c3c421e0d286083edc5a85e2de1f51` | plain wallet, unclear | 8 | 6 | $374.79 |
 
 | Kept profit that depends on shared addresses, 60 days | Known contracts | Unclear |
 | --- | ---: | ---: |
-| Base | $4,899 | $139,267 |
+| Base | $4,877 | $180,582 |
 | Robinhood Chain | $0.00 | $24,249 |
 
 | Range over all of it | Kept, 60 days | Kept, calm | Top 3 by kept profit, calm, operators | `0x9cBb` kept, 60 days | `0x9cBb` kept, calm | Newcomers, top 25% from | Verdict at both ends |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Base | $5.34M to $5.50M | $1.59M to $1.64M | 82.3% to 84.0% | $3,194,746 | $958,214 | $16.51 to $19.05 | NO-GO |
+| Base | $5.30M to $5.50M | $1.59M to $1.64M | 82.3% to 84.2% | $3,194,746 | $958,214 | $11.11 to $18.73 | NO-GO |
 | Robinhood Chain | $13.5K to $37.8K | $13.3K to $36.8K | 95.3% to 98.7% |  |  | not measured | NO-GO |
 
 ## Excluded markets
 
-| Reason | Markets | Events |
-| --- | ---: | ---: |
-| owner-settable price | 17 | 64 |
-| fake or unverified loan token | 5 | 5 |
+| Reason | Markets | Events | Repaid | Full bonus at the oracle price |
+| --- | ---: | ---: | ---: | ---: |
+| an owner or role can change the price or its source | 11 | 25 | $22,676 | $979.88 |
+| fixed price or no outside source found | 6 | 39 | $3,658 | $96.53 |
+| loan token not verified by our rule | 5 | 5 | $87.38 (2 events unknown) | $1.53 (2 events unknown) |
+
+**Can the function really change the price?** A telling name is not enough, so every such function was called in a simulation, right before the last liquidation of the market, by the owner and every other address the contract gives away. In 11 markets price() changed, or the published source names who may change it. In 5 of them the function is setDelegate(address). There it is no voting or endpoint delegate: it swaps the contract that price() is read from. 6 markets have a fixed price or no source outside the oracle. None stays unclear. No market turned out to be left out for a function that is known not to touch its price, so nothing was measured again and the verdict before and after this check is the same.
+
+A loan token that is not verified by our rule is not a fake. The rule only knows tokens that a market listed by Morpho lends, and real ones such as DAI on Base fall outside it. These markets were not measured. Their full bonus, before any cost, was $1.53 in 60 days, plus 2 events without a price. That is enough to lift no operator to $300 a month.
 
 <details><summary>All 22 excluded markets</summary>
 
-| Market | Id | Events | Reason | Detail |
-| --- | ---: | ---: | ---: | ---: |
-| gtWETH/USDA | `0xdfd730c5` | 1 | fake or unverified loan token | 0x0000206329b97DB379d5E1Bf586BbDB969C63274 |
-| hemiBTC/VUSD | `0x55609be6` | 1 | fake or unverified loan token | 0xCa83DDE9c22254f58e771bE5E157773212AcBAc3 |
-| hemiBTC/VUSD | `0xc48fbb6a` | 1 | fake or unverified loan token | 0x677ddbd918637E5F2c79e164D402454dE7dA8619 |
-| C/L | `0x47caa762` | 1 | fake or unverified loan token | 0x234929628d8241963EF614E4885e4fdF3794061F |
-| srRoyUSDC/pmUSD | `0x72cc7943` | 1 | fake or unverified loan token | 0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF |
-| eUSDe/USDe | `0x140fe487` | 30 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| WETH/USDT | `0xd318a3bd` | 8 | owner-settable price | 0x4c3724bcb7a64bf43019747cadce4ae46de7d6db has set(int256) |
-| USDe/DAI | `0x8e6aeb10` | 4 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| liUSD-1w/USDC | `0x278ca551` | 4 | owner-settable price | 0x8abc952f91db6695e765744ae340bc5ea4b344c1 has setPrice(uint256) |
-| wstETH/USDS | `0x3eb3899b` | 3 | owner-settable price | 0x871b119c40d512ad3839c7f15456d4717be8f12c has setDelegate(address) |
-| CULT/USDS | `0x0655e0c8` | 2 | owner-settable price | 0x851d005673a4bfd00b59ede31424cd8beb679cef has setDelegate(address) |
-| wstETH/USDC | `0x7433095f` | 2 | owner-settable price | 0x4dba941060e6aea542c07efb855e81cc34ffb1fc has set(uint256) |
-| deUSD/USDC | `0xbd1ad3b9` | 2 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| USDS/wstETH | `0xd3620cb7` | 1 | owner-settable price | 0x77a04317ef0819a7d20f79e70cef87d088d7f995 has setDelegate(address) |
-| USDS/wstETH | `0x584f1254` | 1 | owner-settable price | 0x73700aedbb8c3c4692d820d0b9bcf45c38d0f091 has setDelegate(address) |
-| CULT/USDS | `0xb1115c39` | 1 | owner-settable price | 0x851d005673a4bfd00b59ede31424cd8beb679cef has setDelegate(address) |
-| WETH/USDC | `0x9463cebf` | 1 | owner-settable price | 0xa22851b7ef9e5432e3f0b9448a9b032cad7b4123 has setBasePrice(uint256) |
-| savETH/WETH | `0x66c19b7c` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| WETH/USDC | `0x3fbd129e` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
-| wstETH/WETH | `0x5b8c72c3` | 1 | owner-settable price | 0xc91309df942b03aaab00586c1ca6406b3488628c has lower(uint256) |
-| wstETH/WETH | `0xfe8cc536` | 1 | owner-settable price | 0x0c39767044514aaccfd0c1611b71baf620d0f9bf has lower(uint256) |
-| WETH/USDC | `0x53e1936a` | 1 | owner-settable price | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| Market | Id | Events | Repaid | Reason | Detail |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| WETH/USDT | `0xd318a3bd` | 8 | $808.28 | an owner or role can change the price or its source | 0x4c3724bcb7a64bf43019747cadce4ae46de7d6db has set(int256). A simulated set(int256) from 0xea80638d865ac0a1737a3fc546ce780ad266a912 (owner()) changed price() |
+| liUSD-1w/USDC | `0x278ca551` | 4 | $770.98 | an owner or role can change the price or its source | 0x8abc952f91db6695e765744ae340bc5ea4b344c1 has setPrice(uint256). By its published source an account with the role ORACLE_MANAGER sets the price with setPrice() |
+| wstETH/USDS | `0x3eb3899b` | 3 | $20,983 | an owner or role can change the price or its source | 0x871b119c40d512ad3839c7f15456d4717be8f12c has setDelegate(address). A simulated setDelegate(address) from 0x2625bfb6ad9840c2c0abb48f150eb9158393c466 (owner()) changed price() |
+| CULT/USDS | `0x0655e0c8` | 2 | $0.99 | an owner or role can change the price or its source | 0x851d005673a4bfd00b59ede31424cd8beb679cef has setDelegate(address). A simulated setDelegate(address) from 0x2625bfb6ad9840c2c0abb48f150eb9158393c466 (owner()) changed price() |
+| wstETH/USDC | `0x7433095f` | 2 | $0.78 | an owner or role can change the price or its source | 0x4dba941060e6aea542c07efb855e81cc34ffb1fc has set(uint256). A simulated set(uint256) from 0xc78025911c78ed091f4e442e3006f706fa8df850 (owner()) changed price() |
+| USDS/wstETH | `0xd3620cb7` | 1 | $8.76 | an owner or role can change the price or its source | 0x77a04317ef0819a7d20f79e70cef87d088d7f995 has setDelegate(address). A simulated setDelegate(address) from 0x6b22171a3eb9cf39c0f3e56c4713f2e30e1ba262 (owner()) changed price() |
+| USDS/wstETH | `0x584f1254` | 1 | $0.23 | an owner or role can change the price or its source | 0x73700aedbb8c3c4692d820d0b9bcf45c38d0f091 has setDelegate(address). A simulated setDelegate(address) from 0x6b22171a3eb9cf39c0f3e56c4713f2e30e1ba262 (owner()) changed price() |
+| CULT/USDS | `0xb1115c39` | 1 | $0.00 | an owner or role can change the price or its source | 0x851d005673a4bfd00b59ede31424cd8beb679cef has setDelegate(address). A simulated setDelegate(address) from 0x2625bfb6ad9840c2c0abb48f150eb9158393c466 (owner()) changed price() |
+| WETH/USDC | `0x9463cebf` | 1 | $69.08 | an owner or role can change the price or its source | 0xa22851b7ef9e5432e3f0b9448a9b032cad7b4123 has setBasePrice(uint256). A simulated setBasePrice(uint256) from 0x2f9e49af43f7a715c15de3ea72d67e7238aa0d61 (owner()) changed price() |
+| wstETH/WETH | `0x5b8c72c3` | 1 | $17.02 | an owner or role can change the price or its source | 0xc91309df942b03aaab00586c1ca6406b3488628c has lower(uint256). A simulated lower(uint256) from 0xbf30a98a3d5c1cc5541e6286a7d69ccc9a2a18e0 (owner()) changed price() |
+| wstETH/WETH | `0xfe8cc536` | 1 | $16.99 | an owner or role can change the price or its source | 0x0c39767044514aaccfd0c1611b71baf620d0f9bf has lower(uint256). A simulated lower(uint256) from 0xbf30a98a3d5c1cc5541e6286a7d69ccc9a2a18e0 (owner()) changed price() |
+| eUSDe/USDe | `0x140fe487` | 30 | $3,609 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| USDe/DAI | `0x8e6aeb10` | 4 | $8.91 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| deUSD/USDC | `0xbd1ad3b9` | 2 | $9.58 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| savETH/WETH | `0x66c19b7c` | 1 | $15.56 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| WETH/USDC | `0x3fbd129e` | 1 | $5.00 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| WETH/USDC | `0x53e1936a` | 1 | $10.00 | fixed price or no outside source found | no outside price source found, so the price is stored, fixed or configured in the oracle itself |
+| gtWETH/USDA | `0xdfd730c5` | 1 | unknown | loan token not verified by our rule | 0x0000206329b97DB379d5E1Bf586BbDB969C63274 |
+| hemiBTC/VUSD | `0x55609be6` | 1 | $1.03 | loan token not verified by our rule | 0xCa83DDE9c22254f58e771bE5E157773212AcBAc3 |
+| hemiBTC/VUSD | `0xc48fbb6a` | 1 | $86.09 | loan token not verified by our rule | 0x677ddbd918637E5F2c79e164D402454dE7dA8619 |
+| C/L | `0x47caa762` | 1 | unknown | loan token not verified by our rule | 0x234929628d8241963EF614E4885e4fdF3794061F |
+| srRoyUSDC/pmUSD | `0x72cc7943` | 1 | $0.26 | loan token not verified by our rule | 0xC0c17dD08263C16f6b64E772fB9B723Bf1344DdF |
 
 </details>
 
@@ -753,4 +798,4 @@ The method of the Base and Robinhood Chain study (docs/liquidation-study.md) wit
 - **Operators.** Two contracts of one person with no link on chain count as two. A new address of an old operator with no link counts as a newcomer.
 - **Failed bundles** leave no trace, so nobody can say how often the newcomers tried.
 - **Public endpoints** served most past states. 40 of 40 samples are identical on Alchemy.
-- **Alchemy CU**, counted from the published price of each call: 260 in stage 1 and 176,728 in stage 2.
+- **Alchemy CU**, counted from the published price of each call: 260 in stage 1 and 179,278 in stage 2.
