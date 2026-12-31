@@ -1,10 +1,10 @@
 // Steps 4 to 6: competition, winnable profit, the verdict, and docs/liquidation-study.md.
-import { pctRange, rangeSection, rangesOf, usdRange } from './ranges.js';
+import { pctRange, range, rangeSection, rangesOf, usdRange } from './ranges.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { WHY } from './filters.js';
 import { direct, median, MIN_DELAY, operators, topShare } from './math.js';
-import { daysBetween, inCrash, newcomerRows, quantile } from './newcomers.js';
+import { daysBetween, inCrash, newcomerRows, quantile, sharedSenders, walletOnly } from './newcomers.js';
 
 const DAYS = 60;
 
@@ -22,6 +22,14 @@ export const BANDS = [['same block (0)', (d) => d === 0], ['1', (d) => d === 1],
 
 /// The profit seen in the Transfer logs, or null when the logs cannot tell: the winner paid from a wallet we cannot link,
 /// or the transaction did other business too. Nobody earns much more than the full bonus from a liquidation.
+/// One name per operator for every table: its address with the most liquidations in the whole window, the lowest one when two are even.
+export function labelsOf(events, groups) {
+  const n = new Map();
+  for (const x of events) if (!x.self) { const a = x.liquidator.toLowerCase(); n.set(a, (n.get(a) ?? 0) + 1); }
+  return new Map(groups.flatMap((g) => { const top = [...g].sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0) || (a < b ? -1 : 1))[0]; return g.map((a) => [a, top]); }));
+}
+export const nameOf = (res, a) => res.labels?.get(a.toLowerCase()) ?? a.toLowerCase();
+
 export function keptUsd(x) {
   if (x.seenUsd === null || x.seenUsd === undefined || x.bonusUsd === null || x.dark) return null;
   const before = x.seenUsd + (x.bidUsd && !x.paysGas ? 0 : x.gasUsd ?? 0);
@@ -80,7 +88,7 @@ export function analyse(res) {
   const freshProfit = fresh.filter((x) => x.net > 0);
   const checks = [
     { ok: (total - largest) * perMonth > 300, text: `winnable profit without the largest event is ${usd((total - largest) * perMonth)} a month (needs more than $300)` },
-    { ok: worst !== null && worst < 0.9, text: `the top 3 liquidators take ${pct(top[1])} of profit by our quotes, ${pctRange(r?.top3) ?? pct(shares.seen)} of the profit kept on chain, unsold collateral included, and ${pct(shares.bonus)} of the gross bonus (the highest of the three must be under 90%)` },
+    { ok: worst !== null && worst < 0.9, text: `the top 3 liquidators take ${pct(top[1])} of profit by our quotes, ${pctRange(res.chain === 'robinhood' ? r?.top3Address : r?.top3) ?? pct(shares.seen)} of the profit kept on chain${r?.top3 && res.chain !== 'robinhood' ? ' by operator' : ''}, unsold collateral included, and ${pct(shares.bonus)} of the gross bonus (the highest of the three must be under 90%)` },
     { ok: freshProfit.length > 0, text: `${freshProfit.length} addresses that started in the last ${DAYS} days are profitable (needs at least one)` },
   ];
   const op = operators(all);
@@ -123,23 +131,42 @@ export function crashTable(chains) {
 }
 
 /// What the cut does to the verdicts of the Base and Robinhood Chain study.
-export function crashText(base, robin, rows) {
+const COUNTS = { kept: 'kept, unsold collateral included', share: 'realized by the phase 2 formula', cash: 'realized as the Ethereum study defines it' };
+/// The newcomer condition of Base counted in other ways, both ends of the range: [[label, calm, with the crash]].
+export function otherCounts(fixes, chain = 'base') {
+  const at = (k, period) => range(fixes, chain, (x) => x.quarter?.[period]?.[k]);
+  return Object.entries(COUNTS).filter(([k]) => at(k, 'crash')).flatMap(([k, t]) => ['low', 'high'].map((end, i) => [`${t}, ${end} end`, at(k, 'calm')[i], at(k, 'crash')[i]]));
+}
+
+/// A GO that only holds in one way of counting has to say so.
+export function countText(counts, own) {
+  if (!counts.length || own < 300) return [];
+  const under = counts.filter(([, , v]) => v < 300);
+  if (!under.length) return [`The newcomer condition with the crash holds in all ${counts.length} other ways of counting.`, ''];
+  const over = counts.filter(([, , v]) => v >= 300);
+  return [`**The GO with the crash depends on how profit is counted.** The rule counts what newcomers kept, unsold collateral included, in the main count, and that decides: ${usd(own)}. ${under.length} of the ${counts.length} other ways of counting are under $300: ${under.map(([t, , v]) => `${t} ${usd(v)}`).join('; ')}.${over.length ? ` At $300 or more: ${over.map(([t, , v]) => `${t} ${usd(v)}`).join('; ')}.` : ''} The phase 2 formula takes the share of the collateral that was sold as the share of the profit that was realized. The Ethereum study counts only the cash left over once the unsold collateral is taken out.`, ''];
+}
+
+export function crashText(base, robin, rows, fixes) {
   const [calm, all] = [revised(base, rows), revised(base, rows, true)];
   const part = 1 - calm.w.total / all.w.total;
   const two = (r) => [analyse({ ...r, ranges: undefined, events: r.events.filter((x) => !inCrash(x.ts)), days: daysBetween(r.start, r.end, true) }), analyse({ ...r, ranges: undefined })];
   const [rc, ra] = two(robin);
   const month = (a) => usd((a.total - a.largest) * a.perMonth);
   const both = (i, f) => [rc, ra].map((a) => [f(a), a.checks[i].ok]);
+  const counts = otherCounts(fixes);
+  const mark = (v) => [usd(v), v >= 300 ? '$300 or more' : '**under $300**'];
   const text = [
     '## The crash was cut out after the data was read', '',
     `December 3 to 5 (UTC) is left out of the calm period. That cut was made after the Base data showed that the crash held most of the profit: ${pct(part)} of what the revised rule finds winnable on Base fell on those three days. The revised rule for Base was written at that point too. So the calm verdict is a judgement about ordinary days, not a test that was fixed in advance.`, '',
     crashTable([
       { name: 'Base', decides: 'the first column decides', conditions: [
-        ['winnable a month without the largest event', 'more than $300', ...[calm, all].map((r) => [usd(r.w.without), r.checks[0].ok])], ['top 25% of newcomers starts at, a month', 'at least $300', ...[calm, all].map((r) => [usd(r.s.p75), r.checks[1].ok])]], go: [calm.go, all.go] },
+        ['winnable a month without the largest event', 'more than $300', ...[calm, all].map((r) => [usd(r.w.without), r.checks[0].ok])], ['top 25% of newcomers starts at, a month', 'at least $300', ...[calm, all].map((r) => [usd(r.s.p75), r.checks[1].ok])], ...counts.map(([t, a, b]) => [`the same, not deciding: ${t}`, '', mark(a), mark(b)])], go: [calm.go, all.go] },
       { name: 'Robinhood Chain', decides: 'the second column decides', conditions: [
         ['winnable a month without the largest event', 'more than $300', ...both(0, month)], ['top 3 share, highest measure', 'under 90%', ...both(1, (a) => pct(a.worst))], ['profitable newcomers', 'at least one', ...both(2, (a) => a.freshProfit.length)]], go: [rc.go, ra.go] },
     ]), '',
     all.go && !calm.go ? '**With the crash included, Base passes both conditions of the revised rule.** The NO-GO for Base therefore rests on leaving those days out. The newcomer condition holds only because of what was earned on those three days.' : `With the crash included the revised rule for Base says ${all.go ? 'GO' : 'NO-GO'}, without it ${calm.go ? 'GO' : 'NO-GO'}.`, '',
+    ...(all.go ? countText(counts, all.s.p75) : []),
   ];
   return text;
 }
@@ -228,14 +255,14 @@ export function chainReport(res, title) {
     ['Active in the last 30 days', a.active.length],
     [`of which made their first liquidation ever in the last ${DAYS} days`, a.freshActive.length],
     [`Started in the last ${DAYS} days and profitable`, a.freshProfit.length],
-    ['Share of profit kept on chain, unsold collateral included, top 3', pctRange(a.range?.top3) ?? pct(a.shares.seen)],
+    [`Share of profit kept on chain, unsold collateral included, top 3 ${a.range?.top3 ? 'operators' : 'addresses'}`, pctRange(a.range?.top3) ?? pct(a.shares.seen)],
     ['Share of the gross bonus, top 3', pct(a.shares.bonus)],
     ['Operators, when contracts called by the same sender count as one', a.byOperator.length],
     ['Share of profit, top 1 / 3 / 10 operators', [1, 3, 10].map((n) => pct(topShare(a.byOperator.map((x) => x.net), n))).join(' / ')],
     [`Operators with no address older than ${DAYS} days and a profit`, a.byOperator.filter((x) => x.first >= res.start && x.net > 0).length],
   ]));
-  const line = (x) => [`\`${x.address}\``, x.events.toLocaleString('en-US'), usd(x.repaid), usd(x.net), x.keptText, x.unsoldText, usd(x.winNet), day(x.first).slice(0, 10)];
-  const head = ['Liquidator', 'Events', 'Repaid', 'Net by our quotes, before bids', 'Kept on chain, after bids', 'of which unsold', 'Winnable part', 'First ever'];
+  const line = (x) => [`\`${x.address}\``, `\`${nameOf(res, x.address).slice(0, 10)}\``, x.events.toLocaleString('en-US'), usd(x.repaid), usd(x.net), x.keptText, x.unsoldText, usd(x.winNet), day(x.first).slice(0, 10)];
+  const head = ['Liquidator address', 'Operator', 'Events', 'Repaid', 'Net by our quotes, before bids', 'Kept on chain, after bids', 'of which unsold', 'Winnable part', 'First ever'];
   p(NO_BIDS);
   p(table(head, a.byLiquidator.slice(0, 10).map(line)));
   if (a.freshProfit.length) p(`Best of the ones that started in the last ${DAYS} days:`, '', table(head, a.freshProfit.slice(0, 8).map(line)));
@@ -254,7 +281,7 @@ export function chainReport(res, title) {
   ]));
   const weeks = [...groups(win, (x) => Math.floor((x.ts - res.start) / 604_800))].sort((x, y) => x[0] - y[0]).map(([w, l]) => [day(res.start + w * 604_800).slice(0, 10), l.length, usd(sum(l, (x) => x.netUsd)), usd(Math.max(...l.map((x) => x.netUsd)))]);
   if (win.length) p(table(['Week starting', 'Winnable events', 'Profit', 'Largest'], weeks));
-  if (win.length) p(table(['Largest winnable events', 'Market', 'Repaid', 'Net by our quotes, before bids', 'Kept on chain, after bids', 'of which unsold', 'Delay', 'Trigger', 'Liquidator'], win.slice(0, 12).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.netUsd), keptText([x]), keptText([x], (y) => unsold([y])), x.delay.toLocaleString('en-US'), x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
+  if (win.length) p(table(['Largest winnable events', 'Market', 'Repaid', 'Net by our quotes, before bids', 'Kept on chain, after bids', 'of which unsold', 'Delay', 'Trigger', 'Operator'], win.slice(0, 12).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.netUsd), keptText([x]), keptText([x], (y) => unsold([y])), x.delay.toLocaleString('en-US'), x.trigger, `\`${nameOf(res, x.liquidator).slice(0, 10)}\``])));
   if (win.length) {
     const days = [...groups(win, (x) => day(x.ts).slice(0, 10))].map(([d, l]) => [d, l.length, sum(l, (x) => x.netUsd)]).sort((x, y) => y[2] - x[2]);
     p(`Winnable profit came on ${days.length} of ${DAYS} days. The best ${Math.min(3, days.length)}: ${days.slice(0, 3).map(([d, n, v]) => `${d} (${n} events, ${usd(v)})`).join(', ')}. Without them it is ${usd((a.total - days.slice(0, 3).reduce((t, x) => t + x[2], 0)) * a.perMonth)} a month.`);
@@ -264,12 +291,24 @@ export function chainReport(res, title) {
   return { text: out.join('\n'), a };
 }
 /// Real tokens among them were not measured, so say how much they could change at most.
+/// How many operators the bonus of these markets could lift to $300 a month, if all of it were profit.
+function lift(l) {
+  const lifted = Math.floor(sum(l, (m) => m.bonusUsd) / (300 * (DAYS / 30)));
+  return `That is enough to lift ${lifted ? `at most ${lifted} operator${lifted > 1 ? 's' : ''}` : 'no operator'} to $300 a month.`;
+}
+
+/// Leaving out what an owner controls is a choice, so say what it could cost and that accepted feeds have owners too.
+export function ownerBound(l) {
+  const bonus = sum(l, (m) => m.bonusUsd);
+  if (!l.length) return '';
+  return `**Leaving out markets whose price an owner or role can change is a judgement.** Many price feeds we accept can also be changed by their owners: the owner of a Chainlink feed proxy, a multisig of Chainlink, can point it to another source. We trust some owners and not others. The ${l.length} market${l.length > 1 ? 's' : ''} left out for this reason had a full bonus of ${usd(bonus)} in ${DAYS} days, before any cost. ${lift(l)}`;
+}
+
 export function loanBound(l) {
   const bonus = sum(l, (m) => m.bonusUsd);
   const dark = sum(l, (m) => m.unpriced);
   if (!l.length || !bonus) return dark ? ` ${dark} events there have no price, so their size is unknown.` : '';
-  const lifted = Math.floor(bonus / (300 * (DAYS / 30)));
-  return ` These markets were not measured. Their full bonus, before any cost, was ${usd(bonus)} in ${DAYS} days${dark ? `, plus ${dark} events without a price` : ''}. That is enough to lift ${lifted ? `at most ${lifted} operator${lifted > 1 ? 's' : ''}` : 'no operator'} to $300 a month.`;
+  return ` These markets were not measured. Their full bonus, before any cost, was ${usd(bonus)} in ${DAYS} days${dark ? `, plus ${dark} events without a price` : ''}. ${lift(l)}`;
 }
 
 export function exclusions(res) {
@@ -288,16 +327,23 @@ export function exclusions(res) {
   const changed = ex.filter((m) => m.excluded.why === WHY.owner);
   const open = ex.filter((m) => m.excluded.why === WHY.unclear);
   const fixed = ex.filter((m) => m.excluded.why === WHY.fixed);
+  const short = (m) => `\`${m.id.slice(0, 10)}\``;
+  const hidden = changed.filter((m) => /through the proxy|after a delay|the answer Morpho gets/.test(m.excluded.detail));
+  const quiet = ex.filter((m) => /No simulated call changed|price\(\) stayed the same/.test(m.excluded.detail));
   const delegate = changed.filter((m) => m.excluded.detail.includes('setDelegate(address)'));
-  out.push(`**Can the function really change the price?** A telling name is not enough, so every such function was called in a simulation, right before the last liquidation of the market, by the owner and every other address the contract gives away. In ${changed.length} markets price() changed, or the published source names who may change it.${delegate.length ? ` In ${delegate.length} of them the function is setDelegate(address). There it is no voting or endpoint delegate: it swaps the contract that price() is read from.` : ''} ${fixed.length} markets have a fixed price or no source outside the oracle. ${open.length ? `${open.length} stay unclear, with ${usd(sum(open, (m) => m.repaidUsd))} repaid and a full bonus of ${usd(sum(open, (m) => m.bonusUsd))}${sum(open, (m) => m.bonusUsd) < 100 ? ', too little to matter for any condition' : ''}.` : 'None stays unclear.'} No market turned out to be left out for a function that is known not to touch its price, so nothing was measured again and the verdict before and after this check is the same.`, '');
+  out.push(`**Can the function really change the price?** A telling name is not enough, so every such function was called in a simulation, right before the last liquidation of the market, by the owner and every other address the contract gives away. Where a call went through and price() stayed the same, it was tried again: through the proxy in front of the contract, with the price read a day later, and with the price as Morpho sees it. In ${changed.length} markets price() changed, or the published source names who may change it.${delegate.length ? ` In ${delegate.length} of them the function is setDelegate(address). There it is no voting or endpoint delegate: it swaps the contract that price() is read from.` : ''} ${fixed.length} markets have a fixed price or no source outside the oracle. ${open.length ? `${open.length} stay unclear, with ${usd(sum(open, (m) => m.repaidUsd))} repaid and a full bonus of ${usd(sum(open, (m) => m.bonusUsd))}${sum(open, (m) => m.bonusUsd) < 100 ? ', too little to matter for any condition' : ''}.` : 'None stays unclear.'} ${hidden.length ? `In ${hidden.length} market${hidden.length > 1 ? 's' : ''} only the second look showed the change: ${hidden.map(short).join(', ')}. ` : ''}${quiet.length ? `In ${quiet.length} (${quiet.map(short).join(', ')}, full bonus ${usd(sum(quiet, (m) => m.bonusUsd))}) no call we could simulate moved the price. ${quiet.length > 1 ? 'They stay' : 'It stays'} out for the reason in the list, not because the function was shown to change the price.` : 'No market is left out for a function that did not move its price in a simulation.'} The check changed the reason of some markets but not which ones are left out, so nothing was measured again.`, '');
+  out.push(ownerBound(changed), '');
   out.push('A loan token that is not verified by our rule is not a fake. The rule only knows tokens that a market listed by Morpho lends, and real ones such as DAI on Base fall outside it.' + loanBound(ex.filter((m) => m.excluded.why === WHY.loan)), '');
   const list = ex.sort((x, y) => (x.excluded.why < y.excluded.why ? -1 : x.excluded.why > y.excluded.why ? 1 : y.events - x.events));
   out.push(`<details><summary>All ${ex.length} excluded markets</summary>\n\n${table(['Market', 'Id', 'Events', 'Repaid', 'Reason', 'Detail'], list.map((m) => [m.pair, `\`${m.id.slice(0, 10)}\``, m.events, money([m], (y) => y.repaidUsd), m.excluded.why, m.excluded.detail]))}\n\n</details>`);
   return out.join('\n');
 }
 
+/// How the row that charges every transaction treats a relay.
+export const ownOnce = (events, groups) => { const n = sharedSenders(events, groups); return n ? `${n} senders worked for more than one operator. Their transactions are divided by the liquidations they sent for each, so none is charged twice.` : 'No sender worked for more than one operator.'; };
+
 /// Every join between the addresses of the largest operators, with what proves it.
-export function joins(events, grouping, f, what) {
+export function joins(events, grouping, f, what, labels) {
   const of = new Map(grouping.groups.flatMap((l, i) => l.map((a) => [a, i])));
   const by = [...groups(events.filter((x) => !x.self), (x) => of.get(x.liquidator.toLowerCase()))].map(([i, l]) => ({ i, l, v: sum(l, f) })).sort((x, y) => y.v - x.v).slice(0, 10);
   const total = sum([...groups(events.filter((x) => !x.self), (x) => of.get(x.liquidator.toLowerCase())).values()].map((l) => sum(l, f)).filter((v) => v > 0), (v) => v);
@@ -309,10 +355,10 @@ export function joins(events, grouping, f, what) {
     const proof = [...kinds.values()].map((es) => `${es[0].list.map(short).join(', ')}: ${says[es[0].why](es[0]).replace('called both', es[0].list.length > 2 ? 'called all' : 'called both').replace('both paid', es[0].list.length > 2 ? 'all paid' : 'both paid')}${es.length > 1 ? ` and ${es.length - 1} more like it` : ''}`);
     const txs = new Set(l.map((x) => x.tx));
     const far = new Set(l.filter((x) => !direct(x)).map((x) => x.tx));
-    return [`\`${l[0].liquidator.toLowerCase()}\``, usd(v), pct(total ? v / total : null), mine.length, `${far.size.toLocaleString('en-US')} of ${txs.size.toLocaleString('en-US')}`, mine.length === 1 ? 'one address, no join' : proof.join('; ')];
+    return [`\`${labels.get(l[0].liquidator.toLowerCase())}\``, usd(v), pct(total ? v / total : null), mine.length, `${far.size.toLocaleString('en-US')} of ${txs.size.toLocaleString('en-US')}`, mine.length === 1 ? 'one address, no join' : proof.join('; ')];
   }));
 }
-export const JOINS = 'A sender joins two liquidators only when it called both itself. Relays, bundlers and shared executors send for many people, so what comes through them joins nobody. A receive-only wallet joins only those that paid it themselves, because pools and routers pay their own fees to addresses that every trader then seems to share.';
+export const JOINS = 'A sender joins two liquidators only when it called both itself. Relays, bundlers and shared executors send for many people, so what comes through them joins nobody. A receive-only wallet joins only those that paid it themselves, because pools and routers pay their own fees to addresses that every trader then seems to share. In every table an operator is named after its address with the most liquidations in the 60 days.';
 
 const METHOD = `## Method
 
@@ -423,8 +469,8 @@ export function whyNegative(base, robin, grouping, calls) {
   p('**Could better quotes change a verdict?**');
   p([
     `- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at ${usd(oracle)} a month, and if every newcomer had sold everything at the oracle price for free, at ${usd(free)}. Both are far below $300.`,
-    `- **Base, original (superseded): no.** It is a GO already, and the top 3 share is ${pctRange(base.ranges?.all.top3) ?? pct(analyse(base).worst)} by its highest measure, which does not come from the quotes.`,
-    `- **Robinhood Chain: no.** The top 3 kept ${pctRange(robin.ranges?.all.top3) ?? pct(ra.shares.seen)} of the on-chain profit (${usd(unsold(robin.events.filter((x) => !x.self)))} of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all ${late.length} liquidations that stood open for ${MIN_DELAY.robinhood} blocks or more is ${usd(bound)} a month, or ${usd(bound - (late[0] ?? 0) / 2)} without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.`,
+    `- **Base, original (superseded): no.** It is a GO already, and the share of the top 3 operators is ${pctRange(base.ranges?.all.top3) ?? pct(analyse(base).worst)} by its highest measure, which does not come from the quotes.`,
+    `- **Robinhood Chain: no.** The top 3 operators kept ${pctRange(robin.ranges?.all.top3) ?? pct(ra.shares.seen)} of the on-chain profit (${usd(unsold(robin.events.filter((x) => !x.self)))} of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all ${late.length} liquidations that stood open for ${MIN_DELAY.robinhood} blocks or more is ${usd(bound)} a month, or ${usd(bound - (late[0] ?? 0) / 2)} without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.`,
   ].join('\n'));
   return out.join('\n');
 }
@@ -448,7 +494,7 @@ export function baseExtra(res, rows, grouping, calls) {
   ]));
   const was = (l) => l.filter((x) => !x.self && x.win);
   p(table(['Originally winnable events by `profitableDelay`', 'All 60 days', 'Calm'], [['never profitable before the block it was taken', (x) => !(x.paidDelay > 0)], ['1 or 2 blocks', (x) => x.paidDelay === 1 || x.paidDelay === 2], ['3 to 9', (x) => x.paidDelay > 2 && x.paidDelay < 10], ['10 to 99', (x) => x.paidDelay > 9 && x.paidDelay < 100], ['100 and more', (x) => x.paidDelay > 99]].map(([t, f]) => [t, was(res.events).filter(f).length, was(calm).filter(f).length])));
-  if (r.w.n) p(table(['Largest calm events, revised rule', 'Market', 'Repaid', 'Net', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], r.w.list.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), x.delay, x.paidDelay, x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
+  if (r.w.n) p(table(['Largest calm events, revised rule', 'Market', 'Repaid', 'Net', 'delayBlocks', 'profitableDelay', 'Trigger', 'Operator'], r.w.list.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), x.delay, x.paidDelay, x.trigger, `\`${nameOf(res, x.liquidator).slice(0, 10)}\``])));
 
   if (r.w.n) {
     const minutes = [...groups(r.w.list, (x) => day(x.ts))].map(([t, l]) => [t, l.length, sum(l, (x) => x.paidNet)]).sort((x, y) => y[2] - x[2]);
@@ -462,7 +508,7 @@ export function baseExtra(res, rows, grouping, calls) {
   p(table(['', 'All 60 days', 'Share', 'Calm', 'Share'], [part('Gross bonus at the oracle price', 'bonus'), part('Auction bids', 'bids'), part('Swap fees, slippage and pools paying less than the oracle price', 'pools'), part('Stock kept, worth less in the pools than at the oracle price', 'gap'), part('Gas', 'gas'), part('Went to another address that is not clearly the winner\'s', 'others'), [...['**Kept by the winners, unsold collateral included**', usdRange(res.ranges?.all.kept) ?? usd(w60.kept), pctRange(res.ranges?.all.kept?.map((v) => v / w60.bonus)) ?? pct(w60.kept / w60.bonus), usdRange(res.ranges?.calm.kept) ?? usd(wc.kept), pctRange(res.ranges?.calm.kept?.map((v) => v / wc.bonus)) ?? pct(wc.kept / wc.bonus)]], part('of which unsold collateral at pool prices, not realized', 'unsold'), part('Events whose logs do not show the profit', 'unread'), part('Does not add up', 'rest')]));
   const op = [...groups(res.events.filter((x) => !x.self), (x) => x.liquidator.toLowerCase())].map(([k, l]) => ({ k, bonus: sum(l, (x) => x.bonusUsd), bid: sum(l, (x) => x.bidUsd), kept: sum(l, keptUsd), unsold: unsold(l), calm: sum(l.filter((x) => !inCrash(x.ts)), keptUsd), events: l.length })).sort((x, y) => y.kept - x.kept);
   const all = sum(op.filter((x) => x.kept > 0), (x) => x.kept);
-  p(table(['Kept the most', 'Events', 'Gross bonus', 'Bids', 'Kept', 'of which unsold', 'Share of all kept', 'Kept, calm'], op.slice(0, 8).map((x) => [`\`${x.k}\``, x.events.toLocaleString('en-US'), usd(x.bonus), usd(x.bid), (x.k === BIGGEST && usdRange(res.ranges?.all.biggest)) || usd(x.kept), usd(x.unsold), pct(x.kept / all), (x.k === BIGGEST && usdRange(res.ranges?.calm.biggest)) || usd(x.calm)])));
+  p(table(['Kept the most, by address', 'Operator', 'Events', 'Gross bonus', 'Bids', 'Kept', 'of which unsold', 'Share of all kept', 'Kept, calm'], op.slice(0, 8).map((x) => [`\`${x.k}\``, `\`${nameOf(res, x.k).slice(0, 10)}\``, x.events.toLocaleString('en-US'), usd(x.bonus), usd(x.bid), (x.k === BIGGEST && usdRange(res.ranges?.all.biggest)) || usd(x.kept), usd(x.unsold), pct(x.kept / all), (x.k === BIGGEST && usdRange(res.ranges?.calm.biggest)) || usd(x.calm)])));
   p('The first line is a shell. `0x51c72848c68a965f66fa7a88855f9f7784502a7f` pays its debt and its bids and takes the collateral, so the shell itself ends with about a dollar. An early draft counted the bids as its profit, a second one missed the other address. Its profit is stock, not cash: collateral valued at what the pools paid for $1,000 of it at the end of the block. Selling all of it would have brought less.');
 
   p('### What newcomers really kept');
@@ -470,7 +516,7 @@ export function baseExtra(res, rows, grouping, calls) {
   p(`${rows.length} independent operators have no address older than the window. ${[...groups(res.events.filter((x) => !x.self), (x) => x.liquidator)].length} liquidator addresses form ${g.groups.length} operators, joined by the same bytecode (${g.links.bytecode} joins), the same sender (${g.links.sender}), the same receive-only wallet (${g.links.wallet}) or the same first funder (${g.links.funder}). A first funder that is a contract or sent more than 2,000 transactions is taken for an exchange or a bridge and joins nobody (${g.funders.service} of ${g.funders.found}).`);
   p(JOINS);
   p('The ten operators that kept the most in the calm period:');
-  p(joins(calm, g, keptUsd, 'Kept, calm'));
+  p(joins(calm, g, keptUsd, 'Kept, calm', res.labels));
   p('Profit is what stayed with the operator after auction bids, gas and failed transactions, per month since its first liquidation. Nobody with less than 30 days is projected upwards.');
   const mine = rows.flatMap((x) => x.events);
   const mineCalm = rows.flatMap((x) => x.calm);
@@ -493,7 +539,7 @@ export function baseExtra(res, rows, grouping, calls) {
     ['Calm, gas of their other calls charged too', ...col(rows, (x) => x.monthCalm - (x.otherCalm * 30) / Math.max(30, daysBetween(x.start, res.end, true)))],
   ]));
   p('Only the bold row decides. The row with 5 or more liquidations picks operators by how well they did, so it describes those who got in, not the chance of getting in.');
-  p(`Failed transactions: about ${Math.round(sum(rows, (x) => x.nFailed)).toLocaleString('en-US')}, ${usd(sum(rows, (x) => x.failed))} of gas (${usd(sum(rows, (x) => x.failedCalm))} in the calm period). This is scaled up from a sample of 94 slices of 15 minutes (longer in the first 5 days), because no free source lists them all. Failures come in bursts, so the sample says little about any single operator. The row that charges every transaction uses exact counts from the nonces and the average fee in the sample. The logs do not show the profit of ${sum(rows, (x) => x.unknown).toLocaleString('en-US')} of ${sum(rows, (x) => x.events.length).toLocaleString('en-US')} newcomer events (${sum(rows, (x) => x.unknownCalm).toLocaleString('en-US')} calm). Those count as zero.`);
+  p(`Failed transactions: about ${Math.round(sum(rows, (x) => x.nFailed)).toLocaleString('en-US')}, ${usd(sum(rows, (x) => x.failed))} of gas (${usd(sum(rows, (x) => x.failedCalm))} in the calm period). This is scaled up from a sample of 94 slices of 15 minutes (longer in the first 5 days), because no free source lists them all. Failures come in bursts, so the sample says little about any single operator. The row that charges every transaction uses exact counts from the nonces and the average fee in the sample. ${ownOnce(res.events, grouping.groups)} The logs do not show the profit of ${sum(rows, (x) => x.unknown).toLocaleString('en-US')} of ${sum(rows, (x) => x.events.length).toLocaleString('en-US')} newcomer events (${sum(rows, (x) => x.unknownCalm).toLocaleString('en-US')} calm). Those count as zero.`);
   const good = rows.filter((x) => x.monthCalm >= 300);
   p(`### The ${good.length} independent newcomers that kept $300 a month or more in the calm period`);
   p(`Unsold collateral counts here. It is ${usd(unsold(good.flatMap((x) => x.calm)))} of the ${usd(sum(good.flatMap((x) => x.calm), keptUsd))} they kept.`);
@@ -501,13 +547,13 @@ export function baseExtra(res, rows, grouping, calls) {
     const age = (x) => (res.end - x.start) / 86_400;
     const auc = (x) => x.calm.filter((y) => y.bidUsd > 0).length / (x.calm.length || 1);
     p(`Median age at the end of the window ${Math.round(median(good.map(age)))} days (${Math.round(Math.min(...good.map(age)))} to ${Math.round(Math.max(...good.map(age)))}). ${good.filter((x) => auc(x) > 0.5).length} won mostly in auctions, ${good.filter((x) => auc(x) > 0 && auc(x) <= 0.5).length} sometimes, ${good.filter((x) => auc(x) === 0).length} never. ${good.filter((x) => x.calm.length < 5).length} of them had fewer than 5 calm liquidations. In ${good.filter((x) => Math.max(...x.calm.map((y) => keptUsd(y) ?? 0)) > x.quiet / 2).length} a single liquidation made more than half of the profit. With a liquidation in the last 14 days: ${good.filter((x) => x.calm.some((y) => y.ts > res.end - 14 * 86_400)).length}.`);
-    p(table(['Operator', 'Addresses', 'Age in days', 'Calm events', 'Kept a month', 'Unsold share', 'Median repaid', 'Largest event', 'Auctions', 'Markets', 'Last calm event'], good.map((x) => [`\`${x.addresses[0]}\``, x.addresses.length, Math.round(age(x)), x.calm.length, usd(x.monthCalm), pct(unsold(x.calm) / sum(x.calm, keptUsd)), usd(median(x.calm.map((y) => y.repaidUsd))), usd(Math.max(...x.calm.map((y) => keptUsd(y) ?? 0))), pct(auc(x)), [...groups(x.calm, (y) => y.pair)].sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([k]) => k).join(', '), day(Math.max(...x.calm.map((y) => y.ts))).slice(0, 10)])));
+    p(table(['Operator', 'Addresses', 'Age in days', 'Calm events', 'Kept a month', 'Unsold share', 'Median repaid', 'Largest event', 'Auctions', 'Markets', 'Last calm event'], good.map((x) => [`\`${nameOf(res, x.addresses[0])}\``, x.addresses.length, Math.round(age(x)), x.calm.length, usd(x.monthCalm), pct(unsold(x.calm) / sum(x.calm, keptUsd)), usd(median(x.calm.map((y) => y.repaidUsd))), usd(Math.max(...x.calm.map((y) => keptUsd(y) ?? 0))), pct(auc(x)), [...groups(x.calm, (y) => y.pair)].sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([k]) => k).join(', '), day(Math.max(...x.calm.map((y) => y.ts))).slice(0, 10)])));
   }
   p('### What the best calm-period newcomers do');
   const cut = Math.max(1, Math.round(active.length / 4));
   const cols = [habits(rows.slice(0, 10)), habits(active.slice(0, cut)), habits(active.slice(cut))];
   p(table(['Calm period', 'Best 10', 'Top quarter', 'The rest'], ['Operators', 'Liquidations', 'Median repaid', 'Won in an auction', 'Oracle trigger', 'Interest trigger', 'User trigger', 'Same block as it became possible', 'Median gas', 'Markets by profit kept, unsold included (events)'].map((t, i) => [t, ...cols.map((c) => c[i])])));
-  p(table(['Best newcomers, calm', 'Addresses', 'Since', 'Events', 'Kept', 'of which unsold', 'A month', 'Failed', 'Median repaid', 'Auctions', 'Unknown'], rows.slice(0, 12).map((x) => [`\`${x.addresses[0]}\``, x.addresses.length, day(x.start).slice(0, 10), x.calm.length, usd(x.quiet), usd(unsold(x.calm)), usd(x.monthCalm), usd(x.failedCalm), usd(median(x.calm.map((y) => y.repaidUsd))), share(x.calm, (y) => y.bidUsd > 0), x.unknownCalm])));
+  p(table(['Best newcomers, calm', 'Addresses', 'Since', 'Events', 'Kept', 'of which unsold', 'A month', 'Failed', 'Median repaid', 'Auctions', 'Unknown'], rows.slice(0, 12).map((x) => [`\`${nameOf(res, x.addresses[0])}\``, x.addresses.length, day(x.start).slice(0, 10), x.calm.length, usd(x.quiet), usd(unsold(x.calm)), usd(x.monthCalm), usd(x.failedCalm), usd(median(x.calm.map((y) => y.repaidUsd))), share(x.calm, (y) => y.bidUsd > 0), x.unknownCalm])));
   return { text: out.join('\n'), r };
 }
 
@@ -526,7 +572,7 @@ function robinhoodJoins(res, g) {
   const row = (t, f) => [t, alone(f), top(f)];
   return ['', '### Who belongs together', '', `${g.groups.flat().length} addresses form ${g.groups.length} operators (${g.links.bytecode} joins by bytecode, ${g.links.sender} by sender, ${g.links.wallet} by wallet, ${g.links.funder} by first funder). ${JOINS} The verdict counts addresses. The table shows both ways, and ${pct(robinWorst(res, g))} is the highest top 3 share by operator, against a limit of 90%.`, '',
     table(['Top 3 share', 'By address', 'By operator'], [row('of the profit by our quotes', (x) => x.netUsd), row('of the profit kept on chain', keptUsd), row('of the gross bonus', (x) => x.bonusUsd)]), '',
-    'The ten operators that kept the most:', '', joins(l, g, keptUsd, 'Kept, 60 days'), ''].join('\n');
+    'The ten operators that kept the most:', '', joins(l, g, keptUsd, 'Kept, 60 days', res.labels), ''].join('\n');
 }
 
 const reasons = (checks) => checks.map((c) => `${c.ok ? 'Holds' : '**Fails**'}: ${c.text}`).join('. ');
@@ -537,6 +583,7 @@ export function writeReport(results, file, extra, fixes) {
   const res = results[0];
   const base = results.find((r) => r.chain === 'base');
   base.ranges = rangesOf(fixes, 'base');
+  if (extra) for (const [r, g] of [[base, extra.grouping], [results.find((x) => x.chain === 'robinhood'), extra.robin]]) if (r && g) r.labels = labelsOf(r.events, g.groups);
   const more = extra && baseExtra(base, extra.rows, extra.grouping, extra.calls);
   const calm = { ...base, events: base.events.filter((x) => !inCrash(x.ts)), days: daysBetween(base.start, base.end, true) };
   for (const r of [...results, calm]) r.ranges = rangesOf(fixes, r.chain);
@@ -549,9 +596,9 @@ export function writeReport(results, file, extra, fixes) {
     `Read-only study of the liquidations between ${day(res.start)} and ${day(res.end)} UTC (${DAYS} days). Written by \`npm run liq-study\`.`, '',
     table(['Chain', 'Final verdict', 'Period that decides', 'Why'], parts.map(({ r, a }) => (r.chain !== 'base' ? [NAMES[r.chain], `**${a.go ? 'GO' : 'NO-GO'}**`, `all ${DAYS} days`, reasons(a.checks)] : more ? ['Base', `**${more.r.go ? 'GO' : 'NO-GO'}**`, 'calm period, without December 3 to 5', reasons(more.r.checks)] : ['Base', '**not decided**', '', 'the newcomers were not measured']))), '',
     'Robinhood Chain needs all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window. Base follows a revised rule with two conditions. An earlier GO for Base is in the section "History".', '',
-    ...(more ? crashText(base, results.find((r) => r.chain === 'robinhood'), extra.rows) : []),
+    ...(more ? crashText(base, results.find((r) => r.chain === 'robinhood'), extra.rows, fixes) : []),
     `**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is ${usd(unsold(base.events.filter((x) => !x.self)))} of ${usdRange(base.ranges?.all.kept) ?? usd(sum(base.events.filter((x) => !x.self), keptUsd))} in 60 days and ${usd(unsold(calm.events.filter((x) => !x.self)))} of ${usdRange(base.ranges?.calm.kept) ?? usd(sum(calm.events.filter((x) => !x.self), keptUsd))} in the calm period.`, '',
-    ...rangeSection(fixes),
+    ...rangeSection(fixes, extra && { base: walletOnly(extra.grouping), robinhood: walletOnly(extra.robin) }),
     ...partial.flatMap((x) => [x, '']),
     ...parts.map((x) => x.text),
     ...(more ? [whyNegative(base, results.find((r) => r.chain === 'robinhood'), extra.grouping, extra.calls)] : []),

@@ -276,7 +276,7 @@ test('what a shared address is: tokens and published contracts are known, wallet
   assert.equal(k({ name: 'ERC1967Proxy' }), false);
 });
 const count = (v, kept60, go = false, checks = [true, false]) => ({ chain: 'base', v, kept60, keptCalm: kept60 / 2, share60: kept60 / 1e5, shareCalm: 0.5, biggest: { kept60: 7, keptCalm: 3 }, median: 1, p75: 2, go, checks });
-test('the range covers every way of counting but not the published one', () => {
+test('the range covers every way of counting but not the main count', () => {
   const fixes = { runs: [count('none', 99_000), count('tokens', 98_000), count('shared', 13_551), count('both', 13_549), count('known', 37_800), count('knownTokens', 37_792)], addresses: [] };
   assert.equal(usdRange(range(fixes, 'base', (x) => x.kept60)), '$13.5K to $37.8K');
   assert.equal(pctRange(range(fixes, 'base', (x) => x.shareCalm)), '50.0%', 'one number when both ends are the same');
