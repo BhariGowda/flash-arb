@@ -2,6 +2,7 @@
 import { toEventSelector } from 'viem';
 import { TRANSFER } from './measure.js';
 import { ETH, realized } from './payments.js';
+import { operators } from './math.js';
 import { hex, pool } from './rpc.js';
 
 export const BID = '0x55e296174f36ba9a31749a5aa57250d20c2d72f19774c393762cddd0847e9493'; // auction settled, first word is the ETH paid
@@ -13,6 +14,8 @@ const OWNER = new Map([
   ['Withdraw(bytes32,address,address,address,uint256,uint256)', 2], ['Borrow(bytes32,address,address,address,uint256,uint256)', 2], ['WithdrawCollateral(bytes32,address,address,address,uint256)', 2],
 ].map(([e, i]) => [toEventSelector(e), i]));
 const low = (a) => a?.toLowerCase();
+const PROTOCOL = ['0x37305b1cd40574e4c5ce33f8e8306be057fd7341']; // holds the USDC of Sky's peg module, has no code and never emits
+const DUST = 10_000n; // raw units, too little to matter in any token
 const SWAPS = new Set(['Swap(address,uint256,uint256,uint256,uint256,address)', 'Swap(address,address,int256,int256,uint160,uint128,int24)', 'Swap(address,address,int256,int256,uint160,uint128,int24,uint128,uint128)', 'Swap(address,address,uint256,uint256,uint256,uint256)'].map((e) => toEventSelector(e)));
 const SWAP_V4 = toEventSelector('Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)'); // the pool is an id, not an address
 
@@ -58,16 +61,30 @@ export function flows(receipt, weth, moves = []) {
 /// Addresses that belong to the winner: the liquidator, the sender unless it is an auction relay, and silent addresses.
 /// Pools emit events, wallets do not. A silent address that also pays out counts only when one liquidator uses it,
 /// otherwise it is a market maker.
-export function ownAddresses(tx, f, users, skip, funder) {
+export function ownAddresses(tx, f, users, skip, funder, single = false) {
   const own = new Set([low(tx.liquidator)]);
   for (const a of funder ?? []) own.add(a);
   if (!f.bid) own.add(low(tx.receipt.from));
   for (const [who, m] of f.net) {
     if (own.has(who) || skip.has(who) || f.emitters.has(who) || /^0x0{30}/.test(who)) continue;
     const v = [...m.values()].filter((x) => x !== 0n);
-    if (v.length && (v.every((x) => x > 0n) || users.get(who).size === 1)) own.add(who);
+    if (v.length && ((!single && v.every((x) => x > 0n)) || users.get(who).size === 1)) own.add(who);
   }
   return own;
+}
+
+/// Contracts that only receive, are used by one operator, and run the same code size as one that several operators use, such as
+/// the many vault tokens of a lending protocol. They are not a winner's wallet. codeOf(address) gives the bytecode.
+export async function sharedKinds(list, users, skip, codeOf) {
+  const receivers = new Set();
+  for (const t of list) for (const [who, m] of t.f.net) {
+    const v = [...m.values()].filter((x) => x !== 0n);
+    if (v.length && v.every((x) => x > 0n) && who !== low(t.liquidator) && !skip.has(who) && !t.f.emitters.has(who) && !/^0x0{30}/.test(who)) receivers.add(who);
+  }
+  const code = new Map(await Promise.all([...receivers].sort().map(async (a) => [a, await codeOf(a)])));
+  const contract = (a) => code.get(a).length > 48; // nothing, or the 23 bytes of a delegated wallet
+  const sizes = new Set([...receivers].filter((a) => users.get(a).size > 1 && contract(a)).map((a) => code.get(a).length));
+  return [...receivers].filter((a) => users.get(a).size === 1 && contract(a) && sizes.has(code.get(a).length));
 }
 
 /// Some liquidators are only a shell: another address pays the debt and the bid and takes the collateral. An address
@@ -96,28 +113,31 @@ export function funders(list, skip) {
 /// Sets seenUsd (profit after bid and gas) and bidUsd on every event. price(x, token) gives dollars per raw unit or null.
 /// With moves(tx), every ETH transfer of a transaction, ETH is followed like a token and needs no balances. builders are then
 /// neither the winner's nor pools, and payUsd and sideUsd on the events say what they were paid, inside and outside the transaction.
-export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [] }) {
+export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf }) {
   const txs = new Map();
   for (const x of rows) { if (!txs.has(x.tx)) txs.set(x.tx, { tx: x.tx, liquidator: x.liquidator, block: x.block, ts: x.ts, rows: [], receipt: receipts(x.tx) }); txs.get(x.tx).rows.push(x); }
   const list = [...txs.values()];
   const users = new Map();
+  // With moves an address belongs to a winner only when a single operator uses it, because many protocols just receive.
+  const op = moves ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) : null;
   for (const t of list) {
     t.weth = low(weth);
     t.f = flows(t.receipt, weth, moves?.(t.tx) ?? []);
-    for (const who of t.f.net.keys()) { if (!users.has(who)) users.set(who, new Set()); users.get(who).add(low(t.liquidator)); }
+    for (const who of t.f.net.keys()) { if (!users.has(who)) users.set(who, new Set()); users.get(who).add(op ? op.get(low(t.liquidator)) : low(t.liquidator)); }
   }
   // A pool emits an event whenever it trades. An address that mostly stays silent is not one, even if it logs now and then.
   const spoke = new Map();
   for (const t of list) for (const who of t.f.net.keys()) { const c = spoke.get(who) ?? [0, 0]; c[0]++; if (t.f.emitters.has(who)) c[1]++; spoke.set(who, c); }
   for (const t of list) for (const who of [...t.f.emitters]) { const c = spoke.get(who); if (c && 2 * c[1] < c[0]) t.f.emitters.delete(who); }
-  const skip = new Set([low(morpho), low(weth), ...builders]);
+  const skip = new Set([low(morpho), low(weth), ...builders, ...(moves ? PROTOCOL : [])]);
+  if (codeOf) for (const a of await sharedKinds(list, users, skip, codeOf)) skip.add(a);
   const funder = funders(list, skip);
   const wallets = new Map(); // receive-only wallet -> liquidators, a link between them
   const used = new Set(); // one balance change per address and block
   await pool(list, 40, async (t) => {
     // Without a known payment to the builder nobody can say what was kept.
     if (moves && t.rows.some((x) => !Number.isFinite(x.payUsd))) { for (const x of t.rows) Object.assign(x, { seenUsd: null, realUsd: null, bidUsd: null, held: null, paysGas: true }); return; }
-    const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)));
+    const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)), !!moves);
     const L = low(t.liquidator);
     const sum = new Map();
     for (const who of own) {
@@ -158,7 +178,8 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
     if (mine) { usd += position; stock += Math.max(0, position); position = 0; }
     // Stock that was kept is worth what the pools paid for a small amount right after, not the oracle price.
     let gap = 0;
-    let dark = false; // stock that no pool we know gives a price for
+    // Stock that no pool we know gives a price for, or another token of the winner that has none.
+    let dark = !!moves && [...sum].some(([token, v]) => (v > DUST || v < -DUST) && !big.some((x) => price(x, token) !== null));
     for (const [token, v] of sum) {
       const x = big.find((y) => low(y.m.collateralAsset.address) === token);
       if (!x || v <= 0n) continue;
@@ -188,6 +209,7 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       if (own.has(who) || skip.has(who) || /^0x0{30}/.test(who)) continue;
       if (t.f.emitters.has(who) && !t.f.holders.has(who)) pools += worth(m); else others += worth(m);
     }
+    if (moves) for (const [who, m] of t.f.net) if (/^0x0{30}/.test(who) || PROTOCOL.includes(who)) pools += worth(m); // wrapped, redeemed and minted tokens
     const loose = [...t.f.wrapped.values()].reduce((s, v) => s + v, 0n) - t.f.bid - native;
     if (!moves && (t.f.bid || t.f.wrapped.size)) pools += (Number(loose) / 1e18) * ethUsd(t.ts);
     const parts = { bidPart: bidUsd, pools, others, gap, rest: bonus - bidUsd - usd - pools - others };

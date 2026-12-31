@@ -5,7 +5,7 @@ import { afterPayment } from '../liq/math.js';
 import { TRANSFER } from '../liq/measure.js';
 import { builderIncome, ethMoves, otherCalls, paymentUsd, realized, sidePayments, slimPlain } from '../liq/payments.js';
 import { profitableDelays } from '../liq/profitable.js';
-import { keptProfit } from '../liq/kept.js';
+import { keptProfit, sharedKinds } from '../liq/kept.js';
 import { keptUsd, repriced } from '../liq/report.js';
 import { bonusShares, completeness, randomRanges, stage1Gate } from '../liq/eth.js';
 import { finalGate, strip } from '../liq/eth-gate.js';
@@ -69,7 +69,7 @@ test('the profitable delay does not take an unknown payment for free', async () 
   assert.equal(await run('base', undefined), 49);
 });
 
-const liquidation = (more) => ({ tx: '0xt', liquidator: bot, block: 5, ts: 1, repaidUsd: 1000, bonusUsd: 50, gasUsd: 2, seizedAssets: '1000', m: { collateralAsset: { address: coin }, loanAsset: { address: dollar } }, ...more });
+const liquidation = (more) => ({ tx: '0xt', liquidator: bot, from: sender, logIndex: 1, block: 5, ts: 1, repaidUsd: 1000, bonusUsd: 50, gasUsd: 2, seizedAssets: '1000', m: { collateralAsset: { address: coin }, loanAsset: { address: dollar } }, ...more });
 const keep = async (row, logs, moves) => {
   const price = (x, t) => ({ [coin]: 1.05, [dollar]: 1, [weth]: 2000 / 1e18, eth: 2000 / 1e18 })[t] ?? null;
   await keptProfit({ request: async () => { throw new Error('no balance is needed'); } }, [row], () => ({ from: sender, logs }), { morpho, weth, price, ethUsd: () => 2000, market: async () => 1.05, moves: () => moves, builders: new Set([builder]) });
@@ -219,4 +219,33 @@ test('archive transactions are compared with the nonces of the senders', () => {
   const rows = [{ addresses: ['0xa'], sent: { calm: 5 }, calm: [{ tx: '1' }, { tx: '1' }] }, { addresses: ['0xb'], sent: { calm: 1 }, calm: [] }];
   const c = nonceCheck(rows, [['0xa', calm], ['0xb', calm], ['0xb', calm], ['0xb', Date.UTC(2026, 11, 4) / 1000], ['0xz', calm]]);
   assert.deepEqual(c, { sent: 6, seen: 3, more: 1, landed: 1 });
+});
+test('an address that only receives is the winner\'s when one operator uses it, not when several do', async () => {
+  const row = (tx, liquidator, from) => liquidation({ tx, liquidator, from, payUsd: 0, sideUsd: 0 });
+  const [a, b] = [row('0x1', bot, sender), row('0x2', other, addr(20))];
+  const purse = addr(21);
+  const logs = (L, to) => [send(coin, morpho, L, 1000), send(coin, L, pool, 1000), send(dollar, pool, L, 1050), send(dollar, L, morpho, 1000), send(dollar, L, to, 50), [pool, ['0x01'], '0x']];
+  const run = async (second) => {
+    const l = { '0x1': logs(bot, purse), '0x2': logs(other, second) };
+    const price = (x, t) => ({ [coin]: 1.05, [dollar]: 1, eth: 1 })[t] ?? null;
+    await keptProfit({}, [a, b], (t) => ({ from: t === '0x1' ? sender : addr(20), logs: l[t] }), { morpho, weth, price, ethUsd: () => 1, moves: () => [] });
+    return a.seenUsd;
+  };
+  assert.ok(Math.abs(await run(addr(22)) - 48) < 1e-6);
+  assert.ok(Math.abs(await run(purse) + 2) < 1e-6, 'shared by two operators, so not counted as kept');
+});
+test('a token of the winner without a price makes the kept profit unknown, dust does not', async () => {
+  const strange = addr(30);
+  const x = await keep(liquidation({ payUsd: 0, sideUsd: 0 }), [send(strange, pool, bot, 10n ** 18n), [pool, ['0x01'], '0x']], []);
+  assert.equal(keptUsd(x), null);
+  const y = await keep(liquidation({ payUsd: 0, sideUsd: 0 }), [send(strange, pool, bot, 5), [pool, ['0x01'], '0x']], []);
+  assert.equal(y.dark, false);
+});
+
+test('a vault token used once is not a wallet when others of its kind are shared', async () => {
+  const [a, b, c, d] = [addr(41), addr(42), addr(43), addr(44)];
+  const codes = { [a]: '0x' + 'ab'.repeat(500), [b]: '0x' + 'cd'.repeat(500), [c]: '0x', [d]: '0x' + 'ab'.repeat(30) };
+  const list = [{ liquidator: bot, f: { emitters: new Set(), net: new Map([a, b, c, d].map((w) => [w, new Map([[dollar, 5n]])])) } }];
+  const users = new Map([[a, new Set([1, 2])], [b, new Set([1])], [c, new Set([1])], [d, new Set([1])]]);
+  assert.deepEqual(await sharedKinds(list, users, new Set(), async (w) => codes[w]), [b]);
 });

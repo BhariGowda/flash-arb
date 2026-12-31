@@ -115,6 +115,22 @@ export async function priceRows(chain, rpc, rows) {
   return ethUsd;
 }
 
+/// Hourly prices of every token that moved in these transactions: address -> [price(ts), decimals]. Tokens without a price are left out.
+async function tokenPrices(chain, rpc, rows) {
+  const tokens = new Set();
+  await pool([...new Set(rows.map((x) => x.tx))], 40, async (t) => {
+    const r = await rpc.request('eth_getTransactionReceipt', [t], { slim });
+    for (const [a, topics] of r.logs) if (topics[0] === TRANSFER && topics.length === 3) tokens.add(a.toLowerCase());
+  });
+  const list = [...tokens].sort();
+  const known = {};
+  for (let i = 0; i < list.length; i += 50) Object.assign(known, (await http(`https://coins.llama.fi/prices/current/${list.slice(i, i + 50).map((a) => `${chain}:${a}`).join(',')}`)).coins);
+  const out = new Map();
+  await pool(Object.entries(known).filter(([, v]) => v.decimals !== undefined && v.confidence >= 0.9), 2, async ([id, v]) => out.set(id.split(':')[1].toLowerCase(), [await priceSeries(id), v.decimals]));
+  say(chain, `${tokens.size} tokens moved, ${out.size} have a price`);
+  return out;
+}
+
 /// Was the price update inside the liquidator's own transaction? facts come from filterMarkets.
 export const bringsPrice = (x, receipt, facts) => {
   const sources = new Set(facts.get(x.m.oracle.address.toLowerCase()).reads.filter((q) => !q.isToken && !q.isPool).map((q) => q.address));
@@ -145,12 +161,8 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
 
   const ethUsd = await priceRows(chain, rpc, rowsIn);
 
-  // With traces the winner's money is followed in every token the scanner knows, not only the loan, the collateral and ETH.
-  const extra = new Map();
-  if (trace) await pool(Object.values(cfg.tokens), 4, async (a) => {
-    const dec = [...rowsIn.flatMap((x) => [x.m.loanAsset, x.m.collateralAsset])].find((t) => t.address.toLowerCase() === a.toLowerCase())?.decimals;
-    if (dec !== undefined) extra.set(a.toLowerCase(), [await priceSeries(`${chain}:${a}`), dec]);
-  });
+  // With traces the winner's money is followed in every token that moved, not only the loan, the collateral and ETH.
+  const extra = trace ? await tokenPrices(chain, rpc, rowsIn) : new Map();
   const known = (token, ts) => { const e = extra.get(token); const p = e?.[0](ts); return p ? p / 10 ** e[1] : null; };
 
   // For payments: a token without a price gives null, never zero.
@@ -346,7 +358,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   // A quote counts as usable when a small sale at the same moment pays about the oracle price. In a fixed order, because the
   // first event that asks decides how much that small sale is.
   if (trace) await Promise.all(real.map(async (x) => { const p = tokenUsd(x, x.m.collateralAsset.address.toLowerCase()); x.usable = x.quoted && x.usd !== null && !!p && (await market(x, p)) !== null; }));
-  const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, ...(trace && { moves: (t) => moves.get(t), builders }) });
+  const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, ...(trace && { moves: (t) => moves.get(t), builders, codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) });
   const covered = quoter.covered();
   const traded = new Map([...cached].map(([t, r]) => { const l = [...swapPools(r)]; return [t, [l.length, l.filter((a) => !covered.has(a)).length]]; }));
   for (const x of real) x.swaps = traded.get(x.tx); // pools used, and how many of them the quotes do not know

@@ -21,6 +21,9 @@ export function winnableRow(events, d) {
   return { ...s, events: w.list, month: monthly(s.total), withoutMonth: monthly(s.without), leftMonth: monthly(s.left) };
 }
 
+/// More than the whole bonus was kept, or a loss was taken: the transaction did other business as well, or a wallet is missing.
+const strange = (x) => keptUsd(x) !== null && (x.seenUsd > x.bonusUsd + 50 || x.seenUsd < -50);
+
 export function decide(res, more) {
   const calm = res.events.filter((x) => !x.self && !inCrash(x.ts));
   const bonus = sum(calm, (x) => x.bonusUsd);
@@ -169,9 +172,16 @@ function stage2Text(p, res, more, d) {
   p(`${g.groups.flat().length} liquidator addresses form ${g.groups.length} operators, joined by the same bytecode (${g.links.bytecode} joins), sender (${g.links.sender}), receive-only wallet (${g.links.wallet}) or first funder (${g.links.funder}). A first funder that is a contract or sent more than 2,000 transactions joins nobody (${g.funders.service} of ${g.funders.found}).`);
   const of = new Map(g.groups.flatMap((l, i) => l.map((a) => [a, i])));
   p(table(['Largest operators, calm', 'Addresses', 'Events', 'Gross bonus', 'Paid to builders', 'Kept', 'of which unsold', 'Realized', 'First ever'], [...groups(calm, (x) => of.get(x.liquidator.toLowerCase()))].sort((a, b) => sum(b[1], (x) => x.bonusUsd) - sum(a[1], (x) => x.bonusUsd)).slice(0, 12).map(([i, l]) => [`\`${l[0].liquidator.toLowerCase()}\``, g.groups[i].length, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l, (x) => x.payUsd)), usd(sum(l, keptUsd)), usd(unsold(l)), usd(sum(l, (x) => (keptUsd(x) === null ? 0 : x.realUsd))), day(Math.min(...g.groups[i].map((a) => res.firstSeen[a] ?? Infinity))).slice(0, 10)])));
-  p(chainReport({ ...res, events: res.events.filter((x) => !inCrash(x.ts)), days: CALM_DAYS }, '## Ethereum, calm period (without December 3 to 5)').text);
-  p(chainReport(res, '## Ethereum, all 60 days').text);
+  // The tables of the older study, in the words that are true here. Kept profit with unpriced stock is unknown, not a number.
+  const events60 = res.events.map((x) => (x.dark ? { ...x, seenUsd: null } : x));
+  p(ownWords(chainReport({ ...res, events: events60.filter((x) => !inCrash(x.ts)), days: CALM_DAYS }, '## Ethereum, calm period (without December 3 to 5)').text));
+  p(ownWords(chainReport({ ...res, events: events60 }, '## Ethereum, all 60 days').text));
 }
+
+const ownWords = (t) => t
+  .replaceAll('"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.', '"Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.')
+  .replaceAll('before auction bids', 'after payments').replaceAll(', before bids', ', after payments').replaceAll(', after bids', ', after payments').replaceAll('kept on chain after bids', 'kept on chain after payments')
+  .replaceAll('Auction bids paid by the winners', 'Paid to builders by the winners');
 
 function newcomerText(p, res, more, d) {
   const { rows, grouping, calls } = more;
@@ -185,6 +195,7 @@ function newcomerText(p, res, more, d) {
   const spent = (r) => Math.max(0, r.sent.calm - new Set(r.calm.map((x) => x.tx)).size) * (r.nCalls ? r.calls / r.nCalls : fee);
   p(table(['A month', 'Operators', 'Median', 'Top 25% starts at', 'Best', 'Lost money', 'At least $300'], [
     ['**Calm, realized**', ...col(rows, (r) => r.monthCalm)], ['Calm, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.monthCalm)], ['Calm, realized by the phase 2 formula', ...col(by(byShare), (r) => r.monthCalm)],
+    ['Calm, realized, without events whose profit the liquidation cannot explain', ...col(by((x) => (strange(x) ? 0 : x.realUsd)), (r) => r.monthCalm)],
     ['Calm, realized, only those with a calm liquidation', ...col(active, (r) => r.monthCalm)], ['Calm, realized, failed transactions not charged', ...col(rows, (r) => r.monthCalm + (r.failedCalm * 30) / days(r))],
     ['Calm, realized, every transaction their senders sent is charged', ...col(rows, (r) => r.monthCalm + ((r.failedCalm - spent(r)) * 30) / days(r))], ['All 60 days, realized', ...col(rows, (r) => r.month)], ['All 60 days, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.month)],
   ]));
@@ -204,6 +215,7 @@ function limits(res, more, d, cu) {
 - **Quotes.** ${pct(1 - d.coverage)} of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates.
 - **Payments.** ${n(events.filter((x) => !Number.isFinite(x.payUsd)).length)} events have an unknown payment. A payment from a wallet of the winner that did not send the liquidation cannot be seen. An address that only receives counts as the winner's own, so a payment to an unknown third party can look like profit.
 - **Wallets.** ${usd(sum(d.calm, (x) => x.others))} of the calm bonus went to addresses that are not clearly the winner's, ${usd(sum(d.calm, (x) => x.rest))} does not add up.
+- **Mixed transactions.** ${n(d.calm.filter(strange).length)} calm events kept more than their bonus plus $50, or lost more than $50. The transaction did other business too, or a wallet is missing. They add up to ${usd(sum(d.calm.filter(strange), keptUsd))}. The gates use them as measured, a row in the newcomer table leaves them out.
 - **Collateral that was kept.** What it brought later is not known.
 - **Operators.** Two contracts of one person with no link on chain count as two. A new address of an old operator with no link counts as a newcomer.
 - **Failed bundles** leave no trace, so nobody can say how often the newcomers tried.
