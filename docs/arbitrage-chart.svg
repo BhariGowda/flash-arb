@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="216" viewBox="0 0 760 216" role="img" aria-labelledby="t d">
+  <title id="t">What 21,666 price gaps were worth</title>
+  <desc id="d">Bar chart. What 21,666 price gaps were worth, all three runs together: on paper $73.95, reachable $3.95, still paid when quoted $0.08.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #191919 }
+    .page { fill: #ffffff; stroke: #d0d0d0 } .title { font-size: 17px; font-weight: 600 } .name { font-size: 14px } .value { font-size: 15px; font-weight: 600 }
+    .note, .sub { font-size: 12px; fill: #666666 } .bar { fill: #257de0 } .axis { stroke: #8a8a8a }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #efefef } .page { fill: #191919; stroke: #444444 } .note, .sub { fill: #9c9c9c } .bar { fill: #338ced }
+    }
+  </style>
+  <rect class="page" x="0.5" y="0.5" width="759" height="215" rx="8"/>
+  <text class="title" x="20" y="30">What 21,666 price gaps were worth</text>
+  <text class="sub" x="20" y="49">US dollars, all three runs on Base and Robinhood Chain together</text>
+  <text class="name" x="216" y="83" text-anchor="end">On paper</text>
+  <text class="note" x="216" y="99" text-anchor="end">best trade, after gas</text>
+  <path class="bar" d="M230 74h436.00q4.00 0 4.00 4.00v14.00q0 4.00 -4.00 4.00h-436.00z"/>
+  <text class="value" x="680.0" y="90">$73.95</text>
+  <text class="name" x="216" y="133" text-anchor="end">Reachable</text>
+  <text class="note" x="216" y="149" text-anchor="end">still open when we could act</text>
+  <path class="bar" d="M230 124h19.50q4.00 0 4.00 4.00v14.00q0 4.00 -4.00 4.00h-19.50z"/>
+  <text class="value" x="263.5" y="140">$3.95</text>
+  <text class="name" x="216" y="183" text-anchor="end">Still paid when quoted</text>
+  <text class="note" x="216" y="199" text-anchor="end">the same trade, priced again</text>
+  <path class="bar" d="M230 174h0.00q0.49 0 0.49 0.49v21.01q0 0.49 -0.49 0.49h-0.00z"/>
+  <text class="value" x="240.5" y="190">$0.08</text>
+  <line class="axis" x1="230" y1="66" x2="230" y2="204"/>
+</svg>
