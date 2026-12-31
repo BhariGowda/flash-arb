@@ -11,7 +11,7 @@ import { TRANSFER } from '../liq/measure.js';
 import { callsTo, newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
 import { Cache } from '../liq/rpc.js';
 import { candidates, firstPaying } from '../liq/profitable.js';
-import { analyse, keptUsd, sales } from '../liq/report.js';
+import { analyse, keptUsd, sales, unsold } from '../liq/report.js';
 
 const { kept } = await import('../liq/study.js');
 const pct = (x) => BigInt(Math.round(x * 1000)) * 10n ** 15n;
@@ -311,4 +311,9 @@ test('a sale joins the events of one transaction and leaves out unknown quotes',
   const l = sales([e('0x1', 4), e('0x1', -6), e('0x2', 1), e('0x2', null), e('0x3', 5, { self: true })]);
   assert.equal(l.length, 1);
   assert.deepEqual([l[0].value, l[0].net, l[0].quoted, l[0].paid, l[0].kept], [220, -2, 20, 6, 4]);
+});
+
+test('unsold is the share of the kept profit that was still collateral', () => {
+  const e = (seenUsd, held) => ({ seenUsd, held, bonusUsd: 100, gasUsd: 0 });
+  assert.equal(unsold([e(40, 1), e(20, 0.5), e(30, 0), e(10, null), e(null, 1)]), 50);
 });

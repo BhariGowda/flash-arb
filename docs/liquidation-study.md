@@ -7,14 +7,16 @@ Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:0
 | Robinhood Chain | **NO-GO** | $0.28 | $0.00 | 93.1% | 22 |
 | Base | **GO** (superseded) | $204,305 | $197,396 | 72.6% | 432 |
 
-**Base, revised: NO-GO.** Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300). Fails: the top 25% of the 318 independent newcomers starts at $19.05 kept a month (needs at least $300).
+**Base, revised: NO-GO.** Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300). Fails: the top 25% of the 318 independent newcomers starts at $19.05 kept a month, unsold collateral included (needs at least $300).
 
 The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.
+
+**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is $3,849,077 of $5,486,629 in 60 days and $1,315,843 of $1,637,590 in the calm period.
 
 ## Robinhood Chain: NO-GO
 
 - **Fails**: winnable profit without the largest event is $0.00 a month (needs more than $300).
-- **Fails**: the top 3 liquidators take 92.3% of profit by our quotes, 93.1% of the profit kept on chain and 89.9% of the gross bonus (the highest of the three must be under 90%).
+- **Fails**: the top 3 liquidators take 92.3% of profit by our quotes, 93.1% of the profit kept on chain, unsold collateral included, and 89.9% of the gross bonus (the highest of the three must be under 90%).
 - Holds: 22 addresses that started in the last 60 days are profitable (needs at least one).
 
 ### Coverage
@@ -40,8 +42,11 @@ The first verdicts need all three: more than $300 a month without the largest ev
 | Gas, all of it | $14.20 | $0.02 |
 | of which above the base fee | $9.03 | $0.00 |
 | Auction bids paid by the winners | $0.00 | $0.00 |
-| Net profit by our quotes | $41,261 | $0.43 |
-| Net profit kept on chain, 138 events where the logs show it | $37,800 | $0.14 |
+| Net profit by our quotes, before auction bids | $41,261 | $0.43 |
+| Profit kept on chain after bids, unsold collateral included, 138 events where the logs show it | $37,800 | $0.14 |
+| of which unsold collateral at pool prices, not realized | $27.80 |  |
+
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
 ### How long they were available
 
@@ -86,37 +91,39 @@ Of the liquidations an oracle update caused, 95.7% by value landed in the same b
 | Active in the last 30 days | 13 |
 | of which made their first liquidation ever in the last 60 days | 13 |
 | Started in the last 60 days and profitable | 22 |
-| Share of profit kept on chain, top 3 | 93.1% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 93.1% |
 | Share of the gross bonus, top 3 | 89.9% |
 | Operators, when contracts called by the same sender count as one | 45 |
 | Share of profit, top 1 / 3 / 10 operators | 47.3% / 92.3% / 99.8% |
 | Operators with no address older than 60 days and a profit | 18 |
 
-| Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x6dda328e07455f833ab75acfe0f115f858a1c7da` | 1 | $249,298 | $19,533 | $21,107 | $0.00 | 2026-11-12 |
-| `0x7961e142750f3b44bf8b844d433c387b8cbb316f` | 3 | $168,472 | $17,092 | $12,787 | $0.00 | 2026-09-24 |
-| `0x4db48c31b679a3e57c9125f88175bcdfe4783177` | 5 | $27,965 | $1,465 | $1,306 | $0.00 | 2026-11-01 |
-| `0xa8c4460c3f20d201beafb6908295a4b0a29561bb` | 1 | $10,058 | $1,215 | $1,198 | $0.00 | 2026-11-21 |
-| `0xf200edff719b0519eb3ced3cc05802d493a04ca8` | 8 | $10,632 | $756.37 | $7.86 | $0.00 | 2026-07-10 |
-| `0x1aa6af3a4a4354aacc3cbeb50e04cb27a690163c` | 2 | $6,952 | $509.90 | $510.25 | $0.56 | 2026-11-21 |
-| `0xa7a0a4e2dbaf9f3494fefdb606d5d8ec4d80ba94` | 2 | $3,238 | $240.42 | $240.17 | $0.00 | 2026-11-14 |
-| `0xd479c241d33db067bd75cc359ce910237f150532` | 1 | $1,980 | $153.43 | $154.28 | $0.00 | 2026-12-05 |
-| `0x8ca03681a7125e98799a3f3fb0538d484b18d6f2` | 3 | $1,602 | $124.76 | $124.76 | $0.00 | 2026-11-24 |
-| `0x29262eb6d1f3abb5450c28dc149c4c1a9c396e98` | 2 | $293.05 | $36.97 | $36.59 | $0.00 | 2026-11-20 |
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
+
+| Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x6dda328e07455f833ab75acfe0f115f858a1c7da` | 1 | $249,298 | $19,533 | $21,107 | $27.57 | $0.00 | 2026-11-12 |
+| `0x7961e142750f3b44bf8b844d433c387b8cbb316f` | 3 | $168,472 | $17,092 | $12,787 | $0.00 | $0.00 | 2026-09-24 |
+| `0x4db48c31b679a3e57c9125f88175bcdfe4783177` | 5 | $27,965 | $1,465 | $1,306 | $0.00 | $0.00 | 2026-11-01 |
+| `0xa8c4460c3f20d201beafb6908295a4b0a29561bb` | 1 | $10,058 | $1,215 | $1,198 | $0.00 | $0.00 | 2026-11-21 |
+| `0xf200edff719b0519eb3ced3cc05802d493a04ca8` | 8 | $10,632 | $756.37 | $7.86 | $0.00 | $0.00 | 2026-07-10 |
+| `0x1aa6af3a4a4354aacc3cbeb50e04cb27a690163c` | 2 | $6,952 | $509.90 | $510.25 | $0.00 | $0.56 | 2026-11-21 |
+| `0xa7a0a4e2dbaf9f3494fefdb606d5d8ec4d80ba94` | 2 | $3,238 | $240.42 | $240.17 | $0.00 | $0.00 | 2026-11-14 |
+| `0xd479c241d33db067bd75cc359ce910237f150532` | 1 | $1,980 | $153.43 | $154.28 | $0.00 | $0.00 | 2026-12-05 |
+| `0x8ca03681a7125e98799a3f3fb0538d484b18d6f2` | 3 | $1,602 | $124.76 | $124.76 | $0.00 | $0.00 | 2026-11-24 |
+| `0x29262eb6d1f3abb5450c28dc149c4c1a9c396e98` | 2 | $293.05 | $36.97 | $36.59 | $0.00 | $0.00 | 2026-11-20 |
 
 Best of the ones that started in the last 60 days:
 
-| Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x6dda328e07455f833ab75acfe0f115f858a1c7da` | 1 | $249,298 | $19,533 | $21,107 | $0.00 | 2026-11-12 |
-| `0x4db48c31b679a3e57c9125f88175bcdfe4783177` | 5 | $27,965 | $1,465 | $1,306 | $0.00 | 2026-11-01 |
-| `0xa8c4460c3f20d201beafb6908295a4b0a29561bb` | 1 | $10,058 | $1,215 | $1,198 | $0.00 | 2026-11-21 |
-| `0x1aa6af3a4a4354aacc3cbeb50e04cb27a690163c` | 2 | $6,952 | $509.90 | $510.25 | $0.56 | 2026-11-21 |
-| `0xa7a0a4e2dbaf9f3494fefdb606d5d8ec4d80ba94` | 2 | $3,238 | $240.42 | $240.17 | $0.00 | 2026-11-14 |
-| `0xd479c241d33db067bd75cc359ce910237f150532` | 1 | $1,980 | $153.43 | $154.28 | $0.00 | 2026-12-05 |
-| `0x8ca03681a7125e98799a3f3fb0538d484b18d6f2` | 3 | $1,602 | $124.76 | $124.76 | $0.00 | 2026-11-24 |
-| `0x29262eb6d1f3abb5450c28dc149c4c1a9c396e98` | 2 | $293.05 | $36.97 | $36.59 | $0.00 | 2026-11-20 |
+| Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x6dda328e07455f833ab75acfe0f115f858a1c7da` | 1 | $249,298 | $19,533 | $21,107 | $27.57 | $0.00 | 2026-11-12 |
+| `0x4db48c31b679a3e57c9125f88175bcdfe4783177` | 5 | $27,965 | $1,465 | $1,306 | $0.00 | $0.00 | 2026-11-01 |
+| `0xa8c4460c3f20d201beafb6908295a4b0a29561bb` | 1 | $10,058 | $1,215 | $1,198 | $0.00 | $0.00 | 2026-11-21 |
+| `0x1aa6af3a4a4354aacc3cbeb50e04cb27a690163c` | 2 | $6,952 | $509.90 | $510.25 | $0.00 | $0.56 | 2026-11-21 |
+| `0xa7a0a4e2dbaf9f3494fefdb606d5d8ec4d80ba94` | 2 | $3,238 | $240.42 | $240.17 | $0.00 | $0.00 | 2026-11-14 |
+| `0xd479c241d33db067bd75cc359ce910237f150532` | 1 | $1,980 | $153.43 | $154.28 | $0.00 | $0.00 | 2026-12-05 |
+| `0x8ca03681a7125e98799a3f3fb0538d484b18d6f2` | 3 | $1,602 | $124.76 | $124.76 | $0.00 | $0.00 | 2026-11-24 |
+| `0x29262eb6d1f3abb5450c28dc149c4c1a9c396e98` | 2 | $293.05 | $36.97 | $36.59 | $0.00 | $0.00 | 2026-11-20 |
 
 ### By market
 
@@ -161,10 +168,10 @@ Winnable means a net profit above zero and a delay of at least 5 blocks.
 | 2026-11-07 | 1 | $0.00 | $0.00 |
 | 2026-11-28 | 1 | $0.56 | $0.56 |
 
-| Largest winnable events | Market | Repaid | Net by our quotes | Kept on chain | Delay | Trigger | Liquidator |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-03 12:14 `0xb309df20ca` | WETH/USDG | $7.32 | $0.56 | $0.56 | 8 | oracle | `0x1aa6af3a` |
-| 2026-11-14 02:23 `0x8f66cef9d7` | CASHCAT/USDG | $0.08 | $0.00 | $0.00 | 380 | oracle | `0x7a7cdd9a` |
+| Largest winnable events | Market | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Delay | Trigger | Liquidator |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-03 12:14 `0xb309df20ca` | WETH/USDG | $7.32 | $0.56 | $0.56 | $0.00 | 8 | oracle | `0x1aa6af3a` |
+| 2026-11-14 02:23 `0x8f66cef9d7` | CASHCAT/USDG | $0.08 | $0.00 | $0.00 | $0.00 | 380 | oracle | `0x7a7cdd9a` |
 
 Winnable profit came on 2 of 60 days. The best 2: 2026-12-03 (1 events, $0.56), 2026-11-14 (1 events, $0.00). Without them it is $0.00 a month.
 
@@ -173,8 +180,8 @@ The same question with other assumptions:
 | Assumption | A month | Without the largest | Events |
 | --- | ---: | ---: | ---: |
 | as defined | $0.28 | $0.00 | 2 |
-| profit really kept on chain instead of our quote | $15.27 | $0.56 | 5 |
-| unknown quotes replaced by the profit kept on chain | $15.27 | $0.56 | 5 |
+| profit kept on chain, unsold collateral included, instead of our quote | $15.27 | $0.56 | 5 |
+| unknown quotes replaced by the profit kept on chain, unsold collateral included | $15.27 | $0.56 | 5 |
 | delay of at least 1 block | $10.49 | $7.75 | 25 |
 | delay of at least 2 blocks | $0.99 | $0.46 | 8 |
 | delay of at least 25 blocks | $0.00 | $0.00 | 1 |
@@ -186,7 +193,7 @@ The same question with other assumptions:
 Calm period only: the 60 days without December 3 to 5 (UTC). This is the verdict that counts.
 
 - Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300).
-- **Fails**: the top 25% of the 318 independent newcomers starts at $19.05 kept a month (needs at least $300).
+- **Fails**: the top 25% of the 318 independent newcomers starts at $19.05 kept a month, unsold collateral included (needs at least $300).
 
 ### Winnable from the first profitable block
 
@@ -234,20 +241,21 @@ The first condition leans on one moment. 94.2% of the calm profit ($13,961, 124 
 | Stock kept, worth less in the pools than at the oracle price | $477,725 | 1.7% | $125,096 | 1.1% |
 | Gas | $515,196 | 1.9% | $168,349 | 1.5% |
 | Went to another address that is not clearly the winner's | $392,227 | 1.4% | $94,922 | 0.9% |
-| **Kept by the winners** | $5,486,629 | 19.8% | $1,637,590 | 15.0% |
+| **Kept by the winners, unsold collateral included** | $5,486,629 | 19.8% | $1,637,590 | 15.0% |
+| of which unsold collateral at pool prices, not realized | $3,849,077 | 13.9% | $1,315,843 | 12.0% |
 | Events whose logs do not show the profit | $39,810 | 0.1% | $30,955 | 0.3% |
 | Does not add up | -$270.60 | -0.0% | -$2,837 | -0.0% |
 
-| Kept the most | Events | Gross bonus | Bids | Kept | Share of all kept | Kept, calm |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x9cbb82b990ed997d440db1119d07519777c00005` | 6,353 | $13,386,918 | $9,736,505 | $3,194,746 | 58.2% | $958,214 |
-| `0xd12810b19b596347a3afac206d3ca65d08594b3f` | 1,839 | $3,124,943 | $1,986,169 | $551,054 | 10.0% | $149,463 |
-| `0x91d682699cf4dbfb8a5ea4e860bf29f76ede99cd` | 1,790 | $902,608 | $603,918 | $240,855 | 4.4% | $240,855 |
-| `0x759915f8e7b07a5c0a3a3a7ee52ee3643feea0d3` | 550 | $661,317 | $245.85 | $84,772 | 1.5% | $23,357 |
-| `0xf000042d2b48921c234f15d167e7874f594f303e` | 1,313 | $577,934 | $0.00 | $83,479 | 1.5% | $582.20 |
-| `0x23d3ae7e2b2097d7752d2c00ac469d1c2d92eb67` | 149 | $239,040 | $0.00 | $80,442 | 1.5% | $0.00 |
-| `0x61f1f40743df27b6c500880941aab1e4510379c8` | 282 | $229,835 | $0.00 | $71,913 | 1.3% | $2,301 |
-| `0xd41418a7444a7dba453bb6bd459122926b140d2b` | 65 | $191,937 | $0.00 | $64,748 | 1.2% | $0.00 |
+| Kept the most | Events | Gross bonus | Bids | Kept | of which unsold | Share of all kept | Kept, calm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x9cbb82b990ed997d440db1119d07519777c00005` | 6,353 | $13,386,918 | $9,736,505 | $3,194,746 | $3,193,459 | 58.2% | $958,214 |
+| `0xd12810b19b596347a3afac206d3ca65d08594b3f` | 1,839 | $3,124,943 | $1,986,169 | $551,054 | $392,006 | 10.0% | $149,463 |
+| `0x91d682699cf4dbfb8a5ea4e860bf29f76ede99cd` | 1,790 | $902,608 | $603,918 | $240,855 | $240,579 | 4.4% | $240,855 |
+| `0x759915f8e7b07a5c0a3a3a7ee52ee3643feea0d3` | 550 | $661,317 | $245.85 | $84,772 | $0.56 | 1.5% | $23,357 |
+| `0xf000042d2b48921c234f15d167e7874f594f303e` | 1,313 | $577,934 | $0.00 | $83,479 | $618.47 | 1.5% | $582.20 |
+| `0x23d3ae7e2b2097d7752d2c00ac469d1c2d92eb67` | 149 | $239,040 | $0.00 | $80,442 | $0.01 | 1.5% | $0.00 |
+| `0x61f1f40743df27b6c500880941aab1e4510379c8` | 282 | $229,835 | $0.00 | $71,913 | $0.00 | 1.3% | $2,301 |
+| `0xd41418a7444a7dba453bb6bd459122926b140d2b` | 65 | $191,937 | $0.00 | $64,748 | $0.00 | 1.2% | $0.00 |
 
 The first line is a shell. `0x51c72848c68a965f66fa7a88855f9f7784502a7f` pays its debt and its bids and takes the collateral, so the shell itself ends with about a dollar. An early draft counted the bids as its profit, a second one missed the other address. Its profit is stock, not cash: collateral valued at what the pools paid for $1,000 of it at the end of the block. Selling all of it would have brought less.
 
@@ -257,12 +265,15 @@ The first line is a shell. `0x51c72848c68a965f66fa7a88855f9f7784502a7f` pays its
 
 Profit is what stayed with the operator after auction bids, gas and failed transactions, per month since its first liquidation. Nobody with less than 30 days is projected upwards.
 
-| Kept a month | Operators | Median | Top 25% starts at | Best | Lost money | At least $300 |
+It is not all realized. Before failed transactions, $3,451,238 of the $4,553,088 newcomers kept in 60 days was unsold collateral valued at pool prices, and $1,206,344 of $1,353,835 in the calm period.
+
+| Kept a month, unsold collateral included | Operators | Median | Top 25% starts at | Best | Lost money | At least $300 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | All 60 days | 318 | $10.66 | $365.82 | $1,778,115 | 86 | 84 |
 | **Calm** | 318 | $0.00 | $19.05 | $564,750 | 56 | 34 |
 | Calm, only those with a calm liquidation | 207 | $3.32 | $106.67 | $564,750 | 49 | 34 |
 | Calm, only those with 5 or more calm liquidations | 97 | $89.25 | $565.93 | $564,750 | 12 | 32 |
+| Calm, unsold collateral not counted | 318 | $0.00 | $14.85 | $22,976 | 57 | 30 |
 | Calm, every address on its own instead of grouped | 568 | $0.04 | $20.82 | $564,750 | 81 | 62 |
 | Calm, failed transactions not charged | 318 | $0.01 | $20.18 | $564,750 | 41 | 35 |
 | Calm, every transaction their senders sent is charged | 318 | -$0.76 | $11.41 | $564,750 | 182 | 32 |
@@ -274,44 +285,46 @@ Failed transactions: about 939,473, $79,543 of gas ($5,885 in the calm period). 
 
 ### The 34 independent newcomers that kept $300 a month or more in the calm period
 
+Unsold collateral counts here. It is $1,205,153 of the $1,345,659 they kept.
+
 Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions, 1 sometimes, 28 never. 2 of them had fewer than 5 calm liquidations. In 7 a single liquidation made more than half of the profit. With a liquidation in the last 14 days: 1.
 
-| Operator | Addresses | Age in days | Calm events | Kept a month | Median repaid | Largest event | Auctions | Markets | Last calm event |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x9cbb82b990ed997d440db1119d07519777c00005` | 1 | 54 | 3591 | $564,750 | $4,082 | $35,620 | 100.0% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-11-25 |
-| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 3 | 54 | 1795 | $140,477 | $10.61 | $22,196 | 38.1% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-12-01 |
-| `0x6e2f09e6eb9c5c685125a4d049c9bc6aadb4b869` | 3 | 40 | 95 | $22,976 | $3,956 | $8,785 | 0.0% | cbBTC/USDC, cbBTC/EURC, cbDOGE/USDC | 2026-11-21 |
-| `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | 8 | 57 | 305 | $13,304 | $799.79 | $1,713 | 0.0% | cbBTC/USDC, cbXRP/USDC, cbETH/USDC | 2026-11-14 |
-| `0xe0f20d134fdcefba62244b4ad7610ca620a1ba1f` | 3 | 46 | 63 | $10,114 | $626.98 | $1,178 | 0.0% | cbXRP/USDC, cbBTC/USDC, SOL/USDC | 2026-11-21 |
-| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 1 | 42 | 103 | $6,407 | $251.96 | $2,747 | 100.0% | cbZEC/USDC, WETH/USDC, cbBTC/USDC | 2026-12-16 |
-| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 1 | 52 | 404 | $5,940 | $598.88 | $1,832 | 100.0% | SOL/USDC, WETH/USDC, cbBTC/USDC | 2026-11-15 |
-| `0x48c3863780af84ab2d3c57e3234555ce6a216eac` | 4 | 46 | 82 | $5,777 | $1,380 | $2,583 | 0.0% | cbBTC/USDC, cbETH/USDC | 2026-11-21 |
-| `0xa30d6eb3a2575981f34e133540c23605adb2aa65` | 3 | 48 | 35 | $4,878 | $7,228 | $2,405 | 0.0% | cbBTC/USDC, AERO/USDC | 2026-11-21 |
-| `0xba277aa7f19b157eb1c21229ea27191cd0e9c9a5` | 1 | 52 | 62 | $3,428 | $480.35 | $939.44 | 0.0% | cbETH/USDC, cbXRP/USDC, AERO/USDC | 2026-12-16 |
-| `0x80d79dcf42f2608e4ccc0642fbebff6f6dfbc8d0` | 2 | 52 | 49 | $3,180 | $1,848 | $406.87 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 4 | 59 | 836 | $2,672 | $512.82 | $162.73 | 100.0% | cbBTC/USDC, WETH/USDC, JitoSOL/USDC | 2026-11-24 |
-| `0xf49dc4c7d0168b0b4359c66c8e32b46f376d432b` | 1 | 43 | 25 | $2,054 | $2,242 | $429.27 | 0.0% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-11-21 |
-| `0x23d3ae7e2b2097d7752d2c00ac469d1c2d92eb67` | 5 | 55 | 413 | $1,734 | $6.53 | $2,347 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
-| `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 2 | 54 | 4 | $1,613 | $12,271 | $2,152 | 0.0% | cbXRP/USDC, cbBTC/USDC | 2026-12-15 |
-| `0x61f1f40743df27b6c500880941aab1e4510379c8` | 3 | 48 | 107 | $1,569 | $7.25 | $1,151 | 0.0% | cbBTC/USDC, WETH/USDC, cbXRP/USDC | 2026-12-19 |
-| `0x550dac308c410203c11a695bccf28f242456628b` | 2 | 48 | 173 | $1,429 | $419.73 | $347.94 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
-| `0xabdad13f37fb8a586a07d06250e0fb7b53534fc8` | 1 | 52 | 6 | $1,269 | $3,690 | $894.68 | 0.0% | cbETH/USDC | 2026-11-10 |
-| `0x93d33ae25d728da6f2632d7b040b146ccda3b628` | 3 | 48 | 42 | $1,032 | $643.89 | $297.74 | 0.0% | cbBTC/USDC | 2026-11-21 |
-| `0x5451c4b4ea335bfb71f75316594bb68d26d30917` | 1 | 55 | 514 | $1,015 | $61.12 | $35.34 | 0.0% | cbBTC/USDC, cbXRP/USDC, SOL/USDC | 2026-11-21 |
-| `0x384831a9ecc272e25b6f806c0cc77b9d49662eeb` | 4 | 50 | 95 | $902.81 | $108.21 | $97.96 | 0.0% | cbETH/USDC | 2026-11-15 |
-| `0xb5a0e086187f5a5d8334d0e2855fe63f12b0bf0d` | 3 | 52 | 68 | $741.25 | $16.77 | $686.40 | 0.0% | cbETH/USDC, cbXRP/USDC, cbBTC/USDC | 2026-11-14 |
-| `0x5dd4296bae3e1d87eeb53127e7eca356111d9377` | 2 | 56 | 7 | $663.20 | $1,795 | $743.29 | 0.0% | cbXRP/USDC, cbZEC/USDC, cbETH/USDC | 2026-11-20 |
-| `0xd4e96922b5122087cf414b400a1dc491f0f56a48` | 1 | 45 | 8 | $633.65 | $262.95 | $684.28 | 0.0% | AERO/USDC, WETH/USDC, cbXRP/USDC | 2026-12-01 |
-| `0x8d0027ff7d4a5fe1b2c62efefbf427a9a0f7bc49` | 3 | 57 | 30 | $601.21 | $174.71 | $480.33 | 0.0% | cbBTC/USDC, cbXRP/USDC, cbETH/USDC | 2026-12-16 |
-| `0x6833b1b322a5dd470a8ee692aa8cff5c2a494c8f` | 2 | 52 | 5 | $565.93 | $4,636 | $397.26 | 0.0% | cbETH/USDC | 2026-11-10 |
-| `0x31e9e171abd1ef72102540cef07d9903b1191d85` | 2 | 52 | 48 | $542.38 | $132.19 | $78.70 | 0.0% | cbBTC/USDC, cbDOGE/USDC, cbETH/USDC | 2026-11-14 |
-| `0x4f604b3be56dcfe4a41f78bc77550b08393ddb0c` | 3 | 57 | 81 | $493.56 | $159.61 | $180.61 | 0.0% | cbETH/USDC, cbBTC/USDC, cbXRP/USDC | 2026-12-16 |
-| `0xf000042d2b48921c234f15d167e7874f594f303e` | 2 | 40 | 2 | $477.47 | $13,882 | $311.55 | 0.0% | cbBTC/USDC | 2026-11-21 |
-| `0xef50f30d0721b04d8d309729a2dea528bf68304a` | 1 | 52 | 5 | $473.01 | $25.58 | $791.19 | 0.0% | cbXRP/USDC | 2026-11-09 |
-| `0x9ccb2ef0932343fa1c5f62acf9d5d1ae3de645c7` | 3 | 54 | 115 | $451.20 | $126.10 | $278.11 | 0.0% | cbBTC/USDC, cbXRP/USDC, wstETH/EURC | 2026-11-21 |
-| `0x3569c0b4dc222740035a2c6ad410edd6a9cdd6bf` | 1 | 48 | 45 | $414.82 | $760.94 | $144.94 | 100.0% | cbXRP/USDC, cbBTC/USDC, cbZEC/USDC | 2026-11-13 |
-| `0xdb4f65558f3b59d40f7a7d6a9373d7e19132dc2d` | 2 | 57 | 75 | $399.45 | $75.24 | $80.01 | 0.0% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-11-21 |
-| `0x6502115691c3175010fa7f5c6046444b5ab22f18` | 3 | 48 | 28 | $372.82 | $278.46 | $67.50 | 0.0% | cbETH/USDC, cbXRP/USDC | 2026-11-20 |
+| Operator | Addresses | Age in days | Calm events | Kept a month | Unsold share | Median repaid | Largest event | Auctions | Markets | Last calm event |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x9cbb82b990ed997d440db1119d07519777c00005` | 1 | 54 | 3591 | $564,750 | 100.0% | $4,082 | $35,620 | 100.0% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-11-25 |
+| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 3 | 54 | 1795 | $140,477 | 99.9% | $10.61 | $22,196 | 38.1% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-12-01 |
+| `0x6e2f09e6eb9c5c685125a4d049c9bc6aadb4b869` | 3 | 40 | 95 | $22,976 | 0.0% | $3,956 | $8,785 | 0.0% | cbBTC/USDC, cbBTC/EURC, cbDOGE/USDC | 2026-11-21 |
+| `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | 8 | 57 | 305 | $13,304 | 0.0% | $799.79 | $1,713 | 0.0% | cbBTC/USDC, cbXRP/USDC, cbETH/USDC | 2026-11-14 |
+| `0xe0f20d134fdcefba62244b4ad7610ca620a1ba1f` | 3 | 46 | 63 | $10,114 | 0.0% | $626.98 | $1,178 | 0.0% | cbXRP/USDC, cbBTC/USDC, SOL/USDC | 2026-11-21 |
+| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 1 | 42 | 103 | $6,407 | 3.0% | $251.96 | $2,747 | 100.0% | cbZEC/USDC, WETH/USDC, cbBTC/USDC | 2026-12-16 |
+| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 1 | 52 | 404 | $5,940 | 1.0% | $598.88 | $1,832 | 100.0% | SOL/USDC, WETH/USDC, cbBTC/USDC | 2026-11-15 |
+| `0x48c3863780af84ab2d3c57e3234555ce6a216eac` | 4 | 46 | 82 | $5,777 | 0.0% | $1,380 | $2,583 | 0.0% | cbBTC/USDC, cbETH/USDC | 2026-11-21 |
+| `0xa30d6eb3a2575981f34e133540c23605adb2aa65` | 3 | 48 | 35 | $4,878 | 0.1% | $7,228 | $2,405 | 0.0% | cbBTC/USDC, AERO/USDC | 2026-11-21 |
+| `0xba277aa7f19b157eb1c21229ea27191cd0e9c9a5` | 1 | 52 | 62 | $3,428 | 100.0% | $480.35 | $939.44 | 0.0% | cbETH/USDC, cbXRP/USDC, AERO/USDC | 2026-12-16 |
+| `0x80d79dcf42f2608e4ccc0642fbebff6f6dfbc8d0` | 2 | 52 | 49 | $3,180 | 0.0% | $1,848 | $406.87 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
+| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 4 | 59 | 836 | $2,672 | 0.0% | $512.82 | $162.73 | 100.0% | cbBTC/USDC, WETH/USDC, JitoSOL/USDC | 2026-11-24 |
+| `0xf49dc4c7d0168b0b4359c66c8e32b46f376d432b` | 1 | 43 | 25 | $2,054 | 0.0% | $2,242 | $429.27 | 0.0% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-11-21 |
+| `0x23d3ae7e2b2097d7752d2c00ac469d1c2d92eb67` | 5 | 55 | 413 | $1,734 | 0.0% | $6.53 | $2,347 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
+| `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 2 | 54 | 4 | $1,613 | 0.0% | $12,271 | $2,152 | 0.0% | cbXRP/USDC, cbBTC/USDC | 2026-12-15 |
+| `0x61f1f40743df27b6c500880941aab1e4510379c8` | 3 | 48 | 107 | $1,569 | 0.7% | $7.25 | $1,151 | 0.0% | cbBTC/USDC, WETH/USDC, cbXRP/USDC | 2026-12-19 |
+| `0x550dac308c410203c11a695bccf28f242456628b` | 2 | 48 | 173 | $1,429 | 0.0% | $419.73 | $347.94 | 0.0% | cbBTC/USDC, cbETH/USDC, cbXRP/USDC | 2026-11-21 |
+| `0xabdad13f37fb8a586a07d06250e0fb7b53534fc8` | 1 | 52 | 6 | $1,269 | 0.0% | $3,690 | $894.68 | 0.0% | cbETH/USDC | 2026-11-10 |
+| `0x93d33ae25d728da6f2632d7b040b146ccda3b628` | 3 | 48 | 42 | $1,032 | 0.0% | $643.89 | $297.74 | 0.0% | cbBTC/USDC | 2026-11-21 |
+| `0x5451c4b4ea335bfb71f75316594bb68d26d30917` | 1 | 55 | 514 | $1,015 | 0.0% | $61.12 | $35.34 | 0.0% | cbBTC/USDC, cbXRP/USDC, SOL/USDC | 2026-11-21 |
+| `0x384831a9ecc272e25b6f806c0cc77b9d49662eeb` | 4 | 50 | 95 | $902.81 | 0.0% | $108.21 | $97.96 | 0.0% | cbETH/USDC | 2026-11-15 |
+| `0xb5a0e086187f5a5d8334d0e2855fe63f12b0bf0d` | 3 | 52 | 68 | $741.25 | 0.0% | $16.77 | $686.40 | 0.0% | cbETH/USDC, cbXRP/USDC, cbBTC/USDC | 2026-11-14 |
+| `0x5dd4296bae3e1d87eeb53127e7eca356111d9377` | 2 | 56 | 7 | $663.20 | 0.0% | $1,795 | $743.29 | 0.0% | cbXRP/USDC, cbZEC/USDC, cbETH/USDC | 2026-11-20 |
+| `0xd4e96922b5122087cf414b400a1dc491f0f56a48` | 1 | 45 | 8 | $633.65 | 0.4% | $262.95 | $684.28 | 0.0% | AERO/USDC, WETH/USDC, cbXRP/USDC | 2026-12-01 |
+| `0x8d0027ff7d4a5fe1b2c62efefbf427a9a0f7bc49` | 3 | 57 | 30 | $601.21 | 0.0% | $174.71 | $480.33 | 0.0% | cbBTC/USDC, cbXRP/USDC, cbETH/USDC | 2026-12-16 |
+| `0x6833b1b322a5dd470a8ee692aa8cff5c2a494c8f` | 2 | 52 | 5 | $565.93 | 4.9% | $4,636 | $397.26 | 0.0% | cbETH/USDC | 2026-11-10 |
+| `0x31e9e171abd1ef72102540cef07d9903b1191d85` | 2 | 52 | 48 | $542.38 | 0.0% | $132.19 | $78.70 | 0.0% | cbBTC/USDC, cbDOGE/USDC, cbETH/USDC | 2026-11-14 |
+| `0x4f604b3be56dcfe4a41f78bc77550b08393ddb0c` | 3 | 57 | 81 | $493.56 | 21.6% | $159.61 | $180.61 | 0.0% | cbETH/USDC, cbBTC/USDC, cbXRP/USDC | 2026-12-16 |
+| `0xf000042d2b48921c234f15d167e7874f594f303e` | 2 | 40 | 2 | $477.47 | 1.9% | $13,882 | $311.55 | 0.0% | cbBTC/USDC | 2026-11-21 |
+| `0xef50f30d0721b04d8d309729a2dea528bf68304a` | 1 | 52 | 5 | $473.01 | 0.0% | $25.58 | $791.19 | 0.0% | cbXRP/USDC | 2026-11-09 |
+| `0x9ccb2ef0932343fa1c5f62acf9d5d1ae3de645c7` | 3 | 54 | 115 | $451.20 | 0.0% | $126.10 | $278.11 | 0.0% | cbBTC/USDC, cbXRP/USDC, wstETH/EURC | 2026-11-21 |
+| `0x3569c0b4dc222740035a2c6ad410edd6a9cdd6bf` | 1 | 48 | 45 | $414.82 | 0.0% | $760.94 | $144.94 | 100.0% | cbXRP/USDC, cbBTC/USDC, cbZEC/USDC | 2026-11-13 |
+| `0xdb4f65558f3b59d40f7a7d6a9373d7e19132dc2d` | 2 | 57 | 75 | $399.45 | 0.0% | $75.24 | $80.01 | 0.0% | cbBTC/USDC, cbXRP/USDC, WETH/USDC | 2026-11-21 |
+| `0x6502115691c3175010fa7f5c6046444b5ab22f18` | 3 | 48 | 28 | $372.82 | 100.0% | $278.46 | $67.50 | 0.0% | cbETH/USDC, cbXRP/USDC | 2026-11-20 |
 
 ### What the best calm-period newcomers do
 
@@ -326,27 +339,27 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 | User trigger | 0.0% | 0.0% | 0.4% |
 | Same block as it became possible | 98.3% | 91.6% | 65.1% |
 | Median gas | $0.77 | $0.78 | $0.37 |
-| Markets by profit kept (events) | cbBTC/USDC $868,597 (3735), cbXRP/USDC $353,028 (1185), WETH/USDC $24,026 (853), cbDOGE/USDC $19,781 (146), cbZEC/USDC $10,374 (90) | cbBTC/USDC $888,624 (5851), cbXRP/USDC $360,682 (1530), WETH/USDC $24,881 (1161), cbDOGE/USDC $20,061 (191), cbETH/USDC $17,892 (523) | cbXRP/USDC $960.02 (154), cbBTC/USDC $759.61 (741), cbETH/USDC $278.22 (169), cbDOGE/USDC $188.27 (79), SOL/USDC $165.33 (53) |
+| Markets by profit kept, unsold included (events) | cbBTC/USDC $868,597 (3735), cbXRP/USDC $353,028 (1185), WETH/USDC $24,026 (853), cbDOGE/USDC $19,781 (146), cbZEC/USDC $10,374 (90) | cbBTC/USDC $888,624 (5851), cbXRP/USDC $360,682 (1530), WETH/USDC $24,881 (1161), cbDOGE/USDC $20,061 (191), cbETH/USDC $17,892 (523) | cbXRP/USDC $960.02 (154), cbBTC/USDC $759.61 (741), cbETH/USDC $278.22 (169), cbDOGE/USDC $188.27 (79), SOL/USDC $165.33 (53) |
 
-| Best newcomers, calm | Addresses | Since | Events | Kept | A month | Failed | Median repaid | Auctions | Unknown |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x9cbb82b990ed997d440db1119d07519777c00005` | 1 | 2026-11-06 | 3591 | $958,214 | $564,750 | $0.00 | $4,082 | 100.0% | 0 |
-| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 3 | 2026-11-06 | 1795 | $240,855 | $140,477 | $0.00 | $10.61 | 38.1% | 60 |
-| `0x6e2f09e6eb9c5c685125a4d049c9bc6aadb4b869` | 3 | 2026-11-20 | 95 | $28,399 | $22,976 | $0.00 | $3,956 | 0.0% | 0 |
-| `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | 8 | 2026-11-04 | 305 | $23,781 | $13,304 | $0.00 | $799.79 | 0.0% | 0 |
-| `0xe0f20d134fdcefba62244b4ad7610ca620a1ba1f` | 3 | 2026-11-14 | 63 | $14,456 | $10,114 | $0.00 | $626.98 | 0.0% | 0 |
-| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 1 | 2026-11-18 | 103 | $8,286 | $6,407 | $0.00 | $251.96 | 100.0% | 0 |
-| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 1 | 2026-11-08 | 404 | $9,670 | $5,940 | $0.00 | $598.88 | 100.0% | 0 |
-| `0x48c3863780af84ab2d3c57e3234555ce6a216eac` | 4 | 2026-11-14 | 82 | $8,254 | $5,777 | $0.00 | $1,380 | 0.0% | 0 |
-| `0xa30d6eb3a2575981f34e133540c23605adb2aa65` | 3 | 2026-11-13 | 35 | $7,243 | $4,878 | $0.00 | $7,228 | 0.0% | 0 |
-| `0xba277aa7f19b157eb1c21229ea27191cd0e9c9a5` | 1 | 2026-11-08 | 62 | $5,581 | $3,428 | $0.00 | $480.35 | 0.0% | 0 |
-| `0x80d79dcf42f2608e4ccc0642fbebff6f6dfbc8d0` | 2 | 2026-11-08 | 49 | $5,177 | $3,180 | $0.00 | $1,848 | 0.0% | 0 |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 4 | 2026-11-01 | 836 | $5,004 | $2,672 | $0.00 | $512.82 | 100.0% | 0 |
+| Best newcomers, calm | Addresses | Since | Events | Kept | of which unsold | A month | Failed | Median repaid | Auctions | Unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x9cbb82b990ed997d440db1119d07519777c00005` | 1 | 2026-11-06 | 3591 | $958,214 | $957,804 | $564,750 | $0.00 | $4,082 | 100.0% | 0 |
+| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 3 | 2026-11-06 | 1795 | $240,855 | $240,579 | $140,477 | $0.00 | $10.61 | 38.1% | 60 |
+| `0x6e2f09e6eb9c5c685125a4d049c9bc6aadb4b869` | 3 | 2026-11-20 | 95 | $28,399 | $0.00 | $22,976 | $0.00 | $3,956 | 0.0% | 0 |
+| `0x4131c1b5bbbd132e3952283d651ad3295a8feb83` | 8 | 2026-11-04 | 305 | $23,781 | $0.07 | $13,304 | $0.00 | $799.79 | 0.0% | 0 |
+| `0xe0f20d134fdcefba62244b4ad7610ca620a1ba1f` | 3 | 2026-11-14 | 63 | $14,456 | $0.00 | $10,114 | $0.00 | $626.98 | 0.0% | 0 |
+| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 1 | 2026-11-18 | 103 | $8,286 | $252.02 | $6,407 | $0.00 | $251.96 | 100.0% | 0 |
+| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 1 | 2026-11-08 | 404 | $9,670 | $101.26 | $5,940 | $0.00 | $598.88 | 100.0% | 0 |
+| `0x48c3863780af84ab2d3c57e3234555ce6a216eac` | 4 | 2026-11-14 | 82 | $8,254 | $0.00 | $5,777 | $0.00 | $1,380 | 0.0% | 0 |
+| `0xa30d6eb3a2575981f34e133540c23605adb2aa65` | 3 | 2026-11-13 | 35 | $7,243 | $9.02 | $4,878 | $0.00 | $7,228 | 0.0% | 0 |
+| `0xba277aa7f19b157eb1c21229ea27191cd0e9c9a5` | 1 | 2026-11-08 | 62 | $5,581 | $5,581 | $3,428 | $0.00 | $480.35 | 0.0% | 0 |
+| `0x80d79dcf42f2608e4ccc0642fbebff6f6dfbc8d0` | 2 | 2026-11-08 | 49 | $5,177 | $0.00 | $3,180 | $0.00 | $1,848 | 0.0% | 0 |
+| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 4 | 2026-11-01 | 836 | $5,004 | $0.00 | $2,672 | $0.00 | $512.82 | 100.0% | 0 |
 
 ## Base, original verdict: GO (superseded)
 
 - Holds: winnable profit without the largest event is $197,396 a month (needs more than $300).
-- Holds: the top 3 liquidators take 26.2% of profit by our quotes, 72.6% of the profit kept on chain and 63.0% of the gross bonus (the highest of the three must be under 90%).
+- Holds: the top 3 liquidators take 26.2% of profit by our quotes, 72.6% of the profit kept on chain, unsold collateral included, and 63.0% of the gross bonus (the highest of the three must be under 90%).
 - Holds: 432 addresses that started in the last 60 days are profitable (needs at least one).
 
 This verdict followed the first set of rules and is kept for the record. It was replaced for three reasons:
@@ -383,10 +396,13 @@ The profit kept on chain was also wrong in the first draft: auction bids are pai
 | Gas, all of it | $571,362 | $0.50 |
 | of which priority fee | $568,387 | $0.36 |
 | Auction bids paid by the winners | $14,547,664 | $0.00 |
-| Net profit by our quotes | -$11,506,846 | $1.07 |
-| Net profit kept on chain, 41,324 events where the logs show it | $5,486,629 | $0.99 |
+| Net profit by our quotes, before auction bids | -$11,506,846 | $1.07 |
+| Profit kept on chain after bids, unsold collateral included, 41,324 events where the logs show it | $5,486,629 | $0.99 |
+| of which unsold collateral at pool prices, not realized | $3,849,077 |  |
 
-Our quotes add up to a loss although the winners made a profit. The section "Why our quotes show a loss" explains it.
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
+
+Our quotes add up to a loss although the winners kept a profit, much of it as unsold collateral. The section "Why our quotes show a loss" explains it.
 
 ### How long they were available
 
@@ -430,37 +446,39 @@ Of the liquidations an oracle update caused, 83.6% by value landed in the same b
 | Active in the last 30 days | 376 |
 | of which made their first liquidation ever in the last 60 days | 348 |
 | Started in the last 60 days and profitable | 432 |
-| Share of profit kept on chain, top 3 | 72.6% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 72.6% |
 | Share of the gross bonus, top 3 | 63.0% |
 | Operators, when contracts called by the same sender count as one | 362 |
 | Share of profit, top 1 / 3 / 10 operators | 8.1% / 23.6% / 58.9% |
 | Operators with no address older than 60 days and a profit | 230 |
 
-| Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | 2026-11-05 |
-| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 | $0.00 | 2026-11-18 |
-| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $0.00 | 2026-11-08 |
-| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | 2026-11-13 |
-| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 356 | $3,988,231 | $137,466 | -$535.91 | $3,656 | 2026-12-01 |
-| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 124 | $13,318,443 | $136,585 | $20,871 | $512.63 | 2026-11-20 |
-| `0x759915f8e7b07a5c0a3a3a7ee52ee3643feea0d3` | 550 | $14,259,424 | $129,782 | $84,772 | $83,621 | 2026-02-28 |
-| `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 154 | $4,492,574 | $111,620 | $50,777 | $6,381 | 2026-12-03 |
-| `0xf99e7e1eaba856b331fc4fe6b78f3de26bd8e2b3` | 79 | $6,502,539 | $103,617 | $49,697 | $8,151 | 2026-12-04 |
-| `0x21bff8546b25e10ee3b93edc79a125e5ae6b7393` | 225 | $4,655,697 | $81,587 | $41,486 | $24,821 | 2026-11-21 |
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
+
+| Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | $0.00 | 2026-11-05 |
+| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 | $290.49 | $0.00 | 2026-11-18 |
+| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $101.26 | $0.00 | 2026-11-08 |
+| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
+| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 356 | $3,988,231 | $137,466 | -$535.91 | $0.00 | $3,656 | 2026-12-01 |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 124 | $13,318,443 | $136,585 | $20,871 | $0.00 | $512.63 | 2026-11-20 |
+| `0x759915f8e7b07a5c0a3a3a7ee52ee3643feea0d3` | 550 | $14,259,424 | $129,782 | $84,772 | $0.56 | $83,621 | 2026-02-28 |
+| `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 154 | $4,492,574 | $111,620 | $50,777 | $0.00 | $6,381 | 2026-12-03 |
+| `0xf99e7e1eaba856b331fc4fe6b78f3de26bd8e2b3` | 79 | $6,502,539 | $103,617 | $49,697 | $0.00 | $8,151 | 2026-12-04 |
+| `0x21bff8546b25e10ee3b93edc79a125e5ae6b7393` | 225 | $4,655,697 | $81,587 | $41,486 | $0.00 | $24,821 | 2026-11-21 |
 
 Best of the ones that started in the last 60 days:
 
-| Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | 2026-11-05 |
-| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 | $0.00 | 2026-11-18 |
-| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $0.00 | 2026-11-08 |
-| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | 2026-11-13 |
-| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 356 | $3,988,231 | $137,466 | -$535.91 | $3,656 | 2026-12-01 |
-| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 124 | $13,318,443 | $136,585 | $20,871 | $512.63 | 2026-11-20 |
-| `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 154 | $4,492,574 | $111,620 | $50,777 | $6,381 | 2026-12-03 |
-| `0xf99e7e1eaba856b331fc4fe6b78f3de26bd8e2b3` | 79 | $6,502,539 | $103,617 | $49,697 | $8,151 | 2026-12-04 |
+| Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | $0.00 | 2026-11-05 |
+| `0x11e89279bc75c37bf0fcfad5e671cd736858ba70` | 267 | $10,985,773 | $213,281 | $25,005 | $290.49 | $0.00 | 2026-11-18 |
+| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $101.26 | $0.00 | 2026-11-08 |
+| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
+| `0x71b20ed5bc401b89c77fe9c54ee6c4bb094ec387` | 356 | $3,988,231 | $137,466 | -$535.91 | $0.00 | $3,656 | 2026-12-01 |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 124 | $13,318,443 | $136,585 | $20,871 | $0.00 | $512.63 | 2026-11-20 |
+| `0x04dd0c45bec9364d07b55c7448927a8a11f04996` | 154 | $4,492,574 | $111,620 | $50,777 | $0.00 | $6,381 | 2026-12-03 |
+| `0xf99e7e1eaba856b331fc4fe6b78f3de26bd8e2b3` | 79 | $6,502,539 | $103,617 | $49,697 | $0.00 | $8,151 | 2026-12-04 |
 
 ### By market
 
@@ -510,20 +528,20 @@ Winnable means a net profit above zero and a delay of at least 3 blocks.
 | 2026-12-05 | 3 | $0.53 | $0.52 |
 | 2026-12-12 | 2 | $0.08 | $0.08 |
 
-| Largest winnable events | Market | Repaid | Net by our quotes | Kept on chain | Delay | Trigger | Liquidator |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-12-04 22:51 `0x768a1649b1` | cbBTC/USDC | $716,672 | $13,819 | $8,314 | 1,318 | oracle | `0xa49ef033` |
-| 2026-11-21 04:04 `0x316e887229` | cbBTC/EURC | $298,909 | $7,614 | $6,899 | 6 | oracle | `0x759915f8` |
-| 2026-12-05 01:42 `0x7524a2a411` | cbBTC/USDC | $812,282 | $4,612 | $4,723 | 3 | oracle | `0xf000042d` |
-| 2026-12-03 09:52 `0xa070a74484` | cbBTC/USDC | $681,310 | $4,260 | $1,844 | 19 | oracle | `0xcee74050` |
-| 2026-12-04 22:53 `0x6a2d00c15d` | cbBTC/USDC | $177,066 | $4,235 | $3,260 | 103 | oracle | `0x759915f8` |
-| 2026-12-05 01:55 `0x47a930bc67` | cbBTC/USDC | $522,601 | $3,823 | $4,337 | 3 | oracle | `0xf000042d` |
-| 2026-12-03 09:39 `0x7361c13130` | cbBTC/USDC | $136,678 | $3,656 | -$44.09 | 6 | oracle | `0x71b20ed5` |
-| 2026-12-04 22:51 `0x6fdbcdf04c` | cbBTC/USDC | $101,602 | $3,310 | $296.72 | 1,318 | oracle | `0xcee74050` |
-| 2026-12-03 09:39 `0x32178bb5f8` | cbBTC/USDC | $113,186 | $2,942 | $1,061 | 5 | oracle | `0x04dd0c45` |
-| 2026-12-04 22:51 `0x2de88baa38` | cbBTC/USDC | $78,809 | $2,604 | $2,566 | 1,318 | oracle | `0xf000042d` |
-| 2026-12-04 22:53 `0x8c6c676aec` | cbBTC/USDC | $119,203 | $2,440 | $2,436 | 103 | oracle | `0x759915f8` |
-| 2026-12-03 09:52 `0xe6b14bf233` | cbBTC/USDC | $155,167 | $2,382 | $2,345 | 17 | oracle | `0xb4e8e4bf` |
+| Largest winnable events | Market | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Delay | Trigger | Liquidator |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-04 22:51 `0x768a1649b1` | cbBTC/USDC | $716,672 | $13,819 | $8,314 | $0.00 | 1,318 | oracle | `0xa49ef033` |
+| 2026-11-21 04:04 `0x316e887229` | cbBTC/EURC | $298,909 | $7,614 | $6,899 | $0.00 | 6 | oracle | `0x759915f8` |
+| 2026-12-05 01:42 `0x7524a2a411` | cbBTC/USDC | $812,282 | $4,612 | $4,723 | $0.00 | 3 | oracle | `0xf000042d` |
+| 2026-12-03 09:52 `0xa070a74484` | cbBTC/USDC | $681,310 | $4,260 | $1,844 | $0.00 | 19 | oracle | `0xcee74050` |
+| 2026-12-04 22:53 `0x6a2d00c15d` | cbBTC/USDC | $177,066 | $4,235 | $3,260 | $0.00 | 103 | oracle | `0x759915f8` |
+| 2026-12-05 01:55 `0x47a930bc67` | cbBTC/USDC | $522,601 | $3,823 | $4,337 | $0.00 | 3 | oracle | `0xf000042d` |
+| 2026-12-03 09:39 `0x7361c13130` | cbBTC/USDC | $136,678 | $3,656 | -$44.09 | $0.00 | 6 | oracle | `0x71b20ed5` |
+| 2026-12-04 22:51 `0x6fdbcdf04c` | cbBTC/USDC | $101,602 | $3,310 | $296.72 | $0.00 | 1,318 | oracle | `0xcee74050` |
+| 2026-12-03 09:39 `0x32178bb5f8` | cbBTC/USDC | $113,186 | $2,942 | $1,061 | $0.00 | 5 | oracle | `0x04dd0c45` |
+| 2026-12-04 22:51 `0x2de88baa38` | cbBTC/USDC | $78,809 | $2,604 | $2,566 | $82.63 | 1,318 | oracle | `0xf000042d` |
+| 2026-12-04 22:53 `0x8c6c676aec` | cbBTC/USDC | $119,203 | $2,440 | $2,436 | $0.00 | 103 | oracle | `0x759915f8` |
+| 2026-12-03 09:52 `0xe6b14bf233` | cbBTC/USDC | $155,167 | $2,382 | $2,345 | $0.00 | 17 | oracle | `0xb4e8e4bf` |
 
 Winnable profit came on 17 of 60 days. The best 3: 2026-12-04 (7339 events, $159,597), 2026-12-03 (2780 events, $117,100), 2026-12-05 (1945 events, $115,690). Without them it is $8,112 a month.
 
@@ -532,8 +550,8 @@ The same question with other assumptions:
 | Assumption | A month | Without the largest | Events |
 | --- | ---: | ---: | ---: |
 | as defined | $204,305 | $197,396 | 13,517 |
-| profit really kept on chain instead of our quote | $261,905 | $256,563 | 14,372 |
-| unknown quotes replaced by the profit kept on chain | $205,349 | $198,439 | 13,945 |
+| profit kept on chain, unsold collateral included, instead of our quote | $261,905 | $256,563 | 14,372 |
+| unknown quotes replaced by the profit kept on chain, unsold collateral included | $205,349 | $198,439 | 13,945 |
 | delay of at least 1 block | $293,599 | $286,690 | 16,520 |
 | delay of at least 2 blocks | $234,538 | $227,629 | 15,657 |
 | delay of at least 25 blocks | $63,671 | $56,761 | 6,627 |
@@ -554,8 +572,11 @@ The same question with other assumptions:
 | Gas, all of it | $206,480 | $0.57 |
 | of which priority fee | $206,418 | $0.57 |
 | Auction bids paid by the winners | $8,282,357 | $0.00 |
-| Net profit by our quotes | $1,568,529 | $2.29 |
-| Net profit kept on chain, 16,160 events where the logs show it | $1,637,590 | $1.05 |
+| Net profit by our quotes, before auction bids | $1,568,529 | $2.29 |
+| Profit kept on chain after bids, unsold collateral included, 16,160 events where the logs show it | $1,637,590 | $1.05 |
+| of which unsold collateral at pool prices, not realized | $1,315,843 |  |
+
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
 
 ### How long they were available
 
@@ -599,37 +620,39 @@ Of the liquidations an oracle update caused, 98.5% by value landed in the same b
 | Active in the last 30 days | 94 |
 | of which made their first liquidation ever in the last 57 days | 87 |
 | Started in the last 57 days and profitable | 282 |
-| Share of profit kept on chain, top 3 | 82.3% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 82.3% |
 | Share of the gross bonus, top 3 | 78.1% |
 | Operators, when contracts called by the same sender count as one | 259 |
 | Share of profit, top 1 / 3 / 10 operators | 76.6% / 83.7% / 93.4% |
 | Operators with no address older than 57 days and a profit | 154 |
 
-| Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x9cbb82b990ed997d440db1119d07519777c00005` | 3,591 | $141,327,448 | $757,349 | $958,214 | $0.00 | 2026-11-06 |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | 2026-11-05 |
-| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $0.00 | 2026-11-08 |
-| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 49 | $9,846,395 | $146,399 | $9,290 | $0.00 | 2026-11-20 |
-| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | 2026-11-13 |
-| `0xe4d797c8a24d531c8ee3e21d6cfa9605eae54e4b` | 14 | $2,426,706 | $80,061 | $2,518 | $0.00 | 2026-11-10 |
-| `0x6109bc698ffd20de8114ec4c9291052a6ceff9f7` | 46 | $1,783,678 | $72,493 | $1,218 | $0.00 | 2026-10-08 |
-| `0x7372825fd055d2ed613283419af846a53cdcbfb6` | 25 | $1,533,541 | $67,742 | $20,444 | $0.00 | 2026-06-24 |
-| `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | 95 | $1,203,097 | $36,964 | $28,399 | $0.00 | 2026-11-20 |
-| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 | $1.03 | 2026-11-08 |
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
+
+| Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x9cbb82b990ed997d440db1119d07519777c00005` | 3,591 | $141,327,448 | $757,349 | $958,214 | $957,804 | $0.00 | 2026-11-06 |
+| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | $0.00 | 2026-11-05 |
+| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $101.26 | $0.00 | 2026-11-08 |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 49 | $9,846,395 | $146,399 | $9,290 | $0.00 | $0.00 | 2026-11-20 |
+| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
+| `0xe4d797c8a24d531c8ee3e21d6cfa9605eae54e4b` | 14 | $2,426,706 | $80,061 | $2,518 | $0.00 | $0.00 | 2026-11-10 |
+| `0x6109bc698ffd20de8114ec4c9291052a6ceff9f7` | 46 | $1,783,678 | $72,493 | $1,218 | $0.86 | $0.00 | 2026-10-08 |
+| `0x7372825fd055d2ed613283419af846a53cdcbfb6` | 25 | $1,533,541 | $67,742 | $20,444 | $0.11 | $0.00 | 2026-06-24 |
+| `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | 95 | $1,203,097 | $36,964 | $28,399 | $0.00 | $0.00 | 2026-11-20 |
+| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 | $16.12 | $1.03 | 2026-11-08 |
 
 Best of the ones that started in the last 57 days:
 
-| Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0x9cbb82b990ed997d440db1119d07519777c00005` | 3,591 | $141,327,448 | $757,349 | $958,214 | $0.00 | 2026-11-06 |
-| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | 2026-11-05 |
-| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $0.00 | 2026-11-08 |
-| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 49 | $9,846,395 | $146,399 | $9,290 | $0.00 | 2026-11-20 |
-| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | 2026-11-13 |
-| `0xe4d797c8a24d531c8ee3e21d6cfa9605eae54e4b` | 14 | $2,426,706 | $80,061 | $2,518 | $0.00 | 2026-11-10 |
-| `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | 95 | $1,203,097 | $36,964 | $28,399 | $0.00 | 2026-11-20 |
-| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 | $1.03 | 2026-11-08 |
+| Liquidator | Events | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Winnable part | First ever |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x9cbb82b990ed997d440db1119d07519777c00005` | 3,591 | $141,327,448 | $757,349 | $958,214 | $957,804 | $0.00 | 2026-11-06 |
+| `0xed989ee258ecc93769a8478c9973667b17462dfe` | 728 | $10,272,674 | $453,789 | $4,462 | $0.00 | $0.00 | 2026-11-05 |
+| `0x5ab72cb36cdc5a17b637b55dbbf41f2f349b3fea` | 404 | $3,443,467 | $197,965 | $9,670 | $101.26 | $0.00 | 2026-11-08 |
+| `0x58f03bc01adb79d0085392f05579bfd4d4c268d1` | 49 | $9,846,395 | $146,399 | $9,290 | $0.00 | $0.00 | 2026-11-20 |
+| `0x7f4d480e49b5211a217e45766b5add583e2d52cf` | 72 | $5,126,348 | $145,110 | $5,075 | $0.00 | $0.00 | 2026-11-13 |
+| `0xe4d797c8a24d531c8ee3e21d6cfa9605eae54e4b` | 14 | $2,426,706 | $80,061 | $2,518 | $0.00 | $0.00 | 2026-11-10 |
+| `0x51152e4b3a3811eb89c3a899dad750f67b4b507c` | 95 | $1,203,097 | $36,964 | $28,399 | $0.00 | $0.00 | 2026-11-20 |
+| `0x5d79b56c70c5b30134cc84d5bc999e2e7fe31848` | 6 | $441,929 | $32,191 | $181.05 | $16.12 | $1.03 | 2026-11-08 |
 
 ### By market
 
@@ -678,20 +701,20 @@ Winnable means a net profit above zero and a delay of at least 3 blocks.
 | 2026-12-05 | 2 | $0.52 | $0.52 |
 | 2026-12-12 | 2 | $0.08 | $0.08 |
 
-| Largest winnable events | Market | Repaid | Net by our quotes | Kept on chain | Delay | Trigger | Liquidator |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-11-21 04:04 `0x316e887229` | cbBTC/EURC | $298,909 | $7,614 | $6,899 | 6 | oracle | `0x759915f8` |
-| 2026-11-21 04:04 `0x5098742642` | cbBTC/USDC | $16,350 | $506.90 | $462.54 | 6 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0x597cddb2a3` | cbBTC/USDC | $16,248 | $409.09 | $270.64 | 5 | oracle | `0xf000042d` |
-| 2026-11-21 04:04 `0x4bf78a93c6` | cbBTC/USDC | $15,470 | $328.35 | $126.50 | 3 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0xa5e3a143ab` | cbBTC/USDC | $9,946 | $317.47 | $220.63 | 6 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0x9fade27527` | cbBTC/USDC | $9,866 | $315.17 | $155.24 | 6 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0x67de9bf8cb` | cbBTC/USDC | $9,850 | $314.68 | $85.41 | 6 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0x1f6c465c99` | cbBTC/USDC | $11,515 | $297.17 | $311.55 | 5 | oracle | `0xf000042d` |
-| 2026-11-21 04:04 `0x7985c0f1c3` | cbBTC/USDC | $9,368 | $279.18 | $59.20 | 7 | oracle | `0xfaab09c4` |
-| 2026-11-21 04:04 `0xb5da50d2ae` | cbBTC/USDC | $12,065 | $269.87 | $32.95 | 3 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0x22a9d3f562` | cbBTC/USDC | $8,092 | $262.80 | $20.90 | 6 | oracle | `0xcee74050` |
-| 2026-11-21 04:04 `0x0a2c3b2af0` | cbBTC/USDC | $10,067 | $250.17 | $242.85 | 7 | oracle | `0x8c44ef35` |
+| Largest winnable events | Market | Repaid | Net by our quotes, before bids | Kept on chain, after bids | of which unsold | Delay | Trigger | Liquidator |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-11-21 04:04 `0x316e887229` | cbBTC/EURC | $298,909 | $7,614 | $6,899 | $0.00 | 6 | oracle | `0x759915f8` |
+| 2026-11-21 04:04 `0x5098742642` | cbBTC/USDC | $16,350 | $506.90 | $462.54 | $0.00 | 6 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0x597cddb2a3` | cbBTC/USDC | $16,248 | $409.09 | $270.64 | $4.54 | 5 | oracle | `0xf000042d` |
+| 2026-11-21 04:04 `0x4bf78a93c6` | cbBTC/USDC | $15,470 | $328.35 | $126.50 | $0.00 | 3 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0xa5e3a143ab` | cbBTC/USDC | $9,946 | $317.47 | $220.63 | $0.00 | 6 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0x9fade27527` | cbBTC/USDC | $9,866 | $315.17 | $155.24 | $0.00 | 6 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0x67de9bf8cb` | cbBTC/USDC | $9,850 | $314.68 | $85.41 | $0.00 | 6 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0x1f6c465c99` | cbBTC/USDC | $11,515 | $297.17 | $311.55 | $6.29 | 5 | oracle | `0xf000042d` |
+| 2026-11-21 04:04 `0x7985c0f1c3` | cbBTC/USDC | $9,368 | $279.18 | $59.20 | $0.00 | 7 | oracle | `0xfaab09c4` |
+| 2026-11-21 04:04 `0xb5da50d2ae` | cbBTC/USDC | $12,065 | $269.87 | $32.95 | $0.00 | 3 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0x22a9d3f562` | cbBTC/USDC | $8,092 | $262.80 | $20.90 | $0.00 | 6 | oracle | `0xcee74050` |
+| 2026-11-21 04:04 `0x0a2c3b2af0` | cbBTC/USDC | $10,067 | $250.17 | $242.85 | $0.00 | 7 | oracle | `0x8c44ef35` |
 
 Winnable profit came on 14 of 57 days. The best 3: 2026-11-21 (389 events, $14,859), 2026-11-08 (417 events, $1,065), 2026-11-20 (173 events, $155.67). Without them it is $75.72 a month.
 
@@ -700,8 +723,8 @@ The same question with other assumptions:
 | Assumption | A month | Without the largest | Events |
 | --- | ---: | ---: | ---: |
 | as defined | $8,539 | $4,531 | 1,453 |
-| profit really kept on chain instead of our quote | $9,475 | $5,844 | 1,529 |
-| unknown quotes replaced by the profit kept on chain | $8,685 | $4,678 | 1,528 |
+| profit kept on chain, unsold collateral included, instead of our quote | $9,475 | $5,844 | 1,529 |
+| unknown quotes replaced by the profit kept on chain, unsold collateral included | $8,685 | $4,678 | 1,528 |
 | delay of at least 1 block | $23,147 | $16,873 | 2,787 |
 | delay of at least 2 blocks | $20,903 | $14,629 | 2,555 |
 | delay of at least 25 blocks | $408.75 | $374.74 | 233 |
@@ -711,21 +734,23 @@ The same question with other assumptions:
 
 ## Why our quotes show a loss while the winners kept millions
 
-On Base our quotes add up to -$11.51M in 60 days, while the logs show $5.49M kept. The quotes ask what a seller would have got by selling everything at once, one block earlier, in the pools we know. Most of the value was never sold that way. The quotes also leave out the auction bids, so the true distance is larger than the two totals suggest.
+On Base our quotes add up to -$11.51M in 60 days, while the logs show $5.49M kept. Of that, $3.85M was unsold collateral valued at pool prices, not realized profit. The quotes ask what a seller would have got by selling everything at once, one block earlier, in the pools we know. Most of the value was never sold that way.
 
-| Sales on Base | Number | Value | Net by our quotes | Selling cost, our quotes | Selling cost, really paid | Kept, after bids | Net by our quotes, calm |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Collateral kept (90% or more) | 1,357 | $326.22M | -$14.46M | $29.39M | $0.06M | $3.65M | -$0.24M |
-| of these, worth $100,000 or more | 266 | $319.36M | -$14.51M | $29.01M | $0.06M | $3.56M | -$0.30M |
-| Collateral partly kept | 25 | $27.95M | -$0.30M | $1.48M | $0.16M | $0.22M | $0.00M |
-| Collateral sold (under 10% kept) | 14,106 | $248.34M | $3.26M | $7.43M | $5.95M | $1.53M | $1.80M |
-| of these, only through pools we quote | 7,549 | $205.96M | $3.32M | $5.13M | $4.90M | $1.31M | $1.63M |
-| of these, through at least one pool we do not quote | 6,415 | $36.00M | -$0.09M | $2.01M | $1.14M | $0.19M | $0.28M |
-| All sales with a quote | 16,854 | $602.52M | -$11.51M | $38.29M | $6.16M | $5.41M | $1.57M |
+| Sales on Base | Number | Value | Net by our quotes, before bids | Selling cost, our quotes | Selling cost, really paid | Kept on chain, after bids | of which unsold | Net by our quotes, before bids, calm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Collateral kept (90% or more) | 1,357 | $326.22M | -$14.46M | $29.39M | $0.06M | $3.65M | $3.64M | -$0.24M |
+| of these, worth $100,000 or more | 266 | $319.36M | -$14.51M | $29.01M | $0.06M | $3.56M | $3.55M | -$0.30M |
+| Collateral partly kept | 25 | $27.95M | -$0.30M | $1.48M | $0.16M | $0.22M | $0.13M | $0.00M |
+| Collateral sold (under 10% kept) | 14,106 | $248.34M | $3.26M | $7.43M | $5.95M | $1.53M | $0.00M | $1.80M |
+| of these, only through pools we quote | 7,549 | $205.96M | $3.32M | $5.13M | $4.90M | $1.31M | $0.00M | $1.63M |
+| of these, through at least one pool we do not quote | 6,415 | $36.00M | -$0.09M | $2.01M | $1.14M | $0.19M | $0.00M | $0.28M |
+| All sales with a quote | 16,854 | $602.52M | -$11.51M | $38.29M | $6.16M | $5.41M | $3.78M | $1.57M |
+
+"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly. The bids on these sales were $14.36M.
 
 A sale is what one transaction seized of one collateral. Selling cost is what is lost against the oracle price in fees, slippage and pools that pay less. Collateral moved into the winner's own Morpho position counts as kept. Sales without a quote are left out, so the last row keeps slightly less than the total above.
 
-1. **Collateral kept instead of sold.** This is the main cause. Sales where the winner held on to the collateral account for -$14.46M. Everything else adds up to $2.95M. The quotes charge those sales $29.39M of selling cost, the winners paid $0.06M in the same transaction. What they lost later, when they sold, is not in the logs of the liquidation.
+1. **Collateral kept instead of sold.** This is the main cause. Sales where the winner held on to the collateral account for -$14.46M. Everything else adds up to $2.95M. The quotes charge those sales $29.39M of selling cost, the winners paid $0.06M in the same transaction. Their profit there is a valuation. What they lost later, when they sold, is not in the logs of the liquidation.
 2. **Large sales.** Size turns that into a loss. 266 kept sales of $100,000 or more make up -$14.51M. By our quotes the known pools cannot take millions of dollars of cbBTC in one block. cbXRP is worse, because the few pools we know for it are thin: -$8.11M on $17.52M of kept cbXRP.
 3. **Pools we do not cover.** This is real but small. Where the winners did sell, our quotes put the cost at $7.43M and they paid $5.95M, so the quotes are $1.48M too pessimistic. $0.87M of that comes from the 6,415 sales that used at least one pool outside our list. We take the best six pools per pair, routes of at most three hops, no V4 pools with hooks, and not every fee tier. The rest is probably routing and prices that moved within the block, which we did not separate.
 
@@ -742,9 +767,9 @@ A sale is what one transaction seized of one collateral. Selling cost is what is
 
 **Could better quotes change a verdict?**
 
-- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With kept collateral at the full oracle price the top 25% of newcomers would start at $19.05 a month, and if every newcomer had sold everything at the oracle price for free, at $25.95. Both are far below $300.
+- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at $19.05 a month, and if every newcomer had sold everything at the oracle price for free, at $25.95. Both are far below $300.
 - **Base, original (superseded): no.** It is a GO already, and the top 3 share is 72.6% by its highest measure, which does not come from the quotes.
-- **Robinhood Chain: no.** The top 3 kept 93.1% of the on-chain profit, over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all 28 liquidations that stood open for 5 blocks or more is $1,345 a month, or $6.92 without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.
+- **Robinhood Chain: no.** The top 3 kept 93.1% of the on-chain profit ($27.80 of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all 28 liquidations that stood open for 5 blocks or more is $1,345 a month, or $6.92 without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.
 
 ## Excluded markets
 
@@ -886,8 +911,8 @@ A sale is what one transaction seized of one collateral. Selling cost is what is
 2. **Bonus.** `min(1.15, 1 / (0.3 * LLTV + 0.7))`, checked against the price the oracle returned on chain.
 3. **When it became liquidatable.** One call at a past block first accrues the interest, then reads the market, the position and the oracle price, and applies Morpho's own health check. Blocks B-1 to B-6 are checked one by one, then the search doubles its step and closes in on the first unhealthy block. `delayBlocks` is the liquidation block minus that block, so 0 means the position was still healthy at the end of the block before. An oracle that reverts counts as not liquidatable.
 4. **Trigger.** Oracle if the price moved between the last healthy and the first unhealthy block, interest if only the debt grew, user if the borrower changed the position. For a delay of 0 the price comes from the liquidation itself.
-5. **Net profit by our quotes.** The seized collateral sold at the block before, with the scanner's own quoters, straight or through one other token, split over routes from $5,000 up, minus the debt repaid and the gas the winner paid. No pool means unknown, not zero.
-6. **Kept on chain.** What the winner's addresses had more of afterwards, from the Transfer logs, minus the auction bid and gas. Bids come from the event of the auction contract. ETH that was wrapped or unwrapped is followed through native balances. Collateral that was kept, as a balance or as a new Morpho position, counts at what the pools paid for $1,000 of it at the end of the block, or at the oracle price where they gave no usable quote. It decides the newcomer condition of the revised Base verdict, not the profit in the others.
+5. **Net profit by our quotes.** The seized collateral sold at the block before, with the scanner's own quoters, straight or through one other token, split over routes from $5,000 up, minus the debt repaid and the gas the winner paid. Auction bids are not subtracted. No pool means unknown, not zero.
+6. **Kept on chain.** What the winner's addresses had more of afterwards, from the Transfer logs, minus the auction bid and gas. Bids come from the event of the auction contract. ETH that was wrapped or unwrapped is followed through native balances. Collateral that was kept, as a balance or as a new Morpho position, counts at what the pools paid for $1,000 of it at the end of the block, or at the oracle price where they gave no usable quote. So kept profit is not the same as realized profit: "unsold" is the kept profit times the share of the seized collateral the winner still held after the transaction, and what it brought later is not known. It decides the newcomer condition of the revised Base verdict, not the profit in the others.
 7. **Share of profit** counts only liquidators with a profit by our quotes. **First ever** is the first liquidation of that address since Morpho was deployed on that chain.
 8. A month is the total times 30 divided by the days covered: 60, or 57 in the calm period. For a newcomer it is the days since its first liquidation, at least 30.
 
