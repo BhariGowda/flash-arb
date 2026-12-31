@@ -281,7 +281,7 @@ export async function run(chain, { minutes = 1e9 } = {}) {
   save();
   say(chain, 'kept profit done');
   try { await profitableDelays(rpc, quoter, chain, real, LARGE_USD, say); } catch (e) { if (!(e instanceof BudgetError)) throw e; stopped = e.message; }
-  say(chain, 'profitable delay done');
+  say(chain, `profitable delay done, ${quoter.missed} quotes without an answer from any endpoint`);
   sources = await sourceCheck(rpc, done).catch((e) => ({ error: e.message }));
   say(chain, 'state compared with Alchemy', JSON.stringify(sources));
   const res = save();

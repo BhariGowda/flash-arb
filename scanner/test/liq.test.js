@@ -4,7 +4,9 @@ import { appendFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
-import { BID, flows, funders, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
+import { BID, flows, funders, keptProfit, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
+import { Scanner } from '../core.js';
+import { Quoter } from '../liq/quoter.js';
 import { TRANSFER } from '../liq/measure.js';
 import { callsTo, newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
 import { Cache } from '../liq/rpc.js';
@@ -247,4 +249,45 @@ test('a sample slice is weighted by the blocks the archive really covered', asyn
     assert.equal(asked, 1);
     assert.deepEqual(rows, [['0xc', 5, 0, 0.000021, 'h', 6]]); // 1,000 of 2,000 blocks covered: twice the weight
   } finally { globalThis.fetch = real; }
+});
+
+test('two transactions in one block share a balance change the same way whatever answers first', async () => {
+  const [L, S, W] = ['0x' + '1'.repeat(40), '0x' + '2'.repeat(40), '0x' + '3'.repeat(40)];
+  const run = async (slow) => {
+    const rows = ['0xa', '0xb'].map((tx) => ({ tx, liquidator: tx === '0xb' ? '0x' + '4'.repeat(40) : L, block: 10, ts: 1, repaidUsd: 100, bonusUsd: 5, gasUsd: 0, m: { collateralAsset: { address: W } } }));
+    const rpc = { request: async (_, [who, at]) => { await new Promise((r) => setTimeout(r, slow === who ? 20 : 1)); return at === '0xa' ? '0xde0b6b3a7640000' : '0x0'; } };
+    const receipt = (tx) => ({ from: S, gasUsed: 0, price: 0, logs: [[W, [WITHDRAWAL, topic(rows.find((x) => x.tx === tx).liquidator)], num(1)]] });
+    await keptProfit(rpc, rows, receipt, { morpho: '0x' + '9'.repeat(40), weth: W, price: () => 0, ethUsd: () => 1 });
+    return rows.map((x) => x.seenUsd);
+  };
+  const first = await run(null);
+  assert.ok(first.some((x) => x > 0));
+  for (const slow of [L, S, '0x' + '4'.repeat(40)]) assert.deepEqual(await run(slow), first);
+});
+
+test('a quote does not depend on the quotes it was batched with', async () => {
+  const real = Scanner.prototype.multi;
+  let sent = 0;
+  // "greedy" makes everything in the same call fail, "never" always reverts, the others answer.
+  Scanner.prototype.multi = async (calls) => {
+    sent++;
+    const starved = calls.length > 1 && calls.some((c) => c.functionName === 'greedy');
+    return calls.map((c) => (starved || c.functionName === 'never' ? null : [c.args[0] * 2n, '7n is text']));
+  };
+  const rpc = { cfg: { tokens: {}, publicRpc: 'http://localhost' }, request: async () => null };
+  const ask = (functionName, n) => ({ target: '0x1', functionName, args: [n] });
+  const own = (q, l) => q.multi(l, 5n, true).then((r) => r.map((x) => x?.[0] ?? null));
+  try {
+    const q = new Quoter('test', rpc, [], 1);
+    assert.deepEqual(await own(q, [ask('greedy', 1n), ask('fine', 2n), ask('never', 3n)]), [2n, 4n, null]);
+    const before = sent;
+    const again = new Quoter('test', rpc, [], 1);
+    assert.deepEqual(await own(again, [ask('never', 3n), ask('fine', 2n)]), [null, 4n]);
+    assert.equal(sent, before, 'answers and failures are both cached');
+    Scanner.prototype.multi = async (calls, _, split) => { if (split) return calls.map(() => null); throw new Error('timeout'); };
+    assert.deepEqual(await own(again, [ask('fine', 9n)]), [null]);
+    assert.equal(again.missed, 1);
+    Scanner.prototype.multi = async (calls) => calls.map(() => [1n]);
+    assert.deepEqual(await own(again, [ask('fine', 9n)]), [1n], 'a quote nobody answered is asked again');
+  } finally { Scanner.prototype.multi = real; }
 });

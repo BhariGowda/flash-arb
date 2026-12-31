@@ -115,12 +115,15 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
         const [a, b] = await Promise.all([t.block - 1, t.block].map((n) => rpc.request('eth_getBalance', [who, hex(n)])));
         return BigInt(b) - BigInt(a);
       };
-      native = await change(L);
+      // Both are claimed before anything is awaited. Otherwise timing decides which transaction of a block gets the change.
+      const from = low(t.receipt.from);
+      const fees = BigInt(t.receipt.gasUsed) * BigInt(t.receipt.price) + BigInt(t.receipt.l1Fee ?? 0);
+      const [own1, sender] = await Promise.all([change(L), !t.f.bid && from !== L ? change(from) : 0n]);
+      native = own1;
       if (t.f.bid) { // what was unwrapped and not bid went to a wallet of the winner
         const left = (t.f.wrapped.get(L) ?? 0n) - t.f.bid;
         if (left > native) native = left;
-      } else if (low(t.receipt.from) !== L) native += (await change(low(t.receipt.from))) + BigInt(t.receipt.gasUsed) * BigInt(t.receipt.price) + BigInt(t.receipt.l1Fee ?? 0);
-      else native += BigInt(t.receipt.gasUsed) * BigInt(t.receipt.price) + BigInt(t.receipt.l1Fee ?? 0);
+      } else native += sender + fees;
     }
     let usd = (Number(native) / 1e18) * ethUsd(t.ts);
     // Everything at one price per token first, so the parts of the bonus add up. The largest event sets the oracle price.

@@ -2,9 +2,13 @@
 import { createPublicClient, custom } from 'viem';
 import { Scanner } from '../core.js';
 import { bestSplit } from './math.js';
+import { BudgetError, Cache, isRevert } from './rpc.js';
 
 const PER_CALL = 24; // quotes in one eth_call. Too many at once run out of gas on public nodes
 const POOLS = 6;     // deepest pools tried per pair
+
+const text = (v) => JSON.stringify(v, (_, x) => (typeof x === 'bigint' ? `${x}n` : x));
+const value = (s) => JSON.parse(s, (_, x) => (typeof x === 'string' && /^-?\d+n$/.test(x) ? BigInt(x.slice(0, -1)) : x));
 
 export class Quoter extends Scanner {
   constructor(chain, rpc, tokens, pin) {
@@ -14,6 +18,9 @@ export class Quoter extends Scanner {
     this.pin = pin; // pools are looked up at the end of the window, not at the newest block, so reruns hit the cache
     this.extra = tokens;
     this.queue = new Map();
+    this.asked = new Map();
+    this.quotes = new Cache(`quotes-${chain}`);
+    this.missed = 0;
     this.client = createPublicClient({ transport: custom({ request: ({ method, params }) => rpc.request(method, params) }, { retryCount: 0 }) });
   }
   log() {}
@@ -31,33 +38,47 @@ export class Quoter extends Scanner {
     }));
   }
 
-  /// Quotes asked for in the same tick at the same block share eth_calls.
+  /// Quotes asked for in the same tick at the same block share eth_calls. Each quote is cached on its own, because which
+  /// ones meet in a tick depends on timing and must not change the answer.
   multi(calls, blockNumber = BigInt(this.pin), split = false) {
     if (!split) return super.multi(calls, blockNumber, false);
-    return new Promise((ok, no) => {
-      const key = String(blockNumber);
-      if (!this.queue.has(key)) { this.queue.set(key, []); setImmediate(() => this.flush(key)); }
-      this.queue.get(key).push({ calls, ok, no });
-    });
+    return Promise.all(calls.map((c) => {
+      const k = Cache.key(text([c.target, c.functionName, c.args, blockNumber]));
+      if (this.quotes.has(k)) return value(this.quotes.get(k));
+      if (this.asked.has(k)) return this.asked.get(k);
+      const job = new Promise((ok, no) => {
+        const key = String(blockNumber);
+        if (!this.queue.has(key)) { this.queue.set(key, []); setImmediate(() => this.flush(key)); }
+        this.queue.get(key).push({ c, k, ok, no });
+      }).finally(() => this.asked.delete(k));
+      this.asked.set(k, job);
+      return job;
+    }));
   }
   async flush(key) {
     const jobs = this.queue.get(key);
     this.queue.delete(key);
-    try {
-      const all = jobs.flatMap((j) => j.calls);
-      const parts = [];
-      for (let i = 0; i < all.length; i += PER_CALL) parts.push(all.slice(i, i + PER_CALL));
-      const got = (await Promise.all(parts.map(async (part) => {
-        const res = await super.multi(part, BigInt(key), true);
-        // One greedy quote can starve the ones after it, so a failure only counts when it fails alone too.
-        if (part.length > 1 && res.some((x) => x !== null)) {
-          await Promise.all(res.map(async (x, i) => { if (x === null) [res[i]] = await super.multi([part[i]], BigInt(key), true); }));
+    const done = (j, v) => { this.quotes.set(j.k, text(v)); j.ok(v); };
+    const parts = [];
+    for (let i = 0; i < jobs.length; i += PER_CALL) parts.push(jobs.slice(i, i + PER_CALL));
+    await Promise.all(parts.map(async (part) => {
+      let res;
+      try { res = await super.multi(part.map((j) => j.c), BigInt(key), true); } catch (e) { for (const j of part) j.no(e); return; }
+      // One greedy quote can starve the others, so a failure only counts when the quote fails alone too.
+      await Promise.all(part.map(async (j, i) => {
+        if (res[i] !== null) return done(j, res[i]);
+        try {
+          done(j, (await super.multi([j.c], BigInt(key), false))[0]);
+        } catch (e) {
+          let why = '';
+          for (let x = e; x; x = x.cause) why += ` ${x.details ?? ''} ${x.message ?? ''}`;
+          if (isRevert(why)) return done(j, null);
+          if (e instanceof BudgetError) return j.no(e);
+          this.missed++; // the endpoints gave no answer, so nothing is cached and the next run asks again
+          j.ok(null);
         }
-        return res;
-      }))).flat();
-      let at = 0;
-      for (const j of jobs) { j.ok(got.slice(at, at + j.calls.length)); at += j.calls.length; }
-    } catch (e) { for (const j of jobs) j.no(e); }
+      }));
+    }));
   }
 
   /// Output of one hop, spread over the pools in quarters when the trade is large. null when no pool can do it.

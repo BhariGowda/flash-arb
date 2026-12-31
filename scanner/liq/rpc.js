@@ -51,7 +51,7 @@ export const LOG_SPAN = { base: 10_000, robinhood: 400_000 };
 // The newest block changes all the time, so those answers are not cached.
 const moves = (method, params) => method === 'eth_blockNumber' || method === 'eth_gasPrice' || /"(latest|pending|safe|finalized)"/.test(JSON.stringify(params ?? []));
 const isSlow = (status, msg) => status === 429 || status >= 500 || /rate limit|request limit|too many|per second|throughput|capacity|timeout|timed out|temporar|busy/i.test(msg);
-const isRevert = (msg) => /revert|out of gas|invalid opcode|stack (under|over)flow/i.test(msg);
+export const isRevert = (msg) => /revert|out of gas|invalid opcode|stack (under|over)flow/i.test(msg);
 
 /// One endpoint with its own pace. It slows down when told to and speeds up again slowly.
 class Lane {
