@@ -4,19 +4,57 @@ Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:0
 
 | Chain | Verdict | Winnable a month | Without the largest | Top 3 share, highest measure | Profitable newcomers |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | **NO-GO** | $0.28 | $0.00 | 93.1% | 22 |
-| Base | **GO** (superseded) | $204,305 | $197,396 | 72.6% | 432 |
+| Robinhood Chain | **NO-GO** | $0.28 | $0.00 | 93.1% to 97.2% | 22 |
+| Base | **GO** (superseded) | $204,305 | $197,396 | 72.4% to 74.3% | 432 |
 
 **Base, revised: NO-GO.** Holds: winnable profit, counted from the first profitable block, is $3,790 a month without the largest event (needs more than $300). Fails: the top 25% of the 318 independent newcomers starts at $19.05 kept a month, unsold collateral included (needs at least $300).
 
 The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.
 
-**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is $3,849,077 of $5,486,629 in 60 days and $1,315,843 of $1,637,590 in the calm period.
+**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is $3,849,077 of $5.34M to $5.50M in 60 days and $1,315,843 of $1.59M to $1.64M in the calm period.
+
+## Kept profit is a range
+
+It is a range because several liquidators pay into the same address and nobody can tell whether it is the wallet of one owner: the low end leaves every such address out, the high end leaves out only the known vaults, routers and fee contracts. Both ends also cover the count that prices every token a winner received and calls the profit unknown when one has no price, so the high end can be a little above the number published first. One number instead of a range means that nothing depends on it.
+
+|  | First published | Range |
+| --- | ---: | ---: |
+| Robinhood Chain, kept, 60 days | $37,800 | $13.5K to $37.8K |
+| Robinhood Chain, kept, calm | $36,825 | $13.3K to $36.8K |
+| Robinhood Chain, top 3 of the kept profit, 60 days | 93.1% | 93.1% to 97.2% |
+| Robinhood Chain, top 3 of the kept profit, calm | 95.3% | 95.3% to 98.7% |
+| Base, kept, 60 days | $5,486,629 | $5.34M to $5.50M |
+| Base, kept, calm | $1,637,590 | $1.59M to $1.64M |
+| Base, top 3 of the kept profit, 60 days | 72.6% | 72.4% to 74.3% |
+| Base, top 3 of the kept profit, calm | 82.3% | 82.3% to 84.0% |
+| Base, `0x9cBb` kept, 60 days | $3,194,746 | $3,194,746 |
+| Base, `0x9cBb` kept, calm | $958,214 | $958,214 |
+| Base, newcomers, median a month, calm | $0.00 | $0.00 |
+| Base, newcomers, top 25% starts at, calm | $19.05 | $16.51 to $19.05 |
+
+**The verdicts at both ends.** Robinhood Chain: NO-GO at both ends, and every condition comes out the same. Base: NO-GO at both ends, and every condition comes out the same.
+
+Tables that list single liquidators, newcomers or events show the first published count, in which every address that only receives belongs to the winner.
+
+| Shared addresses behind the largest differences | What it is | Transactions | Liquidators | Kept profit that depends on it |
+| --- | ---: | ---: | ---: | ---: |
+| Base `0xd69719a8bda1cc82b2c2fb4ce84493689759cee4` | plain wallet, unclear | 108 | 3 | $85,772 |
+| Robinhood Chain `0x47ab6215a85e1765625460ac324261a709a9d72d` | contract without published source, unclear | 2 | 2 | $22,306 |
+| Base `0xf896f346caaeb19086d61fcaf21f9acbeffa69de` | plain wallet, unclear | 27 | 5 | $16,056 |
+| Base `0x76e8d5c2fcb95dcd8e72e86022be76eab02c2160` | plain wallet, unclear | 14 | 4 | $15,638 |
+| Base `0xd9d8179e3ff0c342753ce2edf15650fba305b1f7` | plain wallet, unclear | 11 | 4 | $6,366 |
+| Base `0x1f9c7415526c0796f8ee29b59da830e101fe9cc3` | plain wallet, unclear | 209 | 5 | $4,855 |
+| Base `0x4d999a83d7f9d250b8d5f6e063f65dcb8db2e7c0` | plain wallet, unclear | 4 | 3 | $2,644 |
+| Base `0x2d25a5edfd27e1f71652477e1a204726883ba402` | contract PoolFees, not the winner's | 41 | 14 | $2,211 |
+| Base `0xc6e2501239a46089b4accf2188cdfc760ab2d0ba` | plain wallet, unclear | 28 | 3 | $2,129 |
+| Base `0xe97a97f2e4b191fbf2860d8cc18e48a029fb531c` | contract PoolFees, not the winner's | 145 | 10 | $1,817 |
+| Base `0x1c6e6db469419167b42cb08bf19745549bb1bb07` | plain wallet, unclear | 21 | 4 | $1,779 |
+| Base `0xbb6939f00f3db644a52cfab604f70947acec0ff8` | plain wallet, unclear | 8 | 3 | $1,659 |
 
 ## Robinhood Chain: NO-GO
 
 - **Fails**: winnable profit without the largest event is $0.00 a month (needs more than $300).
-- **Fails**: the top 3 liquidators take 92.3% of profit by our quotes, 93.1% of the profit kept on chain, unsold collateral included, and 89.9% of the gross bonus (the highest of the three must be under 90%).
+- **Fails**: the top 3 liquidators take 92.3% of profit by our quotes, 93.1% to 97.2% of the profit kept on chain, unsold collateral included, and 89.9% of the gross bonus (the highest of the three must be under 90%).
 - Holds: 22 addresses that started in the last 60 days are profitable (needs at least one).
 
 ### Coverage
@@ -43,7 +81,7 @@ The first verdicts need all three: more than $300 a month without the largest ev
 | of which above the base fee | $9.03 | $0.00 |
 | Auction bids paid by the winners | $0.00 | $0.00 |
 | Net profit by our quotes, before auction bids | $41,261 | $0.43 |
-| Profit kept on chain after bids, unsold collateral included, 138 events where the logs show it | $37,800 | $0.14 |
+| Profit kept on chain after bids, unsold collateral included, 138 events where the logs show it | $13.5K to $37.8K | $0.14 |
 | of which unsold collateral at pool prices, not realized | $27.80 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
@@ -91,7 +129,7 @@ Of the liquidations an oracle update caused, 95.7% by value landed in the same b
 | Active in the last 30 days | 13 |
 | of which made their first liquidation ever in the last 60 days | 13 |
 | Started in the last 60 days and profitable | 22 |
-| Share of profit kept on chain, unsold collateral included, top 3 | 93.1% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 93.1% to 97.2% |
 | Share of the gross bonus, top 3 | 89.9% |
 | Operators, when contracts called by the same sender count as one | 45 |
 | Share of profit, top 1 / 3 / 10 operators | 47.3% / 92.3% / 99.8% |
@@ -241,7 +279,7 @@ The first condition leans on one moment. 94.2% of the calm profit ($13,961, 124 
 | Stock kept, worth less in the pools than at the oracle price | $477,725 | 1.7% | $125,096 | 1.1% |
 | Gas | $515,196 | 1.9% | $168,349 | 1.5% |
 | Went to another address that is not clearly the winner's | $392,227 | 1.4% | $94,922 | 0.9% |
-| **Kept by the winners, unsold collateral included** | $5,486,629 | 19.8% | $1,637,590 | 15.0% |
+| **Kept by the winners, unsold collateral included** | $5.34M to $5.50M | 19.3% to 19.9% | $1.59M to $1.64M | 14.5% to 15.0% |
 | of which unsold collateral at pool prices, not realized | $3,849,077 | 13.9% | $1,315,843 | 12.0% |
 | Events whose logs do not show the profit | $39,810 | 0.1% | $30,955 | 0.3% |
 | Does not add up | -$270.60 | -0.0% | -$2,837 | -0.0% |
@@ -359,7 +397,7 @@ Median age at the end of the window 52 days (40 to 59). 5 won mostly in auctions
 ## Base, original verdict: GO (superseded)
 
 - Holds: winnable profit without the largest event is $197,396 a month (needs more than $300).
-- Holds: the top 3 liquidators take 26.2% of profit by our quotes, 72.6% of the profit kept on chain, unsold collateral included, and 63.0% of the gross bonus (the highest of the three must be under 90%).
+- Holds: the top 3 liquidators take 26.2% of profit by our quotes, 72.4% to 74.3% of the profit kept on chain, unsold collateral included, and 63.0% of the gross bonus (the highest of the three must be under 90%).
 - Holds: 432 addresses that started in the last 60 days are profitable (needs at least one).
 
 This verdict followed the first set of rules and is kept for the record. It was replaced for three reasons:
@@ -397,7 +435,7 @@ The profit kept on chain was also wrong in the first draft: auction bids are pai
 | of which priority fee | $568,387 | $0.36 |
 | Auction bids paid by the winners | $14,547,664 | $0.00 |
 | Net profit by our quotes, before auction bids | -$11,506,846 | $1.07 |
-| Profit kept on chain after bids, unsold collateral included, 41,324 events where the logs show it | $5,486,629 | $0.99 |
+| Profit kept on chain after bids, unsold collateral included, 41,324 events where the logs show it | $5.34M to $5.50M | $0.99 |
 | of which unsold collateral at pool prices, not realized | $3,849,077 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
@@ -446,7 +484,7 @@ Of the liquidations an oracle update caused, 83.6% by value landed in the same b
 | Active in the last 30 days | 376 |
 | of which made their first liquidation ever in the last 60 days | 348 |
 | Started in the last 60 days and profitable | 432 |
-| Share of profit kept on chain, unsold collateral included, top 3 | 72.6% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 72.4% to 74.3% |
 | Share of the gross bonus, top 3 | 63.0% |
 | Operators, when contracts called by the same sender count as one | 362 |
 | Share of profit, top 1 / 3 / 10 operators | 8.1% / 23.6% / 58.9% |
@@ -573,7 +611,7 @@ The same question with other assumptions:
 | of which priority fee | $206,418 | $0.57 |
 | Auction bids paid by the winners | $8,282,357 | $0.00 |
 | Net profit by our quotes, before auction bids | $1,568,529 | $2.29 |
-| Profit kept on chain after bids, unsold collateral included, 16,160 events where the logs show it | $1,637,590 | $1.05 |
+| Profit kept on chain after bids, unsold collateral included, 16,160 events where the logs show it | $1.59M to $1.64M | $1.05 |
 | of which unsold collateral at pool prices, not realized | $1,315,843 |  |
 
 "Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.
@@ -620,7 +658,7 @@ Of the liquidations an oracle update caused, 98.5% by value landed in the same b
 | Active in the last 30 days | 94 |
 | of which made their first liquidation ever in the last 57 days | 87 |
 | Started in the last 57 days and profitable | 282 |
-| Share of profit kept on chain, unsold collateral included, top 3 | 82.3% |
+| Share of profit kept on chain, unsold collateral included, top 3 | 82.3% to 84.0% |
 | Share of the gross bonus, top 3 | 78.1% |
 | Operators, when contracts called by the same sender count as one | 259 |
 | Share of profit, top 1 / 3 / 10 operators | 76.6% / 83.7% / 93.4% |
@@ -768,8 +806,8 @@ A sale is what one transaction seized of one collateral. Selling cost is what is
 **Could better quotes change a verdict?**
 
 - **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at $19.05 a month, and if every newcomer had sold everything at the oracle price for free, at $25.95. Both are far below $300.
-- **Base, original (superseded): no.** It is a GO already, and the top 3 share is 72.6% by its highest measure, which does not come from the quotes.
-- **Robinhood Chain: no.** The top 3 kept 93.1% of the on-chain profit ($27.80 of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all 28 liquidations that stood open for 5 blocks or more is $1,345 a month, or $6.92 without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.
+- **Base, original (superseded): no.** It is a GO already, and the top 3 share is 72.4% to 74.3% by its highest measure, which does not come from the quotes.
+- **Robinhood Chain: no.** The top 3 kept 93.1% to 97.2% of the on-chain profit ($27.80 of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all 28 liquidations that stood open for 5 blocks or more is $1,345 a month, or $6.92 without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.
 
 ## Excluded markets
 

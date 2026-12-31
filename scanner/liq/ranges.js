@@ -63,7 +63,7 @@ export function rangeSection(fixes) {
     return `${NAMES[c]}: ${e.same ? `${e.go ? 'GO' : 'NO-GO'} at both ends` : '**the verdict changes inside the range, so it is not settled**'}${n ? `, but ${n} of ${e.flips.length} conditions ${n > 1 ? 'change' : 'changes'}` : ', and every condition comes out the same'}.`;
   }).join(' ');
   const by = fixes.addresses.filter((x) => chains.includes(x.chain));
-  return ['## Kept profit is a range', '', WHY, '',
+  return ['## Kept profit is a range', '', `${WHY} Both ends also cover the count that prices every token a winner received and calls the profit unknown when one has no price, so the high end can be a little above the number published first. One number instead of a range means that nothing depends on it.`, '',
     table(['', 'First published', 'Range'], rows), '', `**The verdicts at both ends.** ${say}`, '',
     'Tables that list single liquidators, newcomers or events show the first published count, in which every address that only receives belongs to the winner.', '',
     ...(by.length ? [table(['Shared addresses behind the largest differences', 'What it is', 'Transactions', 'Liquidators', 'Kept profit that depends on it'], by.slice(0, 12).map((x) => [`${NAMES[x.chain]} \`${x.address}\``, `${x.kind}${x.known ? ', not the winner\'s' : ', unclear'}`, x.txs.toLocaleString('en-US'), x.liquidators, usd(x.usd)])), ''] : [])];

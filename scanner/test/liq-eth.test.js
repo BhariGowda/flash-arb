@@ -265,13 +265,13 @@ test('a profit above the bonus or a real loss is strange, a normal one is not', 
 });
 
 test('what a shared address is: tokens and published contracts are known, wallets are not', () => {
-  const long = '0x' + '00'.repeat(500);
-  const k = (x) => judge({ code: long, symbol: null, name: null, ...x }).known;
-  assert.equal(k({ code: '0x' }), false);
-  assert.equal(k({ code: '0xef0100' + '11'.repeat(20) }), false, 'a delegated wallet');
+  const k = (x) => judge({ size: 500, symbol: null, name: null, ...x }).known;
+  assert.equal(k({ size: 0 }), false);
+  assert.equal(k({ size: 23 }), false, 'a delegated wallet');
   assert.equal(k({}), false);
   assert.equal(k({ symbol: 'aEthUSDC' }), true);
-  assert.equal(k({ name: 'FeeCollector' }), true);
+  assert.equal(k({ name: 'PoolFees' }), true);
+  assert.equal(k({ twin: 'PoolFees' }), true, 'an unpublished copy of a known contract');
   assert.equal(k({ name: 'GnosisSafeProxy' }), false);
   assert.equal(k({ name: 'ERC1967Proxy' }), false);
 });
@@ -294,7 +294,7 @@ test('at the high end a shared wallet is the winner\'s and a known contract is n
   const rows = [['0x1', bot, sender], ['0x2', other, addr(20)]].map(([tx, liquidator, from]) => liquidation({ tx, liquidator, from, payUsd: 0, sideUsd: 0 }));
   const run = async (known) => {
     const logs = (L) => [send(coin, morpho, L, 1000), send(coin, L, pool, 1000), send(dollar, pool, L, 1050), send(dollar, L, morpho, 1000), send(dollar, L, purse, 50), [pool, ['0x01'], '0x']];
-    await keptProfit({}, rows, (t) => ({ from: t === '0x1' ? sender : addr(20), logs: logs(t === '0x1' ? bot : other) }), { morpho, weth, price: (x, t) => ({ [coin]: 1.05, [dollar]: 1, eth: 1 })[t] ?? null, ethUsd: () => 1, moves: () => [], strict: { tokens: true, shared: 'known' }, codeOf: async () => '0x' + 'ab'.repeat(100), kindOf: async () => ({ known }) });
+    await keptProfit({}, rows, (t) => ({ from: t === '0x1' ? sender : addr(20), logs: logs(t === '0x1' ? bot : other) }), { morpho, weth, price: (x, t) => ({ [coin]: 1.05, [dollar]: 1, eth: 1 })[t] ?? null, ethUsd: () => 1, moves: () => [], strict: { tokens: true, shared: 'known' }, codeOf: async () => '0x' + 'ab'.repeat(100), kindsOf: async (l) => new Map(l.map((a) => [a, { known }])) });
     return rows[0].seenUsd;
   };
   assert.ok(Math.abs(await run(false) - 48) < 1e-6);

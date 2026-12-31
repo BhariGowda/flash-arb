@@ -117,9 +117,9 @@ export function funders(list, skip) {
 /// neither the winner's nor pools, and payUsd and sideUsd on the events say what they were paid, inside and outside the transaction.
 /// strict.tokens: a token of the winner without a price makes the profit unknown. strict.shared: an address belongs to a winner only
 /// when a single operator uses it, because many protocols just receive. Both are on with moves. The Base and Robinhood Chain
-/// study ran without them. strict.shared 'known' leaves out only what kindOf(address) knows to be a vault, a router or the like, and
+/// study ran without them. strict.shared 'known' leaves out only what kindsOf(addresses) knows to be a vault, a router or the like, and
 /// lets every other address that only receives count as the winner's: the high end where nobody can tell whose wallet it is.
-export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf, kindOf, strict = { tokens: !!moves, shared: !!moves } }) {
+export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf, kindsOf, strict = { tokens: !!moves, shared: !!moves } }) {
   const txs = new Map();
   for (const x of rows) { if (!txs.has(x.tx)) txs.set(x.tx, { tx: x.tx, liquidator: x.liquidator, block: x.block, ts: x.ts, rows: [], receipt: receipts(x.tx) }); txs.get(x.tx).rows.push(x); }
   const list = [...txs.values()];
@@ -139,7 +139,7 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
   const skip = new Set([low(morpho), low(weth), ...builders, ...(moves ? PROTOCOL : [])]);
   if (only) {
     const ops = new Map([...users].map(([who, l]) => [who, new Set([...l].map((a) => byOperator.get(a)))]));
-    for (const a of await sharedKinds(list, ops, skip, codeOf, true)) if ((await kindOf(a)).known) skip.add(a);
+    for (const [a, k] of await kindsOf(await sharedKinds(list, ops, skip, codeOf, true))) if (k.known) skip.add(a);
   } else if (strict.shared && codeOf) for (const a of await sharedKinds(list, users, skip, codeOf)) skip.add(a);
   const funder = funders(list, skip);
   const wallets = new Map(); // receive-only wallet -> liquidators, a link between them

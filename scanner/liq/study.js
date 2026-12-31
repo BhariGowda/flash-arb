@@ -360,9 +360,9 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   // A quote counts as usable when a small sale at the same moment pays about the oracle price. In a fixed order, because the
   // first event that asks decides how much that small sale is.
   if (trace) await Promise.all(real.map(async (x) => { const p = tokenUsd(x, x.m.collateralAsset.address.toLowerCase()); x.usable = x.quoted && x.usd !== null && !!p && (await market(x, p)) !== null; }));
-  const kindOf = kinds(chain, rpc, end);
+  const kindsOf = kinds(chain, rpc, end);
   const first = new Map(smallSale); // every way of counting starts from the same small sales
-  const keep = (rows, how) => { priced.on = how.tokens; smallSale.clear(); for (const [k, v] of first) smallSale.set(k, v); return keptProfit(rpc, rows, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, strict: how, kindOf, ...(trace && { moves: (t) => moves.get(t), builders }), ...(how.shared && { codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) }); };
+  const keep = (rows, how) => { priced.on = how.tokens; smallSale.clear(); for (const [k, v] of first) smallSale.set(k, v); return keptProfit(rpc, rows, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, strict: how, kindsOf, ...(trace && { moves: (t) => moves.get(t), builders }), ...(how.shared && { codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) }); };
   // The same with other rules for who the winner is, each in its own file next to the results.
   for (const [name, how] of Object.entries(others)) {
     const rows = done.map((x) => ({ ...x }));

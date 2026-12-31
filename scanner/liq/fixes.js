@@ -27,14 +27,14 @@ const load = (chain, v) => {
 const low = (a) => a.toLowerCase();
 const key = (x) => `${x.tx}|${x.logIndex}`;
 
-async function figures(chain, v, before) {
+async function figures(chain, v, before, rpc) {
   const res = v === 'none' ? before : load(chain, v);
   const was = new Map(before.events.map((x) => [key(x), keptUsd(x)]));
   const events = res.events.filter((x) => !x.self);
   const calm = events.filter((x) => !inCrash(x.ts));
   let [groups, rows, calls] = [null, null, null];
   if (chain === 'base') {
-    groups = (await group(new Rpc('base'), res, res.lastBlock)).groups;
+    groups = (await group(rpc, res, res.lastBlock)).groups;
     const fresh = [...new Set(res.events.map((x) => low(x.liquidator)))].filter((a) => res.firstSeen[a] >= res.start).sort();
     calls = await callsTo(fresh, fresh, samples(res.firstBlock, res.lastBlock));
     rows = newcomerRows(res, groups, calls, keptUsd);
@@ -49,9 +49,8 @@ async function figures(chain, v, before) {
 }
 
 /// The shared addresses behind the events whose kept profit moved, biggest first.
-async function addresses(chain) {
+async function addresses(chain, rpc) {
   const [a, b] = [load(chain, 'none'), load(chain, 'shared')];
-  const rpc = new Rpc(chain);
   const weth = chains[chain].tokens[chains[chain].native];
   const real = a.events.filter((x) => !x.self);
   const op = operators(real);
@@ -77,8 +76,8 @@ async function addresses(chain) {
     const l = (receivers.get(tx) ?? []).filter((w) => users.get(w).ops.size > 1);
     for (const w of l) out.set(w, (out.get(w) ?? 0) + usd / l.length); // several in one transaction share it equally
   }
-  const kindOf = kinds(chain, rpc, a.lastBlock);
-  return Promise.all([...out].sort((x, y) => y[1] - x[1]).map(async ([address, usd]) => ({ chain, address, usd, txs: users.get(address).txs, liquidators: users.get(address).liquidators.size, ...(await kindOf(address)) })));
+  const what = await kinds(chain, rpc, a.lastBlock)([...out.keys()]);
+  return [...out].sort((x, y) => y[1] - x[1]).map(([address, usd]) => ({ chain, address, usd, txs: users.get(address).txs, liquidators: users.get(address).liquidators.size, ...what.get(address) }));
 }
 
 const [what, chain] = process.argv.slice(2);
@@ -86,8 +85,12 @@ try {
   if (what === 'run') await run(chain, { others: FIXES, onlyOthers: true });
   if (what === 'compare') {
     const list = ['base', 'robinhood'].filter((c) => existsSync(file(c, 'both')));
-    const runs = [];
-    for (const c of list) { const before = load(c, 'none'); for (const v of ['none', ...Object.keys(FIXES)]) runs.push(await figures(c, v, before)); }
-    console.log(JSON.stringify({ runs, addresses: (await Promise.all(list.map(addresses))).flat().sort((x, y) => y.usd - x.usd) }));
+    const [runs, shared] = [[], []];
+    for (const c of list) {
+      const [before, rpc] = [load(c, 'none'), new Rpc(c)];
+      for (const v of ['none', ...Object.keys(FIXES)]) { runs.push(await figures(c, v, before, rpc)); console.error(c, v); }
+      shared.push(...await addresses(c, rpc));
+    }
+    console.log(JSON.stringify({ runs, addresses: shared.sort((x, y) => y.usd - x.usd) }));
   }
 } catch (e) { console.error(clean(e), e.stack?.split('\n')[1]); process.exitCode = 1; }

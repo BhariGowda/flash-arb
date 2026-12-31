@@ -322,7 +322,7 @@ export function whyNegative(base, robin, grouping, calls) {
   p('**Could better quotes change a verdict?**');
   p([
     `- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at ${usd(oracle)} a month, and if every newcomer had sold everything at the oracle price for free, at ${usd(free)}. Both are far below $300.`,
-    `- **Base, original (superseded): no.** It is a GO already, and the top 3 share is ${pct(analyse(base).worst)} by its highest measure, which does not come from the quotes.`,
+    `- **Base, original (superseded): no.** It is a GO already, and the top 3 share is ${pctRange(base.ranges?.all.top3) ?? pct(analyse(base).worst)} by its highest measure, which does not come from the quotes.`,
     `- **Robinhood Chain: no.** The top 3 kept ${pctRange(robin.ranges?.all.top3) ?? pct(ra.shares.seen)} of the on-chain profit (${usd(unsold(robin.events.filter((x) => !x.self)))} of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all ${late.length} liquidations that stood open for ${MIN_DELAY.robinhood} blocks or more is ${usd(bound)} a month, or ${usd(bound - (late[0] ?? 0) / 2)} without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.`,
   ].join('\n'));
   return out.join('\n');
@@ -422,7 +422,7 @@ export function writeReport(results, file, extra, fixes) {
   const text = [
     '# Could a new Morpho Blue liquidator win anything?', '',
     `Read-only study of the liquidations between ${day(res.start)} and ${day(res.end)} UTC (${DAYS} days). Written by \`npm run liq-study\`.`, '',
-    table(['Chain', 'Verdict', 'Winnable a month', 'Without the largest', 'Top 3 share, highest measure', 'Profitable newcomers'], parts.map(({ r, a }) => [NAMES[r.chain], `**${a.go ? 'GO' : 'NO-GO'}**${more && r.chain === 'base' ? ' (superseded)' : ''}`, usd(a.total * a.perMonth), usd((a.total - a.largest) * a.perMonth), pct(a.worst), a.freshProfit.length])), '',
+    table(['Chain', 'Verdict', 'Winnable a month', 'Without the largest', 'Top 3 share, highest measure', 'Profitable newcomers'], parts.map(({ r, a }) => [NAMES[r.chain], `**${a.go ? 'GO' : 'NO-GO'}**${more && r.chain === 'base' ? ' (superseded)' : ''}`, usd(a.total * a.perMonth), usd((a.total - a.largest) * a.perMonth), pctRange(a.range?.top3?.map((v) => Math.max(v, a.shares.net, a.shares.bonus))) ?? pct(a.worst), a.freshProfit.length])), '',
     ...(more ? [`**Base, revised: ${more.r.go ? 'GO' : 'NO-GO'}.** ${more.r.checks.map((c) => `${c.ok ? 'Holds' : 'Fails'}: ${c.text}`).join('. ')}.`, ''] : []),
     'The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.', '',
     `**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is ${usd(unsold(base.events.filter((x) => !x.self)))} of ${usdRange(base.ranges?.all.kept) ?? usd(sum(base.events.filter((x) => !x.self), keptUsd))} in 60 days and ${usd(unsold(calm.events.filter((x) => !x.self)))} of ${usdRange(base.ranges?.calm.kept) ?? usd(sum(calm.events.filter((x) => !x.self), keptUsd))} in the calm period.`, '',
