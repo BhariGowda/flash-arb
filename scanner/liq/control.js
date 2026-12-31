@@ -89,6 +89,7 @@ export async function simulate(rpc, { oracle, contract, setters, block, sources 
   };
   const who = callers({ code, owner: addr(owner), updater: addr(updater), slots });
   for (const a of BURNED) if (addr(owner) === a) who.set(a, 'owner()');
+  const silent = [];
   for (const [a, role] of who) for (const setter of setters) {
     const word = (a) => pad(low(a)).slice(2);
     const sel = setter === SWAP ? '' : toFunctionSelector(setter);
@@ -102,15 +103,18 @@ export async function simulate(rpc, { oracle, contract, setters, block, sources 
       const went = calls.filter((c, j) => got[2 * j + 1].success);
       if (!went.length) continue;
       accepted.add(setter);
-      if (BURNED.has(a)) continue;
-      if (morpho) for (const from of [null, ...who.keys()]) {
-        const seen = await play(a, went, from, low(morpho)).catch(() => null);
-        const j = seen ? changed(seen) : -1;
-        if (j >= 0) return { who: a, role, setter, from: seen[2 * j], to: seen[2 * j + 2], how: 'morpho', ...(from && { sender: from }) };
-      }
-      const late = await afterDelay(a, went.at(-1)).catch(() => null);
-      if (late) return { who: a, role, setter, ...late, how: 'delay' };
+      if (!BURNED.has(a) && !silent.some((s) => s.a === a && s.setter === setter)) silent.push({ a, role, setter, went });
     }
+  }
+  // Nobody moved the price at once, so every call that went through gets the second look.
+  for (const { a, role, setter, went } of silent) {
+    if (morpho) for (const from of [null, ...who.keys()]) {
+      const seen = await play(a, went, from, low(morpho)).catch(() => null);
+      const j = seen ? changed(seen) : -1;
+      if (j >= 0) return { who: a, role, setter, from: seen[2 * j], to: seen[2 * j + 2], how: 'morpho', ...(from && { sender: from }) };
+    }
+    const late = await afterDelay(a, went.at(-1)).catch(() => null);
+    if (late) return { who: a, role, setter, ...late, how: 'delay' };
   }
   return { tried: who.size, accepted: [...accepted], price: true };
 }
