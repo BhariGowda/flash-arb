@@ -1,4 +1,5 @@
-// The rules that decide the Ethereum study. No I/O. Written down before any result was known.
+// The rules that decide the Ethereum study. No I/O. The limits were written down before the Ethereum results were known, but after Base
+// had been studied. The calm period comes from Base, where the crash held most of the profit. What was added later says so below.
 export const HOLDS = 'HOLDS', FAILS = 'FAILS', UNPROVEN = 'NOT PROVEN';
 export const LIMIT = { month: 300, share: 0.9, coverage: 0.7, newcomers: 20 };
 const minute = (ts) => Math.floor(ts / 60);

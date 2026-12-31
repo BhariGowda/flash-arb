@@ -37,7 +37,8 @@ try {
   say('ethereum', `stage 1 ${s1.gate.go ? 'passed' : 'not passed'}: ${JSON.stringify(s1.gate.checks)}, ${spent.stage1} CU`);
   if (!s1.gate.go) write({ s1 });
   else {
-    budget.daily = spent.stage1 + CU.stage2;
+    // LIQ_CU_MAX is a lower limit for one run, on the same counter.
+    budget.daily = Math.min(spent.stage1 + CU.stage2, Number(process.env.LIQ_CU_MAX || Infinity));
     const res = await run('ethereum', { calmFirst: true, trace: true, others: { known: { tokens: true, shared: 'known' } } });
     const more = await newcomers(new Rpc('ethereum'), res, say);
     // The high end of the kept profit: only known vaults, routers and the like are not the winner's.

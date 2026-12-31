@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { strip } from './eth-gate.js';
 import { MIN_DELAY, topShare } from './math.js';
-import { callsTo, daysBetween, group, inCrash, newcomerRows, quantile, samples } from './newcomers.js';
-import { analyse, groups as by, keptUsd, repriced, revised, sum, unsold } from './report.js';
+import { addTo, callsTo, daysBetween, group, inCrash, newcomerRows, quantile, samples } from './newcomers.js';
+import { analyse, groups as by, keptUsd, repriced, revised, sum, unsold, whereItWent } from './report.js';
 import { DIR, Rpc } from './rpc.js';
 
 const low = (a) => a.toLowerCase();
@@ -25,13 +25,15 @@ export function calmFigures(res, groups, delay = MIN_DELAY[res.chain], kept = ke
   const bonus = sum(calm, (x) => x.bonusUsd);
   const shares = { quotes: operatorShare(calm, g, (x) => x.netUsd), kept: operatorShare(calm, g, kept), bonus: operatorShare(calm, g, (x) => x.bonusUsd) };
   return { chain: res.chain, delay, events: calm.length, bonus: month(bonus), paid: sum(calm, (x) => x.bidUsd) / bonus, kept: month(sum(calm, keptUsd)), unsold: month(unsold(calm)), quoted: sum(calm.filter((x) => x.netUsd !== null), (x) => x.bonusUsd) / bonus,
+    elsewhere: (() => { const w = whereItWent(calm); return { usd: w.pools + w.others, share: (w.pools + w.others) / w.bonus }; })(),
     sameBlock: sum(calm.filter((x) => x.delay === 0), (x) => x.bonusUsd) / bonus, winnable: month(s.total), without: month(s.without), left: month(s.left), shares, operators: groups ? new Set(calm.map((x) => g.findIndex((l) => l.includes(low(x.liquidator))))).size : null, addresses: new Set(calm.map((x) => low(x.liquidator))).size };
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const load = (c) => JSON.parse(readFileSync(join(DIR, `results-${c}.json`)));
   const [robin, base] = [load('robinhood'), load('base')];
-  const grouping = await group(new Rpc('base'), base, base.lastBlock);
+  const rpc = new Rpc('base');
+  const grouping = await group(rpc, await addTo(rpc, base), base.lastBlock);
   const fresh = [...new Set(base.events.map((x) => low(x.liquidator)))].filter((a) => base.firstSeen[a] >= base.start).sort();
   const calls = await callsTo(fresh, fresh, samples(base.firstBlock, base.lastBlock));
   const rows = newcomerRows(base, grouping.groups, calls, keptUsd);
