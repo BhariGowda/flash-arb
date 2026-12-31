@@ -125,7 +125,7 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
   const list = [...txs.values()];
   const users = new Map();
   const only = strict.shared === 'known';
-  const byOperator = strict.shared ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) : null;
+  const byOperator = strict.shared ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex).map((x) => ({ liquidator: x.liquidator, from: x.from, to: receipts(x.tx).to, sameTx: x.sameTx }))) : null;
   const op = strict.shared && !only ? byOperator : null;
   for (const t of list) {
     t.weth = low(weth);

@@ -1,6 +1,8 @@
 // What addresses that started inside the window really earned, one row per operator.
 import { Cache, hex, pool } from './rpc.js';
 import { MORPHO } from './collect.js';
+import { direct } from './math.js';
+import { slim, TRANSFER } from './measure.js';
 
 const SQD = { base: 'https://portal.sqd.dev/datasets/base-mainnet/finalized-stream', ethereum: 'https://portal.sqd.dev/datasets/ethereum-mainnet/finalized-stream' };
 const SERVICE_NONCE = 2000; // a funder that sent more transactions than this is taken for an exchange or a bridge
@@ -43,11 +45,19 @@ export function plan(from, to, n) {
 export async function callsTo(contracts, senders, parts, say = () => {}, { chain = 'base', full = false } = {}) {
   const cache = new Cache('sqd');
   let n = 0;
+  // An answer for more contracts holds the answer for fewer of them, and the archive is slow. So the lists asked before are kept.
+  const lists = Cache.key(['lists', chain, senders]);
+  const [mine, sent] = [new Set(contracts), new Set(senders)];
+  const asked = cache.has(lists) ? cache.get(lists) : [];
+  const wider = asked.filter((l) => l.length > contracts.length && contracts.every((a) => l.includes(a)));
+  if (!wider.length && !asked.some((l) => l.join() === contracts.join())) cache.set(lists, [...asked, contracts]);
   const got = await pool(parts, 4, async (p) => {
-    const key = Cache.key(['part', contracts, senders, p.from, p.to]);
-    if (!cache.has(key)) cache.set(key, await slice(contracts, senders, p.from, p.to, chain, full));
+    const at = (list) => Cache.key(['part', list, senders, p.from, p.to]);
+    const from = [contracts, ...wider].find((list) => cache.has(at(list))) ?? contracts;
+    if (!cache.has(at(from))) { cache.set(at(from), await slice(contracts, senders, p.from, p.to, chain, full)); }
     say(++n, parts.length);
-    const { rows, covered } = cache.get(key);
+    const { rows: all, covered } = cache.get(at(from));
+    const rows = from === contracts ? all : all.filter(([who]) => mine.has(who) || sent.has(who));
     return rows.map((r) => [...r, (p.weight * (p.to - p.from + 1)) / covered]);
   });
   return got.flat();
@@ -90,7 +100,15 @@ async function slice(contracts, senders, from, to, chain, full) {
   return { rows, covered: Math.min(at, to + 1) - from };
 }
 
+/// Adds the called address to events that were saved without it.
+export async function addTo(rpc, res) {
+  await pool(res.events.filter((x) => x.to === undefined), 40, async (x) => { x.to = (await rpc.request('eth_getTransactionReceipt', [x.tx], { slim })).to; });
+  return res;
+}
+
 /// Groups liquidators into operators. Links: same bytecode, same sender, same receive-only wallet, same first funder.
+/// A sender counts only when it called the liquidator itself, and a wallet only for liquidators that paid it themselves. What a pool or
+/// a router pays to an address is a fee of its own, and every liquidator that trades there would look like one operator.
 /// With free: true only the links that need no paid request are used: same bytecode and same sender.
 export async function group(rpc, res, end, { free = false } = {}) {
   const events = res.events.filter((x) => !x.self);
@@ -98,18 +116,22 @@ export async function group(rpc, res, end, { free = false } = {}) {
   const up = new Map(all.map((a) => [a, a]));
   const root = (a) => { while (up.get(a) !== a) a = up.get(a); return a; };
   const links = { bytecode: 0, sender: 0, wallet: 0, funder: 0 };
-  const join = (list, why) => { for (const b of list.slice(1)) { const [p, q] = [root(list[0]), root(b)]; if (p !== q) { up.set(q, p); links[why]++; } } };
+  const evidence = []; // every link that was found, also those between addresses that were already together
+  const join = (list, why, via) => {
+    if (list.length > 1) evidence.push({ why, via, list });
+    for (const b of list.slice(1)) { const [p, q] = [root(list[0]), root(b)]; if (p !== q) { up.set(q, p); links[why]++; } }
+  };
   const by = (pairs) => { const m = new Map(); for (const [k, v] of pairs) { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v); } return [...m].map(([k, s]) => [k, [...s]]); };
 
   const code = new Map();
   await pool(all, 20, async (a) => code.set(a, await rpc.request('eth_getCode', [a, hex(end)])));
   // Tiny code is a proxy or a delegated wallet, which says nothing about who runs it.
-  for (const [, l] of by(all.filter((a) => code.get(a).length > 600).map((a) => [shape(code.get(a)), a]))) join(l, 'bytecode');
+  for (const [k, l] of by(all.filter((a) => code.get(a).length > 600).map((a) => [shape(code.get(a)), a]))) join(l, 'bytecode', k);
 
-  const own = events.filter((x) => !x.sameTx); // auction transactions are sent by a relay
-  for (const [, l] of by(own.map((x) => [low(x.from), low(x.liquidator)]))) join(l, 'sender');
+  const own = events.filter(direct);
+  for (const [s, l] of by(own.map((x) => [low(x.from), low(x.liquidator)]))) join(l, 'sender', s);
   const result = () => { const m = new Map(); for (const a of all) { const r = root(a); if (!m.has(r)) m.set(r, []); m.get(r).push(a); } return [...m.values()]; };
-  if (free) return { groups: result(), links };
+  if (free) return { groups: result(), links, evidence };
   const service = new Set();
   const plain = async (f) => { // a person's wallet: no code, and not as busy as an exchange, a bridge or a fee collector
     const [c, n] = await Promise.all([rpc.request('eth_getCode', [f, hex(end)]), rpc.request('eth_getTransactionCount', [f, hex(end)])]);
@@ -117,7 +139,15 @@ export async function group(rpc, res, end, { free = false } = {}) {
   };
   const shared = res.wallets.filter(([, l]) => l.length > 1);
   await pool(shared, 20, ([w]) => plain(w));
-  for (const [w, l] of shared) if (!service.has(w)) join(l, 'wallet');
+  const wanted = new Map(shared.filter(([w]) => !service.has(w)).map(([w]) => [w, new Set()]));
+  const users = new Set(shared.flatMap(([, l]) => l));
+  await pool(events.filter((x) => users.has(low(x.liquidator))), 40, async (x) => {
+    const r = await rpc.request('eth_getTransactionReceipt', [x.tx], { slim });
+    const at = (t) => `0x${t.slice(26)}`;
+    const mine = new Set([low(x.liquidator), ...(direct(x) ? [low(x.from)] : [])]);
+    for (const [, t] of r.logs) if (t[0] === TRANSFER && t.length === 3 && mine.has(at(t[1]))) wanted.get(at(t[2]))?.add(low(x.liquidator));
+  });
+  for (const [w, l] of shared) if (!service.has(w)) join(l.filter((a) => wanted.get(w).has(a)), 'wallet', w);
 
   const count = new Map();
   for (const x of own) { const k = `${low(x.liquidator)}|${low(x.from)}`; count.set(k, (count.get(k) ?? 0) + 1); }
@@ -132,8 +162,8 @@ export async function group(rpc, res, end, { free = false } = {}) {
   });
   const known = funded.filter(([f]) => f);
   await pool([...new Set(known.map(([f]) => f))], 20, plain);
-  for (const [f, l] of by(known)) if (!service.has(f)) join(l, 'funder');
-  return { groups: result(), links, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
+  for (const [f, l] of by(known)) if (!service.has(f)) join(l, 'funder', f);
+  return { groups: result(), links, evidence, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
 }
 
 /// How many transactions each operator's senders sent, from their nonces. Exact, unlike the sample, but it cannot tell a

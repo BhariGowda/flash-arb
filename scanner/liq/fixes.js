@@ -9,7 +9,7 @@ import { flows } from './kept.js';
 import { kinds } from './kinds.js';
 import { median, operators, topShare } from './math.js';
 import { slim } from './measure.js';
-import { callsTo, group, inCrash, newcomerRows, quantile, samples } from './newcomers.js';
+import { addTo, callsTo, group, inCrash, newcomerRows, quantile, samples } from './newcomers.js';
 import { analyse, BIGGEST, groups as groupBy, keptShare, keptUsd, revised, sum } from './report.js';
 import { withDelays } from './ranges.js';
 import { DIR, Rpc } from './rpc.js';
@@ -28,7 +28,7 @@ const low = (a) => a.toLowerCase();
 const key = (x) => `${x.tx}|${x.logIndex}`;
 
 async function figures(chain, v, before, rpc) {
-  const res = v === 'none' ? before : load(chain, v);
+  const res = await addTo(rpc, v === 'none' ? before : load(chain, v));
   const was = new Map(before.events.map((x) => [key(x), keptUsd(x)]));
   const events = res.events.filter((x) => !x.self);
   const calm = events.filter((x) => !inCrash(x.ts));
@@ -50,7 +50,7 @@ async function figures(chain, v, before, rpc) {
 
 /// The shared addresses behind the events whose kept profit moved, biggest first.
 async function addresses(chain, rpc) {
-  const [a, b] = [load(chain, 'none'), load(chain, 'shared')];
+  const [a, b] = [await addTo(rpc, load(chain, 'none')), load(chain, 'shared')];
   const weth = chains[chain].tokens[chains[chain].native];
   const real = a.events.filter((x) => !x.self);
   const op = operators(real);

@@ -99,11 +99,18 @@ export function topShare(values, n) {
   return all ? p.slice(0, n).reduce((s, x) => s + x, 0) / all : null;
 }
 
+/// Did the sender call the liquidator itself? A relay, a bundler or a shared executor in between sends for many people, so its senders say
+/// nothing about who runs the liquidator. Without the called address only the auction transactions are known to come from a relay.
+export function direct(x) {
+  const L = x.liquidator.toLowerCase();
+  return x.from.toLowerCase() === L || (x.to ? x.to.toLowerCase() === L : !x.sameTx);
+}
+
 /// Puts liquidator contracts that were called by the same sender together: address -> operator.
 export function operators(events) {
   const up = new Map();
   const root = (a) => { while (up.has(a) && up.get(a) !== a) a = up.get(a); return a; };
-  for (const x of events) {
+  for (const x of events.filter(direct)) {
     const [a, b] = [root(x.liquidator.toLowerCase()), root(`from:${x.from.toLowerCase()}`)];
     up.set(b, a);
   }
