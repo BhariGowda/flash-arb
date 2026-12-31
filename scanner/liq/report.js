@@ -1,4 +1,5 @@
 // Steps 4 to 6: competition, winnable profit, the verdict, and docs/liquidation-study.md.
+import { pctRange, rangeSection, rangesOf, usdRange } from './ranges.js';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { median, MIN_DELAY, operators, topShare } from './math.js';
@@ -15,6 +16,7 @@ export const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map((_
 export const day = (ts) => new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' ');
 const NAMES = { ethereum: 'Ethereum', base: 'Base', robinhood: 'Robinhood Chain' };
 
+export const BIGGEST = '0x9cbb82b990ed997d440db1119d07519777c00005'; // kept the most on Base
 export const BANDS = [['same block (0)', (d) => d === 0], ['1', (d) => d === 1], ['2', (d) => d === 2], ['3 to 4', (d) => d > 2 && d < 5], ['5 to 49', (d) => d > 4 && d < 50], ['50 to 4,999', (d) => d > 49 && d < 5000], ['5,000 and more', (d) => d >= 5000]];
 
 /// The profit seen in the Transfer logs, or null when the logs cannot tell: the winner paid from a wallet we cannot link,
@@ -31,6 +33,7 @@ const NO_BIDS = '"Net by our quotes" subtracts the debt repaid and the gas, but 
 
 /// Everything the verdict and the tables need, from one chain's results.
 export function analyse(res) {
+  const r = res.ranges?.[res.days ? 'calm' : 'all']; // where it is unclear whose wallet an address is
   const DAYS = res.days ?? 60;
   const all = res.events.filter((x) => !x.self).map((x) => ({ ...x, seenUsd: keptUsd(x) }));
   const known = all.filter((x) => x.netUsd !== null);
@@ -50,13 +53,13 @@ export function analyse(res) {
   const freshProfit = fresh.filter((x) => x.net > 0);
   const checks = [
     { ok: (total - largest) * perMonth > 300, text: `winnable profit without the largest event is ${usd((total - largest) * perMonth)} a month (needs more than $300)` },
-    { ok: worst !== null && worst < 0.9, text: `the top 3 liquidators take ${pct(top[1])} of profit by our quotes, ${pct(shares.seen)} of the profit kept on chain, unsold collateral included, and ${pct(shares.bonus)} of the gross bonus (the highest of the three must be under 90%)` },
+    { ok: worst !== null && worst < 0.9, text: `the top 3 liquidators take ${pct(top[1])} of profit by our quotes, ${pctRange(r?.top3) ?? pct(shares.seen)} of the profit kept on chain, unsold collateral included, and ${pct(shares.bonus)} of the gross bonus (the highest of the three must be under 90%)` },
     { ok: freshProfit.length > 0, text: `${freshProfit.length} addresses that started in the last ${DAYS} days are profitable (needs at least one)` },
   ];
   const op = operators(all);
   const byOperator = [...groups(byLiquidator, (x) => op.get(x.address)).values()].map((l) => ({ net: sum(l, (x) => x.net), seen: sum(l, (x) => x.seen), first: Math.min(...l.map((x) => x.first)), winNet: sum(l, (x) => x.winNet) }));
   const quoted = sum(known, (x) => x.netUsd);
-  return { quoted, shares, worst, byOperator, all, known, win, perMonth, byLiquidator, active, fresh, freshActive: active.filter((x) => x.first >= res.start), freshProfit, total, largest, top, checks, go: checks.every((c) => c.ok) };
+  return { quoted, range: r, shares, worst, byOperator, all, known, win, perMonth, byLiquidator, active, fresh, freshActive: active.filter((x) => x.first >= res.start), freshProfit, total, largest, top, checks, go: checks.every((c) => c.ok) };
 }
 
 /// Winnable by the time it was profitable, not just possible. One sale for everything seized in a block.
@@ -136,7 +139,7 @@ export function chainReport(res, title) {
     [res.chain === 'base' ? 'of which priority fee' : 'of which above the base fee', usd(sum(all, (x) => x.tipUsd)), usd(median(all.map((x) => x.tipUsd)))],
     ['Auction bids paid by the winners', usd(sum(all, (x) => x.bidUsd)), usd(median(all.map((x) => x.bidUsd ?? 0)))],
     ['Net profit by our quotes, before auction bids', usd(sum(known, (x) => x.netUsd)), usd(median(known.map((x) => x.netUsd)))],
-    [`Profit kept on chain after bids, unsold collateral included, ${all.filter((x) => x.seenUsd !== null).length.toLocaleString('en-US')} events where the logs show it`, usd(sum(all, (x) => x.seenUsd)), usd(median(all.map((x) => x.seenUsd).filter((x) => x !== null)))],
+    [`Profit kept on chain after bids, unsold collateral included, ${all.filter((x) => x.seenUsd !== null).length.toLocaleString('en-US')} events where the logs show it`, usdRange(a.range?.kept) ?? usd(sum(all, (x) => x.seenUsd)), usd(median(all.map((x) => x.seenUsd).filter((x) => x !== null)))],
     ['of which unsold collateral at pool prices, not realized', usd(unsold(all)), ''],
   ]));
   p(NO_BIDS);
@@ -167,7 +170,7 @@ export function chainReport(res, title) {
     ['Active in the last 30 days', a.active.length],
     [`of which made their first liquidation ever in the last ${DAYS} days`, a.freshActive.length],
     [`Started in the last ${DAYS} days and profitable`, a.freshProfit.length],
-    ['Share of profit kept on chain, unsold collateral included, top 3', pct(a.shares.seen)],
+    ['Share of profit kept on chain, unsold collateral included, top 3', pctRange(a.range?.top3) ?? pct(a.shares.seen)],
     ['Share of the gross bonus, top 3', pct(a.shares.bonus)],
     ['Operators, when contracts called by the same sender count as one', a.byOperator.length],
     ['Share of profit, top 1 / 3 / 10 operators', [1, 3, 10].map((n) => pct(topShare(a.byOperator.map((x) => x.net), n))).join(' / ')],
@@ -320,7 +323,7 @@ export function whyNegative(base, robin, grouping, calls) {
   p([
     `- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With unsold collateral at the full oracle price the top 25% of newcomers would start at ${usd(oracle)} a month, and if every newcomer had sold everything at the oracle price for free, at ${usd(free)}. Both are far below $300.`,
     `- **Base, original (superseded): no.** It is a GO already, and the top 3 share is ${pct(analyse(base).worst)} by its highest measure, which does not come from the quotes.`,
-    `- **Robinhood Chain: no.** The top 3 kept ${pct(ra.shares.seen)} of the on-chain profit (${usd(unsold(robin.events.filter((x) => !x.self)))} of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all ${late.length} liquidations that stood open for ${MIN_DELAY.robinhood} blocks or more is ${usd(bound)} a month, or ${usd(bound - (late[0] ?? 0) / 2)} without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.`,
+    `- **Robinhood Chain: no.** The top 3 kept ${pctRange(robin.ranges?.all.top3) ?? pct(ra.shares.seen)} of the on-chain profit (${usd(unsold(robin.events.filter((x) => !x.self)))} of all of it was unsold collateral), over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all ${late.length} liquidations that stood open for ${MIN_DELAY.robinhood} blocks or more is ${usd(bound)} a month, or ${usd(bound - (late[0] ?? 0) / 2)} without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.`,
   ].join('\n'));
   return out.join('\n');
 }
@@ -355,10 +358,10 @@ export function baseExtra(res, rows, grouping, calls) {
   p('### Where the bonus went');
   const [w60, wc] = [whereItWent(res.events), whereItWent(calm)];
   const part = (t, k) => [t, usd(w60[k]), pct(w60[k] / w60.bonus), usd(wc[k]), pct(wc[k] / wc.bonus)];
-  p(table(['', 'All 60 days', 'Share', 'Calm', 'Share'], [part('Gross bonus at the oracle price', 'bonus'), part('Auction bids', 'bids'), part('Swap fees, slippage and pools paying less than the oracle price', 'pools'), part('Stock kept, worth less in the pools than at the oracle price', 'gap'), part('Gas', 'gas'), part('Went to another address that is not clearly the winner\'s', 'others'), part('**Kept by the winners, unsold collateral included**', 'kept'), part('of which unsold collateral at pool prices, not realized', 'unsold'), part('Events whose logs do not show the profit', 'unread'), part('Does not add up', 'rest')]));
+  p(table(['', 'All 60 days', 'Share', 'Calm', 'Share'], [part('Gross bonus at the oracle price', 'bonus'), part('Auction bids', 'bids'), part('Swap fees, slippage and pools paying less than the oracle price', 'pools'), part('Stock kept, worth less in the pools than at the oracle price', 'gap'), part('Gas', 'gas'), part('Went to another address that is not clearly the winner\'s', 'others'), [...['**Kept by the winners, unsold collateral included**', usdRange(res.ranges?.all.kept) ?? usd(w60.kept), pctRange(res.ranges?.all.kept?.map((v) => v / w60.bonus)) ?? pct(w60.kept / w60.bonus), usdRange(res.ranges?.calm.kept) ?? usd(wc.kept), pctRange(res.ranges?.calm.kept?.map((v) => v / wc.bonus)) ?? pct(wc.kept / wc.bonus)]], part('of which unsold collateral at pool prices, not realized', 'unsold'), part('Events whose logs do not show the profit', 'unread'), part('Does not add up', 'rest')]));
   const op = [...groups(res.events.filter((x) => !x.self), (x) => x.liquidator.toLowerCase())].map(([k, l]) => ({ k, bonus: sum(l, (x) => x.bonusUsd), bid: sum(l, (x) => x.bidUsd), kept: sum(l, keptUsd), unsold: unsold(l), calm: sum(l.filter((x) => !inCrash(x.ts)), keptUsd), events: l.length })).sort((x, y) => y.kept - x.kept);
   const all = sum(op.filter((x) => x.kept > 0), (x) => x.kept);
-  p(table(['Kept the most', 'Events', 'Gross bonus', 'Bids', 'Kept', 'of which unsold', 'Share of all kept', 'Kept, calm'], op.slice(0, 8).map((x) => [`\`${x.k}\``, x.events.toLocaleString('en-US'), usd(x.bonus), usd(x.bid), usd(x.kept), usd(x.unsold), pct(x.kept / all), usd(x.calm)])));
+  p(table(['Kept the most', 'Events', 'Gross bonus', 'Bids', 'Kept', 'of which unsold', 'Share of all kept', 'Kept, calm'], op.slice(0, 8).map((x) => [`\`${x.k}\``, x.events.toLocaleString('en-US'), usd(x.bonus), usd(x.bid), (x.k === BIGGEST && usdRange(res.ranges?.all.biggest)) || usd(x.kept), usd(x.unsold), pct(x.kept / all), (x.k === BIGGEST && usdRange(res.ranges?.calm.biggest)) || usd(x.calm)])));
   p('The first line is a shell. `0x51c72848c68a965f66fa7a88855f9f7784502a7f` pays its debt and its bids and takes the collateral, so the shell itself ends with about a dollar. An early draft counted the bids as its profit, a second one missed the other address. Its profit is stock, not cash: collateral valued at what the pools paid for $1,000 of it at the end of the block. Selling all of it would have brought less.');
 
   p('### What newcomers really kept');
@@ -404,11 +407,13 @@ export function baseExtra(res, rows, grouping, calls) {
   return { text: out.join('\n'), r };
 }
 
-export function writeReport(results, file, extra) {
+export function writeReport(results, file, extra, fixes) {
   const res = results[0];
   const base = results.find((r) => r.chain === 'base');
+  base.ranges = rangesOf(fixes, 'base');
   const more = extra && baseExtra(base, extra.rows, extra.grouping, extra.calls);
   const calm = { ...base, events: base.events.filter((x) => !inCrash(x.ts)), days: daysBetween(base.start, base.end, true) };
+  for (const r of [...results, calm]) r.ranges = rangesOf(fixes, r.chain);
   const parts = results.map((r) => ({ r, ...chainReport(r) }));
   const say = (a) => a.checks.map((c) => `- ${c.ok ? 'Holds' : '**Fails**'}: ${c.text}.`).join('\n');
   for (const x of parts) if (x.r.chain === 'base' && more) x.text = [more.text, `## Base, original verdict: ${x.a.go ? 'GO' : 'NO-GO'} (superseded)`, '', say(x.a), '', SUPERSEDED, '',
@@ -420,7 +425,8 @@ export function writeReport(results, file, extra) {
     table(['Chain', 'Verdict', 'Winnable a month', 'Without the largest', 'Top 3 share, highest measure', 'Profitable newcomers'], parts.map(({ r, a }) => [NAMES[r.chain], `**${a.go ? 'GO' : 'NO-GO'}**${more && r.chain === 'base' ? ' (superseded)' : ''}`, usd(a.total * a.perMonth), usd((a.total - a.largest) * a.perMonth), pct(a.worst), a.freshProfit.length])), '',
     ...(more ? [`**Base, revised: ${more.r.go ? 'GO' : 'NO-GO'}.** ${more.r.checks.map((c) => `${c.ok ? 'Holds' : 'Fails'}: ${c.text}`).join('. ')}.`, ''] : []),
     'The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.', '',
-    `**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is ${usd(unsold(base.events.filter((x) => !x.self)))} of ${usd(sum(base.events.filter((x) => !x.self), keptUsd))} in 60 days and ${usd(unsold(calm.events.filter((x) => !x.self)))} of ${usd(sum(calm.events.filter((x) => !x.self), keptUsd))} in the calm period.`, '',
+    `**Kept is not the same as realized.** Where this document says winners or newcomers kept a profit, collateral they had not sold counts at pool prices. On Base that is ${usd(unsold(base.events.filter((x) => !x.self)))} of ${usdRange(base.ranges?.all.kept) ?? usd(sum(base.events.filter((x) => !x.self), keptUsd))} in 60 days and ${usd(unsold(calm.events.filter((x) => !x.self)))} of ${usdRange(base.ranges?.calm.kept) ?? usd(sum(calm.events.filter((x) => !x.self), keptUsd))} in the calm period.`, '',
+    ...rangeSection(fixes),
     ...partial.flatMap((x) => [x, '']),
     ...parts.map((x) => x.text),
     ...(more ? [whyNegative(base, results.find((r) => r.chain === 'robinhood'), extra.grouping, extra.calls)] : []),

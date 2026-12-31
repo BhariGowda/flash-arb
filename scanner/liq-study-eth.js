@@ -10,7 +10,9 @@ process.env.LIQ_DIR ||= here('./data/liq-eth');
 process.env.LIQ_CU_TOTAL ||= '1000';
 const { clean } = await import('./core.js');
 const { CU, stage1 } = await import('./liq/eth.js');
-const { newcomers } = await import('./liq/eth-newcomers.js');
+const { newcomers, real } = await import('./liq/eth-newcomers.js');
+const { group, newcomerRows } = await import('./liq/newcomers.js');
+const { withDelays } = await import('./liq/ranges.js');
 const { writeEthReport } = await import('./liq/eth-report.js');
 const { BudgetError, budget, DIR, Rpc } = await import('./liq/rpc.js');
 const { END, run, say, START } = await import('./liq/study.js');
@@ -36,8 +38,12 @@ try {
   if (!s1.gate.go) write({ s1 });
   else {
     budget.daily = spent.stage1 + CU.stage2;
-    const res = await run('ethereum', { calmFirst: true, trace: true });
+    const res = await run('ethereum', { calmFirst: true, trace: true, others: { known: { tokens: true, shared: 'known' } } });
     const more = await newcomers(new Rpc('ethereum'), res, say);
+    // The high end of the kept profit: only known vaults, routers and the like are not the winner's.
+    const high = withDelays(JSON.parse(readFileSync(join(DIR, 'kept-ethereum-known.json'))), res);
+    const grouping = await group(new Rpc('ethereum'), high, high.lastBlock);
+    more.high = { res: high, grouping, rows: newcomerRows(high, grouping.groups, more.calls, real), calls: more.calls };
     // The older study is read, never written. Its figures are kept here, so a rerun does not need its large cache.
     const old = join(DIR, 'phase2.json');
     if (!existsSync(old)) writeFileSync(old, execFileSync(process.execPath, ['--max-old-space-size=8000', here('./liq/compare.js')], { env: { ...process.env, LIQ_DIR: here('./data/liq'), LIQ_CU_TOTAL: '', LIQ_READONLY: '1' }, maxBuffer: 1 << 26 }));

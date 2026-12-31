@@ -75,7 +75,8 @@ export function ownAddresses(tx, f, users, skip, funder, single = false) {
 
 /// Contracts that only receive, are used by one operator, and run the same code size as one that several operators use, such as
 /// the many vault tokens of a lending protocol. They are not a winner's wallet. codeOf(address) gives the bytecode.
-export async function sharedKinds(list, users, skip, codeOf) {
+/// all adds the shared ones themselves.
+export async function sharedKinds(list, users, skip, codeOf, all = false) {
   const receivers = new Set();
   for (const t of list) for (const [who, m] of t.f.net) {
     const v = [...m.values()].filter((x) => x !== 0n);
@@ -84,6 +85,7 @@ export async function sharedKinds(list, users, skip, codeOf) {
   const code = new Map(await Promise.all([...receivers].sort().map(async (a) => [a, await codeOf(a)])));
   const contract = (a) => code.get(a).length > 48; // nothing, or the 23 bytes of a delegated wallet
   const sizes = new Set([...receivers].filter((a) => users.get(a).size > 1 && contract(a)).map((a) => code.get(a).length));
+  if (all) return [...receivers].filter((a) => contract(a) && (users.get(a).size > 1 || sizes.has(code.get(a).length)));
   return [...receivers].filter((a) => users.get(a).size === 1 && contract(a) && sizes.has(code.get(a).length));
 }
 
@@ -115,13 +117,16 @@ export function funders(list, skip) {
 /// neither the winner's nor pools, and payUsd and sideUsd on the events say what they were paid, inside and outside the transaction.
 /// strict.tokens: a token of the winner without a price makes the profit unknown. strict.shared: an address belongs to a winner only
 /// when a single operator uses it, because many protocols just receive. Both are on with moves. The Base and Robinhood Chain
-/// study ran without them.
-export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf, strict = { tokens: !!moves, shared: !!moves } }) {
+/// study ran without them. strict.shared 'known' leaves out only what kindOf(address) knows to be a vault, a router or the like, and
+/// lets every other address that only receives count as the winner's: the high end where nobody can tell whose wallet it is.
+export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf, kindOf, strict = { tokens: !!moves, shared: !!moves } }) {
   const txs = new Map();
   for (const x of rows) { if (!txs.has(x.tx)) txs.set(x.tx, { tx: x.tx, liquidator: x.liquidator, block: x.block, ts: x.ts, rows: [], receipt: receipts(x.tx) }); txs.get(x.tx).rows.push(x); }
   const list = [...txs.values()];
   const users = new Map();
-  const op = strict.shared ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) : null;
+  const only = strict.shared === 'known';
+  const byOperator = strict.shared ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) : null;
+  const op = strict.shared && !only ? byOperator : null;
   for (const t of list) {
     t.weth = low(weth);
     t.f = flows(t.receipt, weth, moves?.(t.tx) ?? []);
@@ -132,14 +137,17 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
   for (const t of list) for (const who of t.f.net.keys()) { const c = spoke.get(who) ?? [0, 0]; c[0]++; if (t.f.emitters.has(who)) c[1]++; spoke.set(who, c); }
   for (const t of list) for (const who of [...t.f.emitters]) { const c = spoke.get(who); if (c && 2 * c[1] < c[0]) t.f.emitters.delete(who); }
   const skip = new Set([low(morpho), low(weth), ...builders, ...(moves ? PROTOCOL : [])]);
-  if (strict.shared && codeOf) for (const a of await sharedKinds(list, users, skip, codeOf)) skip.add(a);
+  if (only) {
+    const ops = new Map([...users].map(([who, l]) => [who, new Set([...l].map((a) => byOperator.get(a)))]));
+    for (const a of await sharedKinds(list, ops, skip, codeOf, true)) if ((await kindOf(a)).known) skip.add(a);
+  } else if (strict.shared && codeOf) for (const a of await sharedKinds(list, users, skip, codeOf)) skip.add(a);
   const funder = funders(list, skip);
   const wallets = new Map(); // receive-only wallet -> liquidators, a link between them
   const used = new Set(); // one balance change per address and block
   await pool(list, 40, async (t) => {
     // Without a known payment to the builder nobody can say what was kept.
     if (moves && t.rows.some((x) => !Number.isFinite(x.payUsd))) { for (const x of t.rows) Object.assign(x, { seenUsd: null, realUsd: null, bidUsd: null, held: null, paysGas: true }); return; }
-    const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)), strict.shared);
+    const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)), strict.shared && !only);
     const L = low(t.liquidator);
     const sum = new Map();
     for (const who of own) {

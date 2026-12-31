@@ -12,6 +12,7 @@ import { keptProfit, swapPools } from './kept.js';
 import { inCrash } from './newcomers.js';
 import { filterMarkets, multicall } from './oracles.js';
 import { blockMoves, ETH, otherCalls, paymentUsd, sameMoves, sidePayments, slimPlain } from './payments.js';
+import { kinds } from './kinds.js';
 import { profitableDelays } from './profitable.js';
 import { Quoter } from './quoter.js';
 import { BudgetError, budget, Cache, DIR, hex, http, pool, Rpc } from './rpc.js';
@@ -139,7 +140,7 @@ export const bringsPrice = (x, receipt, facts) => {
 
 /// calmFirst measures the days outside the crash first. trace reads the ETH transfers that left no log, and
 /// charges the winner with what the block builder got.
-export async function run(chain, { minutes = 1e9, calmFirst = false, trace = false, strict = { tokens: trace, shared: trace } } = {}) {
+export async function run(chain, { minutes = 1e9, calmFirst = false, trace = false, strict = { tokens: trace, shared: trace }, others = {}, onlyOthers = false } = {}) {
   const until = Date.now() + minutes * 60_000;
   const rpc = new Rpc(chain);
   const cfg = chains[chain];
@@ -162,8 +163,9 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   const ethUsd = await priceRows(chain, rpc, rowsIn);
 
   // With traces the winner's money is followed in every token that moved, not only the loan, the collateral and ETH.
-  const extra = strict.tokens ? await tokenPrices(chain, rpc, rowsIn) : new Map();
-  const known = (token, ts) => { const e = extra.get(token); const p = e?.[0](ts); return p ? p / 10 ** e[1] : null; };
+  const extra = [strict, ...Object.values(others)].some((o) => o.tokens) ? await tokenPrices(chain, rpc, rowsIn) : new Map();
+  const priced = { on: strict.tokens };
+  const known = (token, ts) => { if (!priced.on) return null; const e = extra.get(token); const p = e?.[0](ts); return p ? p / 10 ** e[1] : null; };
 
   // For payments: a token without a price gives null, never zero.
   const strictUsd = (x, token) => {
@@ -193,15 +195,15 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   let sources = null;
   let wallets = [];
   let funderOf = [];
-  const save = () => {
-    const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
+  const save = (list = done, name = `results-${chain}`, who = [wallets, funderOf]) => {
+    const out = list.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
       liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
       delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paysGas: x.paysGas, pools: x.pools, others: x.others, gap: x.gap, rest: x.rest, held: x.held, swaps: x.swaps, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null,
       to: trace ? cached.get(x.tx)?.to : undefined, payUsd: x.payUsd, payUnknown: x.payUnknown, sideUsd: x.sideUsd, dark: x.dark, realUsd: x.realUsd, usable: x.usable }));
     const res = { chain, check, spot, sources, ...(trace && { replayed, builders: builders.size }), stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
       markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
-      firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets, funderOf, ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
-    writeFileSync(join(DIR, `results-${chain}.json`), JSON.stringify(res));
+      firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets: who[0], funderOf: who[1], ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
+    writeFileSync(join(DIR, `${name}.json`), JSON.stringify(res));
     return res;
   };
   // Fee recipients of all studied blocks. Winners also pay a builder at an address that is not the one of this block.
@@ -218,7 +220,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
       await measure(rows);
       done.push(...rows);
       if (lostBlocks.length) say(chain, `ETH transfers of ${lostBlocks.length} blocks could not be read`);
-      save(); // a stopped run still leaves a usable result
+      if (!onlyOthers) save(); // a stopped run still leaves a usable result
       const n = done.length;
       say(chain, `${n}/${rowsIn.length} events, ${((100 * worth(done)) / worth(rowsIn)).toFixed(1)}% of repaid value, ${Math.round(budget.used)} CU today, free lanes ${rpc.free.map((l) => `${l.ok}/${l.slow}`).join(' ')}`);
     }
@@ -358,7 +360,18 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   // A quote counts as usable when a small sale at the same moment pays about the oracle price. In a fixed order, because the
   // first event that asks decides how much that small sale is.
   if (trace) await Promise.all(real.map(async (x) => { const p = tokenUsd(x, x.m.collateralAsset.address.toLowerCase()); x.usable = x.quoted && x.usd !== null && !!p && (await market(x, p)) !== null; }));
-  const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, strict, ...(trace && { moves: (t) => moves.get(t), builders }), ...(strict.shared && { codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) });
+  const kindOf = kinds(chain, rpc, end);
+  const first = new Map(smallSale); // every way of counting starts from the same small sales
+  const keep = (rows, how) => { priced.on = how.tokens; smallSale.clear(); for (const [k, v] of first) smallSale.set(k, v); return keptProfit(rpc, rows, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, strict: how, kindOf, ...(trace && { moves: (t) => moves.get(t), builders }), ...(how.shared && { codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) }); };
+  // The same with other rules for who the winner is, each in its own file next to the results.
+  for (const [name, how] of Object.entries(others)) {
+    const rows = done.map((x) => ({ ...x }));
+    const f = await keep(rows.filter((x) => !x.self), how);
+    save(rows, `kept-${chain}-${name}`, [[...f.wallets].map(([w, l]) => [w, [...l]]), [...f.funder]]);
+    say(chain, `kept profit, ${name}, done`);
+  }
+  if (onlyOthers) { budget.save(); return null; }
+  const found = await keep(real, strict);
   const covered = quoter.covered();
   const traded = new Map([...cached].map(([t, r]) => { const l = [...swapPools(r)]; return [t, [l.length, l.filter((a) => !covered.has(a)).length]]; }));
   for (const x of real) x.swaps = traded.get(x.tx); // pools used, and how many of them the quotes do not know

@@ -34,8 +34,10 @@ if (files.every((f) => existsSync(f))) {
     console.log(e instanceof BudgetError ? `newcomers not done: ${e.message}` : clean(e));
     process.exitCode = 1;
   }
+  // The kept profit counted in other ways, measured in a copy by liq/fixes.js.
+  const fixes = fileURLToPath(new URL('./data/liq-eth/phase2-fixes.json', import.meta.url));
   const out = fileURLToPath(new URL('../docs/liquidation-study.md', import.meta.url));
-  for (const v of writeReport(results, out, extra)) {
+  for (const v of writeReport(results, out, extra, existsSync(fixes) ? JSON.parse(readFileSync(fixes)) : null)) {
     console.log(`\n${v.chain}: ${v.go ? 'GO' : 'NO-GO'}`);
     for (const c of v.checks) console.log(`  ${c.ok ? 'holds' : 'fails'}: ${c.text}`);
   }

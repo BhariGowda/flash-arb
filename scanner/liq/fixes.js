@@ -1,22 +1,29 @@
 // The Base and Robinhood Chain study measured again with the two kept-profit fixes of the Ethereum study.
-// Work in a copy: LIQ_DIR=<copy of data/liq> node liq/fixes.js run base none shared tokens both, then ... compare > phase2-fixes.json
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+// Work in a copy: LIQ_DIR=<copy of data/liq> node liq/fixes.js run base, the same for robinhood, then compare > phase2-fixes.json
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chains, clean } from '../core.js';
 import { calmFigures } from './compare.js';
 import { flows } from './kept.js';
-import { median, operators } from './math.js';
+import { kinds } from './kinds.js';
+import { median, operators, topShare } from './math.js';
 import { slim } from './measure.js';
 import { callsTo, group, inCrash, newcomerRows, quantile, samples } from './newcomers.js';
-import { analyse, keptUsd, revised, sum } from './report.js';
-import { DIR, hex, Rpc } from './rpc.js';
+import { analyse, BIGGEST, groups as groupBy, keptUsd, revised, sum } from './report.js';
+import { withDelays } from './ranges.js';
+import { DIR, Rpc } from './rpc.js';
 import { run } from './study.js';
 
-const FIXES = { none: { tokens: false, shared: false }, shared: { tokens: false, shared: true }, tokens: { tokens: true, shared: false }, both: { tokens: true, shared: true } };
+/// shared: true leaves every shared address out. 'known' leaves out only vaults, routers and the like, so what nobody can
+/// attribute counts as the winner's. The first is the low end of the kept profit, the second the high end.
+const FIXES = { tokens: { tokens: true, shared: false }, shared: { tokens: false, shared: true }, both: { tokens: true, shared: true }, known: { tokens: false, shared: 'known' }, knownTokens: { tokens: true, shared: 'known' } };
 if (resolve(DIR) === fileURLToPath(new URL('../data/liq', import.meta.url))) throw new Error('use a copy of data/liq');
-const file = (chain, v) => join(DIR, `fix-${chain}-${v}.json`);
-const load = (chain, v) => JSON.parse(readFileSync(file(chain, v)));
+const file = (chain, v) => join(DIR, v === 'none' ? `results-${chain}.json` : `kept-${chain}-${v}.json`);
+const load = (chain, v) => {
+  const res = JSON.parse(readFileSync(file(chain, v)));
+  return v === 'none' ? res : withDelays(res, load(chain, 'none'));
+};
 const low = (a) => a.toLowerCase();
 const key = (x) => `${x.tx}|${x.logIndex}`;
 
@@ -25,17 +32,20 @@ async function figures(chain, v, before) {
   const was = new Map(before.events.map((x) => [key(x), keptUsd(x)]));
   const events = res.events.filter((x) => !x.self);
   const calm = events.filter((x) => !inCrash(x.ts));
-  let [groups, rows] = [null, null];
+  let [groups, rows, calls] = [null, null, null];
   if (chain === 'base') {
     groups = (await group(new Rpc('base'), res, res.lastBlock)).groups;
     const fresh = [...new Set(res.events.map((x) => low(x.liquidator)))].filter((a) => res.firstSeen[a] >= res.start).sort();
-    rows = newcomerRows(res, groups, await callsTo(fresh, fresh, samples(res.firstBlock, res.lastBlock)), keptUsd);
+    calls = await callsTo(fresh, fresh, samples(res.firstBlock, res.lastBlock));
+    rows = newcomerRows(res, groups, calls, keptUsd);
   }
   const months = rows?.map((r) => r.monthCalm);
   const verdict = rows ? revised(res, rows) : analyse(res);
   const count = (f) => events.filter((x) => f(was.get(key(x)), keptUsd(x))).length;
   return { chain, v, events: events.length, changed: count((a, b) => a !== null && b !== null && Math.abs(a - b) > 0.01), nowUnknown: count((a, b) => a !== null && b === null), nowKnown: count((a, b) => a === null && b !== null), kept60: sum(events, keptUsd), keptCalm: sum(calm, keptUsd), shares: calmFigures(res, groups).shares,
-    median: months ? median(months) : null, p75: months ? quantile(months, 0.75) : null, best: months ? Math.max(...months) : null, newcomers: rows?.length ?? null, go: verdict.go, checks: verdict.checks.map((c) => c.ok) };
+    median: months ? median(months) : null, p75: months ? quantile(months, 0.75) : null, best: months ? Math.max(...months) : null, share60: topShare([...groupBy(events, (x) => low(x.liquidator))].map(([, l]) => sum(l, keptUsd)), 3),
+    shareCalm: topShare([...groupBy(calm, (x) => low(x.liquidator))].map(([, l]) => sum(l, keptUsd)), 3), p75Real: rows ? quantile(newcomerRows(res, groups, calls, (x) => (keptUsd(x) === null ? null : keptUsd(x) * (1 - (x.held ?? 0)))).map((r) => r.monthCalm), 0.75) : null,
+    biggest: chain === 'base' ? { kept60: sum(events.filter((x) => low(x.liquidator) === BIGGEST), keptUsd), keptCalm: sum(calm.filter((x) => low(x.liquidator) === BIGGEST), keptUsd) } : null, newcomers: rows?.length ?? null, go: verdict.go, checks: verdict.checks.map((c) => c.ok) };
 }
 
 /// The shared addresses behind the events whose kept profit moved, biggest first.
@@ -67,16 +77,17 @@ async function addresses(chain) {
     const l = (receivers.get(tx) ?? []).filter((w) => users.get(w).ops.size > 1);
     for (const w of l) out.set(w, (out.get(w) ?? 0) + usd / l.length); // several in one transaction share it equally
   }
-  return Promise.all([...out].sort((x, y) => y[1] - x[1]).map(async ([address, usd]) => ({ chain, address, usd, txs: users.get(address).txs, liquidators: users.get(address).liquidators.size, code: (await rpc.request('eth_getCode', [address, hex(a.lastBlock)])).length > 48 })));
+  const kindOf = kinds(chain, rpc, a.lastBlock);
+  return Promise.all([...out].sort((x, y) => y[1] - x[1]).map(async ([address, usd]) => ({ chain, address, usd, txs: users.get(address).txs, liquidators: users.get(address).liquidators.size, ...(await kindOf(address)) })));
 }
 
-const [what, chain, ...variants] = process.argv.slice(2);
+const [what, chain] = process.argv.slice(2);
 try {
-  if (what === 'run') for (const v of variants) writeFileSync(file(chain, v), JSON.stringify(await run(chain, { strict: FIXES[v] })));
+  if (what === 'run') await run(chain, { others: FIXES, onlyOthers: true });
   if (what === 'compare') {
-    const list = ['base', 'robinhood'].filter((c) => existsSync(file(c, 'none')));
+    const list = ['base', 'robinhood'].filter((c) => existsSync(file(c, 'both')));
     const runs = [];
-    for (const c of list) { const before = load(c, 'none'); for (const v of Object.keys(FIXES)) runs.push(await figures(c, v, before)); }
+    for (const c of list) { const before = load(c, 'none'); for (const v of ['none', ...Object.keys(FIXES)]) runs.push(await figures(c, v, before)); }
     console.log(JSON.stringify({ runs, addresses: (await Promise.all(list.map(addresses))).flat().sort((x, y) => y.usd - x.usd) }));
   }
-} catch (e) { console.error(clean(e)); process.exitCode = 1; }
+} catch (e) { console.error(clean(e), e.stack?.split('\n')[1]); process.exitCode = 1; }
