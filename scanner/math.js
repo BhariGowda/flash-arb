@@ -24,6 +24,39 @@ export function v4Fee(protocolFee, lpFee, zeroForOne) {
   return p + lpFee - (p * lpFee) / 1e6;
 }
 
+/// Current rates of a pool from its mid price and fees. Stable-curve pools carry their rates directly.
+export function rateOf(x) {
+  if (x.isStable) return x.rate;
+  if (x.venue.type === 'v4') return rates(x.mid, v4Fee(x.protocolFee, x.lpFee, x.loanIs0), v4Fee(x.protocolFee, x.lpFee, !x.loanIs0));
+  return rates(x.mid, x.feePpm);
+}
+
+/// Same integer steps as getAmountOut in Aerodrome's stable pools, x^3*y + y^3*x = k.
+export function stableOut(amountIn, reserveIn, reserveOut, decIn, decOut, feePpm) {
+  const E = 10n ** 18n;
+  const [ui, uo] = [10n ** BigInt(decIn), 10n ** BigInt(decOut)];
+  const f = (x, y) => (((x * y) / E) * ((x * x) / E + (y * y) / E)) / E;
+  const d = (x, y) => (3n * x * ((y * y) / E)) / E + (((x * x) / E) * x) / E;
+  const [rx, ry] = [(reserveIn * E) / ui, (reserveOut * E) / uo];
+  const k = f(rx, ry);
+  const x = rx + ((amountIn - (amountIn * BigInt(feePpm / 100)) / 10_000n) * E) / ui;
+  let y = ry;
+  for (let i = 0; i < 255; i++) {
+    const at = f(x, y);
+    const slope = d(x, y);
+    if (slope === 0n) return 0n;
+    let dy = ((at < k ? k - at : at - k) * E) / slope;
+    if (at < k) {
+      if (dy === 0n) { if (f(x, y + 1n) > k) { y += 1n; break; } dy = 1n; }
+      y += dy;
+    } else {
+      if (dy === 0n) { if (at === k || f(x, y - 1n) < k) break; dy = 1n; }
+      y -= dy;
+    }
+  }
+  return ((ry - y) * uo) / E;
+}
+
 /// All pool pairs whose zero-size round trip beats fees. If this is <= 0, no trade size can profit.
 export function crossings(pools) {
   const out = [];
