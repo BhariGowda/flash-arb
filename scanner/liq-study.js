@@ -11,7 +11,8 @@ import { run } from './liq/study.js';
 const args = process.argv.slice(2);
 const minutes = Number(args.find((a) => a.startsWith('--minutes='))?.slice(10) ?? 1e9);
 const picked = args.filter((a) => !a.startsWith('--'));
-for (const chain of picked.length ? picked : ['robinhood', 'base']) {
+// --report writes the document again from the saved results, without measuring.
+for (const chain of args.includes('--report') ? [] : picked.length ? picked : ['robinhood', 'base']) {
   try { await run(chain, { minutes }); } catch (e) { console.log(`[${chain}] stopped:`, clean(e)); process.exitCode = 1; }
 }
 
@@ -28,7 +29,7 @@ if (files.every((f) => existsSync(f))) {
     const rows = newcomerRows(base, grouping.groups, calls, keptUsd);
     const counts = await sent(rpc, base, rows);
     rows.forEach((r, i) => { r.sent = counts[i]; });
-    extra = { grouping, rows };
+    extra = { grouping, rows, calls };
   } catch (e) {
     console.log(e instanceof BudgetError ? `newcomers not done: ${e.message}` : clean(e));
     process.exitCode = 1;

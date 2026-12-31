@@ -57,7 +57,7 @@ Aerodrome CL fees move by several bps within minutes, often without a log. They 
 
 ## Liquidation study
 
-`npm run liq-study` reads the last 60 days of Morpho Blue liquidations on Base and Robinhood Chain and writes `../docs/liquidation-study.md`. Add `-- base` for one chain and `-- --minutes=30` to stop early. Largest events go first, and every answer is cached in `data/liq/`, so a second run costs nothing. Most Base calls use public endpoints. `DAILY_CU_BUDGET` caps the Alchemy part (default 200000 here). Run one chain at a time, the counter is shared.
+`npm run liq-study` reads the last 60 days of Morpho Blue liquidations on Base and Robinhood Chain and writes `../docs/liquidation-study.md`. Add `-- base` for one chain and `-- --minutes=30` to stop early. Largest events go first, and every answer is cached in `data/liq/`, so a second run costs nothing. `-- --report` only writes the document again from saved results. Most Base calls use public endpoints. `DAILY_CU_BUDGET` caps the Alchemy part (default 200000 here). Run one chain at a time, the counter is shared.
 
 ## Limits
 
