@@ -13,6 +13,9 @@ npm run sizes           # best route right now at each size, $25 to $250,000
 npm run watch           # Base and Robinhood Chain, driven by logs instead of polling
 npm run gaps            # how long the watched gaps lived, and which ones we could have reached
 npm run arb-study       # writes ../docs/arbitrage-study.md from saved runs
+npm run check-data      # compares the totals of ../data with the reports, no RPC URL needed
+npm run open-data       # writes ../data from saved runs and studies
+npm run chart           # draws ../docs/arbitrage-chart.svg from ../data
 npm run liq-study       # what past Morpho Blue liquidations left for a newcomer
 npm run liq-study-eth   # the same for Ethereum
 ```
