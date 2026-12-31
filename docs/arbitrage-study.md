@@ -109,7 +109,7 @@ A gap without any price is not a gap worth $0. Its profit is unknown. In run4 th
 
 ## How to repeat it
 
-The saved runs are not part of the repository, so the numbers above cannot be made again from a fresh clone. A new measurement works like this and will give other numbers:
+One row for every gap is in [data/arbitrage-gaps.csv](../data/arbitrage-gaps.csv). `npm run check-data` in `scanner/` adds it up and compares the totals with this document. The saved runs themselves, with every single route, are not part of the repository. A new measurement works like this and will give other numbers:
 
 ```bash
 cd scanner

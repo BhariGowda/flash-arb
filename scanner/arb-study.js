@@ -95,7 +95,7 @@ const out = [
     '- Three runs on two days are a small sample. The result says what these runs saw, not that a gap can never pay.',
   ].join('\n'),
   '## How to repeat it',
-  'The saved runs are not part of the repository, so the numbers above cannot be made again from a fresh clone. A new measurement works like this and will give other numbers:',
+  'One row for every gap is in [data/arbitrage-gaps.csv](../data/arbitrage-gaps.csv). `npm run check-data` in `scanner/` adds it up and compares the totals with this document. The saved runs themselves, with every single route, are not part of the repository. A new measurement works like this and will give other numbers:',
   '```bash\ncd scanner\nWATCH_MINUTES=20 npm run watch -- --tail   # needs RPC URLs and uses their quota\nnpm run gaps                               # tables for data/watch\n```',
   '`npm run arb-study` writes this document again. It needs the saved runs in `scanner/data/watch`, `scanner/data/run3` and `scanner/data/run4`.',
 ];
