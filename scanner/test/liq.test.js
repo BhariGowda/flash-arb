@@ -284,10 +284,17 @@ test('a quote does not depend on the quotes it was batched with', async () => {
     const again = new Quoter('test', rpc, [], 1);
     assert.deepEqual(await own(again, [ask('never', 3n), ask('fine', 2n)]), [null, 4n]);
     assert.equal(sent, before, 'answers and failures are both cached');
-    Scanner.prototype.multi = async (calls, _, split) => { if (split) return calls.map(() => null); throw new Error('timeout'); };
+    Scanner.prototype.multi = async () => { throw new Error('timeout'); };
     assert.deepEqual(await own(again, [ask('fine', 9n)]), [null]);
     assert.equal(again.missed, 1);
     Scanner.prototype.multi = async (calls) => calls.map(() => [1n]);
     assert.deepEqual(await own(again, [ask('fine', 9n)]), [1n], 'a quote nobody answered is asked again');
+    // The scanner splits a call that is too heavy through this.multi. The study must not wait for itself there.
+    Scanner.prototype.multi = async function (calls, block, split) {
+      if (calls.length === 1) return [[calls[0].args[0]]];
+      if (!split) throw new Error('out of gas');
+      return (await Promise.all(calls.map((c) => this.multi([c], block, true)))).flat();
+    };
+    assert.deepEqual(await own(again, [ask('heavy', 1n), ask('heavy', 2n), ask('heavy', 3n)]), [1n, 2n, 3n]);
   } finally { Scanner.prototype.multi = real; }
 });

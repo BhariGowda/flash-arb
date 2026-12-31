@@ -58,27 +58,32 @@ export class Quoter extends Scanner {
   async flush(key) {
     const jobs = this.queue.get(key);
     this.queue.delete(key);
-    const done = (j, v) => { this.quotes.set(j.k, text(v)); j.ok(v); };
     const parts = [];
     for (let i = 0; i < jobs.length; i += PER_CALL) parts.push(jobs.slice(i, i + PER_CALL));
-    await Promise.all(parts.map(async (part) => {
-      let res;
-      try { res = await super.multi(part.map((j) => j.c), BigInt(key), true); } catch (e) { for (const j of part) j.no(e); return; }
-      // One greedy quote can starve the others, so a failure only counts when the quote fails alone too.
-      await Promise.all(part.map(async (j, i) => {
-        if (res[i] !== null) return done(j, res[i]);
-        try {
-          done(j, (await super.multi([j.c], BigInt(key), false))[0]);
-        } catch (e) {
-          let why = '';
-          for (let x = e; x; x = x.cause) why += ` ${x.details ?? ''} ${x.message ?? ''}`;
-          if (isRevert(why)) return done(j, null);
-          if (e instanceof BudgetError) return j.no(e);
-          this.missed++; // the endpoints gave no answer, so nothing is cached and the next run asks again
-          j.ok(null);
-        }
-      }));
-    }));
+    await Promise.all(parts.map((part) => this.settle(part, BigInt(key))));
+  }
+  /// Answers every job. Never through this.multi, which would wait for the same jobs again.
+  async settle(part, block) {
+    const done = (j, v) => { this.quotes.set(j.k, text(v)); j.ok(v); };
+    let res;
+    try {
+      res = await super.multi(part.map((j) => j.c), block, false);
+    } catch (e) {
+      const chain = [];
+      for (let x = e; x; x = x.cause) chain.push(x);
+      const broke = chain.find((x) => x instanceof BudgetError);
+      if (broke) { for (const j of part) j.no(broke); return; }
+      if (part.length > 1) { // too heavy for one call
+        const half = part.length >> 1;
+        await Promise.all([this.settle(part.slice(0, half), block), this.settle(part.slice(half), block)]);
+        return;
+      }
+      if (isRevert(chain.map((x) => `${x.details ?? ''} ${x.message ?? ''}`).join(' '))) return done(part[0], null);
+      this.missed++; // the endpoints gave no answer, so nothing is cached and the next run asks again
+      return part[0].ok(null);
+    }
+    // One greedy quote can starve the others, so a failure only counts when the quote fails alone too.
+    await Promise.all(part.map((j, i) => (res[i] === null && part.length > 1 ? this.settle([j], block) : done(j, res[i]))));
   }
 
   /// Output of one hop, spread over the pools in quarters when the trade is large. null when no pool can do it.
