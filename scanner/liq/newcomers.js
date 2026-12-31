@@ -2,7 +2,7 @@
 import { Cache, hex, pool } from './rpc.js';
 import { MORPHO } from './collect.js';
 
-const SQD = 'https://portal.sqd.dev/datasets/base-mainnet/finalized-stream';
+const SQD = { base: 'https://portal.sqd.dev/datasets/base-mainnet/finalized-stream', ethereum: 'https://portal.sqd.dev/datasets/ethereum-mainnet/finalized-stream' };
 const SERVICE_NONCE = 2000; // a funder that sent more transactions than this is taken for an exchange or a bridge
 const SLICE = 4500; // blocks the archive answers in one go, 15 minutes
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -39,13 +39,13 @@ export function plan(from, to, n) {
 }
 
 /// Transactions sent to these contracts, failed ones included, from SQD's free archive. The archive is too busy to
-/// read the whole window, so this is a sample. Returns [contract, timestamp, ok, fee in ETH, hash, weight].
-export async function callsTo(contracts, senders, parts, say = () => {}) {
+/// read the whole window on Base, so this is a sample there. With full every block of the parts is read. Returns [contract, timestamp, ok, fee in ETH, hash, weight].
+export async function callsTo(contracts, senders, parts, say = () => {}, { chain = 'base', full = false } = {}) {
   const cache = new Cache('sqd');
   let n = 0;
   const got = await pool(parts, 4, async (p) => {
     const key = Cache.key(['part', contracts, senders, p.from, p.to]);
-    if (!cache.has(key)) cache.set(key, await slice(contracts, senders, p.from, p.to));
+    if (!cache.has(key)) cache.set(key, await slice(contracts, senders, p.from, p.to, chain, full));
     say(++n, parts.length);
     const { rows, covered } = cache.get(key);
     return rows.map((r) => [...r, (p.weight * (p.to - p.from + 1)) / covered]);
@@ -61,16 +61,16 @@ export const samples = (from, to) => [
   ...plan(from, FAST - 1, 8), ...plan(FAST, blockAt(CRASH[0]) - 1, 40), ...plan(blockAt(CRASH[0]), blockAt(CRASH[1]) - 1, 10), ...plan(blockAt(CRASH[1]), to, 36),
 ];
 
-async function slice(contracts, senders, from, to) {
+async function slice(contracts, senders, from, to, chain, full) {
   const rows = [];
   const mine = new Set(contracts);
   const filters = [{ to: contracts }];
-  if (senders.length) filters.push({ from: senders, to: [low(MORPHO.base)] });
+  if (senders.length) filters.push({ from: senders, to: [low(MORPHO[chain])] });
   let at = from;
   for (let tries = 0; at <= to;) {
     let lines;
     try {
-      const res = await fetch(SQD, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(90_000), body: JSON.stringify({ type: 'evm', fromBlock: at, toBlock: to, fields: { block: { number: true, timestamp: true }, transaction: { hash: true, from: true, to: true, status: true, gasUsed: true, effectiveGasPrice: true, l1Fee: true } }, transactions: filters }) });
+      const res = await fetch(SQD[chain], { method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(90_000), body: JSON.stringify({ type: 'evm', fromBlock: at, toBlock: to, fields: { block: { number: true, timestamp: true }, transaction: { hash: true, from: true, to: true, status: true, gasUsed: true, effectiveGasPrice: true, ...(chain === 'base' && { l1Fee: true }) } }, transactions: filters }) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       lines = (await res.text()).trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
       if (!lines.length) throw new Error('empty answer'); // the last block of a range always comes back
@@ -85,13 +85,14 @@ async function slice(contracts, senders, from, to) {
     }
     at = lines.at(-1).header.number + 1;
     // One answer ends where an archive file ends. That is enough for a sample, the weight follows the blocks it covered.
-    if (at - from >= 500) break;
+    if (!full && at - from >= 500) break;
   }
   return { rows, covered: Math.min(at, to + 1) - from };
 }
 
 /// Groups liquidators into operators. Links: same bytecode, same sender, same receive-only wallet, same first funder.
-export async function group(rpc, res, end) {
+/// With free: true only the links that need no paid request are used: same bytecode and same sender.
+export async function group(rpc, res, end, { free = false } = {}) {
   const events = res.events.filter((x) => !x.self);
   const all = [...new Set(events.map((x) => low(x.liquidator)))];
   const up = new Map(all.map((a) => [a, a]));
@@ -107,6 +108,8 @@ export async function group(rpc, res, end) {
 
   const own = events.filter((x) => !x.sameTx); // auction transactions are sent by a relay
   for (const [, l] of by(own.map((x) => [low(x.from), low(x.liquidator)]))) join(l, 'sender');
+  const result = () => { const m = new Map(); for (const a of all) { const r = root(a); if (!m.has(r)) m.set(r, []); m.get(r).push(a); } return [...m.values()]; };
+  if (free) return { groups: result(), links };
   const service = new Set();
   const plain = async (f) => { // a person's wallet: no code, and not as busy as an exchange, a bridge or a fee collector
     const [c, n] = await Promise.all([rpc.request('eth_getCode', [f, hex(end)]), rpc.request('eth_getTransactionCount', [f, hex(end)])]);
@@ -130,17 +133,15 @@ export async function group(rpc, res, end) {
   const known = funded.filter(([f]) => f);
   await pool([...new Set(known.map(([f]) => f))], 20, plain);
   for (const [f, l] of by(known)) if (!service.has(f)) join(l, 'funder');
-  const groups = new Map();
-  for (const a of all) { const r = root(a); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(a); }
-  return { groups: [...groups.values()], links, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
+  return { groups: result(), links, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
 }
 
 /// How many transactions each operator's senders sent, from their nonces. Exact, unlike the sample, but it cannot tell a
 /// failed liquidation from anything else they did. Returns operator index -> { all, calm }.
-export async function sent(rpc, res, rows) {
-  const at = [res.firstBlock - 1, blockAt(CRASH[0]) - 1, blockAt(CRASH[1]) - 1, res.lastBlock];
+export async function sent(rpc, res, rows, [crash, after] = [blockAt(CRASH[0]), blockAt(CRASH[1])]) {
+  const at = [res.firstBlock - 1, crash - 1, after - 1, res.lastBlock];
   return pool(rows, 12, async (r) => {
-    const who = [...new Set(r.events.filter((x) => !(x.bidUsd > 0)).map((x) => low(x.from)))];
+    const who = [...new Set(r.events.filter((x) => !(x.bidUsd > 0) || x.paysGas).map((x) => low(x.from)))];
     const n = await Promise.all(who.map((a) => Promise.all(at.map((b) => rpc.request('eth_getTransactionCount', [a, hex(b)]).then(Number)))));
     const span = (i, j) => n.reduce((s, x) => s + x[j] - x[i], 0);
     return { all: span(0, 3), calm: span(0, 3) - span(1, 2) };

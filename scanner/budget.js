@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 export const CU_PER_BYTE = 0.04; // subscription messages
-const METHOD_CU = { eth_chainId: 0, net_version: 0, eth_blockNumber: 10, eth_subscribe: 10, eth_unsubscribe: 10, eth_gasPrice: 20, eth_getBlockByNumber: 20, eth_call: 26, eth_getLogs: 60 };
+const METHOD_CU = { eth_chainId: 0, net_version: 0, eth_blockNumber: 10, eth_subscribe: 10, eth_unsubscribe: 10, eth_gasPrice: 20, eth_getBlockByNumber: 20, eth_call: 26, eth_getLogs: 60, debug_traceTransaction: 40 };
 export const methodCu = (m) => METHOD_CU[m] ?? 26;
 const WINDOW_MS = 10 * 60_000;
 const DAY_MS = 86_400_000;

@@ -19,7 +19,7 @@ export async function multicall(rpc, calls, block, opts) {
 }
 
 // Chainlink's own multisig on each chain, the owner of its price feed proxies.
-const CHAINLINK_OWNER = { base: '0xf0db73', robinhood: '0xee27d5' };
+const CHAINLINK_OWNER = { ethereum: '0x21f73d', base: '0xf0db73', robinhood: '0xee27d5' };
 const PROBES = ['symbol()', 'typeAndVersion()', 'owner()', 'aggregator()', 'slot0()', 'getReserves()'].map((s) => toFunctionSelector(s));
 const STOCK_BEACON = '0xe10b6f6b'; // every genuine Robinhood stock token gets its code from this contract
 
@@ -42,10 +42,18 @@ export async function filterMarkets(chain, rpc, markets, block) {
     if ((await codeOf(loan)).includes(STOCK_BEACON.slice(2)) && (await codeOf(loan)).length < 700) genuineLoans.add(loan);
   }
 
+  // Mainnet has many small markets in real tokens that Morpho does not list. A loan token counts as genuine there when
+  // Morpho does not mark it as unrecognized and a second source knows a price for exactly this address.
+  if (chain === 'ethereum') {
+    const rest = [...new Set(markets.filter((m) => !m.warnings.some((w) => w.type === 'unrecognized_loan_asset')).map((m) => m.loanAsset.address.toLowerCase()))].filter((a) => !genuineLoans.has(a)).sort();
+    const known = rest.length ? (await http(`https://coins.llama.fi/prices/current/${rest.map((a) => `ethereum:${a}`).join(',')}`)).coins : {};
+    for (const [k, v] of Object.entries(known)) if (v.confidence >= 0.9) genuineLoans.add(k.split(':')[1].toLowerCase());
+  }
+
   const facts = new Map();
   const oracles = [...new Set(markets.map((m) => m.oracle?.address?.toLowerCase()).filter(Boolean))];
   await pool(oracles, 10, async (address) => {
-    const got = await rpc.request('eth_createAccessList', [{ to: address, data: '0xa035b1fe' }, hex(block)], { via: 'main' });
+    const got = await rpc.request('eth_createAccessList', [{ to: address, data: '0xa035b1fe' }, hex(block)], { via: chain === 'ethereum' ? 'free' : 'main' });
     const reads = got.accessList.map((x) => x.address.toLowerCase()).filter((a) => a !== MORPHO[chain].toLowerCase());
     const probes = reads.length ? await multicall(rpc, reads.flatMap((a) => PROBES.map((d) => [a, d])), block) : [];
     facts.set(address, {

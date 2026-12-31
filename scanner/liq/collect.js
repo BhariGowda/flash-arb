@@ -1,7 +1,7 @@
 // Step 1: every Morpho Blue liquidation in the window, from Morpho's public GraphQL API.
 import { http, pool } from './rpc.js';
 
-export const MORPHO = { base: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb', robinhood: '0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010' };
+export const MORPHO = { ethereum: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb', base: '0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb', robinhood: '0x9D53d5E3bd5E8d4Cbfa6DB1ca238AEA02E651010' };
 const API = 'https://api.morpho.org/graphql';
 const FIELDS = `txHash logIndex blockNumber timestamp user { address }
   market { marketId lltv listed irmAddress oracle { address type } warnings { type level }

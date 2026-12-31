@@ -1,6 +1,7 @@
 // What the winner of a liquidation really kept, from the logs and native balances. Auction bids are a cost.
 import { toEventSelector } from 'viem';
 import { TRANSFER } from './measure.js';
+import { ETH, realized } from './payments.js';
 import { hex, pool } from './rpc.js';
 
 export const BID = '0x55e296174f36ba9a31749a5aa57250d20c2d72f19774c393762cddd0847e9493'; // auction settled, first word is the ETH paid
@@ -27,7 +28,8 @@ export function swapPools(receipt) {
 const word = (d) => BigInt(d.slice(0, 66));
 
 /// Token balance changes per address in one transaction. Wrapping and unwrapping ETH moves WETH without a Transfer log.
-export function flows(receipt, weth) {
+/// moves adds the ETH transfers, when they are known: [[from, to, wei]].
+export function flows(receipt, weth, moves = []) {
   const net = new Map();
   const wrapped = new Map();
   const emitters = new Set();
@@ -49,6 +51,7 @@ export function flows(receipt, weth) {
     move(`0x${topics[1].slice(26)}`, token, -word(data));
     move(`0x${topics[2].slice(26)}`, token, word(data));
   }
+  for (const [from, to, v] of moves) { move(from, ETH, -BigInt(v)); move(to, ETH, BigInt(v)); }
   return { net, wrapped, emitters, holders, bid };
 }
 
@@ -91,25 +94,29 @@ export function funders(list, skip) {
 }
 
 /// Sets seenUsd (profit after bid and gas) and bidUsd on every event. price(x, token) gives dollars per raw unit or null.
-export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null }) {
+/// With moves(tx), every ETH transfer of a transaction, ETH is followed like a token and needs no balances. builders are then
+/// neither the winner's nor pools, and payUsd and sideUsd on the events say what they were paid, inside and outside the transaction.
+export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [] }) {
   const txs = new Map();
   for (const x of rows) { if (!txs.has(x.tx)) txs.set(x.tx, { tx: x.tx, liquidator: x.liquidator, block: x.block, ts: x.ts, rows: [], receipt: receipts(x.tx) }); txs.get(x.tx).rows.push(x); }
   const list = [...txs.values()];
   const users = new Map();
   for (const t of list) {
     t.weth = low(weth);
-    t.f = flows(t.receipt, weth);
+    t.f = flows(t.receipt, weth, moves?.(t.tx) ?? []);
     for (const who of t.f.net.keys()) { if (!users.has(who)) users.set(who, new Set()); users.get(who).add(low(t.liquidator)); }
   }
   // A pool emits an event whenever it trades. An address that mostly stays silent is not one, even if it logs now and then.
   const spoke = new Map();
   for (const t of list) for (const who of t.f.net.keys()) { const c = spoke.get(who) ?? [0, 0]; c[0]++; if (t.f.emitters.has(who)) c[1]++; spoke.set(who, c); }
   for (const t of list) for (const who of [...t.f.emitters]) { const c = spoke.get(who); if (c && 2 * c[1] < c[0]) t.f.emitters.delete(who); }
-  const skip = new Set([low(morpho), low(weth)]);
+  const skip = new Set([low(morpho), low(weth), ...builders]);
   const funder = funders(list, skip);
   const wallets = new Map(); // receive-only wallet -> liquidators, a link between them
   const used = new Set(); // one balance change per address and block
   await pool(list, 40, async (t) => {
+    // Without a known payment to the builder nobody can say what was kept.
+    if (moves && t.rows.some((x) => !Number.isFinite(x.payUsd))) { for (const x of t.rows) Object.assign(x, { seenUsd: null, realUsd: null, bidUsd: null, held: null, paysGas: true }); return; }
     const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)));
     const L = low(t.liquidator);
     const sum = new Map();
@@ -119,7 +126,7 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       if (who !== L && who !== low(t.receipt.from) && (funder.get(L)?.includes(who) || [...m.values()].every((v) => v >= 0n))) { if (!wallets.has(who)) wallets.set(who, new Set()); wallets.get(who).add(L); }
     }
     let native = 0n;
-    if (t.f.bid || [...own].some((a) => t.f.wrapped.get(a))) {
+    if (!moves && (t.f.bid || [...own].some((a) => t.f.wrapped.get(a)))) {
       const change = async (who) => {
         const k = `${t.block}|${who}`;
         if (used.has(k)) return 0n;
@@ -147,14 +154,18 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
     const bonus = t.rows.reduce((s, x) => s + (x.bonusUsd ?? 0), 0);
     let position = t.f.holders.size ? worth(t.f.net.get(low(morpho)) ?? new Map()) + bonus : 0;
     const mine = [...t.f.holders].every((w) => own.has(w));
-    if (mine) { usd += position; position = 0; }
+    let stock = 0; // collateral still held, at what the pools pay for it
+    if (mine) { usd += position; stock += Math.max(0, position); position = 0; }
     // Stock that was kept is worth what the pools paid for a small amount right after, not the oracle price.
     let gap = 0;
+    let dark = false; // stock that no pool we know gives a price for
     for (const [token, v] of sum) {
       const x = big.find((y) => low(y.m.collateralAsset.address) === token);
-      if (!x || v <= 0n || Number(v) * at(token) < 100) continue;
+      if (!x || v <= 0n) continue;
+      stock += Number(v) * at(token);
+      if (Number(v) * at(token) < 100) continue;
       const p = await market(x, at(token));
-      if (p !== null) gap += Number(v) * (at(token) - p);
+      if (p !== null) { gap += Number(v) * (at(token) - p); stock -= Number(v) * (at(token) - p); } else dark = true;
     }
     // How much of the seized collateral the winner still had afterwards, as a balance or in its own Morpho position.
     const seized = new Map();
@@ -168,7 +179,9 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       all += Number(v) * at(token);
     }
     const heldShare = all > 0 ? held / all : null;
-    const bidUsd = (Number(t.f.bid) / 1e18) * ethUsd(t.ts);
+    const side = moves ? t.rows.reduce((s, x) => s + x.sideUsd, 0) : 0;
+    const bidUsd = moves ? t.rows.reduce((s, x) => s + x.payUsd, 0) : (Number(t.f.bid) / 1e18) * ethUsd(t.ts);
+    usd -= side;
     // Where the rest of the bonus went. ETH that left the WETH contract and is neither bid nor own went through a pool.
     let [pools, others] = [0, position];
     for (const [who, m] of t.f.net) {
@@ -176,17 +189,18 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       if (t.f.emitters.has(who) && !t.f.holders.has(who)) pools += worth(m); else others += worth(m);
     }
     const loose = [...t.f.wrapped.values()].reduce((s, v) => s + v, 0n) - t.f.bid - native;
-    if (t.f.bid || t.f.wrapped.size) pools += (Number(loose) / 1e18) * ethUsd(t.ts);
+    if (!moves && (t.f.bid || t.f.wrapped.size)) pools += (Number(loose) / 1e18) * ethUsd(t.ts);
     const parts = { bidPart: bidUsd, pools, others, gap, rest: bonus - bidUsd - usd - pools - others };
     usd -= gap;
     const repaid = t.rows.reduce((s, x) => s + (x.repaidUsd ?? 0), 0);
     for (const x of t.rows) {
       const part = repaid > 0 ? (x.repaidUsd ?? 0) / repaid : 1 / t.rows.length;
-      x.bidUsd = (Number(t.f.bid) / 1e18) * ethUsd(t.ts) * part;
+      x.bidUsd = moves ? x.payUsd : (Number(t.f.bid) / 1e18) * ethUsd(t.ts) * part;
       for (const k of ['pools', 'others', 'gap', 'rest']) x[k] = parts[k] * part;
       x.held = heldShare;
       x.paysGas = !t.f.bid; // a relay sends auction transactions
       x.seenUsd = usd * part - (x.paysGas ? x.gasUsd : 0);
+      if (moves) { x.dark = dark; x.realUsd = realized(x.seenUsd, stock * part); }
     }
   });
   return { wallets, funder };

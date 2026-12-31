@@ -13,15 +13,15 @@ const usd = (x) => (x === null || x === undefined ? 'unknown' : Math.abs(x) >= 1
 const pct = (x) => (x === null ? 'n/a' : `${(100 * x).toFixed(1)}%`);
 export const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map((_, i) => (i ? ' ---: |' : ' --- |')).join('')}`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
 const day = (ts) => new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' ');
-const NAMES = { base: 'Base', robinhood: 'Robinhood Chain' };
+const NAMES = { ethereum: 'Ethereum', base: 'Base', robinhood: 'Robinhood Chain' };
 
 export const BANDS = [['same block (0)', (d) => d === 0], ['1', (d) => d === 1], ['2', (d) => d === 2], ['3 to 4', (d) => d > 2 && d < 5], ['5 to 49', (d) => d > 4 && d < 50], ['50 to 4,999', (d) => d > 49 && d < 5000], ['5,000 and more', (d) => d >= 5000]];
 
 /// The profit seen in the Transfer logs, or null when the logs cannot tell: the winner paid from a wallet we cannot link,
 /// or the transaction did other business too. Nobody earns much more than the full bonus from a liquidation.
 export function keptUsd(x) {
-  if (x.seenUsd === null || x.seenUsd === undefined || x.bonusUsd === null) return null;
-  const before = x.seenUsd + (x.bidUsd ? 0 : x.gasUsd ?? 0);
+  if (x.seenUsd === null || x.seenUsd === undefined || x.bonusUsd === null || x.dark) return null;
+  const before = x.seenUsd + (x.bidUsd && !x.paysGas ? 0 : x.gasUsd ?? 0);
   return before < -0.5 * x.bonusUsd - 1 || before > 1.5 * x.bonusUsd + 1 ? null : x.seenUsd;
 }
 

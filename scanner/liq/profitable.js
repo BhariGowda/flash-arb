@@ -1,5 +1,5 @@
 // How long a liquidation was not just possible but worth doing, with everything seized in one block sold as one trade.
-import { bonusFactor, isLiquidatable, ORACLE_SCALE, WAD } from './math.js';
+import { afterPayment, bonusFactor, isLiquidatable, ORACLE_SCALE, WAD } from './math.js';
 import { snapshots } from './measure.js';
 import { pool } from './rpc.js';
 
@@ -25,7 +25,7 @@ export async function firstPaying(blocks, pays) {
 
 /// Sets on each winnable event: paidDelay and paidNet when the whole block's haul is one sale, openDelay and openNet when
 /// only the positions that were already open are.
-export async function profitableDelays(rpc, quoter, chain, rows, large, say) {
+export async function profitableDelays(rpc, quoter, chain, rows, large, say, read = snapshots) {
   const groups = new Map();
   for (const x of rows) { const k = `${x.block}|${x.m.collateralAsset.address}|${x.m.loanAsset.address}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
   const jobs = [...groups.values()].filter((l) => l.some((x) => x.win));
@@ -35,7 +35,7 @@ export async function profitableDelays(rpc, quoter, chain, rows, large, say) {
   const asked = new Map();
   const state = (l, b) => {
     const k = `${b}|${l[0].tx}|${l[0].m.collateralAsset.address}|${l[0].m.loanAsset.address}`;
-    if (!states.has(k)) states.set(k, snapshots(rpc, chain, l.filter((x) => x.win).map((x) => ({ block: b, m: x.m, borrower: x.borrower }))).then((get) => {
+    if (!states.has(k)) states.set(k, read(rpc, chain, l.filter((x) => x.win).map((x) => ({ block: b, m: x.m, borrower: x.borrower }))).then((get) => {
       const at = new Map();
       for (const x of l) {
         const s = x.win ? get(b, x.m, x.borrower) : null;
@@ -62,7 +62,7 @@ export async function profitableDelays(rpc, quoter, chain, rows, large, say) {
     if (!asked.has(k)) asked.set(k, quoter.sell(x.m.collateralAsset.address, x.m.loanAsset.address, total, BigInt(b), value >= large));
     const out = await asked.get(k);
     if (out === null) return null;
-    return ((Number(out) * Number(at.get(x).seized)) / Number(total) - Number(x.repaidAssets)) / 10 ** x.m.loanAsset.decimals * x.usd - x.gasUsd;
+    return afterPayment(chain, ((Number(out) * Number(at.get(x).seized)) / Number(total) - Number(x.repaidAssets)) / 10 ** x.m.loanAsset.decimals * x.usd - x.gasUsd, x);
   };
   // Whole groups run side by side, because the events of one group mostly wait for the same answers.
   await pool(jobs, 60, (l) => Promise.all(l.filter((x) => x.win).map(async (x) => {

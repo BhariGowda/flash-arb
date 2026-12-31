@@ -10,6 +10,7 @@ import { chains, clean, sleep } from '../core.js';
 export const DIR = process.env.LIQ_DIR || join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'liq');
 mkdirSync(DIR, { recursive: true });
 
+const MULTICALL = '0xca11bde05977b3631167028862be2a173976ca11';
 export class BudgetError extends Error {}
 
 /// One JSON object per line: { k: hash of the request, v: answer }.
@@ -38,15 +39,18 @@ export class Cache {
   set(k, v) { this.map.set(k, v); appendFileSync(this.file, `${JSON.stringify({ k, v })}\n`); }
 }
 
-export const budget = new Budget({ daily: Number(process.env.DAILY_CU_BUDGET || 200_000), file: join(DIR, 'cu.json') });
+// With LIQ_CU_TOTAL the limit is for the whole study: the clock stands still, so the counter never starts again at midnight.
+const total = process.env.LIQ_CU_TOTAL;
+export const budget = new Budget({ daily: Number(total || process.env.DAILY_CU_BUDGET || 200_000), file: join(DIR, 'cu.json'), ...(total && { now: () => 0 }) });
 
-// Free public archive endpoints for Base. They cost no Alchemy compute units, so they serve the bulk of the
+// Free public archive endpoints for Base and Ethereum. They cost no Alchemy compute units, so they serve the bulk of the
 // historical reads, and sourceCheck in study.js compares a sample of their answers with Alchemy.
 const PUBLIC = {
+  ethereum: { call: ['https://rpc.sentio.xyz/mainnet', 'https://eth-mainnet.public.blastapi.io', 'https://ethereum.rpc.thirdweb.com', 'https://mainnet.gateway.tenderly.co', 'https://cloudflare-eth.com'], logs: ['https://rpc.mevblocker.io', 'https://public-eth.nownodes.io'], trace: ['https://eth.drpc.org'] },
   base: { call: ['https://mainnet.base.org', 'https://base-mainnet.public.blastapi.io', 'https://base.gateway.tenderly.co', 'https://base.drpc.org', 'https://base-public.nodies.app', 'https://rpc.sentio.xyz/base', 'https://base.rpc.thirdweb.com', 'https://base-pokt.nodies.app'], logs: ['https://base.gateway.tenderly.co', 'https://mainnet.base.org'] },
   robinhood: { call: [], logs: ['https://rpc.mainnet.chain.robinhood.com'] },
 };
-export const LOG_SPAN = { base: 10_000, robinhood: 400_000 };
+export const LOG_SPAN = { ethereum: 10_000, base: 10_000, robinhood: 400_000 };
 
 // The newest block changes all the time, so those answers are not cached.
 const moves = (method, params) => method === 'eth_blockNumber' || method === 'eth_gasPrice' || /"(latest|pending|safe|finalized)"/.test(JSON.stringify(params ?? []));
@@ -86,15 +90,16 @@ export class Rpc {
     this.cache = new Cache(`rpc-${chain}`);
     this.flying = new Map();
     let n = 0;
-    this.main = new Lane(process.env[this.cfg.rpcEnv] || this.cfg.publicRpc, 70, (m) => { budget.add(chain, 'calls', m === 'alchemy_getAssetTransfers' ? 150 : methodCu(m)); if (++n % 10 === 0) budget.save(); });
+    this.main = new Lane(process.env[this.cfg.rpcEnv] || this.cfg.publicRpc, 70, (m) => { budget.add(chain, 'calls', m === 'alchemy_getAssetTransfers' ? 150 : methodCu(m)); if (total || ++n % 10 === 0) budget.save(); });
     const lanes = new Map();
     const open = (u) => { if (!lanes.has(u)) lanes.set(u, new Lane(u, 90)); return lanes.get(u); };
     this.free = PUBLIC[chain].call.map(open);
     this.forLogs = PUBLIC[chain].logs.map(open);
+    this.forTraces = (PUBLIC[chain].trace ?? []).map(open);
   }
 
   /// tag keeps a second answer to the same question apart, to compare two endpoints.
-  /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones.
+  /// via: 'free' uses the public endpoints when the chain has any, 'main' uses Alchemy, 'logs' the wide-range ones, 'check' only the last of those, to compare it with the rest, 'trace' the ones that replay transactions.
   async request(method, params = [], { via = 'free', fresh = moves(method, params), slim, tag } = {}) {
     const k = Cache.key(tag ? [method, params, tag] : [method, params]);
     if (!fresh && this.cache.has(k)) return this.open(this.cache.get(k));
@@ -110,12 +115,14 @@ export class Rpc {
   }
 
   async ask(method, params, via, k, slim = (x) => x) {
-    const lanes = via === 'logs' ? this.forLogs : via === 'free' && this.free.length ? this.free : [this.main];
+    const lanes = via === 'check' ? this.forLogs.slice(-1) : via === 'logs' ? this.forLogs : via === 'trace' && this.forTraces.length ? this.forTraces : via === 'free' && this.free.length ? this.free : [this.main];
     let msg = '';
     for (let n = 0; n < 9; n++) {
       if (lanes[0] === this.main && budget.spent) { budget.save(); throw new BudgetError(`the ${budget.daily} CU budget for today is used`); }
       const lane = lanes.reduce((m, x) => (x.next < m.next ? x : m)); // the one that is free first
       const got = await lane.send(method, params);
+      // A multicall always returns something, so nothing at all means the node does not have that state.
+      if (got.result === '0x' && method === 'eth_call' && params[0].to?.toLowerCase() === MULTICALL) { lane.back(); got.result = undefined; got.msg = 'empty multicall'; got.slow = true; }
       if (got.result !== undefined && (got.result !== null || method.startsWith('trace'))) { const v = slim(got.result); if (k) this.cache.set(k, { ok: v }); return v; }
       msg = got.msg ?? 'empty answer';
       // Only an EVM result is final. Anything else, such as a pruned node, may work on the next endpoint.

@@ -62,8 +62,16 @@ export function trigger(before, after, lltv) {
   return isLiquidatable({ ...after, lltv }) ? 'mixed' : 'unknown';
 }
 
+/// Chains where a winner pays the block builder, so that every profit needs a measured payment.
+export const PAYS_BUILDER = new Set(['ethereum']);
+/// Profit after the payment to the builder. An unknown payment makes the profit unknown. Zero must have been measured.
+export function afterPayment(chain, usd, x) {
+  if (usd === null || !PAYS_BUILDER.has(chain)) return usd;
+  return Number.isFinite(x.payUsd) ? usd - x.payUsd : null;
+}
+
 /// The user's rule for a liquidation that a newcomer had time to take.
-export const MIN_DELAY = { base: 3, robinhood: 5 };
+export const MIN_DELAY = { ethereum: 1, base: 3, robinhood: 5 };
 export const winnable = (chain, netUsd, delay) => netUsd !== null && delay !== null && netUsd > 0 && delay >= MIN_DELAY[chain];
 
 /// Best way to spread quarters of an amount over pools. quotes[pool][k] is the output for (k + 1) quarters, or null.
