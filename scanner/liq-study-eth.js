@@ -43,7 +43,7 @@ try {
     const more = await newcomers(new Rpc('ethereum'), res, say);
     // The high end of the kept profit: only known vaults, routers and the like are not the winner's.
     const high = withDelays(JSON.parse(readFileSync(join(DIR, 'kept-ethereum-known.json'))), res);
-    const grouping = await group(new Rpc('ethereum'), high, high.lastBlock);
+    const grouping = await group(new Rpc('ethereum'), high, high.lastBlock, { wallets: 'all' });
     more.high = { res: high, grouping, rows: newcomerRows(high, grouping.groups, more.calls, real), calls: more.calls };
     // The older study is read, never written. Its figures are kept here, so a rerun does not need its large cache.
     const old = join(DIR, 'phase2.json');

@@ -110,7 +110,10 @@ export async function addTo(rpc, res) {
 /// A sender counts only when it called the liquidator itself, and a wallet only for liquidators that paid it themselves. What a pool or
 /// a router pays to an address is a fee of its own, and every liquidator that trades there would look like one operator.
 /// With free: true only the links that need no paid request are used: same bytecode and same sender.
-export async function group(rpc, res, end, { free = false } = {}) {
+/// wallets says what an address means that several liquidators pay into, and has to fit the way the kept profit was counted:
+/// 'paid' joins those that paid it themselves, 'none' joins nobody because the address is taken for a stranger's, and 'all' joins everybody
+/// whose kept profit includes it, because it is taken for the wallet of one owner.
+export async function group(rpc, res, end, { free = false, wallets = 'paid' } = {}) {
   const events = res.events.filter((x) => !x.self);
   const all = [...new Set(events.map((x) => low(x.liquidator)))];
   const up = new Map(all.map((a) => [a, a]));
@@ -134,20 +137,20 @@ export async function group(rpc, res, end, { free = false } = {}) {
   if (free) return { groups: result(), links, evidence };
   const service = new Set();
   const plain = async (f) => { // a person's wallet: no code, and not as busy as an exchange, a bridge or a fee collector
-    const [c, n] = await Promise.all([rpc.request('eth_getCode', [f, hex(end)]), rpc.request('eth_getTransactionCount', [f, hex(end)])]);
-    if ((c !== '0x' && !c.startsWith('0xef0100')) || Number(n) > SERVICE_NONCE) service.add(f);
+    const [c, n] = await Promise.all([rpc.request('eth_getCode', [f, hex(end)]), rpc.nonce(f, end)]);
+    if ((c !== '0x' && !c.startsWith('0xef0100')) || n > SERVICE_NONCE) service.add(f);
   };
-  const shared = res.wallets.filter(([, l]) => l.length > 1);
-  await pool(shared, 20, ([w]) => plain(w));
+  const shared = wallets === 'none' ? [] : res.wallets.filter(([, l]) => l.length > 1);
+  if (wallets === 'paid') await pool(shared, 20, ([w]) => plain(w));
   const wanted = new Map(shared.filter(([w]) => !service.has(w)).map(([w]) => [w, new Set()]));
-  const users = new Set(shared.flatMap(([, l]) => l));
+  const users = new Set(wallets === 'paid' ? shared.flatMap(([, l]) => l) : []);
   await pool(events.filter((x) => users.has(low(x.liquidator))), 40, async (x) => {
     const r = await rpc.request('eth_getTransactionReceipt', [x.tx], { slim });
     const at = (t) => `0x${t.slice(26)}`;
     const mine = new Set([low(x.liquidator), ...(direct(x) ? [low(x.from)] : [])]);
     for (const [, t] of r.logs) if (t[0] === TRANSFER && t.length === 3 && mine.has(at(t[1]))) wanted.get(at(t[2]))?.add(low(x.liquidator));
   });
-  for (const [w, l] of shared) if (!service.has(w)) join(l.filter((a) => wanted.get(w).has(a)), 'wallet', w);
+  for (const [w, l] of shared) if (!service.has(w)) join(wallets === 'all' ? l : l.filter((a) => wanted.get(w).has(a)), 'wallet', w);
 
   const count = new Map();
   for (const x of own) { const k = `${low(x.liquidator)}|${low(x.from)}`; count.set(k, (count.get(k) ?? 0) + 1); }
@@ -163,19 +166,59 @@ export async function group(rpc, res, end, { free = false } = {}) {
   const known = funded.filter(([f]) => f);
   await pool([...new Set(known.map(([f]) => f))], 20, plain);
   for (const [f, l] of by(known)) if (!service.has(f)) join(l, 'funder', f);
-  return { groups: result(), links, evidence, funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
+  return { groups: result(), links, evidence, services: [...service], funders: { asked: senders.length, found: known.length, service: known.filter(([f]) => service.has(f)).length } };
 }
 
 /// How many transactions each operator's senders sent, from their nonces. Exact, unlike the sample, but it cannot tell a
-/// failed liquidation from anything else they did. Returns operator index -> { all, calm }.
-export async function sent(rpc, res, rows, [crash, after] = [blockAt(CRASH[0]), blockAt(CRASH[1])]) {
+/// failed liquidation from anything else they did. A relay can send for several operators. Its transactions are divided between them by the
+/// liquidations it sent for each, newcomer or not, so every transaction is counted once. Returns operator index -> { all, calm }.
+export async function sent(rpc, res, rows, groups, [crash, after] = [blockAt(CRASH[0]), blockAt(CRASH[1])]) {
+  const parts = senderParts(res.events, groups);
   const at = [res.firstBlock - 1, crash - 1, after - 1, res.lastBlock];
   return pool(rows, 12, async (r) => {
-    const who = [...new Set(r.events.filter((x) => !(x.bidUsd > 0) || x.paysGas).map((x) => low(x.from)))];
-    const n = await Promise.all(who.map((a) => Promise.all(at.map((b) => rpc.request('eth_getTransactionCount', [a, hex(b)]).then(Number)))));
-    const span = (i, j) => n.reduce((s, x) => s + x[j] - x[i], 0);
+    const who = [...new Set(r.events.filter(paidGas).map((x) => low(x.from)))];
+    const n = await Promise.all(who.map((a) => Promise.all(at.map((b) => rpc.nonce(a, b)))));
+    n.forEach((x, k) => { if (x.some((v, i) => i && v < x[i - 1])) throw new Error(`the nonce of ${who[k]} goes down, so an endpoint answered for another block`); });
+    const span = (i, j) => n.reduce((s, x, k) => s + (x[j] - x[i]) * parts(who[k], r.addresses[0]), 0);
     return { all: span(0, 3), calm: span(0, 3) - span(1, 2) };
   });
+}
+
+/// The shared wallets without which liquidators would not be one operator, with the liquidators that paid into each.
+export function walletOnly({ evidence }) {
+  const up = new Map();
+  const root = (a) => { while (up.has(a)) a = up.get(a); return a; };
+  for (const e of evidence) if (e.why !== 'wallet') for (const b of e.list.slice(1)) { const [p, q] = [root(e.list[0]), root(b)]; if (p !== q) up.set(q, p); }
+  return evidence.filter((e) => e.why === 'wallet').map((e) => ({ wallet: e.via, list: e.list, apart: new Set(e.list.map(root)).size })).filter((x) => x.apart > 1);
+}
+
+const paidGas = (x) => !x.self && (!(x.bidUsd > 0) || x.paysGas);
+
+/// How many senders paid the gas of more than one operator.
+export function sharedSenders(events, groups) {
+  const of = new Map(groups.flatMap((g, i) => g.map((a) => [a, i])));
+  const ops = new Map();
+  for (const x of events.filter(paidGas)) { const s = low(x.from); if (!ops.has(s)) ops.set(s, new Set()); ops.get(s).add(of.get(low(x.liquidator))); }
+  return [...ops.values()].filter((s) => s.size > 1).length;
+}
+
+/// (sender, liquidator) -> the part of the sender's liquidations that belongs to the operator of that liquidator.
+export function senderParts(events, groups) {
+  const of = new Map(groups.flatMap((g, i) => g.map((a) => [a, i])));
+  const txs = new Map();
+  for (const x of events.filter(paidGas)) {
+    const s = low(x.from);
+    if (!txs.has(s)) txs.set(s, new Map());
+    const m = txs.get(s);
+    const o = of.get(low(x.liquidator));
+    if (!m.has(o)) m.set(o, new Set());
+    m.get(o).add(x.tx);
+  }
+  return (sender, liquidator) => {
+    const m = txs.get(low(sender));
+    const all = m ? [...m.values()].reduce((s, l) => s + l.size, 0) : 0;
+    return all ? (m.get(of.get(low(liquidator)))?.size ?? 0) / all : 0;
+  };
 }
 
 export const CRASH = [Date.UTC(2026, 11, 3) / 1000, Date.UTC(2026, 11, 6) / 1000]; // December 3 to 5

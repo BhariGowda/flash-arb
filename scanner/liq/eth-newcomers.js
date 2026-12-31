@@ -35,7 +35,7 @@ export async function newcomers(rpc, res, say) {
   const crash = [];
   for (const ts of CRASH) crash.push(await blockAt(rpc, ts, res.firstBlock, res.lastBlock));
   const rows = newcomerRows(res, grouping.groups, calls, real);
-  const nonces = await sent(rpc, res, rows, crash);
+  const nonces = await sent(rpc, res, rows, grouping.groups, crash);
   rows.forEach((r, i) => { r.sent = nonces[i]; });
   return { grouping, calls, rows, blocks: parts.reduce((s, p) => s + p.to - p.from + 1, 0) };
 }

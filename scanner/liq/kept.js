@@ -119,13 +119,14 @@ export function funders(list, skip) {
 /// when a single operator uses it, because many protocols just receive. Both are on with moves. The Base and Robinhood Chain
 /// study ran without them. strict.shared 'known' leaves out only what kindsOf(addresses) knows to be a vault, a router or the like, and
 /// lets every other address that only receives count as the winner's: the high end where nobody can tell whose wallet it is.
+/// strict.groups, lists of addresses, says who is one operator. Without it only the senders say so.
 export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf, kindsOf, strict = { tokens: !!moves, shared: !!moves } }) {
   const txs = new Map();
   for (const x of rows) { if (!txs.has(x.tx)) txs.set(x.tx, { tx: x.tx, liquidator: x.liquidator, block: x.block, ts: x.ts, rows: [], receipt: receipts(x.tx) }); txs.get(x.tx).rows.push(x); }
   const list = [...txs.values()];
   const users = new Map();
   const only = strict.shared === 'known';
-  const byOperator = strict.shared ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex).map((x) => ({ liquidator: x.liquidator, from: x.from, to: receipts(x.tx).to, sameTx: x.sameTx }))) : null;
+  const byOperator = !strict.shared ? null : strict.groups ? new Map(strict.groups.flatMap((g, i) => g.map((a) => [a, i]))) : operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex).map((x) => ({ liquidator: x.liquidator, from: x.from, to: receipts(x.tx).to, sameTx: x.sameTx })));
   const op = strict.shared && !only ? byOperator : null;
   for (const t of list) {
     t.weth = low(weth);
@@ -233,7 +234,7 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       x.paysGas = !t.f.bid; // a relay sends auction transactions
       x.seenUsd = usd * part - (x.paysGas ? x.gasUsd : 0);
       if (strict.tokens) x.dark = dark;
-      if (moves) { x.realUsd = realized(x.seenUsd, stock * part); }
+      x.realUsd = realized(x.seenUsd, stock * part);
     }
   });
   return { wallets, funder };

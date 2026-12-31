@@ -29,7 +29,7 @@ if (files.every((f) => existsSync(f))) {
     const fresh = [...new Set(base.events.map((x) => x.liquidator.toLowerCase()))].filter((a) => base.firstSeen[a] >= base.start).sort();
     const calls = await callsTo(fresh, fresh, samples(base.firstBlock, base.lastBlock));
     const rows = newcomerRows(base, grouping.groups, calls, keptUsd);
-    const counts = await sent(rpc, base, rows);
+    const counts = await sent(rpc, base, rows, grouping.groups);
     rows.forEach((r, i) => { r.sent = counts[i]; });
     // Robinhood Chain is decided by address. Its operators are only shown.
     const robin = await group(new Rpc('robinhood'), results[0], results[0].lastBlock);

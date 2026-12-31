@@ -38,9 +38,11 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   const calls = await callsTo(fresh, fresh, samples(base.firstBlock, base.lastBlock));
   const rows = newcomerRows(base, grouping.groups, calls, keptUsd);
   const real = newcomerRows(base, grouping.groups, calls, (x) => (keptUsd(x) === null ? null : keptUsd(x) * (1 - (x.held ?? 0))));
+  // Failed transactions were never read on Robinhood Chain, so only the number of newcomers is known there.
+  const robinGroups = (await group(new Rpc('robinhood'), await addTo(new Rpc('robinhood'), robin), robin.lastBlock)).groups;
   const p75 = (l) => quantile(l.map((r) => r.monthCalm), 0.75);
   console.log(JSON.stringify([
     { ...calmFigures(base, grouping.groups), newcomers: rows.length, p75Kept: p75(rows), p75Real: p75(real), go: revised(base, rows).go },
-    { ...calmFigures(robin), newcomers: null, p75Kept: null, p75Real: null, go: analyse(robin).go },
+    { ...calmFigures(robin, robinGroups), newcomers: newcomerRows(robin, robinGroups, [], keptUsd).length, p75Kept: null, p75Real: null, go: analyse(robin).go },
   ]));
 }
