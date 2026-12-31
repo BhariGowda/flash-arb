@@ -7,7 +7,7 @@ import { builderIncome, ethMoves, otherCalls, paymentUsd, realized, sidePayments
 import { profitableDelays } from '../liq/profitable.js';
 import { keptProfit, sharedKinds } from '../liq/kept.js';
 import { keptUsd, repriced } from '../liq/report.js';
-import { bonusShares, completeness, randomRanges, stage1Gate } from '../liq/eth.js';
+import { bonusShares, completeness, monthly, randomRanges, stage1Gate } from '../liq/eth.js';
 import { judge } from '../liq/kinds.js';
 import { bothEnds, pctRange, range, rangeSection, usdRange } from '../liq/ranges.js';
 import { agreed, finalGate, strip } from '../liq/eth-gate.js';
@@ -299,4 +299,9 @@ test('at the high end a shared wallet is the winner\'s and a known contract is n
   };
   assert.ok(Math.abs(await run(false) - 48) < 1e-6);
   assert.ok(Math.abs(await run(true) + 2) < 1e-6);
+});
+
+test('a month is always counted from the calm days', () => {
+  assert.ok(Math.abs(monthly(57) - 30) < 1e-9);
+  assert.deepEqual([57, 114].map((v) => Math.round(monthly(v))), [30, 60]);
 });

@@ -10,7 +10,7 @@ import { bringsPrice, END, events, fromLog, LIQUIDATE, priceRows, same, say, spo
 
 export const CU = { stage1: 1_000, stage2: 400_000 };
 export const CALM_DAYS = daysBetween(START, END, true);
-export const monthly = (usd, days = CALM_DAYS) => (usd * 30) / days;
+export const monthly = (usd) => (usd * 30) / CALM_DAYS;
 const total = (l, f) => l.reduce((s, x) => s + (f(x) ?? 0), 0);
 
 /// Does the API know every event the chain logged in these block ranges? Both lists hold { block, tx, logIndex, ... }.

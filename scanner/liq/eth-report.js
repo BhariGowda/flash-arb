@@ -116,7 +116,7 @@ export function writeEthReport({ s1, res, more, others, fixes, cu, file }) {
   p(`**Ethereum: ${go ? 'GO' : 'NO-GO'}.** ${d ? d.checks.map((c) => `${c.status === HOLDS ? 'Holds' : c.status === UNPROVEN ? 'Not proven' : 'Fails'}: ${gateText(d)[c.id]}.${whyUnproven(d, c)}`).join(' ') : 'The pre-screen did not pass.'}`);
   if (d) {
     p(table(['Final gate, calm period', 'Result', 'Status'], [
-      ['Winnable a month, without the largest event and the best minute', usd(d.w.leftMonth), d.checks[0].status], ['Top 3 operators, highest of three measures', share(d.checks[1].value), d.checks[1].status],
+      ['Winnable a month, without the largest event and the best minute', usd(d.w.leftMonth), d.checks[0].status], ['Top 3 operators, highest of three measures', pctRange(d.ranges?.worst) ?? share(d.checks[1].value), d.checks[1].status],
       ['Top 25% of all independent newcomers starts at, realized', usd(d.s.p75), d.checks[2].status], ['Calm gross bonus with a usable quote', pct(d.coverage), d.coverage >= LIMIT.coverage ? 'enough' : 'under 70%'],
     ]));
     p('GO needs all three. NOT PROVEN counts as a no.');
@@ -141,7 +141,7 @@ function strangeText(p, d) {
   const l = d.calm.filter(strange).sort((a, b) => Math.abs(b.seenUsd) - Math.abs(a.seenUsd));
   const out = l.filter((x) => keptUsd(x) === null);
   p('### Events whose kept profit the liquidation cannot explain');
-  p(`In ${l.length} calm events the winner kept more than the bonus plus $50, or lost more than $50. ${out.length} of them were already unknown in the gate, because the profit is outside -50% to 150% of the bonus or a token has no price. The other ${l.length - out.length} count there as measured. The whole gate again, with all ${l.length} at what was measured and with none of them:`);
+  p(`In ${l.length} calm events the winner kept more than the bonus plus $50, or lost more than $50. ${out.length} of them were already unknown in the gate, because the profit is outside -50% to 150% of the bonus or a token has no price. Counted there as measured: ${l.length - out.length}. The whole gate again, with all ${l.length} at what was measured and with none of them:`);
   const row = (t, g) => [t, usd(g.w.leftMonth), g.checks[0].status, share(g.fig.shares.kept), share(g.checks[1].value), g.checks[1].status, usd(g.s.p75), g.checks[2].status, pct(g.coverage), g.go ? 'GO' : 'NO-GO'];
   p(table(['Calm', 'Winnable, stripped', '', 'Top 3 by kept profit', 'Top 3, highest measure', '', 'Newcomers, top 25% from', '', 'Usable quotes', 'Verdict'], [row('**As the gate defines it**', d.plain), row('With all of them', d.withThem), row('Without them', d.without)]));
   const flips = d.plain.checks.filter((c, i) => [d.withThem, d.without].some((g) => g.checks[i].status !== c.status));
@@ -169,10 +169,10 @@ function compare(p, d, others, fixes) {
   p('## Ethereum, Base and Robinhood Chain');
   p(table(['Calm period', ...all.map((x) => NAMES[x.chain])], [
     row('Verdict', (x) => `**${x.go ? 'GO' : 'NO-GO'}**`), row('Liquidations', (x) => n(x.events)), row('Gross bonus a month', (x) => usd(x.bonus)), row('Paid to builders or auctions, share of the bonus', (x) => share(x.paid)),
-    row('Bonus taken in the same block it became possible', (x) => share(x.sameBlock)), row('Kept by the winners a month, unsold collateral included', (x) => usdRange(both(x, d.ranges?.kept.map(monthly), (y) => monthly(y.keptCalm))) ?? usd(x.kept)), row('Bonus with any quote', (x) => share(x.quoted)),
+    row('Bonus taken in the same block it became possible', (x) => share(x.sameBlock)), row('Kept by the winners a month, unsold collateral included', (x) => usdRange(both(x, d.ranges?.kept.map((v) => monthly(v)), (y) => monthly(y.keptCalm))) ?? usd(x.kept)), row('Bonus with any quote', (x) => share(x.quoted)),
     row('Winnable needs a delay of at least', (x) => `${x.delay} blocks`.replace(/^1 blocks/, '1 block')), row('Winnable a month', (x) => usd(x.winnable)), row('without the largest event', (x) => usd(x.without)), row('and without the best remaining minute', (x) => usd(x.left)),
     row('Top 3 share by our quotes', (x) => share(x.shares.quotes)), row('Top 3 share of kept profit', (x) => pctRange(both(x, d.ranges?.top3, (y) => y.shares.kept)) ?? share(x.shares.kept)), row('Top 3 share of the gross bonus', (x) => share(x.shares.bonus)),
-    row('Liquidator addresses', (x) => n(x.addresses)), row('Operators', (x) => na(x.operators, n)), row('Independent newcomers', (x) => na(x.newcomers, n)), row('Top 25% of newcomers starts at, realized a month', (x) => usdRange(both(x, d.ranges?.p75, (y) => y.p75Real)) ?? na(x.p75Real, usd)),
+    row('Liquidator addresses', (x) => n(x.addresses)), row('Operators with a calm liquidation', (x) => na(x.operators, n)), row('Independent newcomers, all 60 days', (x) => na(x.newcomers, n)), row('Top 25% of newcomers starts at, realized a month', (x) => usdRange(both(x, d.ranges?.p75, (y) => y.p75Real)) ?? na(x.p75Real, usd)),
   ]));
   p('Kept profit is a range where nobody can tell whose wallet a shared address is. All figures are for the calm period and were computed again for this table with one method, so some differ from the headline numbers of the older study. The shares count operators on Ethereum and Base. Robinhood Chain was never grouped, there every address stands for itself. Quotes on Ethereum are after the payment to the builder, on Base they are before auction bids. Realized newcomer profit uses the phase 2 formula on Base, which is kinder than the one used for Ethereum. A verdict follows the rules of its own study.');
 }
@@ -196,6 +196,10 @@ function stage2Text(p, res, more, d) {
     ['of which collateral without a usable quote', ...at(open.filter((x) => !x.usable), (x) => x.bonusUsd - cost(x))],
     ['what the winners realized on these', ...at(open.filter((x) => keptUsd(x) !== null), (x) => x.realUsd)],
   ]));
+  const free = monthly(strip(open.map((x) => ({ ts: x.ts, usd: x.bonusUsd - cost(x) })).filter((x) => x.usd > 0)).left);
+  const far = open.filter((x) => !x.usable);
+  const names = [...groups(far, (x) => x.pair.split('/')[0])].map(([k, l]) => [k, l.length, sum(l, (x) => x.bonusUsd)]).sort((a, b) => b[2] - a[2]).slice(0, 5);
+  p(`**This is the weak spot of the first condition.** ${n(far.length)} of the ${n(open.length)} calm liquidations that stood open for a block or more are in collateral we cannot quote, mostly ${names.map(([k, c, b]) => `${k} (${c} events, ${usd(b)} of bonus)`).join(', ')}. By the rules they are not valued at the oracle price, and with ${pct(d.coverage)} of all calm bonus quoted the condition is decided without them. If somebody could sell all of that at the oracle price for free, the first condition would ${free > LIMIT.month ? `hold, with ${usd(free)} a month` : 'still fail'}. The verdict does not depend on it, because the third condition ${d.checks[2].status === HOLDS ? 'holds' : 'fails on its own'}.`);
   const bands = [['0, the same block, or never profitable', (x) => !(x.paidDelay > 0)], ['1', (x) => x.paidDelay === 1], ['2 to 9', (x) => x.paidDelay > 1 && x.paidDelay < 10], ['10 to 99', (x) => x.paidDelay > 9 && x.paidDelay < 100], ['100 and more', (x) => x.paidDelay > 99]];
   p(table(['profitableDelay, calm', 'Events', 'Gross bonus', 'Net by our quotes'], bands.map(([t, f]) => { const l = calm.filter(f); return [t, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l.filter((x) => x.paidDelay > 0), (x) => x.paidNet))]; })));
   if (d.w.n) p(table(['Largest winnable events', 'Market', 'Repaid', 'Net by our quotes', 'Paid to the builder', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], d.w.events.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), usd(x.payUsd), n(x.delay), n(x.paidDelay), x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
@@ -204,7 +208,7 @@ function stage2Text(p, res, more, d) {
   const [w60, wc] = [whereItWent(res.events), whereItWent(calm)];
   const part = (t, k) => [t, usd(wc[k]), pct(wc[k] / wc.bonus), usd(w60[k]), pct(w60[k] / w60.bonus)];
   p(table(['', 'Calm', 'Share', 'All 60 days', 'Share'], [part('Gross bonus at the oracle price', 'bonus'), part('Paid to block builders', 'bids'), part('Swap fees, slippage and pools paying less than the oracle price', 'pools'), part('Stock kept, worth less in the pools than at the oracle price', 'gap'), part('Gas, priority fee included', 'gas'), part('Went to another address that is not clearly the winner\'s', 'others'), [...part('**Kept by the winners, unsold collateral included**', 'kept')].map((v, i) => (d.ranges && i === 1 ? usdRange(d.ranges.kept) : d.ranges && i === 2 ? pctRange(d.ranges.kept.map((k) => k / wc.bonus)) : v)), part('of which unsold collateral at pool prices, not realized', 'unsold'), part('Events whose profit is unknown', 'unread'), part('Does not add up', 'rest')]));
-  p(`A negative line for pools means the winners sold for more than the oracle price. Realized in cash by the winners, calm: ${usd(sum(calm, (x) => (keptUsd(x) === null ? 0 : x.realUsd)))}.`);
+  p(`Money that goes through market makers without an event looks like it left to another address and came back from a pool, so the lines for pools and for other addresses belong together: ${usd(wc.pools + wc.others)} in the calm period, ${pct((wc.pools + wc.others) / wc.bonus)} of the bonus. The payments of events with an unknown profit are inside the line for those events, all payments together are ${usd(sum(calm, (x) => x.payUsd))}. Realized in cash by the winners, calm: ${usd(sum(calm, (x) => (keptUsd(x) === null ? 0 : x.realUsd)))}.`);
 
   p('### Costs of a liquidation');
   const cols = (f) => [usd(sum(calm, f)), usd(median(calm.map((x) => f(x) ?? 0))), usd(sum(events, f))];
@@ -239,6 +243,7 @@ function stage2Text(p, res, more, d) {
 const ownWords = (t) => t
   .replaceAll('"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.', '"Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.')
   .replaceAll('before auction bids', 'after payments').replaceAll(', before bids', ', after payments').replaceAll(', after bids', ', after payments').replaceAll('kept on chain after bids', 'kept on chain after payments')
+  .replaceAll(' The section "Why our quotes show a loss" explains it.', ' Our quotes do not know the pools and market makers that take large sales here, see "Selling the collateral".')
   .replaceAll('Auction bids paid by the winners', 'Paid to builders by the winners');
 
 function newcomerText(p, res, more, d) {
@@ -253,6 +258,7 @@ function newcomerText(p, res, more, d) {
   const spent = (r) => Math.max(0, r.sent.calm - new Set(r.calm.map((x) => x.tx)).size) * (r.nCalls ? r.calls / r.nCalls : fee);
   p(table(['A month', 'Operators', 'Median', 'Top 25% starts at', 'Best', 'Lost money', 'At least $300'], [
     ['**Calm, realized**', ...col(rows, (r) => r.monthCalm)], ['Calm, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.monthCalm)], ['Calm, realized by the phase 2 formula', ...col(by(byShare), (r) => r.monthCalm)],
+    ['Calm, upper bound: everything sold at the oracle price for free, after payments and gas', ...col(newcomerRows(res, grouping.groups, calls, (x) => x.bonusUsd - x.payUsd - x.gasUsd), (r) => r.monthCalm)],
     ['Calm, realized, only those with a calm liquidation', ...col(active, (r) => r.monthCalm)], ['Calm, realized, failed transactions not charged', ...col(rows, (r) => r.monthCalm + (r.failedCalm * 30) / days(r))],
     ['Calm, realized, every transaction their senders sent is charged', ...col(rows, (r) => r.monthCalm + ((r.failedCalm - spent(r)) * 30) / days(r))], ['All 60 days, realized', ...col(rows, (r) => r.month)], ['All 60 days, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.month)],
   ]));
@@ -266,12 +272,13 @@ function newcomerText(p, res, more, d) {
 
 function limits(res, more, d, cu) {
   const events = res.events.filter((x) => !x.self);
+  const large = d.calm.filter((x) => x.usable && x.bonusUsd >= 1000);
   return `## Unknowns and limits
 
 - **Winnable is a ceiling.** It says a liquidation was open and paid at the winner's price. It does not say a newcomer would have beaten the others who saw it.
-- **Quotes.** ${pct(1 - d.coverage)} of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates.
+- **Quotes.** ${pct(1 - d.coverage)} of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates. A usable quote also does not mean a good one: for large sales our quotes are far below what the winners got, so winnable profit on large liquidations may be too low. Of the ${n(large.length)} calm ones with a bonus of $1,000 or more and a usable quote, ${n(large.filter((x) => x.delay === 0).length)} were taken in the same block, where nothing is winnable.
 - **Payments.** ${n(events.filter((x) => !Number.isFinite(x.payUsd)).length)} events have an unknown payment. A payment from a wallet of the winner that did not send the liquidation cannot be seen. An address that only receives counts as the winner's own, so a payment to an unknown third party can look like profit.
-- **Wallets.** ${usd(sum(d.calm, (x) => x.others))} of the calm bonus went to addresses that are not clearly the winner's, ${usd(sum(d.calm, (x) => x.rest))} does not add up.
+- **Wallets.** Pools and other addresses cannot always be told apart, see "Where the bonus went".
 - **Mixed transactions.** ${n(d.calm.filter(strange).length)} calm events have a kept profit that the liquidation cannot explain. The section after the verdict shows the gate with and without them.
 - **Collateral that was kept.** What it brought later is not known.
 - **Operators.** Two contracts of one person with no link on chain count as two. A new address of an old operator with no link counts as a newcomer.
