@@ -386,7 +386,7 @@ The profit kept on chain was also wrong in the first draft: auction bids are pai
 | Net profit by our quotes | -$11,506,846 | $1.07 |
 | Net profit kept on chain, 41,324 events where the logs show it | $5,486,629 | $0.99 |
 
-Our quotes add up to a loss because the pools the scanner knows cannot absorb the largest sales. The winners sold elsewhere or from stock, and the logs show a profit. The median is the fairer number.
+Our quotes add up to a loss although the winners made a profit. The section "Why our quotes show a loss" explains it.
 
 ### How long they were available
 
@@ -708,6 +708,43 @@ The same question with other assumptions:
 | one block is enough while blocks took 2 seconds | $8,543 | $4,536 | 1,479 |
 | already profitable 3 blocks before it was taken | $8,179 | $4,172 | 1,387 |
 | everything seized in one block sold as one trade | $7,859 | $3,852 | 1,433 |
+
+## Why our quotes show a loss while the winners kept millions
+
+On Base our quotes add up to -$11.51M in 60 days, while the logs show $5.49M kept. The quotes ask what a seller would have got by selling everything at once, one block earlier, in the pools we know. Most of the value was never sold that way. The quotes also leave out the auction bids, so the true distance is larger than the two totals suggest.
+
+| Sales on Base | Number | Value | Net by our quotes | Selling cost, our quotes | Selling cost, really paid | Kept, after bids | Net by our quotes, calm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Collateral kept (90% or more) | 1,357 | $326.22M | -$14.46M | $29.39M | $0.06M | $3.65M | -$0.24M |
+| of these, worth $100,000 or more | 266 | $319.36M | -$14.51M | $29.01M | $0.06M | $3.56M | -$0.30M |
+| Collateral partly kept | 25 | $27.95M | -$0.30M | $1.48M | $0.16M | $0.22M | $0.00M |
+| Collateral sold (under 10% kept) | 14,106 | $248.34M | $3.26M | $7.43M | $5.95M | $1.53M | $1.80M |
+| of these, only through pools we quote | 7,549 | $205.96M | $3.32M | $5.13M | $4.90M | $1.31M | $1.63M |
+| of these, through at least one pool we do not quote | 6,415 | $36.00M | -$0.09M | $2.01M | $1.14M | $0.19M | $0.28M |
+| All sales with a quote | 16,854 | $602.52M | -$11.51M | $38.29M | $6.16M | $5.41M | $1.57M |
+
+A sale is what one transaction seized of one collateral. Selling cost is what is lost against the oracle price in fees, slippage and pools that pay less. Collateral moved into the winner's own Morpho position counts as kept. Sales without a quote are left out, so the last row keeps slightly less than the total above.
+
+1. **Collateral kept instead of sold.** This is the main cause. Sales where the winner held on to the collateral account for -$14.46M. Everything else adds up to $2.95M. The quotes charge those sales $29.39M of selling cost, the winners paid $0.06M in the same transaction. What they lost later, when they sold, is not in the logs of the liquidation.
+2. **Large sales.** Size turns that into a loss. 266 kept sales of $100,000 or more make up -$14.51M. By our quotes the known pools cannot take millions of dollars of cbBTC in one block. cbXRP is worse, because the few pools we know for it are thin: -$8.11M on $17.52M of kept cbXRP.
+3. **Pools we do not cover.** This is real but small. Where the winners did sell, our quotes put the cost at $7.43M and they paid $5.95M, so the quotes are $1.48M too pessimistic. $0.87M of that comes from the 6,415 sales that used at least one pool outside our list. We take the best six pools per pair, routes of at most three hops, no V4 pools with hooks, and not every fee tier. The rest is probably routing and prices that moved within the block, which we did not separate.
+
+**What rests on what**
+
+| Result | Our quotes | On-chain profit |
+| --- | ---: | ---: |
+| Winnable profit, original and revised rule | yes | no |
+| `profitableDelay` | yes | no |
+| Top 3 share | one of three measures | one of three measures, the third is the gross bonus |
+| Profitable newcomers, original rule | yes | no |
+| What newcomers kept, the second condition of the revised verdict | only the price of kept collateral, from a $1,000 sale | yes |
+| Where the bonus went, `0x9cBb` | only the price of kept collateral | yes |
+
+**Could better quotes change a verdict?**
+
+- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With kept collateral at the full oracle price the top 25% of newcomers would start at $19.05 a month, and if every newcomer had sold everything at the oracle price for free, at $25.95. Both are far below $300.
+- **Base, original (superseded): no.** It is a GO already, and the top 3 share is 72.6% by its highest measure, which does not come from the quotes.
+- **Robinhood Chain: no.** The top 3 kept 93.1% of the on-chain profit, over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all 28 liquidations that stood open for 5 blocks or more is $1,345 a month, or $6.92 without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.
 
 ## Excluded markets
 

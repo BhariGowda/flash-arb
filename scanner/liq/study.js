@@ -8,7 +8,7 @@ import { collect, history, MORPHO } from './collect.js';
 import { isSelf } from './filters.js';
 import { bonusFactor, impliedPrice, MIN_DELAY, winnable } from './math.js';
 import { delays, slim, slimBlock, TRANSFER } from './measure.js';
-import { keptProfit } from './kept.js';
+import { keptProfit, swapPools } from './kept.js';
 import { filterMarkets, multicall } from './oracles.js';
 import { profitableDelays } from './profitable.js';
 import { Quoter } from './quoter.js';
@@ -146,7 +146,7 @@ export async function run(chain, { minutes = 1e9 } = {}) {
   const save = () => {
     const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
       liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
-      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paysGas: x.paysGas, pools: x.pools, others: x.others, gap: x.gap, rest: x.rest, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null }));
+      delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paysGas: x.paysGas, pools: x.pools, others: x.others, gap: x.gap, rest: x.rest, held: x.held, swaps: x.swaps, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null }));
     const res = { chain, check, spot, sources, stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
       markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
       firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets, funderOf, ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
@@ -276,6 +276,9 @@ export async function run(chain, { minutes = 1e9 } = {}) {
     return smallSale.get(k);
   };
   const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price, ethUsd, market });
+  const covered = quoter.covered();
+  const traded = new Map([...cached].map(([t, r]) => { const l = [...swapPools(r)]; return [t, [l.length, l.filter((a) => !covered.has(a)).length]]; }));
+  for (const x of real) x.swaps = traded.get(x.tx); // pools used, and how many of them the quotes do not know
   wallets = [...found.wallets].map(([w, l]) => [w, [...l]]);
   funderOf = [...found.funder];
   save();

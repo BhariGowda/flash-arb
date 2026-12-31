@@ -12,6 +12,18 @@ const OWNER = new Map([
   ['Withdraw(bytes32,address,address,address,uint256,uint256)', 2], ['Borrow(bytes32,address,address,address,uint256,uint256)', 2], ['WithdrawCollateral(bytes32,address,address,address,uint256)', 2],
 ].map(([e, i]) => [toEventSelector(e), i]));
 const low = (a) => a?.toLowerCase();
+const SWAPS = new Set(['Swap(address,uint256,uint256,uint256,uint256,address)', 'Swap(address,address,int256,int256,uint160,uint128,int24)', 'Swap(address,address,int256,int256,uint160,uint128,int24,uint128,uint128)', 'Swap(address,address,uint256,uint256,uint256,uint256)'].map((e) => toEventSelector(e)));
+const SWAP_V4 = toEventSelector('Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)'); // the pool is an id, not an address
+
+/// Pools a transaction traded in, for the Swap events of Uniswap V2 to V4, PancakeSwap V3 and Aerodrome.
+export function swapPools(receipt) {
+  const out = new Set();
+  for (const [a, topics] of receipt.logs) {
+    if (SWAPS.has(topics[0])) out.add(low(a));
+    if (topics[0] === SWAP_V4) out.add(low(topics[1]));
+  }
+  return out;
+}
 const word = (d) => BigInt(d.slice(0, 66));
 
 /// Token balance changes per address in one transaction. Wrapping and unwrapping ETH moves WETH without a Transfer log.
@@ -144,6 +156,18 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       const p = await market(x, at(token));
       if (p !== null) gap += Number(v) * (at(token) - p);
     }
+    // How much of the seized collateral the winner still had afterwards, as a balance or in its own Morpho position.
+    const seized = new Map();
+    for (const x of t.rows) { const c = low(x.m.collateralAsset.address); seized.set(c, (seized.get(c) ?? 0n) + BigInt(x.seizedAssets ?? 0)); }
+    let [held, all] = [0, 0];
+    for (const [token, v] of seized) {
+      const own2 = sum.get(token) ?? 0n;
+      const back = mine && t.f.holders.size ? (t.f.net.get(low(morpho))?.get(token) ?? 0n) + v : 0n;
+      const left = (own2 > 0n ? own2 : 0n) + (back > 0n ? back : 0n);
+      held += Number(left < v ? left : v) * at(token);
+      all += Number(v) * at(token);
+    }
+    const heldShare = all > 0 ? held / all : null;
     const bidUsd = (Number(t.f.bid) / 1e18) * ethUsd(t.ts);
     // Where the rest of the bonus went. ETH that left the WETH contract and is neither bid nor own went through a pool.
     let [pools, others] = [0, position];
@@ -160,6 +184,7 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       const part = repaid > 0 ? (x.repaidUsd ?? 0) / repaid : 1 / t.rows.length;
       x.bidUsd = (Number(t.f.bid) / 1e18) * ethUsd(t.ts) * part;
       for (const k of ['pools', 'others', 'gap', 'rest']) x[k] = parts[k] * part;
+      x.held = heldShare;
       x.paysGas = !t.f.bid; // a relay sends auction transactions
       x.seenUsd = usd * part - (x.paysGas ? x.gasUsd : 0);
     }

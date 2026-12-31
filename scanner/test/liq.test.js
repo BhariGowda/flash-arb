@@ -4,14 +4,14 @@ import { appendFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { exclusion, isSelf, readCode } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
-import { BID, flows, funders, keptProfit, ownAddresses, WITHDRAWAL } from '../liq/kept.js';
+import { BID, flows, funders, keptProfit, ownAddresses, swapPools, WITHDRAWAL } from '../liq/kept.js';
 import { Scanner } from '../core.js';
 import { Quoter } from '../liq/quoter.js';
 import { TRANSFER } from '../liq/measure.js';
 import { callsTo, newcomerRows, plan, quantile, shape } from '../liq/newcomers.js';
 import { Cache } from '../liq/rpc.js';
 import { candidates, firstPaying } from '../liq/profitable.js';
-import { analyse, keptUsd } from '../liq/report.js';
+import { analyse, keptUsd, sales } from '../liq/report.js';
 
 const { kept } = await import('../liq/study.js');
 const pct = (x) => BigInt(Math.round(x * 1000)) * 10n ** 15n;
@@ -297,4 +297,18 @@ test('a quote does not depend on the quotes it was batched with', async () => {
     };
     assert.deepEqual(await own(again, [ask('heavy', 1n), ask('heavy', 2n), ask('heavy', 3n)]), [1n, 2n, 3n]);
   } finally { Scanner.prototype.multi = real; }
+});
+
+test('pools come from Swap events, V4 pools by their id', () => {
+  const v3 = '0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67';
+  const v4 = '0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f';
+  const logs = [['0xAB', [v3], '0x'], ['0xab', [v3], '0x'], ['0xcd', [v4, '0xEE'], '0x'], ['0x12', [TRANSFER], '0x']];
+  assert.deepEqual([...swapPools({ logs })], ['0xab', '0xee']);
+});
+
+test('a sale joins the events of one transaction and leaves out unknown quotes', () => {
+  const e = (tx, netUsd, more) => ({ tx, collateral: '0xc', pair: 'A/USDC', repaidUsd: 100, bonusUsd: 10, gasUsd: 1, netUsd, seenUsd: 2, pools: 3, held: 1, swaps: [0, 0], ...more });
+  const l = sales([e('0x1', 4), e('0x1', -6), e('0x2', 1), e('0x2', null), e('0x3', 5, { self: true })]);
+  assert.equal(l.length, 1);
+  assert.deepEqual([l[0].value, l[0].net, l[0].quoted, l[0].paid, l[0].kept], [220, -2, 20, 6, 4]);
 });

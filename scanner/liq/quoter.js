@@ -38,6 +38,9 @@ export class Quoter extends Scanner {
     }));
   }
 
+  /// Every pool the quotes can use, by address or V4 id.
+  covered() { return new Set([...this.byKey.values()].flatMap((p) => p.pools.map((x) => (x.id ?? x.addr).toLowerCase()))); }
+
   /// Quotes asked for in the same tick at the same block share eth_calls. Each quote is cached on its own, because which
   /// ones meet in a tick depends on timing and must not change the answer.
   multi(calls, blockNumber = BigInt(this.pin), split = false) {

@@ -135,7 +135,7 @@ export function chainReport(res, title) {
     [`Net profit kept on chain, ${all.filter((x) => x.seenUsd !== null).length.toLocaleString('en-US')} events where the logs show it`, usd(sum(all, (x) => x.seenUsd)), usd(median(all.map((x) => x.seenUsd).filter((x) => x !== null)))],
   ]));
 
-  if (a.quoted < 0) p('Our quotes add up to a loss because the pools the scanner knows cannot absorb the largest sales. The winners sold elsewhere or from stock, and the logs show a profit. The median is the fairer number.');
+  if (a.quoted < 0) p('Our quotes add up to a loss although the winners made a profit. The section "Why our quotes show a loss" explains it.');
 
   p('### How long they were available');
   const rows = BANDS.map(([label, f]) => { const l = all.filter((x) => f(x.delay)); return [label, l.length.toLocaleString('en-US'), pct(l.length / all.length), usd(sum(l, (x) => x.repaidUsd)), pct(sum(l, (x) => x.repaidUsd) / repaid), usd(sum(l, (x) => x.netUsd))]; });
@@ -260,6 +260,63 @@ export function whereItWent(events) {
   return parts;
 }
 
+/// One row per sale: everything one transaction seized of one collateral for one loan token. Sales with an unknown quote are left out.
+export function sales(events) {
+  const l = [...groups(events.filter((x) => !x.self), (x) => `${x.tx}|${x.collateral}|${x.pair.split('/')[1]}`).values()];
+  return l.filter((s) => s.every((x) => x.netUsd !== null && x.bonusUsd !== null)).map((s) => {
+    const f = (k) => sum(s, (x) => x[k]);
+    // What selling costs compared with the oracle price: by our quotes, and in the pools the winner really used.
+    return { pair: s[0].pair, held: s[0].held, swaps: s[0].swaps, value: f('repaidUsd') + f('bonusUsd'), net: f('netUsd'), quoted: f('bonusUsd') - f('netUsd') - f('gasUsd'), paid: f('pools'), kept: sum(s, keptUsd) };
+  });
+}
+
+/// Why the quotes add up to a loss, what depends on them, and whether better ones could change a verdict.
+export function whyNegative(base, robin, grouping, calls) {
+  const out = [];
+  const p = (...x) => out.push(...x, '');
+  const all = sales(base.events);
+  const calm = sales(base.events.filter((x) => !inCrash(x.ts)));
+  const m = (v) => `${v < 0 ? '-' : ''}$${(Math.abs(v) / 1e6).toFixed(2)}M`;
+  const total = (l, k) => sum(l, (x) => x[k]);
+  const kept = (x) => x.held >= 0.9;
+  const sold = (x) => x.held !== null && x.held < 0.1;
+  const rows = [['Collateral kept (90% or more)', kept], ['of these, worth $100,000 or more', (x) => kept(x) && x.value >= 1e5], ['Collateral partly kept', (x) => x.held >= 0.1 && x.held < 0.9], ['Collateral sold (under 10% kept)', sold],
+    ['of these, only through pools we quote', (x) => sold(x) && x.swaps[0] > 0 && !x.swaps[1]], ['of these, through at least one pool we do not quote', (x) => sold(x) && x.swaps[1] > 0], ['All sales with a quote', () => true]];
+  p('## Why our quotes show a loss while the winners kept millions');
+  p(`On Base our quotes add up to ${m(total(all, 'net'))} in 60 days, while the logs show ${m(sum(base.events.filter((x) => !x.self), keptUsd))} kept. The quotes ask what a seller would have got by selling everything at once, one block earlier, in the pools we know. Most of the value was never sold that way. The quotes also leave out the auction bids, so the true distance is larger than the two totals suggest.`);
+  p(table(['Sales on Base', 'Number', 'Value', 'Net by our quotes', 'Selling cost, our quotes', 'Selling cost, really paid', 'Kept, after bids', 'Net by our quotes, calm'], rows.map(([t, f]) => { const l = all.filter(f); return [t, l.length.toLocaleString('en-US'), m(total(l, 'value')), m(total(l, 'net')), m(total(l, 'quoted')), m(total(l, 'paid')), m(total(l, 'kept')), m(total(calm.filter(f), 'net'))]; })));
+  p('A sale is what one transaction seized of one collateral. Selling cost is what is lost against the oracle price in fees, slippage and pools that pay less. Collateral moved into the winner\'s own Morpho position counts as kept. Sales without a quote are left out, so the last row keeps slightly less than the total above.');
+  const [k, s] = [all.filter(kept), all.filter(sold)];
+  const big = k.filter((x) => x.value >= 1e5);
+  const xrp = k.filter((x) => x.pair === 'cbXRP/USDC');
+  const miss = s.filter((x) => x.swaps[1] > 0);
+  const over = total(s, 'quoted') - total(s, 'paid');
+  const overMiss = total(miss, 'quoted') - total(miss, 'paid');
+  p([
+    `1. **Collateral kept instead of sold.** This is the main cause. Sales where the winner held on to the collateral account for ${m(total(k, 'net'))}. Everything else adds up to ${m(total(all, 'net') - total(k, 'net'))}. The quotes charge those sales ${m(total(k, 'quoted'))} of selling cost, the winners paid ${m(total(k, 'paid'))} in the same transaction. What they lost later, when they sold, is not in the logs of the liquidation.`,
+    `2. **Large sales.** Size turns that into a loss. ${big.length} kept sales of $100,000 or more make up ${m(total(big, 'net'))}. By our quotes the known pools cannot take millions of dollars of cbBTC in one block. cbXRP is worse, because the few pools we know for it are thin: ${m(total(xrp, 'net'))} on ${m(total(xrp, 'value'))} of kept cbXRP.`,
+    `3. **Pools we do not cover.** This is real but small. Where the winners did sell, our quotes put the cost at ${m(total(s, 'quoted'))} and they paid ${m(total(s, 'paid'))}, so the quotes are ${m(over)} too pessimistic. ${m(overMiss)} of that comes from the ${miss.length.toLocaleString('en-US')} sales that used at least one pool outside our list. We take the best six pools per pair, routes of at most three hops, no V4 pools with hooks, and not every fee tier. The rest is probably routing and prices that moved within the block, which we did not separate.`,
+  ].join('\n'));
+  p('**What rests on what**');
+  p(table(['Result', 'Our quotes', 'On-chain profit'], [
+    ['Winnable profit, original and revised rule', 'yes', 'no'], ['`profitableDelay`', 'yes', 'no'], ['Top 3 share', 'one of three measures', 'one of three measures, the third is the gross bonus'],
+    ['Profitable newcomers, original rule', 'yes', 'no'], ['What newcomers kept, the second condition of the revised verdict', 'only the price of kept collateral, from a $1,000 sale', 'yes'], ['Where the bonus went, `0x9cBb`', 'only the price of kept collateral', 'yes'],
+  ]));
+  const p75 = (f, c) => newcomerStats(newcomerRows(base, grouping.groups, c, f), (x) => x.monthCalm).p75;
+  const oracle = p75((x) => (keptUsd(x) === null ? null : keptUsd(x) + (x.gap ?? 0)), calls);
+  const free = p75((x) => (x.bonusUsd ?? 0) - (x.bidUsd ?? 0) - (x.paysGas ? x.gasUsd : 0), calls);
+  const late = robin.events.filter((x) => !x.self && x.delay >= MIN_DELAY.robinhood).map((x) => x.bonusUsd ?? 0).sort((x, y) => y - x);
+  const bound = sum(late, (x) => x) / 2;
+  const ra = analyse(robin);
+  p('**Could better quotes change a verdict?**');
+  p([
+    `- **Base, revised: no.** More pools and routes can only raise winnable profit, and that condition already holds. The condition that fails uses on-chain profit. With kept collateral at the full oracle price the top 25% of newcomers would start at ${usd(oracle)} a month, and if every newcomer had sold everything at the oracle price for free, at ${usd(free)}. Both are far below $300.`,
+    `- **Base, original (superseded): no.** It is a GO already, and the top 3 share is ${pct(analyse(base).worst)} by its highest measure, which does not come from the quotes.`,
+    `- **Robinhood Chain: no.** The top 3 kept ${pct(ra.shares.seen)} of the on-chain profit, over the 90% limit, and more pools would not change that. The winnable amount could look better: the gross bonus of all ${late.length} liquidations that stood open for ${MIN_DELAY.robinhood} blocks or more is ${usd(bound)} a month, or ${usd(bound - (late[0] ?? 0) / 2)} without the largest. That is a ceiling before any selling cost, and the second figure is the one the rule tests against $300.`,
+  ].join('\n'));
+  return out.join('\n');
+}
+
 export function baseExtra(res, rows, grouping, calls) {
   const out = [];
   const p = (...x) => out.push(...x, '');
@@ -351,6 +408,7 @@ export function writeReport(results, file, extra) {
     'The first verdicts need all three: more than $300 a month without the largest event, a top 3 share under 90% by every measure we have, and at least one profitable address that started inside the window.', '',
     ...partial.flatMap((x) => [x, '']),
     ...parts.map((x) => x.text),
+    ...(more ? [whyNegative(base, results.find((r) => r.chain === 'robinhood'), extra.grouping, extra.calls)] : []),
     '## Excluded markets', '',
     ...parts.flatMap(({ r }) => [`### ${NAMES[r.chain]}`, '', exclusions(r), '']),
     METHOD, '', LIMITS, '',
