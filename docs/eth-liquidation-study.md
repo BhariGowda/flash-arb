@@ -2,12 +2,12 @@
 
 Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:00 UTC (60 days). Written by `npm run liq-study-eth`. The calm period is that window without December 3 to 5, 2026 (57 days). December 3 to 5 was cut out after the Base data had been read and showed that the crash held most of the profit there. The limits below were written down before the Ethereum results were known, with that cut already in them. One status, NOT PROVEN for winnable profit that hangs on unquoted collateral, was added after the results were known.
 
-**Ethereum: NO-GO.** Not proven: winnable profit without the largest event and the best remaining minute is $0.25 a month (needs more than $300). The number only covers what we can quote. 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Not proven: the top 3 operators hold 79.3% by our quotes, 85.8% to 91.5% of the profit kept on chain and 65.0% of the gross bonus (the highest must be under 90%). It does not come out the same in every way of counting shown below. Fails: the top 25% of all 144 independent newcomers starts at $0.00 a month, realized, after failed gas (needs at least $300).
+**Ethereum: NO-GO.** Not proven: winnable profit without the largest event and the best remaining minute is $0.25 a month (needs more than $300). The number only covers what we can quote. 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Holds at the low end, fails at the high end: the top 3 operators hold 79.3% by our quotes, 85.8% to 91.5% of the profit kept on chain and 65.0% of the gross bonus (the highest must be under 90%). The gate uses the low end. Fails: the top 25% of all 144 independent newcomers starts at $0.00 a month, realized, after failed gas (needs at least $300).
 
 | Final gate, calm period | Result | Status |
 | --- | ---: | ---: |
 | Winnable a month, without the largest event and the best minute | $0.25 | NOT PROVEN |
-| Top 3 operators, highest of three measures | 85.8% to 91.5% | NOT PROVEN |
+| Top 3 operators, highest of three measures | 85.8% to 91.5% | HOLDS at the low end, FAILS at the high end |
 | Top 25% of all independent newcomers starts at, realized | $0.00 | FAILS |
 | Calm gross bonus with a usable quote | 90.2% | enough |
 
@@ -18,7 +18,8 @@ GO needs all three. NOT PROVEN counts as a no. By the rule written down before t
 | Condition | Needed | Without December 3 to 5 | With the crash |
 | --- | ---: | ---: | ---: |
 | Ethereum: winnable a month, without the largest event and the best minute | more than $300 | $0.25, **not proven** | $1,706, **not proven** |
-| Ethereum: top 3 operators, highest measure, low end | under 90% | 85.8%, **not proven** | 57.5%, **not proven** |
+| Ethereum: top 3 operators, highest measure, low end, decides | under 90% | 85.8%, holds | 57.5%, **not proven** |
+| Ethereum: the same at the high end, not deciding |  | 91.5%, **fails** | 59.3%, **not proven** |
 | Ethereum: top 25% of newcomers starts at, realized a month | at least $300 | $0.00, **fails** | $56.54, **fails** |
 | **Ethereum, all conditions**, the first column decides |  | **NO-GO** | **NO-GO** |
 
@@ -38,7 +39,7 @@ In 23 calm events the winner kept more than the bonus plus $50, or lost more tha
 | With all of them | $0.25 | NOT PROVEN | 85.8% | 85.8% | HOLDS | $0.00 | FAILS | 90.2% | NO-GO |
 | Without them | $0.25 | NOT PROVEN | 85.6% | 85.6% | HOLDS | $0.00 | FAILS | 91.9% | NO-GO |
 
-No condition changes and the verdict is the same in all three.
+All three rows count the low end of the kept profit, described below. Between them every condition and the verdict stay the same.
 
 | Event | Market | Bonus | Paid to the builder | Kept, as measured | In the gate | Operator |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -75,7 +76,7 @@ It is a range because several liquidators pay into the same address and nobody c
 | **Low end**, every shared address left out | $11,833 | 85.8% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
 | High end, only known contracts left out | $12,491 | 91.5% | FAILS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
 
-The verdict is NO-GO at both ends, but 1 of 3 conditions change and are NOT PROVEN.
+The verdict is NO-GO at both ends, but 1 of 3 conditions does not come out the same: the top 3 share holds at the low end, fails at the high end. The gate uses the low end.
 
 ## Ethereum, Base and Robinhood Chain
 
