@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { encodeAbiParameters, parseAbiParameters } from 'viem';
 import { Budget, chooseDrops } from '../budget.js';
 import { applyEvent, decode, TOPICS } from '../events.js';
-import { bucket, byTx, GapTracker, histogram, LogBuffer, median, mergeGaps, reachable, unsized } from '../gaps.js';
+import { bucket, byTx, GapTracker, histogram, LogBuffer, median, mergeGaps, reachable, topGaps, unsized } from '../gaps.js';
 import { rates, stableOut } from '../math.js';
 import { nyseSession } from '../session.js';
 
@@ -134,6 +134,12 @@ test('gaps that share a block and a token count once', () => {
   const m = mergeGaps([gap(), gap({ netUsd: 5, lifetimeBlocks: 2 }), gap({ token: '0xaa', netUsd: 3 }), gap({ token: '0xBB' }), gap({ openBlock: 2 }), gap({ chain: 'robinhood' })]);
   assert.equal(m.length, 4);
   assert.deepEqual([m[0].routes, m[0].netUsd, m[0].reachableNet], [3, 5, 3]);
+});
+test('the route in a row is not called reachable because another route of the same gap was', () => {
+  const [row] = topGaps(mergeGaps([gap({ route: 'best', netUsd: 22.543, lifetimeBlocks: 1, reactionBlocks: 5 }), gap({ route: 'other', netUsd: 0.551, lifetimeBlocks: 95, reactionBlocks: 4 })]));
+  assert.deepEqual([row.route, row.reachable, row['reachable $, any route']], ['best', false, 0.551]);
+  assert.equal(topGaps(mergeGaps([gap()]))[0].reachable, true);
+  assert.equal(topGaps(mergeGaps([gap({ netUsd: -1 })])).length, 0);
 });
 test('reachable needs one more block than the reaction', () => {
   assert.equal(reachable(gap({ lifetimeBlocks: 4 })), false);

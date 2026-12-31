@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { histogram, median, mergeGaps, unsized } from './gaps.js';
+import { histogram, median, mergeGaps, noSecondQuote, topGaps, unsized } from './gaps.js';
 
 const DIR = join(process.env.DATA_DIR || join(dirname(fileURLToPath(import.meta.url)), 'data'), 'watch');
 const rows = (existsSync(DIR) ? readdirSync(DIR) : []).filter((f) => f.endsWith('.jsonl')).sort()
@@ -18,7 +18,9 @@ const line = (gaps) => {
     'median reaction': median(gaps.map((g) => g.reactionBlocks)),
     'paper net $': sum(paying.map((g) => g.netUsd)),
     'REACHABLE net $': sum(gaps.map((g) => g.reachableNet)),
-    'still paid when quoted $': sum(paying.map((g) => Math.max(0, g.netAtReaction ?? 0))),
+    'still paid when quoted $, measured': sum(paying.filter((g) => !noSecondQuote(g)).map((g) => Math.max(0, g.netAtReaction))),
+    'no second quote': paying.filter(noSecondQuote).length,
+    'their paper $': sum(paying.filter(noSecondQuote).map((g) => g.netUsd)),
   };
 };
 
@@ -46,7 +48,7 @@ for (const chain of new Set(rows.map((r) => r.chain))) {
     console.log('Thrown away against kept, before merging. For the thrown away ones the lifetime is a minimum.');
     console.table({ kept: row(raw, 'lifetimeBlocks'), ...Object.fromEntries([...new Set(lost.map((g) => g.why))].map((w) => [`thrown away: ${w}`, row(lost.filter((g) => g.why === w), 'livedAtLeast')])) });
   }
-  const top = gaps.filter((g) => g.netUsd > 0).sort((a, b) => b.netUsd - a.netUsd).slice(0, 10);
-  if (top.length) console.table(top.map((g) => ({ route: g.route, openBlock: g.openBlock, lifetime: g.lifetimeBlocks, reaction: g.reactionBlocks, sizeUsd: g.sizeUsd, netUsd: g.netUsd, netAtReaction: g.netAtReaction, reachable: g.reachableNet > 0 })));
+  const top = topGaps(gaps);
+  if (top.length) console.table(top);
 }
 console.log('\nLifetimes are in blocks (Base 200 ms, Robinhood about 100 ms). Net is a paper number: no competition, no failed transactions.');

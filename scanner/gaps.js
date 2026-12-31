@@ -128,6 +128,14 @@ export function mergeGaps(rows) {
   });
 }
 
+/// Paid on paper, but the same trade has no price at the block of the quote. What such a gap still paid is unknown, not zero.
+export const noSecondQuote = (g) => g.netUsd > 0 && !Number.isFinite(g.netAtReaction);
+
+/// The gaps with the most paper profit. A merged gap shows its best route, while its reachable money can come from another route of the
+/// same gap, so the two are kept apart: `reachable` is about the route in the row.
+export const topGaps = (gaps, n = 10) => gaps.filter((g) => g.netUsd > 0).sort((a, b) => b.netUsd - a.netUsd).slice(0, n)
+  .map((g) => ({ route: g.route, openBlock: g.openBlock, lifetime: g.lifetimeBlocks, reaction: g.reactionBlocks, sizeUsd: g.sizeUsd, netUsd: g.netUsd, netAtReaction: g.netAtReaction, reachable: reachable(g), 'reachable $, any route': g.reachableNet }));
+
 /// Why gaps have no quote: { reason: { gaps, routes } }. A merged gap only counts when none of its routes has one.
 export function unsized(rows) {
   const out = {};
