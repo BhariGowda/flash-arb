@@ -1,6 +1,6 @@
 # flash-arb
 
-Can a newcomer with a small budget earn money with flash loans on Base, Robinhood Chain or Ethereum? This repository measures two ways: arbitrage between two pools, and Morpho Blue liquidations. It is research. The scanner only reads, and no transaction was sent.
+Can a newcomer earn money with flash loans on Base, Robinhood Chain or Ethereum? This repository measures two ways: arbitrage between two pools, and Morpho Blue liquidations. It is research. The scanner only reads, and no transaction was sent.
 
 ## Findings
 
@@ -8,7 +8,7 @@ Can a newcomer with a small budget earn money with flash loans on Base, Robinhoo
 2. Arbitrage: 21,666 price gaps in three runs were worth $73.95 on paper. When our quote was ready, the same trades still paid $0.08.
 3. Stock tokens, the only group with a pass rule for arbitrage, still paid $0.00. The rule needed $14.30 in the last run.
 4. Liquidations: on ordinary days almost all of the bonus was taken in the same block it became possible, 93.8% on Ethereum, 95.5% on Robinhood Chain and 98.6% on Base.
-5. New liquidators rarely earned much. On Base the top 25% of them starts at $18.73 a month in the calm period, and on Ethereum at $0.00.
+5. Most new liquidators earned little. On Base the top 25% of them starts at $18.73 a month in the calm period, and on Ethereum at $0.00.
 
 | Strategy | Chain | Verdict | Deciding number |
 | --- | --- | --- | --- |
@@ -35,11 +35,10 @@ Can a newcomer with a small budget earn money with flash loans on Base, Robinhoo
 
 - The arbitrage runs are short. The last one missed the first 8 minutes after the US stock market opened.
 - Gaps that closed in the same block were never priced: 4,175 of 21,666.
-- In the last run RPC errors left 2.23% of the gaps that outlived their block without a price on Base, and 2.86% on Robinhood Chain. The limit was 5%. Counting an error on any route gives 5.02% on Robinhood Chain, and by that stricter count the run would be inconclusive.
-- The 5% limit was added during that run, before its report was seen.
+- In the last run RPC errors left 2.23% of the gaps that outlived their block without a price on Base, and 2.86% on Robinhood Chain. The limit was 5%, set during that run before its report was seen. Counting an error on any route gives 5.02% on Robinhood Chain, and by that stricter count the run would be inconclusive.
 - Paper profit assumes no competition and no failed transactions.
 - On Ethereum, winnable profit is not proven either way, because much of the collateral that stood open cannot be quoted. The verdict rests on what newcomers realized.
-- A new address is not always a new person, and wallets cannot always be told apart.
+- A new address is not always a new person.
 
 ## Layout
 
@@ -76,7 +75,7 @@ npm run liq-study                          # Base and Robinhood Chain, run this 
 npm run liq-study-eth                      # Ethereum
 ```
 
-The saved data is several GB and not in the repository. A new arbitrage run gives other numbers. `npm run arb-study` needs the three saved runs. The liquidation studies read the same 60 days again, which takes hours and more than one day of the default RPC budget.
+The saved data is several GB and not in the repository. A new arbitrage run gives other numbers. `npm run arb-study` needs the three saved runs. The liquidation studies read the same 60 days again and take hours. The Ethereum one needs an Alchemy URL.
 
 ## The contract
 
