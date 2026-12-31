@@ -8,7 +8,7 @@ import { byShare, nonceCheck, stats } from './eth-newcomers.js';
 import { median } from './math.js';
 import { inCrash, newcomerRows } from './newcomers.js';
 import { bothEnds, pctRange, range, usdRange, WHY } from './ranges.js';
-import { chainReport, day, exclusions, groups, keptUsd, pct, repriced, sum, table, unsold, usd, whereItWent } from './report.js';
+import { chainReport, day, exclusions, groups, keptShare, keptUsd, pct, repriced, sum, table, unsold, usd, whereItWent } from './report.js';
 
 const NAMES = { ethereum: 'Ethereum', base: 'Base', robinhood: 'Robinhood Chain' };
 const n = (x) => x.toLocaleString('en-US');
@@ -25,6 +25,13 @@ export function winnableRow(events, d) {
 /// Kept more than the whole bonus plus $50, or lost more than $50: the transaction did other business as well, or a wallet is missing.
 export const strange = (x) => Number.isFinite(x.seenUsd) && (x.seenUsd > x.bonusUsd + 50 || x.seenUsd < -50);
 
+/// Winnable profit if everything that stood open had been sold at the oracle price for free. Not a result, only a test of how much
+/// hangs on the sales we cannot quote.
+export function upperBound(events) {
+  const l = events.filter((x) => !x.self && x.delay >= 1).map((x) => ({ ts: x.ts, usd: x.bonusUsd - x.gasUsd - (x.payUsd ?? NaN) })).filter((x) => x.usd > 0);
+  return monthly(strip(l).left);
+}
+
 export function decide(res, more) {
   const groups = more.grouping.groups;
   const calm = res.events.filter((x) => !x.self && !inCrash(x.ts));
@@ -34,7 +41,7 @@ export function decide(res, more) {
     const w = winnableRow(events, 1);
     const fig = calmFigures({ ...res, events }, groups, 1, kept);
     const s = stats(rows, (r) => r.monthCalm);
-    return { bonus, coverage, w, fig, s, ...finalGate({ left: w.leftMonth, coverage, shares: fig.shares, newcomers: s.n, p75: s.p75 }) };
+    return { bonus, coverage, w, fig, s, ...finalGate({ left: w.leftMonth, upper: upperBound(events), coverage, shares: fig.shares, newcomers: s.n, p75: s.p75 }) };
   };
   const gate = look(calm, keptUsd, more.rows);
   // The strange events counted at exactly what was measured, and not at all. Newcomers stay newcomers without them.
@@ -55,7 +62,14 @@ const gateText = (d) => ({
   top3: `the top 3 operators hold ${share(d.fig.shares.quotes)} by our quotes, ${pctRange(d.ranges?.top3) ?? share(d.fig.shares.kept)} of the profit kept on chain and ${share(d.fig.shares.bonus)} of the gross bonus (the highest must be under 90%)`,
   newcomers: `the top 25% of all ${d.s.n} independent newcomers starts at ${usd(d.s.p75)} a month, realized, after failed gas (needs at least $300)`,
 });
-const whyUnproven = (d, c) => (c.status !== UNPROVEN ? '' : c.flips ? ' It does not come out the same in every way of counting shown below.' : c.id === 'newcomers' ? ` Fewer than ${LIMIT.newcomers} independent newcomers.` : d.coverage < LIMIT.coverage ? ` Only ${pct(d.coverage)} of the calm gross bonus has a usable quote, 70% is needed.` : ' A share could not be measured.');
+const NOT = ' (NOT PROVEN)';
+const mark = (d) => (d.checks[0].status === UNPROVEN ? NOT : '');
+const openQuestion = (d) => {
+  const l = d.calm.filter((x) => x.delay >= 1);
+  const far = l.filter((x) => !x.usable);
+  return `${n(far.length)} of the ${n(l.length)} calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit`;
+};
+const whyUnproven = (d, c) => (c.status !== UNPROVEN ? '' : c.flips ? ' It does not come out the same in every way of counting shown below.' : c.id === 'winnable' && d.coverage >= LIMIT.coverage ? ` The number only covers what we can quote. ${openQuestion(d)}.` : c.id === 'newcomers' ? ` Fewer than ${LIMIT.newcomers} independent newcomers.` : d.coverage < LIMIT.coverage ? ` Only ${pct(d.coverage)} of the calm gross bonus has a usable quote, 70% is needed.` : ' A share could not be measured.');
 
 export function stage1Text(s, stage2) {
   const why = [...groups(s.markets.filter((m) => s.excluded[m.marketId]), (m) => s.excluded[m.marketId].why)];
@@ -119,7 +133,7 @@ export function writeEthReport({ s1, res, more, others, fixes, cu, file }) {
       ['Winnable a month, without the largest event and the best minute', usd(d.w.leftMonth), d.checks[0].status], ['Top 3 operators, highest of three measures', pctRange(d.ranges?.worst) ?? share(d.checks[1].value), d.checks[1].status],
       ['Top 25% of all independent newcomers starts at, realized', usd(d.s.p75), d.checks[2].status], ['Calm gross bonus with a usable quote', pct(d.coverage), d.coverage >= LIMIT.coverage ? 'enough' : 'under 70%'],
     ]));
-    p('GO needs all three. NOT PROVEN counts as a no.');
+    p(`GO needs all three. NOT PROVEN counts as a no.${mark(d) && d.coverage >= LIMIT.coverage ? ' By the rule fixed in advance, 70% of the bonus quoted, the first condition was a plain fail. It was moved to NOT PROVEN after the results were known, because the answer hangs on collateral we cannot quote. That does not change the verdict.' : ''}`);
     if (res.stopped) p(`**Incomplete** (${res.stopped}): ${pct(res.doneRepaidUsd / res.keptRepaidUsd)} of the repaid value measured, calm period first.`);
     strangeText(p, d);
     rangeText(p, d);
@@ -169,21 +183,24 @@ function compare(p, d, others, fixes) {
   p('## Ethereum, Base and Robinhood Chain');
   p(table(['Calm period', ...all.map((x) => NAMES[x.chain])], [
     row('Verdict', (x) => `**${x.go ? 'GO' : 'NO-GO'}**`), row('Liquidations', (x) => n(x.events)), row('Gross bonus a month', (x) => usd(x.bonus)), row('Paid to builders or auctions, share of the bonus', (x) => share(x.paid)),
-    row('Bonus taken in the same block it became possible', (x) => share(x.sameBlock)), row('Kept by the winners a month, unsold collateral included', (x) => usdRange(both(x, d.ranges?.kept.map((v) => monthly(v)), (y) => monthly(y.keptCalm))) ?? usd(x.kept)), row('Bonus with any quote', (x) => share(x.quoted)),
-    row('Winnable needs a delay of at least', (x) => `${x.delay} blocks`.replace(/^1 blocks/, '1 block')), row('Winnable a month', (x) => usd(x.winnable)), row('without the largest event', (x) => usd(x.without)), row('and without the best remaining minute', (x) => usd(x.left)),
+    row('Bonus taken in the same block it became possible', (x) => share(x.sameBlock)), row('Kept by the winners a month, unsold collateral included', (x) => usdRange(both(x, d.ranges?.kept.map((v) => monthly(v)), (y) => monthly(y.keptCalm))) ?? usd(x.kept)), row('Kept share of the bonus, only events where both are known', (x) => pctRange(both(x, [d.calm, d.keptHigh ?? d.calm].map((l) => keptShare(l).share).sort((a, b) => a - b), (y) => y.ofBonus.share)) ?? 'not measured'),
+    row('Bonus of the events left out there, kept profit unknown', (x) => pctRange(both(x, [d.calm, d.keptHigh ?? d.calm].map((l) => keptShare(l).left).sort((a, b) => a - b), (y) => y.ofBonus.left)) ?? 'not measured'), row('Bonus with any quote', (x) => share(x.quoted)),
+    row('Winnable needs a delay of at least', (x) => `${x.delay} blocks`.replace(/^1 blocks/, '1 block')), ...[['Winnable a month', 'winnable'], ['without the largest event', 'without'], ['and without the best remaining minute', 'left']].map(([t, k]) => row(t, (x) => usd(x[k]) + (x.chain === 'ethereum' ? mark(d) : ''))),
     row('Top 3 share by our quotes', (x) => share(x.shares.quotes)), row('Top 3 share of kept profit', (x) => pctRange(both(x, d.ranges?.top3, (y) => y.shares.kept)) ?? share(x.shares.kept)), row('Top 3 share of the gross bonus', (x) => share(x.shares.bonus)),
     row('Liquidator addresses', (x) => n(x.addresses)), row('Operators with a calm liquidation', (x) => na(x.operators, n)), row('Independent newcomers, all 60 days', (x) => na(x.newcomers, n)), row('Top 25% of newcomers starts at, realized a month', (x) => usdRange(both(x, d.ranges?.p75, (y) => y.p75Real)) ?? na(x.p75Real, usd)),
   ]));
+  p('Events whose kept profit is unknown add nothing to "kept by the winners", but their bonus is inside the gross bonus. Dividing one by the other makes the kept share too small, so the share is given over the events where both are known.');
   p('Kept profit is a range where nobody can tell whose wallet a shared address is. All figures are for the calm period and were computed again for this table with one method, so some differ from the headline numbers of the older study. The shares count operators on Ethereum and Base. Robinhood Chain was never grouped, there every address stands for itself. Quotes on Ethereum are after the payment to the builder, on Base they are before auction bids. Realized newcomer profit uses the phase 2 formula on Base, which is kinder than the one used for Ethereum. A verdict follows the rules of its own study.');
 }
 
 function stage2Text(p, res, more, d) {
   const { calm } = d;
   const events = res.events.filter((x) => !x.self);
-  p('## Stage 2: winnable profit');
+  p(`## Stage 2: winnable profit${mark(d) && ', NOT PROVEN'}`);
+  if (mark(d)) p(`**Winnable profit is NOT PROVEN.** ${openQuestion(d)}. Every winnable amount below covers only what we can quote.`);
   const w2 = winnableRow(res.events.filter((x) => !inCrash(x.ts)), 2);
   const line = (t, w) => [t, n(w.n), usd(w.month), usd(w.largest), usd(w.withoutMonth), w.minute ? `${usd(w.minute.usd)} (${day(w.minute.ts)}, ${w.minute.n} events)` : 'none', usd(w.leftMonth)];
-  p(table(['Calm period', 'Events', 'A month', 'Largest event', 'A month without it', 'Best remaining minute', 'A month without both'], [line('**profitableDelay of at least 1**', d.w), line('profitableDelay of at least 2', w2)]));
+  p(table(['Calm period', 'Events', 'A month', 'Largest event', 'A month without it', 'Best remaining minute', 'A month without both'], [line(`**profitableDelay of at least 1**${mark(d)}`, d.w), line(`profitableDelay of at least 2${mark(d)}`, w2)]));
   p('The next block is still an open auction that every bot can see, so the second row is closer to what somebody slow could take.');
   const at = (l, f) => { const v = l.map((x) => ({ ts: x.ts, usd: f(x) })).filter((x) => x.usd > 0); const s = strip(v); return [n(s.n), usd(monthly(s.total)), usd(monthly(s.without)), usd(monthly(s.left))]; };
   const open = calm.filter((x) => x.delay >= 1);
@@ -196,13 +213,12 @@ function stage2Text(p, res, more, d) {
     ['of which collateral without a usable quote', ...at(open.filter((x) => !x.usable), (x) => x.bonusUsd - cost(x))],
     ['what the winners realized on these', ...at(open.filter((x) => keptUsd(x) !== null), (x) => x.realUsd)],
   ]));
-  const free = monthly(strip(open.map((x) => ({ ts: x.ts, usd: x.bonusUsd - cost(x) })).filter((x) => x.usd > 0)).left);
   const far = open.filter((x) => !x.usable);
   const names = [...groups(far, (x) => x.pair.split('/')[0])].map(([k, l]) => [k, l.length, sum(l, (x) => x.bonusUsd)]).sort((a, b) => b[2] - a[2]).slice(0, 5);
-  p(`**This is the weak spot of the first condition.** ${n(far.length)} of the ${n(open.length)} calm liquidations that stood open for a block or more are in collateral we cannot quote, mostly ${names.map(([k, c, b]) => `${k} (${c} events, ${usd(b)} of bonus)`).join(', ')}. By the rules they are not valued at the oracle price, and with ${pct(d.coverage)} of all calm bonus quoted the condition is decided without them. If somebody could sell all of that at the oracle price for free, the first condition would ${free > LIMIT.month ? `hold, with ${usd(free)} a month` : 'still fail'}. The verdict does not depend on it, because the third condition ${d.checks[2].status === HOLDS ? 'holds' : 'fails on its own'}.`);
+  p(`**Open question, not an opportunity.** The open liquidations without a usable quote are mostly ${names.map(([k, c, b]) => `${k} (${c} events, ${usd(b)} of bonus)`).join(', ')}. That they stood open says nothing about a profit: the token may have had no buyer, a queue or a closed redemption, or an oracle price nobody paid. We did not check which. The bonus is a number at the oracle price, not money somebody left behind. The verdict does not depend on the answer, because the third condition ${d.checks[2].status === HOLDS ? 'is decided separately' : 'fails on its own'}.`);
   const bands = [['0, the same block, or never profitable', (x) => !(x.paidDelay > 0)], ['1', (x) => x.paidDelay === 1], ['2 to 9', (x) => x.paidDelay > 1 && x.paidDelay < 10], ['10 to 99', (x) => x.paidDelay > 9 && x.paidDelay < 100], ['100 and more', (x) => x.paidDelay > 99]];
   p(table(['profitableDelay, calm', 'Events', 'Gross bonus', 'Net by our quotes'], bands.map(([t, f]) => { const l = calm.filter(f); return [t, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l.filter((x) => x.paidDelay > 0), (x) => x.paidNet))]; })));
-  if (d.w.n) p(table(['Largest winnable events', 'Market', 'Repaid', 'Net by our quotes', 'Paid to the builder', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], d.w.events.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), usd(x.payUsd), n(x.delay), n(x.paidDelay), x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
+  if (d.w.n) p(table([`Largest winnable events${mark(d)}`, 'Market', 'Repaid', 'Net by our quotes', 'Paid to the builder', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], d.w.events.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), usd(x.payUsd), n(x.delay), n(x.paidDelay), x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
 
   p('## Where the bonus went');
   const [w60, wc] = [whereItWent(res.events), whereItWent(calm)];
@@ -236,11 +252,14 @@ function stage2Text(p, res, more, d) {
   p(table(['Largest operators, calm', 'Addresses', 'Events', 'Gross bonus', 'Paid to builders', 'Kept', 'of which unsold', 'Realized', 'First ever'], [...groups(calm, (x) => of.get(x.liquidator.toLowerCase()))].sort((a, b) => sum(b[1], (x) => x.bonusUsd) - sum(a[1], (x) => x.bonusUsd)).slice(0, 12).map(([i, l]) => [`\`${l[0].liquidator.toLowerCase()}\``, g.groups[i].length, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l, (x) => x.payUsd)), usd(sum(l, keptUsd)), usd(unsold(l)), usd(sum(l, (x) => (keptUsd(x) === null ? 0 : x.realUsd))), day(Math.min(...g.groups[i].map((a) => res.firstSeen[a] ?? Infinity))).slice(0, 10)])));
   // The tables of the older study, in the words that are true here. Kept profit with unpriced stock is unknown, not a number.
   const events60 = res.events.map((x) => (x.dark ? { ...x, seenUsd: null } : x));
-  p(ownWords(chainReport({ ...res, events: events60.filter((x) => !inCrash(x.ts)), days: CALM_DAYS }, '## Ethereum, calm period (without December 3 to 5)').text));
-  p(ownWords(chainReport({ ...res, events: events60 }, '## Ethereum, all 60 days').text));
+  p(ownWords(chainReport({ ...res, events: events60.filter((x) => !inCrash(x.ts)), days: CALM_DAYS }, '## Ethereum, calm period (without December 3 to 5)').text, d));
+  p(ownWords(chainReport({ ...res, events: events60 }, '## Ethereum, all 60 days').text, d));
 }
 
-const ownWords = (t) => t
+const ownWords = (t, d) => (mark(d) ? t
+  .replaceAll('### Winnable profit\n', `### Winnable profit, NOT PROVEN\n\n${openQuestion(d)}. The amounts cover only what we can quote.\n`)
+  .replaceAll('Winnable part', `Winnable part${NOT}`).replaceAll('| Winnable a month |', `| Winnable a month${NOT} |`).replaceAll('| Winnable events |', `| Winnable events${NOT} |`)
+  .replaceAll('Largest winnable events', `Largest winnable events${NOT}`).replaceAll('Winnable profit came on', `Winnable profit${NOT} came on`) : t)
   .replaceAll('"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.', '"Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.')
   .replaceAll('before auction bids', 'after payments').replaceAll(', before bids', ', after payments').replaceAll(', after bids', ', after payments').replaceAll('kept on chain after bids', 'kept on chain after payments')
   .replaceAll(' The section "Why our quotes show a loss" explains it.', ' Our quotes do not know the pools and market makers that take large sales here, see "Selling the collateral".')
@@ -275,7 +294,7 @@ function limits(res, more, d, cu) {
   const large = d.calm.filter((x) => x.usable && x.bonusUsd >= 1000);
   return `## Unknowns and limits
 
-- **Winnable is a ceiling.** It says a liquidation was open and paid at the winner's price. It does not say a newcomer would have beaten the others who saw it.
+- **Winnable profit is ${mark(d) ? 'NOT PROVEN' : 'a ceiling'}.** ${mark(d) ? `${openQuestion(d)}. ` : ''}Where we can quote, it says a liquidation was open and paid at the winner's price. It does not say a newcomer would have beaten the others who saw it.
 - **Quotes.** ${pct(1 - d.coverage)} of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates. A usable quote also does not mean a good one: for large sales our quotes are far below what the winners got, so winnable profit on large liquidations may be too low. Of the ${n(large.length)} calm ones with a bonus of $1,000 or more and a usable quote, ${n(large.filter((x) => x.delay === 0).length)} were taken in the same block, where nothing is winnable.
 - **Payments.** ${n(events.filter((x) => !Number.isFinite(x.payUsd)).length)} events have an unknown payment. A payment from a wallet of the winner that did not send the liquidation cannot be seen. An address that only receives counts as the winner's own, so a payment to an unknown third party can look like profit.
 - **Wallets.** Pools and other addresses cannot always be told apart, see "Where the bonus went".

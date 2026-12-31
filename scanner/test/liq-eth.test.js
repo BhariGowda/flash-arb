@@ -6,13 +6,13 @@ import { TRANSFER } from '../liq/measure.js';
 import { builderIncome, ethMoves, otherCalls, paymentUsd, realized, sidePayments, slimPlain } from '../liq/payments.js';
 import { profitableDelays } from '../liq/profitable.js';
 import { keptProfit, sharedKinds } from '../liq/kept.js';
-import { keptUsd, repriced } from '../liq/report.js';
+import { keptShare, keptUsd, repriced } from '../liq/report.js';
 import { bonusShares, completeness, monthly, randomRanges, stage1Gate } from '../liq/eth.js';
 import { judge } from '../liq/kinds.js';
 import { bothEnds, pctRange, range, rangeSection, usdRange } from '../liq/ranges.js';
 import { agreed, finalGate, strip } from '../liq/eth-gate.js';
 import { entries, nonceCheck } from '../liq/eth-newcomers.js';
-import { strange, winnableRow } from '../liq/eth-report.js';
+import { strange, upperBound, winnableRow } from '../liq/eth-report.js';
 import { winnable } from '../liq/math.js';
 
 const addr = (n) => `0x${n.toString(16).padStart(40, 'a')}`;
@@ -304,4 +304,18 @@ test('at the high end a shared wallet is the winner\'s and a known contract is n
 test('a month is always counted from the calm days', () => {
   assert.ok(Math.abs(monthly(57) - 30) < 1e-9);
   assert.deepEqual([57, 114].map((v) => Math.round(monthly(v))), [30, 60]);
+});
+
+test('winnable profit that hangs on sales we cannot quote is not proven, and never a yes', () => {
+  assert.deepEqual(status({ left: 0.25, upper: 11_286 }), ['NOT PROVEN', 'HOLDS', 'HOLDS']);
+  assert.equal(finalGate({ ...fine, left: 0.25, upper: 11_286 }).go, false);
+  assert.deepEqual(status({ left: 0.25, upper: 299 }), ['FAILS', 'HOLDS', 'HOLDS']);
+  assert.deepEqual(status({ left: 301, upper: 11_286 }), ['HOLDS', 'HOLDS', 'HOLDS']);
+  const e = (ts, bonusUsd, more) => ({ ts, bonusUsd, gasUsd: 1, payUsd: 0, delay: 1, ...more });
+  assert.ok(Math.abs(upperBound([e(0, 1000), e(600, 500), e(1200, 58), e(1800, 9999, { delay: 0 }), e(2400, 9999, { payUsd: null })]) - 30) < 1e-9);
+});
+test('the kept share leaves an event with an unknown profit out of both numbers', () => {
+  const e = (bonusUsd, seenUsd) => ({ bonusUsd, seenUsd, gasUsd: 0 });
+  assert.deepEqual(keptShare([e(100, 20), e(100, 40), e(200, null)]), { share: 0.3, left: 0.5 });
+  assert.deepEqual(keptShare([e(100, null)]), { share: null, left: 1 });
 });

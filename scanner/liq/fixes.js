@@ -10,7 +10,7 @@ import { kinds } from './kinds.js';
 import { median, operators, topShare } from './math.js';
 import { slim } from './measure.js';
 import { callsTo, group, inCrash, newcomerRows, quantile, samples } from './newcomers.js';
-import { analyse, BIGGEST, groups as groupBy, keptUsd, revised, sum } from './report.js';
+import { analyse, BIGGEST, groups as groupBy, keptShare, keptUsd, revised, sum } from './report.js';
 import { withDelays } from './ranges.js';
 import { DIR, Rpc } from './rpc.js';
 import { run } from './study.js';
@@ -44,7 +44,7 @@ async function figures(chain, v, before, rpc) {
   const count = (f) => events.filter((x) => f(was.get(key(x)), keptUsd(x))).length;
   return { chain, v, events: events.length, changed: count((a, b) => a !== null && b !== null && Math.abs(a - b) > 0.01), nowUnknown: count((a, b) => a !== null && b === null), nowKnown: count((a, b) => a === null && b !== null), kept60: sum(events, keptUsd), keptCalm: sum(calm, keptUsd), shares: calmFigures(res, groups).shares,
     median: months ? median(months) : null, p75: months ? quantile(months, 0.75) : null, best: months ? Math.max(...months) : null, share60: topShare([...groupBy(events, (x) => low(x.liquidator))].map(([, l]) => sum(l, keptUsd)), 3),
-    shareCalm: topShare([...groupBy(calm, (x) => low(x.liquidator))].map(([, l]) => sum(l, keptUsd)), 3), p75Real: rows ? quantile(newcomerRows(res, groups, calls, (x) => (keptUsd(x) === null ? null : keptUsd(x) * (1 - (x.held ?? 0)))).map((r) => r.monthCalm), 0.75) : null,
+    ofBonus: keptShare(calm), shareCalm: topShare([...groupBy(calm, (x) => low(x.liquidator))].map(([, l]) => sum(l, keptUsd)), 3), p75Real: rows ? quantile(newcomerRows(res, groups, calls, (x) => (keptUsd(x) === null ? null : keptUsd(x) * (1 - (x.held ?? 0)))).map((r) => r.monthCalm), 0.75) : null,
     biggest: chain === 'base' ? { kept60: sum(events.filter((x) => low(x.liquidator) === BIGGEST), keptUsd), keptCalm: sum(calm.filter((x) => low(x.liquidator) === BIGGEST), keptUsd) } : null, newcomers: rows?.length ?? null, go: verdict.go, checks: verdict.checks.map((c) => c.ok) };
 }
 

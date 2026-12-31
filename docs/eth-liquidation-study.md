@@ -2,16 +2,16 @@
 
 Read-only study of the liquidations between 2026-10-31 18:00 and 2026-12-30 18:00 UTC (60 days). Written by `npm run liq-study-eth`. The calm period is that window without December 3 to 5, 2026 (57 days). The gates were fixed before the data was read.
 
-**Ethereum: NO-GO.** Fails: winnable profit without the largest event and the best remaining minute is $0.25 a month (needs more than $300). Holds: the top 3 operators hold 79.3% by our quotes, 85.8% to 88.2% of the profit kept on chain and 65.0% of the gross bonus (the highest must be under 90%). Fails: the top 25% of all 141 independent newcomers starts at $0.00 a month, realized, after failed gas (needs at least $300).
+**Ethereum: NO-GO.** Not proven: winnable profit without the largest event and the best remaining minute is $0.25 a month (needs more than $300). The number only covers what we can quote. 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Holds: the top 3 operators hold 79.3% by our quotes, 85.8% to 88.2% of the profit kept on chain and 65.0% of the gross bonus (the highest must be under 90%). Fails: the top 25% of all 141 independent newcomers starts at $0.00 a month, realized, after failed gas (needs at least $300).
 
 | Final gate, calm period | Result | Status |
 | --- | ---: | ---: |
-| Winnable a month, without the largest event and the best minute | $0.25 | FAILS |
+| Winnable a month, without the largest event and the best minute | $0.25 | NOT PROVEN |
 | Top 3 operators, highest of three measures | 85.8% to 88.2% | HOLDS |
 | Top 25% of all independent newcomers starts at, realized | $0.00 | FAILS |
 | Calm gross bonus with a usable quote | 90.2% | enough |
 
-GO needs all three. NOT PROVEN counts as a no.
+GO needs all three. NOT PROVEN counts as a no. By the rule fixed in advance, 70% of the bonus quoted, the first condition was a plain fail. It was moved to NOT PROVEN after the results were known, because the answer hangs on collateral we cannot quote. That does not change the verdict.
 
 ### Events whose kept profit the liquidation cannot explain
 
@@ -19,9 +19,9 @@ In 23 calm events the winner kept more than the bonus plus $50, or lost more tha
 
 | Calm | Winnable, stripped |  | Top 3 by kept profit | Top 3, highest measure |  | Newcomers, top 25% from |  | Usable quotes | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **As the gate defines it** | $0.25 | FAILS | 85.8% | 85.8% | HOLDS | $0.00 | FAILS | 90.2% | NO-GO |
-| With all of them | $0.25 | FAILS | 85.8% | 85.8% | HOLDS | $0.00 | FAILS | 90.2% | NO-GO |
-| Without them | $0.25 | FAILS | 85.6% | 85.6% | HOLDS | $0.00 | FAILS | 91.9% | NO-GO |
+| **As the gate defines it** | $0.25 | NOT PROVEN | 85.8% | 85.8% | HOLDS | $0.00 | FAILS | 90.2% | NO-GO |
+| With all of them | $0.25 | NOT PROVEN | 85.8% | 85.8% | HOLDS | $0.00 | FAILS | 90.2% | NO-GO |
+| Without them | $0.25 | NOT PROVEN | 85.6% | 85.6% | HOLDS | $0.00 | FAILS | 91.9% | NO-GO |
 
 No condition changes and the verdict is the same in all three.
 
@@ -57,8 +57,8 @@ It is a range because several liquidators pay into the same address and nobody c
 
 | Calm | Kept a month | Top 3 by kept profit |  | Newcomers, median | Top 25% from |  | Winnable, stripped |  | Verdict |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Low end**, every shared address left out | $11,833 | 85.8% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | FAILS | NO-GO |
-| High end, only known contracts left out | $12,491 | 88.2% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | FAILS | NO-GO |
+| **Low end**, every shared address left out | $11,833 | 85.8% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
+| High end, only known contracts left out | $12,491 | 88.2% | HOLDS | $0.00 | $0.00 | FAILS | $0.25 | NOT PROVEN | NO-GO |
 
 The verdict is NO-GO at both ends, and no condition changes.
 
@@ -72,11 +72,13 @@ The verdict is NO-GO at both ends, and no condition changes.
 | Paid to builders or auctions, share of the bonus | 87.2% | 75.7% | 0.0% |
 | Bonus taken in the same block it became possible | 93.8% | 98.6% | 95.5% |
 | Kept by the winners a month, unsold collateral included | $11.8K to $12.5K | $835.6K to $861.9K | $7.0K to $19.4K |
+| Kept share of the bonus, only events where both are known | 2.7% to 2.9% | 14.6% to 15.0% | 21.9% to 61.6% |
+| Bonus of the events left out there, kept profit unknown | 5.5% | 0.3% | 0.0% to 1.3% |
 | Bonus with any quote | 90.2% | 98.1% | 94.7% |
 | Winnable needs a delay of at least | 1 block | 3 blocks | 5 blocks |
-| Winnable a month | $1.45 | $7,797 | $0.00 |
-| without the largest event | $0.58 | $3,790 | $0.00 |
-| and without the best remaining minute | $0.25 | $448.98 | $0.00 |
+| Winnable a month | $1.45 (NOT PROVEN) | $7,797 | $0.00 |
+| without the largest event | $0.58 (NOT PROVEN) | $3,790 | $0.00 |
+| and without the best remaining minute | $0.25 (NOT PROVEN) | $448.98 | $0.00 |
 | Top 3 share by our quotes | 79.3% | 67.8% | 94.3% |
 | Top 3 share of kept profit | 85.8% to 88.2% | 82.3% to 84.0% | 95.3% to 98.7% |
 | Top 3 share of the gross bonus | 65.0% | 78.1% | 91.8% |
@@ -84,6 +86,8 @@ The verdict is NO-GO at both ends, and no condition changes.
 | Operators with a calm liquidation | 129 | 257 | not measured |
 | Independent newcomers, all 60 days | 141 | 318 | not measured |
 | Top 25% of newcomers starts at, realized a month | $0.00 | $9.99 to $14.85 | not measured |
+
+Events whose kept profit is unknown add nothing to "kept by the winners", but their bonus is inside the gross bonus. Dividing one by the other makes the kept share too small, so the share is given over the events where both are known.
 
 Kept profit is a range where nobody can tell whose wallet a shared address is. All figures are for the calm period and were computed again for this table with one method, so some differ from the headline numbers of the older study. The shares count operators on Ethereum and Base. Robinhood Chain was never grouped, there every address stands for itself. Quotes on Ethereum are after the payment to the builder, on Base they are before auction bids. Realized newcomer profit uses the phase 2 formula on Base, which is kinder than the one used for Ethereum. A verdict follows the rules of its own study.
 
@@ -112,12 +116,14 @@ Passed. This is not a verdict on its own, because the gross bonus is counted bef
 
 Morpho Blue at `0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb` has 15,623 bytes of code and answers `owner()` with `0xcba28b38103307ec8da98377fff9816c164f9afa`. Left out: 17 markets for owner-settable price, 5 markets for fake or unverified loan token. The full list is at the end. Self-liquidations: `0x1a99355838` (XAUt/USDT, $11.79 repaid), `0x410382641c` (stakedao-frxUsDOLA/frxUSD, $13.43 repaid).
 
-## Stage 2: winnable profit
+## Stage 2: winnable profit, NOT PROVEN
+
+**Winnable profit is NOT PROVEN.** 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Every winnable amount below covers only what we can quote.
 
 | Calm period | Events | A month | Largest event | A month without it | Best remaining minute | A month without both |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **profitableDelay of at least 1** | 14 | $1.45 | $1.66 | $0.58 | $0.61 (2026-11-08 21:56, 1 events) | $0.25 |
-| profitableDelay of at least 2 | 10 | $1.23 | $1.66 | $0.35 | $0.61 (2026-11-08 21:56, 1 events) | $0.03 |
+| **profitableDelay of at least 1** (NOT PROVEN) | 14 | $1.45 | $1.66 | $0.58 | $0.61 (2026-11-08 21:56, 1 events) | $0.25 |
+| profitableDelay of at least 2 (NOT PROVEN) | 10 | $1.23 | $1.66 | $0.35 | $0.61 (2026-11-08 21:56, 1 events) | $0.03 |
 
 The next block is still an open auction that every bot can see, so the second row is closer to what somebody slow could take.
 
@@ -131,7 +137,7 @@ The same question with other assumptions. None of these decides:
 | of which collateral without a usable quote | 147 | $21,865 | $16,299 | $11,224 |
 | what the winners realized on these | 74 | $17.60 | $6.53 | $3.14 |
 
-**This is the weak spot of the first condition.** 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, mostly stUSDS (20 events, $27,189 of bonus), ynETHx (99 events, $11,624 of bonus), ROY-ST-apyUSD (6 events, $2,721 of bonus), apyUSD (1 events, $386.55 of bonus), PT-apyUSD-5NOV2026 (2 events, $28.45 of bonus). By the rules they are not valued at the oracle price, and with 90.2% of all calm bonus quoted the condition is decided without them. If somebody could sell all of that at the oracle price for free, the first condition would hold, with $11,286 a month. The verdict does not depend on it, because the third condition fails on its own.
+**Open question, not an opportunity.** The open liquidations without a usable quote are mostly stUSDS (20 events, $27,189 of bonus), ynETHx (99 events, $11,624 of bonus), ROY-ST-apyUSD (6 events, $2,721 of bonus), apyUSD (1 events, $386.55 of bonus), PT-apyUSD-5NOV2026 (2 events, $28.45 of bonus). That they stood open says nothing about a profit: the token may have had no buyer, a queue or a closed redemption, or an oracle price nobody paid. We did not check which. The bonus is a number at the oracle price, not money somebody left behind. The verdict does not depend on the answer, because the third condition fails on its own.
 
 | profitableDelay, calm | Events | Gross bonus | Net by our quotes |
 | --- | ---: | ---: | ---: |
@@ -141,7 +147,7 @@ The same question with other assumptions. None of these decides:
 | 10 to 99 | 4 | $0.75 | $0.05 |
 | 100 and more | 4 | $0.15 | $0.01 |
 
-| Largest winnable events | Market | Repaid | Net by our quotes | Paid to the builder | delayBlocks | profitableDelay | Trigger | Winner |
+| Largest winnable events (NOT PROVEN) | Market | Repaid | Net by our quotes | Paid to the builder | delayBlocks | profitableDelay | Trigger | Winner |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-11-21 04:05 `0x632a756f59` | WBTC/EURCV | $439.24 | $1.66 | $18.05 | 2 | 2 | oracle | `0x492d2552` |
 | 2026-11-08 21:56 `0xf0690e9205` | wstETH/EURCV | $575.75 | $0.61 | $36.11 | 3 | 3 | oracle | `0x463e193f` |
@@ -348,7 +354,7 @@ Of the liquidations an oracle update caused, 98.4% by value landed in the same b
 
 "Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.
 
-| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part | First ever |
+| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part (NOT PROVEN) | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0xf4cd9ae58c6f57e7f75fc54b5037c874731cd2ae` | 2 | $58,386 | $2,448 | $19.95 | $0.00 | $0.00 | 2026-06-05 |
 | `0x41e8e31ee3f52c3b9f5a971c0c7be27950b9732e` | 9 | $19,449 | $1,727 | $12.55 | $0.00 | $0.00 | 2026-05-22 |
@@ -363,7 +369,7 @@ Of the liquidations an oracle update caused, 98.4% by value landed in the same b
 
 Best of the ones that started in the last 57 days:
 
-| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part | First ever |
+| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part (NOT PROVEN) | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0x17701ea4718c8228b26912d6dd81a64341a2d2b9` | 5 | $113,225 | $429.40 | $379.46 | $0.00 | $0.00 | 2026-11-14 |
 | `0xd1c6aca7ea7ed44e1873dafa054c28ceb690c7eb` | 5 | $63,469 | $423.14 | $176.28 | $0.00 | $0.00 | 2026-11-13 |
@@ -376,7 +382,7 @@ Best of the ones that started in the last 57 days:
 
 ### By market
 
-| Market | LLTV | Events | Repaid | Net profit | Liquidators | Top 1 | Top 3 | Top 10 | Winnable a month |
+| Market | LLTV | Events | Repaid | Net profit | Liquidators | Top 1 | Top 3 | Top 10 | Winnable a month (NOT PROVEN) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | WBTC/USDT `0xa921ef` | 0.86 | 18 | $7,599,528 | -$224,603 | 14 | 87.8% | 100.0% | 100.0% | $0.09 |
 | wstETH/USDT `0xe7e969` | 0.86 | 28 | $6,863,541 | -$511,404 | 18 | 89.0% | 97.4% | 100.0% | $0.00 |
@@ -399,27 +405,29 @@ Best of the ones that started in the last 57 days:
 | wstETH/USDC `0x6d2fba` | 0.86 | 2 | $58,386 | $2,448 | 1 | 100.0% | 100.0% | 100.0% | $0.00 |
 | XAUt/USDT `0xb7843f` | 0.77 | 13 | $58,270 | -$2,655 | 10 | n/a | n/a | n/a | $0.00 |
 
-### Winnable profit
+### Winnable profit, NOT PROVEN
+
+269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. The amounts cover only what we can quote.
 
 Winnable means a net profit above zero and a delay of at least 1 blocks.
 
 |  |  |
 | --- | ---: |
-| Winnable events | 14 |
+| Winnable events (NOT PROVEN) | 14 |
 | Total in 57 days | $2.76 |
 | A month | $1.45 |
 | Median event | $0.01 |
 | Largest event | $1.66 (60.3% of the total) |
 | A month without the largest | $0.58 |
 
-| Week starting | Winnable events | Profit | Largest |
+| Week starting | Winnable events (NOT PROVEN) | Profit | Largest |
 | --- | ---: | ---: | ---: |
 | 2026-10-31 | 1 | $0.00 | $0.00 |
 | 2026-11-07 | 6 | $0.90 | $0.61 |
 | 2026-11-14 | 5 | $1.86 | $1.66 |
 | 2026-12-05 | 2 | $0.00 | $0.00 |
 
-| Largest winnable events | Market | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Delay | Trigger | Liquidator |
+| Largest winnable events (NOT PROVEN) | Market | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Delay | Trigger | Liquidator |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-11-21 04:05 `0x632a756f59` | WBTC/EURCV | $439.24 | $1.66 | -$0.10 | $0.00 | 2 | oracle | `0x492d2552` |
 | 2026-11-08 21:56 `0xf0690e9205` | wstETH/EURCV | $575.75 | $0.61 | $0.39 | $0.00 | 3 | oracle | `0x463e193f` |
@@ -434,7 +442,7 @@ Winnable means a net profit above zero and a delay of at least 1 blocks.
 | 2026-12-09 06:04 `0x97100c47f7` | cbBTC/USDT | $0.40 | $0.00 | $0.00 | $0.00 | 2,716 | oracle | `0x00acd500` |
 | 2026-11-03 00:22 `0xb471783d1e` | pufETH/USDC | $0.43 | $0.00 | $0.00 | $0.00 | 2,077 | oracle | `0x00acd500` |
 
-Winnable profit came on 9 of 57 days. The best 3: 2026-11-21 (3 events, $1.67), 2026-11-08 (1 events, $0.61), 2026-11-15 (1 events, $0.18). Without them it is $0.16 a month.
+Winnable profit (NOT PROVEN) came on 9 of 57 days. The best 3: 2026-11-21 (3 events, $1.67), 2026-11-08 (1 events, $0.61), 2026-11-15 (1 events, $0.18). Without them it is $0.16 a month.
 
 The same question with other assumptions:
 
@@ -529,7 +537,7 @@ Of the liquidations an oracle update caused, 69.2% by value landed in the same b
 
 "Net by our quotes" and "Kept on chain" are both after the payment to the builder and gas.
 
-| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part | First ever |
+| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part (NOT PROVEN) | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0x05208eb95846a6c32f4e9e89a137ee5317f3e52c` | 1 | $538,981 | $4,826 | $65.24 | $0.00 | $0.00 | 2026-12-04 |
 | `0x0becad2c658bb1b078576bdccdeae7c39579de31` | 1 | $658,929 | $3,308 | $10.52 | $0.00 | $0.00 | 2026-12-05 |
@@ -544,7 +552,7 @@ Of the liquidations an oracle update caused, 69.2% by value landed in the same b
 
 Best of the ones that started in the last 60 days:
 
-| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part | First ever |
+| Liquidator | Events | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Winnable part (NOT PROVEN) | First ever |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0x05208eb95846a6c32f4e9e89a137ee5317f3e52c` | 1 | $538,981 | $4,826 | $65.24 | $0.00 | $0.00 | 2026-12-04 |
 | `0x0becad2c658bb1b078576bdccdeae7c39579de31` | 1 | $658,929 | $3,308 | $10.52 | $0.00 | $0.00 | 2026-12-05 |
@@ -557,7 +565,7 @@ Best of the ones that started in the last 60 days:
 
 ### By market
 
-| Market | LLTV | Events | Repaid | Net profit | Liquidators | Top 1 | Top 3 | Top 10 | Winnable a month |
+| Market | LLTV | Events | Repaid | Net profit | Liquidators | Top 1 | Top 3 | Top 10 | Winnable a month (NOT PROVEN) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | WBTC/USDC `0x3a85e6` | 0.86 | 152 | $21,963,009 | -$461,986 | 45 | 25.1% | 64.2% | 98.1% | $407.73 |
 | WBTC/USDT `0xa921ef` | 0.86 | 104 | $16,358,095 | -$431,530 | 39 | 78.9% | 96.1% | 100.0% | $57.25 |
@@ -580,20 +588,22 @@ Best of the ones that started in the last 60 days:
 | WBTC/USDT `0x3c5a24` | 0.86 | 8 | $403,041 | -$20,726 | 6 | 100.0% | 100.0% | 100.0% | $0.00 |
 | weETH/RLUSD `0xea4bfb` | 0.86 | 3 | $395,336 | $3,919 | 3 | 100.0% | 100.0% | 100.0% | $0.00 |
 
-### Winnable profit
+### Winnable profit, NOT PROVEN
+
+269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. The amounts cover only what we can quote.
 
 Winnable means a net profit above zero and a delay of at least 1 blocks.
 
 |  |  |
 | --- | ---: |
-| Winnable events | 71 |
+| Winnable events (NOT PROVEN) | 71 |
 | Total in 60 days | $6,281 |
 | A month | $3,140 |
 | Median event | $7.78 |
 | Largest event | $1,385 (22.0% of the total) |
 | A month without the largest | $2,448 |
 
-| Week starting | Winnable events | Profit | Largest |
+| Week starting | Winnable events (NOT PROVEN) | Profit | Largest |
 | --- | ---: | ---: | ---: |
 | 2026-10-31 | 1 | $0.00 | $0.00 |
 | 2026-11-07 | 6 | $0.90 | $0.61 |
@@ -601,7 +611,7 @@ Winnable means a net profit above zero and a delay of at least 1 blocks.
 | 2026-11-28 | 56 | $6,278 | $1,385 |
 | 2026-12-05 | 3 | $0.01 | $0.01 |
 
-| Largest winnable events | Market | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Delay | Trigger | Liquidator |
+| Largest winnable events (NOT PROVEN) | Market | Repaid | Net by our quotes, after payments | Kept on chain, after payments | of which unsold | Delay | Trigger | Liquidator |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-12-04 22:50 `0x6eb5df3fd5` | WETH/USDT | $78,693 | $1,385 | $108.47 | $0.08 | 12 | oracle | `0x7cc79ab7` |
 | 2026-12-04 23:14 `0x4a00874789` | cbBTC/RLUSD | $26,514 | $1,060 | $529.27 | $0.00 | 32 | oracle | `0xa0000470` |
@@ -616,7 +626,7 @@ Winnable means a net profit above zero and a delay of at least 1 blocks.
 | 2026-12-05 12:57 `0x569a3b1643` | LsETH/USDC | $18,111 | $125.58 | $199.72 | $0.00 | 5 | oracle | `0xebd941e3` |
 | 2026-12-04 23:21 `0x2572f7ef18` | WBTC/USDC | $32,991 | $124.95 | $6.42 | $0.00 | 71 | oracle | `0xe51c5ac6` |
 
-Winnable profit came on 12 of 60 days. The best 3: 2026-12-04 (23 events, $4,954), 2026-12-05 (25 events, $873.98), 2026-12-03 (9 events, $450.59). Without them it is $1.38 a month.
+Winnable profit (NOT PROVEN) came on 12 of 60 days. The best 3: 2026-12-04 (23 events, $4,954), 2026-12-05 (25 events, $873.98), 2026-12-03 (9 events, $450.59). Without them it is $1.38 a month.
 
 The same question with other assumptions:
 
@@ -734,7 +744,7 @@ The method of the Base and Robinhood Chain study (docs/liquidation-study.md) wit
 
 ## Unknowns and limits
 
-- **Winnable is a ceiling.** It says a liquidation was open and paid at the winner's price. It does not say a newcomer would have beaten the others who saw it.
+- **Winnable profit is NOT PROVEN.** 269 of the 336 calm liquidations that stood open for a block or more are in collateral we cannot quote, so we do not know whether anybody could have sold it at a profit. Where we can quote, it says a liquidation was open and paid at the winner's price. It does not say a newcomer would have beaten the others who saw it.
 - **Quotes.** 9.8% of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates. A usable quote also does not mean a good one: for large sales our quotes are far below what the winners got, so winnable profit on large liquidations may be too low. Of the 36 calm ones with a bonus of $1,000 or more and a usable quote, 34 were taken in the same block, where nothing is winnable.
 - **Payments.** 0 events have an unknown payment. A payment from a wallet of the winner that did not send the liquidation cannot be seen. An address that only receives counts as the winner's own, so a payment to an unknown third party can look like profit.
 - **Wallets.** Pools and other addresses cannot always be told apart, see "Where the bonus went".

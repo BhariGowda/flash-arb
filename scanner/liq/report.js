@@ -27,6 +27,13 @@ export function keptUsd(x) {
   return before < -0.5 * x.bonusUsd - 1 || before > 1.5 * x.bonusUsd + 1 ? null : x.seenUsd;
 }
 
+/// The part of the bonus the winners kept, over the events where the kept profit is known. The others are in neither number.
+export function keptShare(events) {
+  const l = events.filter((x) => keptUsd(x) !== null);
+  const bonus = sum(l, (x) => x.bonusUsd);
+  return { share: bonus ? sum(l, keptUsd) / bonus : null, left: sum(events, (x) => x.bonusUsd) ? 1 - bonus / sum(events, (x) => x.bonusUsd) : null };
+}
+
 /// The part of the kept profit that was still collateral after the transaction: nobody had sold it yet, it only has a price.
 export const unsold = (events) => sum(events, (x) => (keptUsd(x) ?? 0) * (x.held ?? 0));
 const NO_BIDS = '"Net by our quotes" subtracts the debt repaid and the gas, but not the auction bids. "Kept on chain" does subtract them, so the two profit columns cannot be compared directly.';

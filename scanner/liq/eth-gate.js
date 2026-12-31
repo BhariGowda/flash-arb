@@ -23,13 +23,16 @@ export function agreed(gates) {
 
 /// left: winnable dollars a month after strip(). shares: top 3 operators by each measure, null when unknown.
 /// coverage: part of the calm gross bonus with a usable quote. p75: where the top quarter of all newcomers starts.
+/// upper: the same as left, with every open liquidation sold at the oracle price for free. When only that is above the limit, a sale we
+/// cannot quote could change the answer, so it is not proven. This was added after the results were known, on request. It can only turn
+/// FAILS into NOT PROVEN, never into HOLDS, and both are a no.
 /// NOT PROVEN counts as a no. A share over the limit fails even when another measure is missing.
-export function finalGate({ left, coverage, shares, newcomers, p75 }) {
+export function finalGate({ left, upper = left, coverage, shares, newcomers, p75 }) {
   const quoted = coverage !== null && coverage >= LIMIT.coverage;
   const known = Object.values(shares).filter((x) => x !== null);
   const worst = known.length ? Math.max(...known) : null;
   const checks = [
-    { id: 'winnable', value: left, status: !quoted ? UNPROVEN : left > LIMIT.month ? HOLDS : FAILS },
+    { id: 'winnable', value: left, status: !quoted ? UNPROVEN : left > LIMIT.month ? HOLDS : upper > LIMIT.month ? UNPROVEN : FAILS },
     { id: 'top3', value: worst, status: worst !== null && worst >= LIMIT.share ? FAILS : !quoted || worst === null || known.length < Object.keys(shares).length ? UNPROVEN : HOLDS },
     { id: 'newcomers', value: p75, status: newcomers < LIMIT.newcomers || p75 === null ? UNPROVEN : p75 >= LIMIT.month ? HOLDS : FAILS },
   ];
