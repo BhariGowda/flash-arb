@@ -176,6 +176,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   await quoter.start();
   const hist = await history(cfg.chainId, END);
   const done = [];
+  const cached = new Map();
   let stopped = null;
   let sources = null;
   let wallets = [];
@@ -184,7 +185,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
     const out = done.map((x) => ({ tx: x.tx, logIndex: x.logIndex, block: x.block, ts: x.ts, market: x.market, pair: `${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}`, collateral: x.m.collateralAsset.address, lltv: Number(x.m.lltv) / 1e18, listed: x.m.listed,
       liquidator: x.liquidator, from: x.from, borrower: x.borrower, self: x.self, repaidUsd: x.repaidUsd, bonusUsd: x.bonusUsd, badDebtUsd: x.badDebtUsd, gasUsd: x.gasUsd, tipUsd: x.tipUsd, netUsd: x.netUsd, seenUsd: x.seenUsd,
       delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paysGas: x.paysGas, pools: x.pools, others: x.others, gap: x.gap, rest: x.rest, held: x.held, swaps: x.swaps, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null,
-      payUsd: x.payUsd, payUnknown: x.payUnknown, sideUsd: x.sideUsd, dark: x.dark, realUsd: x.realUsd, usable: x.usable }));
+      to: trace ? cached.get(x.tx)?.to : undefined, payUsd: x.payUsd, payUnknown: x.payUnknown, sideUsd: x.sideUsd, dark: x.dark, realUsd: x.realUsd, usable: x.usable }));
     const res = { chain, check, spot, sources, ...(trace && { replayed, builders: builders.size }), stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
       markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
       firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets, funderOf, ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
@@ -329,7 +330,6 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
     return known(token, x.ts);
   };
   const real = done.filter((x) => !x.self);
-  const cached = new Map();
   await pool([...new Set(real.map((x) => x.tx))], 40, async (t) => cached.set(t, await rpc.request('eth_getTransactionReceipt', [t], { slim })));
   // What the pools pay for about $1,000 of the collateral at the end of the liquidation block, per raw unit.
   const smallSale = new Map();

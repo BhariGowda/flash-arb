@@ -1,0 +1,212 @@
+// docs/eth-liquidation-study.md. Every number comes from the saved results.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { calmFigures } from './compare.js';
+import { CALM_DAYS, monthly } from './eth.js';
+import { finalGate, HOLDS, LIMIT, strip, UNPROVEN } from './eth-gate.js';
+import { byShare, nonceCheck, stats } from './eth-newcomers.js';
+import { median } from './math.js';
+import { inCrash, newcomerRows } from './newcomers.js';
+import { chainReport, day, exclusions, groups, keptUsd, pct, repriced, sum, table, unsold, usd, whereItWent } from './report.js';
+
+const NAMES = { ethereum: 'Ethereum', base: 'Base', robinhood: 'Robinhood Chain' };
+const n = (x) => x.toLocaleString('en-US');
+const share = (v) => (v === null || v === undefined || Number.isNaN(v) ? 'unknown' : pct(v));
+const list = (l) => l.map((x) => ({ ts: x.ts, usd: x.paidNet }));
+
+/// The payment at a delay of at least d blocks, stripped of the largest event and the best minute, per month.
+export function winnableRow(events, d) {
+  const w = repriced(events, CALM_DAYS, d);
+  const s = strip(list(w.list));
+  return { ...s, events: w.list, month: monthly(s.total), withoutMonth: monthly(s.without), leftMonth: monthly(s.left) };
+}
+
+export function decide(res, more) {
+  const calm = res.events.filter((x) => !x.self && !inCrash(x.ts));
+  const bonus = sum(calm, (x) => x.bonusUsd);
+  const coverage = bonus ? sum(calm.filter((x) => x.usable), (x) => x.bonusUsd) / bonus : null;
+  const w = winnableRow(res.events.filter((x) => !inCrash(x.ts)), 1);
+  const fig = calmFigures(res, more.grouping.groups);
+  const s = stats(more.rows, (r) => r.monthCalm);
+  return { calm, bonus, coverage, w, fig, s, ...finalGate({ left: w.leftMonth, coverage, shares: fig.shares, newcomers: s.n, p75: s.p75 }) };
+}
+
+const gateText = (d) => ({
+  winnable: `winnable profit without the largest event and the best remaining minute is ${usd(d.w.leftMonth)} a month (needs more than $300)`,
+  top3: `the top 3 operators hold ${share(d.fig.shares.quotes)} by our quotes, ${share(d.fig.shares.kept)} of the profit kept on chain and ${share(d.fig.shares.bonus)} of the gross bonus (the highest must be under 90%)`,
+  newcomers: `the top 25% of all ${d.s.n} independent newcomers starts at ${usd(d.s.p75)} a month, realized, after failed gas (needs at least $300)`,
+});
+const whyUnproven = (d, c) => (c.status !== UNPROVEN ? '' : c.id === 'newcomers' ? ` Fewer than ${LIMIT.newcomers} independent newcomers.` : d.coverage < LIMIT.coverage ? ` Only ${pct(d.coverage)} of the calm gross bonus has a usable quote, 70% is needed.` : ' A share could not be measured.');
+
+export function stage1Text(s, stage2) {
+  const why = [...groups(s.markets.filter((m) => s.excluded[m.marketId]), (m) => s.excluded[m.marketId].why)];
+  const self = s.rows.filter((x) => x.self);
+  return [
+    '## Stage 1: pre-screen', '',
+    `${s.gate.go ? 'Passed' : '**Not passed**'}. This is not a verdict on its own, because the gross bonus is counted before payments to builders, gas and slippage.`, '',
+    table(['Gate, calm period', 'Result', 'Needed', ''], [
+      ['Gross bonus a month', usd(s.gate.checks[0].value), 'more than $1,000', s.gate.checks[0].ok ? 'holds' : '**fails**'],
+      ['Top 3 share of the gross bonus, the higher of the next two', pct(s.gate.checks[1].value), 'under 90%', s.gate.checks[1].ok ? 'holds' : '**fails**'],
+      ['by address', pct(s.shares.address), '', ''], ['by operator, links that are visible for free', pct(s.shares.operator), '', ''],
+    ]), '',
+    table(['Coverage', 'Events'], [
+      ['`Liquidate` logs on chain, whole window', n(s.check.chain)], ['same events from the Morpho API', `${n(s.check.api)} (${s.check.onlyChain} missing, ${s.check.onlyApi} extra)`],
+      ...s.complete.rows.map((r) => [`random range ${n(r.from)} to ${n(r.to)}, read again from another endpoint`, `${r.chain} on chain, ${r.api} from the API (${r.missing} missing, ${r.extra} extra)`]),
+      ['random events confirmed field by field', `${s.spot.ok} of ${s.spot.asked}`],
+      ['in excluded markets', n(s.all.filter((x) => s.excluded[x.market]).length)], ['self-liquidations left out', self.length], ['left, of which calm', `${n(s.rows.length - self.length)}, ${n(s.calm.length)}`],
+    ]), '',
+    `Morpho Blue at \`0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb\` has ${n(s.morpho.size)} bytes of code and answers \`owner()\` with \`${s.morpho.owner}\`. Left out: ${why.map(([k, l]) => `${l.length} markets for ${k}`).join(', ')}. The full list is at the end.${self.length ? ` Self-liquidations: ${self.map((x) => `\`${x.tx.slice(0, 12)}\` (${x.m.collateralAsset.symbol}/${x.m.loanAsset.symbol}, ${usd(x.repaidUsd)} repaid)`).join(', ')}.` : ''}`, '',
+    ...(stage2 ? [] : ['Stage 2 was not started.', '']),
+  ].join('\n');
+}
+
+const METHOD = `## Method
+
+The method of the Base and Robinhood Chain study (docs/liquidation-study.md) with these changes:
+
+1. **Payments to the builder.** Every ETH transfer of a liquidation block, internal ones included, was read from Alchemy's transfer index. A payment is ETH, WETH or a priced token that reached the fee recipient of any studied block, inside the liquidation, as a separate transfer, or in another transaction of the same sender in that block. The payment is a cost like gas. It is zero only when all of that was read and nothing was found. If anything is missing, the payment and every profit of that event are unknown.
+2. **Kept profit** follows ETH transfer by transfer instead of through balances, so two transactions in one block cannot be mixed up. Collateral that was kept and that no known pool prices makes the kept profit unknown.
+3. **Realized** is the cash left after the liquidation, without collateral still held. If the cash is negative but the held collateral covers it, realized is zero. If the total is a loss, it is that loss. The kinder formula of phase 2 (kept profit times the share sold) is shown next to it.
+4. **Usable quote.** Our quoter answered for the sale, and a sale of $1,000 at the same moment paid within 10% of the oracle price. Otherwise the pool is dead or the token trades somewhere we do not look.
+5. **profitableDelay** is the liquidation block minus the first block at whose end the liquidation paid after swap costs, gas and the payment the real winner made. Everything seized in one block with the same collateral and loan token is one sale. Winnable means a profit and a delay of at least 1.
+6. **Loan tokens.** Mainnet has many small markets in real tokens that Morpho does not list. A loan token is genuine when a listed market uses it, or when Morpho does not mark it as unrecognized and DefiLlama prices exactly that address with a confidence of 0.9 or more.
+7. **Failed transactions** come from the whole window of SQD's archive, not from a sample. Failed attempts inside a bundle never reach a block and cost nothing.`;
+
+export function writeEthReport({ s1, res, more, others, cu, file }) {
+  const out = [];
+  const p = (...x) => out.push(...x, '');
+  const d = res ? decide(res, more) : null;
+  const go = d?.go ?? false;
+  p('# Could a new Morpho Blue liquidator earn $300 a month on Ethereum?');
+  p(`Read-only study of the liquidations between ${day(s1.start)} and ${day(s1.end)} UTC (60 days). Written by \`npm run liq-study-eth\`. The calm period is that window without December 3 to 5, 2026 (${CALM_DAYS} days). The gates were fixed before the data was read.`);
+  p(`**Ethereum: ${go ? 'GO' : 'NO-GO'}.** ${d ? d.checks.map((c) => `${c.status === HOLDS ? 'Holds' : c.status === UNPROVEN ? 'Not proven' : 'Fails'}: ${gateText(d)[c.id]}.${whyUnproven(d, c)}`).join(' ') : 'The pre-screen did not pass.'}`);
+  if (d) {
+    p(table(['Final gate, calm period', 'Result', 'Status'], [
+      ['Winnable a month, without the largest event and the best minute', usd(d.w.leftMonth), d.checks[0].status], ['Top 3 operators, highest of three measures', share(d.checks[1].value), d.checks[1].status],
+      ['Top 25% of all independent newcomers starts at, realized', usd(d.s.p75), d.checks[2].status], ['Calm gross bonus with a usable quote', pct(d.coverage), d.coverage >= LIMIT.coverage ? 'enough' : 'under 70%'],
+    ]));
+    p('GO needs all three. NOT PROVEN counts as a no.');
+    if (res.stopped) p(`**Incomplete** (${res.stopped}): ${pct(res.doneRepaidUsd / res.keptRepaidUsd)} of the repaid value measured, calm period first.`);
+    compare(p, d, others);
+  }
+  out.push(stage1Text(s1, !!d));
+  if (d) stage2Text(p, res, more, d);
+  p('## Excluded markets');
+  p(exclusions(res ?? { markets: s1.markets.map((m) => { const ev = s1.all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, events: ev.length, excluded: s1.excluded[m.marketId] ?? null }; }) }));
+  p(METHOD);
+  if (d) p(limits(res, more, d, cu));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${out.join('\n').trimEnd()}\n`);
+  return { go, d };
+}
+
+function compare(p, d, others) {
+  const eth = { ...d.fig, newcomers: d.s.n, p75Real: d.s.p75, p75Kept: null, go: d.go };
+  const all = [eth, ...others];
+  const row = (t, f) => [t, ...all.map(f)];
+  const na = (v, f) => (v === null || v === undefined ? 'not measured' : f(v));
+  p('## Ethereum, Base and Robinhood Chain');
+  p(table(['Calm period', ...all.map((x) => NAMES[x.chain])], [
+    row('Verdict', (x) => `**${x.go ? 'GO' : 'NO-GO'}**`), row('Liquidations', (x) => n(x.events)), row('Gross bonus a month', (x) => usd(x.bonus)), row('Paid to builders or auctions, share of the bonus', (x) => share(x.paid)),
+    row('Bonus taken in the same block it became possible', (x) => share(x.sameBlock)), row('Kept by the winners a month, unsold collateral included', (x) => usd(x.kept)), row('Bonus with any quote', (x) => share(x.quoted)),
+    row('Winnable needs a delay of at least', (x) => `${x.delay} blocks`.replace(/^1 blocks/, '1 block')), row('Winnable a month', (x) => usd(x.winnable)), row('without the largest event', (x) => usd(x.without)), row('and without the best remaining minute', (x) => usd(x.left)),
+    row('Top 3 share by our quotes', (x) => share(x.shares.quotes)), row('Top 3 share of kept profit', (x) => share(x.shares.kept)), row('Top 3 share of the gross bonus', (x) => share(x.shares.bonus)),
+    row('Liquidator addresses', (x) => n(x.addresses)), row('Operators', (x) => na(x.operators, n)), row('Independent newcomers', (x) => na(x.newcomers, n)), row('Top 25% of newcomers starts at, realized a month', (x) => na(x.p75Real, usd)),
+  ]));
+  p('All figures are for the calm period and were computed again for this table with one method, so some differ from the headline numbers of the older study. The shares count operators on Ethereum and Base. Robinhood Chain was never grouped, there every address stands for itself. Quotes on Ethereum are after the payment to the builder, on Base they are before auction bids. Realized newcomer profit uses the phase 2 formula on Base, which is kinder than the one used for Ethereum. A verdict follows the rules of its own study.');
+}
+
+function stage2Text(p, res, more, d) {
+  const { calm } = d;
+  const events = res.events.filter((x) => !x.self);
+  p('## Stage 2: winnable profit');
+  const w2 = winnableRow(res.events.filter((x) => !inCrash(x.ts)), 2);
+  const line = (t, w) => [t, n(w.n), usd(w.month), usd(w.largest), usd(w.withoutMonth), w.minute ? `${usd(w.minute.usd)} (${day(w.minute.ts)}, ${w.minute.n} events)` : 'none', usd(w.leftMonth)];
+  p(table(['Calm period', 'Events', 'A month', 'Largest event', 'A month without it', 'Best remaining minute', 'A month without both'], [line('**profitableDelay of at least 1**', d.w), line('profitableDelay of at least 2', w2)]));
+  p('The next block is still an open auction that every bot can see, so the second row is closer to what somebody slow could take.');
+  const at = (l, f) => { const v = l.map((x) => ({ ts: x.ts, usd: f(x) })).filter((x) => x.usd > 0); const s = strip(v); return [n(s.n), usd(monthly(s.total)), usd(monthly(s.without)), usd(monthly(s.left))]; };
+  const open = calm.filter((x) => x.delay >= 1);
+  const cost = (x) => x.gasUsd + (x.payUsd ?? NaN);
+  p('The same question with other assumptions. None of these decides:');
+  p(table(['Calm, open for at least 1 block', 'Events', 'A month', 'without the largest', 'and the best minute'], [
+    ['our quote one block earlier, nothing paid to the builder', ...at(open.filter((x) => x.netUsd !== null), (x) => x.netUsd + x.payUsd)],
+    ['our quote one block earlier, the winner\'s payment', ...at(open.filter((x) => x.netUsd !== null), (x) => x.netUsd)],
+    ['ceiling: sold at the oracle price for free, the winner\'s payment and gas', ...at(open, (x) => x.bonusUsd - cost(x))],
+    ['of which collateral without a usable quote', ...at(open.filter((x) => !x.usable), (x) => x.bonusUsd - cost(x))],
+    ['what the winners realized on these', ...at(open.filter((x) => keptUsd(x) !== null), (x) => x.realUsd)],
+  ]));
+  const bands = [['0, the same block, or never profitable', (x) => !(x.paidDelay > 0)], ['1', (x) => x.paidDelay === 1], ['2 to 9', (x) => x.paidDelay > 1 && x.paidDelay < 10], ['10 to 99', (x) => x.paidDelay > 9 && x.paidDelay < 100], ['100 and more', (x) => x.paidDelay > 99]];
+  p(table(['profitableDelay, calm', 'Events', 'Gross bonus', 'Net by our quotes'], bands.map(([t, f]) => { const l = calm.filter(f); return [t, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l.filter((x) => x.paidDelay > 0), (x) => x.paidNet))]; })));
+  if (d.w.n) p(table(['Largest winnable events', 'Market', 'Repaid', 'Net by our quotes', 'Paid to the builder', 'delayBlocks', 'profitableDelay', 'Trigger', 'Winner'], d.w.events.slice(0, 10).map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.repaidUsd), usd(x.paidNet), usd(x.payUsd), n(x.delay), n(x.paidDelay), x.trigger, `\`${x.liquidator.slice(0, 10)}\``])));
+
+  p('## Where the bonus went');
+  const [w60, wc] = [whereItWent(res.events), whereItWent(calm)];
+  const part = (t, k) => [t, usd(wc[k]), pct(wc[k] / wc.bonus), usd(w60[k]), pct(w60[k] / w60.bonus)];
+  p(table(['', 'Calm', 'Share', 'All 60 days', 'Share'], [part('Gross bonus at the oracle price', 'bonus'), part('Paid to block builders', 'bids'), part('Swap fees, slippage and pools paying less than the oracle price', 'pools'), part('Stock kept, worth less in the pools than at the oracle price', 'gap'), part('Gas, priority fee included', 'gas'), part('Went to another address that is not clearly the winner\'s', 'others'), part('**Kept by the winners, unsold collateral included**', 'kept'), part('of which unsold collateral at pool prices, not realized', 'unsold'), part('Events whose profit is unknown', 'unread'), part('Does not add up', 'rest')]));
+  p(`A negative line for pools means the winners sold for more than the oracle price. Realized in cash by the winners, calm: ${usd(sum(calm, (x) => (keptUsd(x) === null ? 0 : x.realUsd)))}.`);
+
+  p('### Costs of a liquidation');
+  const cols = (f) => [usd(sum(calm, f)), usd(median(calm.map((x) => f(x) ?? 0))), usd(sum(events, f))];
+  p(table(['', 'Calm, total', 'Calm, median', '60 days, total'], [['Base fee', ...cols((x) => x.gasUsd - x.tipUsd)], ['Priority fee', ...cols((x) => x.tipUsd)], ['Paid to the builder inside the transaction', ...cols((x) => (x.payUsd ?? 0) - (x.sideUsd ?? 0))], ['Paid to the builder in another transaction of the block', ...cols((x) => x.sideUsd)]]));
+  const lost = (l) => l.filter((x) => !Number.isFinite(x.payUsd));
+  const none = calm.filter((x) => x.payUsd === 0);
+  const big = calm.filter((x) => x.bonusUsd >= 1000);
+  p(table(['Payment to the builder', 'Calm events', 'Gross bonus', '60 days, events', 'Gross bonus'], [['measured and above zero', (x) => x.payUsd > 0], ['confirmed zero', (x) => x.payUsd === 0], ['**unknown**', (x) => !Number.isFinite(x.payUsd)]].map(([t, f]) => [t, n(calm.filter(f).length), usd(sum(calm.filter(f), (x) => x.bonusUsd)), n(events.filter(f).length), usd(sum(events.filter(f), (x) => x.bonusUsd))])));
+  p(`${res.replayed.ok} of ${res.replayed.asked} transactions that were also replayed on a public node show the same ETH transfers. Of the ${big.length} calm liquidations with a bonus of $1,000 or more, the median winner gave ${pct(median(big.filter((x) => x.payUsd !== null).map((x) => x.payUsd / x.bonusUsd)))} of the bonus to the builder. ${none.length ? `Confirmed zero cannot rule out a payment from a different wallet of the same winner.` : ''}${lost(events).length ? ` Unknown because: ${[...groups(lost(events), (x) => x.payUnknown)].map(([k, l]) => `${k} (${l.length})`).join(', ')}.` : ''}`);
+  p('No event of the auction contract that carries the bids on Base appears on Ethereum. Oracle updates are auctioned here through the builder, so those bids are part of the payments above.');
+
+  p('### Selling the collateral');
+  const fate = [['sold in the transaction (under 10% kept)', (x) => x.held !== null && x.held < 0.1], ['partly kept', (x) => x.held >= 0.1 && x.held < 0.9], ['kept (90% or more)', (x) => x.held >= 0.9], ['unknown', (x) => x.held === null || x.held === undefined]];
+  p(table(['Collateral, calm', 'Events', 'Gross bonus', 'Selling cost really paid', 'Selling cost by our quotes', 'Kept, unsold included', 'Realized'], fate.map(([t, f]) => { const l = calm.filter(f); const q = l.filter((x) => x.netUsd !== null); return [t, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l, (x) => x.pools)), usd(sum(q, (x) => x.bonusUsd - x.netUsd - x.gasUsd - x.payUsd)), usd(sum(l, keptUsd)), usd(sum(l, (x) => (keptUsd(x) === null ? 0 : x.realUsd)))]; })));
+  p('Our quotes cost more than the winners paid, because they only know Uniswap V2 to V4 without hooks, PancakeSwap and SushiSwap. Large sales on Ethereum also go through Curve, Balancer, Pendle, market makers and redemptions.');
+  p('### Quote coverage');
+  p(table(['Collateral, calm', 'Events', 'Gross bonus', 'With a usable quote', 'Any quote'], [...groups(calm, (x) => x.pair.split('/')[0])].sort((a, b) => sum(b[1], (x) => x.bonusUsd) - sum(a[1], (x) => x.bonusUsd)).slice(0, 15).map(([k, l]) => { const b = sum(l, (x) => x.bonusUsd); return [k, n(l.length), usd(b), pct(sum(l.filter((x) => x.usable), (x) => x.bonusUsd) / b), pct(sum(l.filter((x) => x.netUsd !== null), (x) => x.bonusUsd) / b)]; }).concat([['**All**', n(calm.length), usd(d.bonus), `**${pct(d.coverage)}**`, pct(sum(calm.filter((x) => x.netUsd !== null), (x) => x.bonusUsd) / d.bonus)]])));
+
+  newcomerText(p, res, more, d);
+  p('## Competition');
+  p(table(['Top 3 operators, calm', 'Share'], [['of the profit by our quotes, after payments', share(d.fig.shares.quotes)], ['of the profit kept on chain', share(d.fig.shares.kept)], ['of the gross bonus', share(d.fig.shares.bonus)]]));
+  const g = more.grouping;
+  p(`${g.groups.flat().length} liquidator addresses form ${g.groups.length} operators, joined by the same bytecode (${g.links.bytecode} joins), sender (${g.links.sender}), receive-only wallet (${g.links.wallet}) or first funder (${g.links.funder}). A first funder that is a contract or sent more than 2,000 transactions joins nobody (${g.funders.service} of ${g.funders.found}).`);
+  const of = new Map(g.groups.flatMap((l, i) => l.map((a) => [a, i])));
+  p(table(['Largest operators, calm', 'Addresses', 'Events', 'Gross bonus', 'Paid to builders', 'Kept', 'of which unsold', 'Realized', 'First ever'], [...groups(calm, (x) => of.get(x.liquidator.toLowerCase()))].sort((a, b) => sum(b[1], (x) => x.bonusUsd) - sum(a[1], (x) => x.bonusUsd)).slice(0, 12).map(([i, l]) => [`\`${l[0].liquidator.toLowerCase()}\``, g.groups[i].length, n(l.length), usd(sum(l, (x) => x.bonusUsd)), usd(sum(l, (x) => x.payUsd)), usd(sum(l, keptUsd)), usd(unsold(l)), usd(sum(l, (x) => (keptUsd(x) === null ? 0 : x.realUsd))), day(Math.min(...g.groups[i].map((a) => res.firstSeen[a] ?? Infinity))).slice(0, 10)])));
+  p(chainReport({ ...res, events: res.events.filter((x) => !inCrash(x.ts)), days: CALM_DAYS }, '## Ethereum, calm period (without December 3 to 5)').text);
+  p(chainReport(res, '## Ethereum, all 60 days').text);
+}
+
+function newcomerText(p, res, more, d) {
+  const { rows, grouping, calls } = more;
+  p('## What newcomers really earned');
+  p(`${rows.length} independent operators have no liquidation on Ethereum before the window. Profit is realized cash after builder payments, gas and failed transactions, per month since the first liquidation. Nobody with less than 30 days is projected upwards.`);
+  const by = (f) => newcomerRows(res, grouping.groups, calls, (x) => (keptUsd(x) === null ? null : f(x)));
+  const active = rows.filter((r) => r.calm.length);
+  const col = (l, f) => { const s = stats(l, f); return [s.n, usd(s.median), usd(s.p75), usd(s.best), s.lost, s.won]; };
+  const days = (r) => Math.max(30, CALM_DAYS - Math.max(0, (r.start - res.start) / 86_400));
+  const fee = sum(rows, (r) => r.calls) / (sum(rows, (r) => r.nCalls) || 1);
+  const spent = (r) => Math.max(0, r.sent.calm - new Set(r.calm.map((x) => x.tx)).size) * (r.nCalls ? r.calls / r.nCalls : fee);
+  p(table(['A month', 'Operators', 'Median', 'Top 25% starts at', 'Best', 'Lost money', 'At least $300'], [
+    ['**Calm, realized**', ...col(rows, (r) => r.monthCalm)], ['Calm, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.monthCalm)], ['Calm, realized by the phase 2 formula', ...col(by(byShare), (r) => r.monthCalm)],
+    ['Calm, realized, only those with a calm liquidation', ...col(active, (r) => r.monthCalm)], ['Calm, realized, failed transactions not charged', ...col(rows, (r) => r.monthCalm + (r.failedCalm * 30) / days(r))],
+    ['Calm, realized, every transaction their senders sent is charged', ...col(rows, (r) => r.monthCalm + ((r.failedCalm - spent(r)) * 30) / days(r))], ['All 60 days, realized', ...col(rows, (r) => r.month)], ['All 60 days, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.month)],
+  ]));
+  p('Only the bold row decides.');
+  const c = nonceCheck(rows, calls);
+  const quiet = rows.filter((r) => Math.max(...r.events.map((x) => x.ts)) < res.end - 14 * 86_400).length;
+  p(`${quiet} of ${rows.length} had no liquidation in the last 14 days. ${rows.filter((r) => !r.calm.length).length} never won one in the calm period. The archive shows ${n(sum(rows, (r) => r.nFailed))} failed transactions to their contracts, ${usd(sum(rows, (r) => r.failed))} of gas, ${usd(sum(rows, (r) => r.failedCalm))} of it calm. By their nonces the senders sent ${n(c.sent)} transactions in the calm period, of which ${n(c.landed)} are liquidations. The archive has ${n(c.seen)} calm transactions to their contracts${c.more ? `, for ${c.more} operators more than the nonces of the senders we know, so they use other senders too` : ''}. The rest went elsewhere and may include attempts through contracts we do not know. The row that charges all of them is the worst case. ${n(sum(rows, (r) => r.unknownCalm))} of ${n(sum(rows, (r) => r.calm.length))} calm newcomer events have an unknown profit and count as zero, they carry ${usd(sum(rows.flatMap((r) => r.calm).filter((x) => keptUsd(x) === null), (x) => x.bonusUsd))} of gross bonus.`);
+  const kept = new Map(by(keptUsd).map((r) => [r.addresses[0], r.quiet]));
+  p(table(['Best newcomers, calm, realized', 'Addresses', 'Since', 'Events', 'Gross bonus', 'Paid to builders', 'Kept', 'Realized', 'A month', 'Failed gas', 'Median repaid', 'Markets'], rows.slice(0, 12).map((r) => [`\`${r.addresses[0]}\``, r.addresses.length, day(r.start).slice(0, 10), r.calm.length, usd(sum(r.calm, (x) => x.bonusUsd)), usd(sum(r.calm, (x) => x.payUsd)), usd(kept.get(r.addresses[0])), usd(r.quiet), usd(r.monthCalm), usd(r.failedCalm), usd(median(r.calm.map((x) => x.repaidUsd))), [...groups(r.calm, (x) => x.pair)].sort((a, b) => b[1].length - a[1].length).slice(0, 3).map(([k]) => k).join(', ')])));
+}
+
+function limits(res, more, d, cu) {
+  const events = res.events.filter((x) => !x.self);
+  return `## Unknowns and limits
+
+- **Winnable is a ceiling.** It says a liquidation was open and paid at the winner's price. It does not say a newcomer would have beaten the others who saw it.
+- **Quotes.** ${pct(1 - d.coverage)} of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates.
+- **Payments.** ${n(events.filter((x) => !Number.isFinite(x.payUsd)).length)} events have an unknown payment. A payment from a wallet of the winner that did not send the liquidation cannot be seen. An address that only receives counts as the winner's own, so a payment to an unknown third party can look like profit.
+- **Wallets.** ${usd(sum(d.calm, (x) => x.others))} of the calm bonus went to addresses that are not clearly the winner's, ${usd(sum(d.calm, (x) => x.rest))} does not add up.
+- **Collateral that was kept.** What it brought later is not known.
+- **Operators.** Two contracts of one person with no link on chain count as two. A new address of an old operator with no link counts as a newcomer.
+- **Failed bundles** leave no trace, so nobody can say how often the newcomers tried.
+- **Public endpoints** served most past states. ${res.sources?.asked ? `${res.sources.ok} of ${res.sources.asked} samples are identical on Alchemy.` : 'The comparison with Alchemy did not finish.'}
+- **Alchemy CU**, counted from the published price of each call: ${n(cu.stage1)} in stage 1 and ${n(cu.stage2)} in stage 2.`;
+}

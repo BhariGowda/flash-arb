@@ -9,7 +9,8 @@
     "tail": "node scan.js --tail",
     "watch": "node watch.js",
     "gaps": "node gaps-report.js",
-    "liq-study": "node liq-study.js"
+    "liq-study": "node liq-study.js",
+    "liq-study-eth": "node --max-old-space-size=6000 liq-study-eth.js"
   },
   "dependencies": {
     "viem": "^2.58.16"

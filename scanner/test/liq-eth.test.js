@@ -6,7 +6,12 @@ import { TRANSFER } from '../liq/measure.js';
 import { builderIncome, ethMoves, otherCalls, paymentUsd, realized, sidePayments, slimPlain } from '../liq/payments.js';
 import { profitableDelays } from '../liq/profitable.js';
 import { keptProfit } from '../liq/kept.js';
-import { keptUsd } from '../liq/report.js';
+import { keptUsd, repriced } from '../liq/report.js';
+import { bonusShares, completeness, randomRanges, stage1Gate } from '../liq/eth.js';
+import { finalGate, strip } from '../liq/eth-gate.js';
+import { entries, nonceCheck } from '../liq/eth-newcomers.js';
+import { winnableRow } from '../liq/eth-report.js';
+import { winnable } from '../liq/math.js';
 
 const addr = (n) => `0x${n.toString(16).padStart(40, 'a')}`;
 const topic = (a) => `0x${a.slice(2).padStart(64, '0')}`;
@@ -112,4 +117,106 @@ test('another contract call of the same sender in the block is a payment too, an
 });
 test('builder income counts what was sent back', () => {
   assert.equal(builderIncome([[bot, builder, '0xa'], [builder, bot, '0x3']], { logs: [] }, new Set([builder])).eth, 7n);
+});
+
+test('one L1 block is enough to be winnable on Ethereum, the same block is not', () => {
+  assert.equal(winnable('ethereum', 1, 0), false);
+  assert.equal(winnable('ethereum', 1, 1), true);
+  assert.equal(winnable('ethereum', null, 5), false);
+});
+test('profitableDelay counts L1 blocks from the first one that paid after the payment to the builder', async () => {
+  const m = { marketId: num(1), lltv: '860000000000000000', oracle: { address: other }, irmAddress: other, loanAsset: { address: dollar, decimals: 6 }, collateralAsset: { address: coin, decimals: 18 } };
+  const run = async (payUsd) => {
+    const x = { tx: '0x1', block: 100, m, borrower: bot, win: true, delay: 4, repaidAssets: '1000000000', seizedAssets: '1000', repaidUsd: 1000, usd: 1, gasUsd: 1, payUsd };
+    // Unhealthy from block 96 on. The pools pay a little more every block: 10 dollars of profit at 96, 40 at 99.
+    const state = (b) => ({ shares: b >= 96 ? 10n ** 15n : 0n, collateral: 1000n, market: { borrowAssets: 10n ** 9n, borrowShares: 10n ** 15n }, price: 10n ** 36n });
+    const sell = async (_a, _b, _amount, b) => 1_000_000_000n + (b - 95n) * 10_000_000n;
+    await profitableDelays({}, { sell }, 'ethereum', [x], 1e9, () => {}, async () => (b) => state(b));
+    return [x.paidDelay, x.paidNet];
+  };
+  assert.deepEqual(await run(0), [4, 39]);
+  assert.deepEqual(await run(25), [2, 14], 'the payment moves the first paying block from 96 to 98');
+  assert.deepEqual(await run(39), [0, 0], 'never worth it before the block it was taken in');
+});
+
+const at = (min, usd, sec = 0) => ({ ts: 1_800_000_000 + 60 * min + sec, usd });
+test('the largest event goes first, then the best minute of what is left', () => {
+  // The largest event sits in minute 0. Minute 1 is the best of the rest, although minute 0 was better before.
+  const s = strip([at(0, 1000, 5), at(0, 100, 50), at(1, 80, 0), at(1, 90, 59), at(2, 120)]);
+  assert.equal(s.total, 1390);
+  assert.equal(s.without, 390);
+  assert.deepEqual([s.minute.usd, s.minute.n], [170, 2]);
+  assert.equal(s.left, 220);
+  assert.deepEqual([strip([]).left, strip([]).minute], [0, null]);
+  assert.equal(strip([at(0, 5000)]).left, 0);
+});
+test('a minute is a UTC minute, not sixty seconds from the first event', () => {
+  assert.equal(strip([at(0, 1000), at(1, 10, 50), at(2, 10, 10)]).minute.usd, 10);
+});
+test('winnable per month needs the delay and a profit', () => {
+  const e = (paidDelay, paidNet, ts) => ({ win: true, paidDelay, paidNet, ts });
+  const events = [e(1, 1900, 0), e(2, 190, 600), e(1, 95, 1200), e(0, 999, 1800), e(3, -5, 2400), { ...e(5, null, 3000), win: false }];
+  assert.equal(repriced(events, 57, 1).n, 3);
+  assert.ok(Math.abs(winnableRow(events, 1).leftMonth - 50) < 1e-9); // 95 dollars in 57 days
+  assert.equal(winnableRow(events, 2).leftMonth, 0);
+});
+
+const event = (block, more) => ({ block, tx: `0x${block}`, market: '0xm', borrower: '0xb', liquidator: '0xl', repaidAssets: '1', repaidShares: '1', seizedAssets: '1', badDebtAssets: '0', badDebtShares: '0', ...more });
+test('completeness: an event the API does not have, or one the chain does not have, is found', () => {
+  const api = [event(5), event(15), event(25)];
+  const good = [{ from: 0, to: 9, logs: [event(5)] }, { from: 10, to: 19, logs: [event(15, { liquidator: '0xL' })] }];
+  assert.equal(completeness(api, good).ok, true, 'address case does not matter');
+  const missing = completeness(api, [{ from: 0, to: 9, logs: [event(5), event(6)] }]);
+  assert.deepEqual([missing.ok, missing.rows[0].missing], [false, 1]);
+  const extra = completeness(api, [{ from: 0, to: 19, logs: [event(5)] }]);
+  assert.deepEqual([extra.ok, extra.rows[0].extra], [false, 1]);
+  assert.equal(completeness(api, [{ from: 0, to: 9, logs: [event(5, { seizedAssets: '2' })] }]).ok, false, 'a different amount');
+});
+test('random ranges stay inside the window and are the same on every run', () => {
+  const r = randomRanges(1000, 50_000, 3, 10_000);
+  assert.deepEqual(r, randomRanges(1000, 50_000, 3, 10_000));
+  for (const { from, to } of r) assert.ok(from >= 1000 && to <= 50_000 && to - from === 9999);
+});
+
+test('stage 1 needs both conditions, at their exact limits', () => {
+  const go = (bonusMonth, address, operator) => stage1Gate({ bonusMonth, shares: { address, operator } }).go;
+  assert.equal(go(1000.01, 0.5, 0.89), true);
+  assert.equal(go(1000, 0.5, 0.5), false);
+  assert.equal(go(5000, 0.5, 0.9), false, 'operators count when they are more concentrated');
+  assert.equal(go(5000, 0.95, 0.5), false);
+  assert.equal(go(5000, null, null), false);
+});
+test('bonus shares add up the addresses of an operator', () => {
+  const rows = [['0xA', 40], ['0xb', 30], ['0xc', 20], ['0xd', 10]].map(([liquidator, bonusUsd]) => ({ liquidator, bonusUsd }));
+  assert.deepEqual(bonusShares(rows, [['0xa', '0xb'], ['0xc'], ['0xd']]), { address: 0.9, operator: 1 });
+});
+
+const fine = { left: 301, coverage: 0.7, shares: { quotes: 0.5, kept: 0.6, bonus: 0.89 }, newcomers: 20, p75: 300 };
+const status = (more) => finalGate({ ...fine, ...more }).checks.map((c) => c.status);
+test('the final gate needs all three', () => {
+  assert.equal(finalGate(fine).go, true);
+  assert.deepEqual(status({ left: 300 }), ['FAILS', 'HOLDS', 'HOLDS']);
+  assert.deepEqual(status({ shares: { quotes: 0.5, kept: 0.9, bonus: 0.6 } }), ['HOLDS', 'FAILS', 'HOLDS'], 'the highest measure counts');
+  assert.deepEqual(status({ p75: 299.99 }), ['HOLDS', 'HOLDS', 'FAILS']);
+  for (const x of [{ left: 300 }, { shares: { quotes: 0.95, kept: 0, bonus: 0 } }, { p75: 0 }]) assert.equal(finalGate({ ...fine, ...x }).go, false);
+});
+test('NOT PROVEN counts as a no and is not softened by good numbers', () => {
+  assert.deepEqual(status({ coverage: 0.699, left: 1e6 }), ['NOT PROVEN', 'NOT PROVEN', 'HOLDS']);
+  assert.deepEqual(status({ newcomers: 19, p75: 1e6 }), ['HOLDS', 'HOLDS', 'NOT PROVEN']);
+  assert.deepEqual(status({ coverage: null }), ['NOT PROVEN', 'NOT PROVEN', 'HOLDS']);
+  assert.deepEqual(status({ shares: { quotes: null, kept: 0.5, bonus: 0.5 } }), ['HOLDS', 'NOT PROVEN', 'HOLDS']);
+  assert.deepEqual(status({ coverage: 0.1, shares: { quotes: 0.2, kept: 0.95, bonus: 0.5 } })[1], 'FAILS', 'too concentrated by a measure that needs no quote');
+  for (const x of [{ coverage: 0.699, left: 1e6 }, { newcomers: 19, p75: 1e6 }]) assert.equal(finalGate({ ...fine, ...x }).go, false);
+});
+
+test('an entry contract belongs to the one operator that uses it, a public one to nobody', () => {
+  const e = (liquidator, to) => ({ liquidator, to });
+  const got = entries([e('0xA', '0xE1'), e('0xb', '0xe1'), e('0xa', '0xE2'), e('0xc', '0xe2'), e('0xc', '0xc'), e('0xd', '0xe3')], [['0xa', '0xb'], ['0xc'], ['0xd']], new Set(['0xa', '0xb', '0xc']));
+  assert.deepEqual([...got], [['0xe1', '0xa']]);
+});
+test('archive transactions are compared with the nonces of the senders', () => {
+  const calm = Date.UTC(2026, 10, 10) / 1000;
+  const rows = [{ addresses: ['0xa'], sent: { calm: 5 }, calm: [{ tx: '1' }, { tx: '1' }] }, { addresses: ['0xb'], sent: { calm: 1 }, calm: [] }];
+  const c = nonceCheck(rows, [['0xa', calm], ['0xb', calm], ['0xb', calm], ['0xb', Date.UTC(2026, 11, 4) / 1000], ['0xz', calm]]);
+  assert.deepEqual(c, { sent: 6, seen: 3, more: 1, landed: 1 });
 });

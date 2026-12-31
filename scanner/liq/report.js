@@ -7,12 +7,12 @@ import { daysBetween, inCrash, newcomerRows, quantile } from './newcomers.js';
 const DAYS = 60;
 
 export const FAST_BASE = 53_556_127; // 2026-11-05 18:00 UTC
-const sum = (list, f) => list.reduce((s, x) => s + (f(x) ?? 0), 0);
-const groups = (list, f) => { const m = new Map(); for (const x of list) { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
-const usd = (x) => (x === null || x === undefined ? 'unknown' : Math.abs(x) >= 1000 ? `${x < 0 ? '-' : ''}$${Math.abs(Math.round(x)).toLocaleString('en-US')}` : `${x < 0 ? '-' : ''}$${Math.abs(x).toFixed(2)}`);
-const pct = (x) => (x === null ? 'n/a' : `${(100 * x).toFixed(1)}%`);
+export const sum = (list, f) => list.reduce((s, x) => s + (f(x) ?? 0), 0);
+export const groups = (list, f) => { const m = new Map(); for (const x of list) { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
+export const usd = (x) => (x === null || x === undefined ? 'unknown' : Math.abs(x) >= 1000 ? `${x < 0 ? '-' : ''}$${Math.abs(Math.round(x)).toLocaleString('en-US')}` : `${x < 0 ? '-' : ''}$${Math.abs(x).toFixed(2)}`);
+export const pct = (x) => (x === null ? 'n/a' : `${(100 * x).toFixed(1)}%`);
 export const table = (head, rows) => [`| ${head.join(' | ')} |`, `|${head.map((_, i) => (i ? ' ---: |' : ' --- |')).join('')}`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
-const day = (ts) => new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' ');
+export const day = (ts) => new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' ');
 const NAMES = { ethereum: 'Ethereum', base: 'Base', robinhood: 'Robinhood Chain' };
 
 export const BANDS = [['same block (0)', (d) => d === 0], ['1', (d) => d === 1], ['2', (d) => d === 2], ['3 to 4', (d) => d > 2 && d < 5], ['5 to 49', (d) => d > 4 && d < 50], ['50 to 4,999', (d) => d > 49 && d < 5000], ['5,000 and more', (d) => d >= 5000]];

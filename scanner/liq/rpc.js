@@ -8,7 +8,8 @@ import { Budget, methodCu } from '../budget.js';
 import { chains, clean, sleep } from '../core.js';
 
 export const DIR = process.env.LIQ_DIR || join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'liq');
-mkdirSync(DIR, { recursive: true });
+const READONLY = !!process.env.LIQ_READONLY; // reads another study's cache and never adds to it
+if (!READONLY) mkdirSync(DIR, { recursive: true });
 
 const MULTICALL = '0xca11bde05977b3631167028862be2a173976ca11';
 export class BudgetError extends Error {}
@@ -36,12 +37,12 @@ export class Cache {
   static key(x) { return createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 32); }
   has(k) { return this.map.has(k); }
   get(k) { return this.map.get(k); }
-  set(k, v) { this.map.set(k, v); appendFileSync(this.file, `${JSON.stringify({ k, v })}\n`); }
+  set(k, v) { this.map.set(k, v); if (!READONLY) appendFileSync(this.file, `${JSON.stringify({ k, v })}\n`); }
 }
 
 // With LIQ_CU_TOTAL the limit is for the whole study: the clock stands still, so the counter never starts again at midnight.
 const total = process.env.LIQ_CU_TOTAL;
-export const budget = new Budget({ daily: Number(total || process.env.DAILY_CU_BUDGET || 200_000), file: join(DIR, 'cu.json'), ...(total && { now: () => 0 }) });
+export const budget = new Budget({ daily: Number(total || process.env.DAILY_CU_BUDGET || 200_000), file: READONLY ? undefined : join(DIR, 'cu.json'), ...(total && { now: () => 0 }) });
 
 // Free public archive endpoints for Base and Ethereum. They cost no Alchemy compute units, so they serve the bulk of the
 // historical reads, and sourceCheck in study.js compares a sample of their answers with Alchemy.
