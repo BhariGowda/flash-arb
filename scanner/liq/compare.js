@@ -16,14 +16,14 @@ export function operatorShare(events, groups, f) {
 }
 
 /// groups is a list of address lists. Without one every address stands for itself.
-export function calmFigures(res, groups, delay = MIN_DELAY[res.chain]) {
+export function calmFigures(res, groups, delay = MIN_DELAY[res.chain], kept = keptUsd) {
   const days = daysBetween(res.start, res.end, true);
   const month = (v) => (v * 30) / days;
   const calm = res.events.filter((x) => !x.self && !inCrash(x.ts));
   const g = groups ?? [...new Set(calm.map((x) => low(x.liquidator)))].map((a) => [a]);
   const s = strip(repriced(calm, days, delay).list.map((x) => ({ ts: x.ts, usd: x.paidNet })));
   const bonus = sum(calm, (x) => x.bonusUsd);
-  const shares = { quotes: operatorShare(calm, g, (x) => x.netUsd), kept: operatorShare(calm, g, keptUsd), bonus: operatorShare(calm, g, (x) => x.bonusUsd) };
+  const shares = { quotes: operatorShare(calm, g, (x) => x.netUsd), kept: operatorShare(calm, g, kept), bonus: operatorShare(calm, g, (x) => x.bonusUsd) };
   return { chain: res.chain, delay, events: calm.length, bonus: month(bonus), paid: sum(calm, (x) => x.bidUsd) / bonus, kept: month(sum(calm, keptUsd)), unsold: month(unsold(calm)), quoted: sum(calm.filter((x) => x.netUsd !== null), (x) => x.bonusUsd) / bonus,
     sameBlock: sum(calm.filter((x) => x.delay === 0), (x) => x.bonusUsd) / bonus, winnable: month(s.total), without: month(s.without), left: month(s.left), shares, operators: groups ? new Set(calm.map((x) => g.findIndex((l) => l.includes(low(x.liquidator))))).size : null, addresses: new Set(calm.map((x) => low(x.liquidator))).size };
 }

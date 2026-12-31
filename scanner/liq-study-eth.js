@@ -41,7 +41,8 @@ try {
     // The older study is read, never written. Its figures are kept here, so a rerun does not need its large cache.
     const old = join(DIR, 'phase2.json');
     if (!existsSync(old)) writeFileSync(old, execFileSync(process.execPath, ['--max-old-space-size=8000', here('./liq/compare.js')], { env: { ...process.env, LIQ_DIR: here('./data/liq'), LIQ_CU_TOTAL: '', LIQ_READONLY: '1' }, maxBuffer: 1 << 26 }));
-    write({ s1, res, more, others: JSON.parse(readFileSync(old)) });
+    const fixes = join(DIR, 'phase2-fixes.json'); // written by liq/fixes.js
+    write({ s1, res, more, others: JSON.parse(readFileSync(old)), fixes: existsSync(fixes) ? JSON.parse(readFileSync(fixes)) : null });
   }
 } catch (e) {
   budget.save();

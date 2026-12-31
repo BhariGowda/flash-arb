@@ -15,6 +15,12 @@ export function strip(list) {
   return { total, n: rows.length, largest: rows[0]?.usd ?? 0, without, minute: best && { ts: best[0] * 60, usd: best[1], n: rest.filter((x) => minute(x.ts) === best[0]).length }, left: without - (best?.[1] ?? 0) };
 }
 
+/// The same gate computed in several ways. A condition that does not come out the same every time is not proven.
+export function agreed(gates) {
+  const checks = gates[0].checks.map((c, i) => (gates.every((g) => g.checks[i].status === c.status) ? c : { ...c, status: UNPROVEN, flips: true }));
+  return { go: checks.every((c) => c.status === HOLDS), checks };
+}
+
 /// left: winnable dollars a month after strip(). shares: top 3 operators by each measure, null when unknown.
 /// coverage: part of the calm gross bonus with a usable quote. p75: where the top quarter of all newcomers starts.
 /// NOT PROVEN counts as a no. A share over the limit fails even when another measure is missing.

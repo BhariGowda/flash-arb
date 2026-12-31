@@ -8,9 +8,9 @@ import { profitableDelays } from '../liq/profitable.js';
 import { keptProfit, sharedKinds } from '../liq/kept.js';
 import { keptUsd, repriced } from '../liq/report.js';
 import { bonusShares, completeness, randomRanges, stage1Gate } from '../liq/eth.js';
-import { finalGate, strip } from '../liq/eth-gate.js';
+import { agreed, finalGate, strip } from '../liq/eth-gate.js';
 import { entries, nonceCheck } from '../liq/eth-newcomers.js';
-import { winnableRow } from '../liq/eth-report.js';
+import { strange, winnableRow } from '../liq/eth-report.js';
 import { winnable } from '../liq/math.js';
 
 const addr = (n) => `0x${n.toString(16).padStart(40, 'a')}`;
@@ -248,4 +248,16 @@ test('a vault token used once is not a wallet when others of its kind are shared
   const list = [{ liquidator: bot, f: { emitters: new Set(), net: new Map([a, b, c, d].map((w) => [w, new Map([[dollar, 5n]])])) } }];
   const users = new Map([[a, new Set([1, 2])], [b, new Set([1])], [c, new Set([1])], [d, new Set([1])]]);
   assert.deepEqual(await sharedKinds(list, users, new Set(), async (w) => codes[w]), [b]);
+});
+
+test('a condition that flips between two ways of counting is not proven', () => {
+  const [good, bad] = [finalGate(fine), finalGate({ ...fine, left: 0 })];
+  assert.deepEqual(agreed([good, good, bad]).checks.map((c) => c.status), ['NOT PROVEN', 'HOLDS', 'HOLDS']);
+  assert.equal(agreed([good, good, bad]).go, false);
+  assert.deepEqual(agreed([bad, bad]).checks.map((c) => c.status), ['FAILS', 'HOLDS', 'HOLDS']);
+  assert.equal(agreed([good, good]).go, true);
+});
+test('a profit above the bonus or a real loss is strange, a normal one is not', () => {
+  const s = (seenUsd) => strange({ bonusUsd: 100, seenUsd });
+  assert.deepEqual([s(151), s(149), s(-51), s(-49), s(null), s(undefined)], [true, false, true, false, false, false]);
 });

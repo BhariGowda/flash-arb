@@ -139,7 +139,7 @@ export const bringsPrice = (x, receipt, facts) => {
 
 /// calmFirst measures the days outside the crash first. trace reads the ETH transfers that left no log, and
 /// charges the winner with what the block builder got.
-export async function run(chain, { minutes = 1e9, calmFirst = false, trace = false } = {}) {
+export async function run(chain, { minutes = 1e9, calmFirst = false, trace = false, strict = { tokens: trace, shared: trace } } = {}) {
   const until = Date.now() + minutes * 60_000;
   const rpc = new Rpc(chain);
   const cfg = chains[chain];
@@ -162,7 +162,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   const ethUsd = await priceRows(chain, rpc, rowsIn);
 
   // With traces the winner's money is followed in every token that moved, not only the loan, the collateral and ETH.
-  const extra = trace ? await tokenPrices(chain, rpc, rowsIn) : new Map();
+  const extra = strict.tokens ? await tokenPrices(chain, rpc, rowsIn) : new Map();
   const known = (token, ts) => { const e = extra.get(token); const p = e?.[0](ts); return p ? p / 10 ** e[1] : null; };
 
   // For payments: a token without a price gives null, never zero.
@@ -358,7 +358,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   // A quote counts as usable when a small sale at the same moment pays about the oracle price. In a fixed order, because the
   // first event that asks decides how much that small sale is.
   if (trace) await Promise.all(real.map(async (x) => { const p = tokenUsd(x, x.m.collateralAsset.address.toLowerCase()); x.usable = x.quoted && x.usd !== null && !!p && (await market(x, p)) !== null; }));
-  const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, ...(trace && { moves: (t) => moves.get(t), builders, codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) });
+  const found = await keptProfit(rpc, real, (t) => cached.get(t), { morpho: MORPHO[chain], weth: cfg.tokens[cfg.native], price: tokenUsd, ethUsd, market, strict, ...(trace && { moves: (t) => moves.get(t), builders }), ...(strict.shared && { codeOf: (a) => rpc.request('eth_getCode', [a, hex(Math.max(...real.map((x) => x.block)))]) }) });
   const covered = quoter.covered();
   const traded = new Map([...cached].map(([t, r]) => { const l = [...swapPools(r)]; return [t, [l.length, l.filter((a) => !covered.has(a)).length]]; }));
   for (const x of real) x.swaps = traded.get(x.tx); // pools used, and how many of them the quotes do not know

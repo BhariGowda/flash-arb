@@ -113,13 +113,15 @@ export function funders(list, skip) {
 /// Sets seenUsd (profit after bid and gas) and bidUsd on every event. price(x, token) gives dollars per raw unit or null.
 /// With moves(tx), every ETH transfer of a transaction, ETH is followed like a token and needs no balances. builders are then
 /// neither the winner's nor pools, and payUsd and sideUsd on the events say what they were paid, inside and outside the transaction.
-export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf }) {
+/// strict.tokens: a token of the winner without a price makes the profit unknown. strict.shared: an address belongs to a winner only
+/// when a single operator uses it, because many protocols just receive. Both are on with moves. The Base and Robinhood Chain
+/// study ran without them.
+export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, ethUsd, market = async () => null, moves, builders = [], codeOf, strict = { tokens: !!moves, shared: !!moves } }) {
   const txs = new Map();
   for (const x of rows) { if (!txs.has(x.tx)) txs.set(x.tx, { tx: x.tx, liquidator: x.liquidator, block: x.block, ts: x.ts, rows: [], receipt: receipts(x.tx) }); txs.get(x.tx).rows.push(x); }
   const list = [...txs.values()];
   const users = new Map();
-  // With moves an address belongs to a winner only when a single operator uses it, because many protocols just receive.
-  const op = moves ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) : null;
+  const op = strict.shared ? operators([...rows].sort((a, b) => a.block - b.block || a.logIndex - b.logIndex)) : null;
   for (const t of list) {
     t.weth = low(weth);
     t.f = flows(t.receipt, weth, moves?.(t.tx) ?? []);
@@ -130,14 +132,14 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
   for (const t of list) for (const who of t.f.net.keys()) { const c = spoke.get(who) ?? [0, 0]; c[0]++; if (t.f.emitters.has(who)) c[1]++; spoke.set(who, c); }
   for (const t of list) for (const who of [...t.f.emitters]) { const c = spoke.get(who); if (c && 2 * c[1] < c[0]) t.f.emitters.delete(who); }
   const skip = new Set([low(morpho), low(weth), ...builders, ...(moves ? PROTOCOL : [])]);
-  if (codeOf) for (const a of await sharedKinds(list, users, skip, codeOf)) skip.add(a);
+  if (strict.shared && codeOf) for (const a of await sharedKinds(list, users, skip, codeOf)) skip.add(a);
   const funder = funders(list, skip);
   const wallets = new Map(); // receive-only wallet -> liquidators, a link between them
   const used = new Set(); // one balance change per address and block
   await pool(list, 40, async (t) => {
     // Without a known payment to the builder nobody can say what was kept.
     if (moves && t.rows.some((x) => !Number.isFinite(x.payUsd))) { for (const x of t.rows) Object.assign(x, { seenUsd: null, realUsd: null, bidUsd: null, held: null, paysGas: true }); return; }
-    const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)), !!moves);
+    const own = ownAddresses(t, t.f, users, skip, funder.get(low(t.liquidator)), strict.shared);
     const L = low(t.liquidator);
     const sum = new Map();
     for (const who of own) {
@@ -179,14 +181,14 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
     // Stock that was kept is worth what the pools paid for a small amount right after, not the oracle price.
     let gap = 0;
     // Stock that no pool we know gives a price for, or another token of the winner that has none.
-    let dark = !!moves && [...sum].some(([token, v]) => (v > DUST || v < -DUST) && !big.some((x) => price(x, token) !== null));
+    let dark = strict.tokens && [...sum].some(([token, v]) => (v > DUST || v < -DUST) && !big.some((x) => price(x, token) !== null));
     for (const [token, v] of sum) {
       const x = big.find((y) => low(y.m.collateralAsset.address) === token);
       if (!x || v <= 0n) continue;
       stock += Number(v) * at(token);
       if (Number(v) * at(token) < 100) continue;
       const p = await market(x, at(token));
-      if (p !== null) { gap += Number(v) * (at(token) - p); stock -= Number(v) * (at(token) - p); } else dark = true;
+      if (p !== null) { gap += Number(v) * (at(token) - p); stock -= Number(v) * (at(token) - p); } else if (moves) dark = true;
     }
     // How much of the seized collateral the winner still had afterwards, as a balance or in its own Morpho position.
     const seized = new Map();
@@ -222,7 +224,8 @@ export async function keptProfit(rpc, rows, receipts, { morpho, weth, price, eth
       x.held = heldShare;
       x.paysGas = !t.f.bid; // a relay sends auction transactions
       x.seenUsd = usd * part - (x.paysGas ? x.gasUsd : 0);
-      if (moves) { x.dark = dark; x.realUsd = realized(x.seenUsd, stock * part); }
+      if (strict.tokens) x.dark = dark;
+      if (moves) { x.realUsd = realized(x.seenUsd, stock * part); }
     }
   });
   return { wallets, funder };

@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { calmFigures } from './compare.js';
 import { CALM_DAYS, monthly } from './eth.js';
-import { finalGate, HOLDS, LIMIT, strip, UNPROVEN } from './eth-gate.js';
+import { agreed, finalGate, HOLDS, LIMIT, strip, UNPROVEN } from './eth-gate.js';
 import { byShare, nonceCheck, stats } from './eth-newcomers.js';
 import { median } from './math.js';
 import { inCrash, newcomerRows } from './newcomers.js';
@@ -21,17 +21,27 @@ export function winnableRow(events, d) {
   return { ...s, events: w.list, month: monthly(s.total), withoutMonth: monthly(s.without), leftMonth: monthly(s.left) };
 }
 
-/// More than the whole bonus was kept, or a loss was taken: the transaction did other business as well, or a wallet is missing.
-const strange = (x) => keptUsd(x) !== null && (x.seenUsd > x.bonusUsd + 50 || x.seenUsd < -50);
+/// Kept more than the whole bonus plus $50, or lost more than $50: the transaction did other business as well, or a wallet is missing.
+export const strange = (x) => Number.isFinite(x.seenUsd) && (x.seenUsd > x.bonusUsd + 50 || x.seenUsd < -50);
 
 export function decide(res, more) {
+  const groups = more.grouping.groups;
   const calm = res.events.filter((x) => !x.self && !inCrash(x.ts));
-  const bonus = sum(calm, (x) => x.bonusUsd);
-  const coverage = bonus ? sum(calm.filter((x) => x.usable), (x) => x.bonusUsd) / bonus : null;
-  const w = winnableRow(res.events.filter((x) => !inCrash(x.ts)), 1);
-  const fig = calmFigures(res, more.grouping.groups);
-  const s = stats(more.rows, (r) => r.monthCalm);
-  return { calm, bonus, coverage, w, fig, s, ...finalGate({ left: w.leftMonth, coverage, shares: fig.shares, newcomers: s.n, p75: s.p75 }) };
+  const look = (events, kept, rows) => {
+    const bonus = sum(events, (x) => x.bonusUsd);
+    const coverage = bonus ? sum(events.filter((x) => x.usable), (x) => x.bonusUsd) / bonus : null;
+    const w = winnableRow(events, 1);
+    const fig = calmFigures({ ...res, events }, groups, 1, kept);
+    const s = stats(rows, (r) => r.monthCalm);
+    return { bonus, coverage, w, fig, s, ...finalGate({ left: w.leftMonth, coverage, shares: fig.shares, newcomers: s.n, p75: s.p75 }) };
+  };
+  const gate = look(calm, keptUsd, more.rows);
+  // The strange events counted at exactly what was measured, and not at all. Newcomers stay newcomers without them.
+  const raw = (f) => (x) => (strange(x) ? x[f] : keptUsd(x) === null ? null : x[f]);
+  const by = (f) => newcomerRows(res, groups, more.calls, f);
+  const withThem = look(calm, raw('seenUsd'), by(raw('realUsd')));
+  const without = look(calm.filter((x) => !strange(x)), keptUsd, by((x) => (strange(x) || keptUsd(x) === null ? null : x.realUsd)));
+  return { calm, ...gate, plain: gate, withThem, without, ...agreed([gate, withThem, without]) };
 }
 
 const gateText = (d) => ({
@@ -39,7 +49,7 @@ const gateText = (d) => ({
   top3: `the top 3 operators hold ${share(d.fig.shares.quotes)} by our quotes, ${share(d.fig.shares.kept)} of the profit kept on chain and ${share(d.fig.shares.bonus)} of the gross bonus (the highest must be under 90%)`,
   newcomers: `the top 25% of all ${d.s.n} independent newcomers starts at ${usd(d.s.p75)} a month, realized, after failed gas (needs at least $300)`,
 });
-const whyUnproven = (d, c) => (c.status !== UNPROVEN ? '' : c.id === 'newcomers' ? ` Fewer than ${LIMIT.newcomers} independent newcomers.` : d.coverage < LIMIT.coverage ? ` Only ${pct(d.coverage)} of the calm gross bonus has a usable quote, 70% is needed.` : ' A share could not be measured.');
+const whyUnproven = (d, c) => (c.status !== UNPROVEN ? '' : c.flips ? ' It comes out differently with and without the events whose kept profit the liquidation cannot explain.' : c.id === 'newcomers' ? ` Fewer than ${LIMIT.newcomers} independent newcomers.` : d.coverage < LIMIT.coverage ? ` Only ${pct(d.coverage)} of the calm gross bonus has a usable quote, 70% is needed.` : ' A share could not be measured.');
 
 export function stage1Text(s, stage2) {
   const why = [...groups(s.markets.filter((m) => s.excluded[m.marketId]), (m) => s.excluded[m.marketId].why)];
@@ -75,7 +85,21 @@ The method of the Base and Robinhood Chain study (docs/liquidation-study.md) wit
 6. **Loan tokens.** Mainnet has many small markets in real tokens that Morpho does not list. A loan token is genuine when a listed market uses it, or when Morpho does not mark it as unrecognized and DefiLlama prices exactly that address with a confidence of 0.9 or more.
 7. **Failed transactions** come from the whole window of SQD's archive, not from a sample. Failed attempts inside a bundle never reach a block and cost nothing.`;
 
-export function writeEthReport({ s1, res, more, others, cu, file }) {
+/// fixes: phase 2 measured again in a copy with the two corrections of the kept profit, one list per chain, the first row without them.
+function fixesText(p, fixes) {
+  if (!fixes) return;
+  p('## The two kept-profit fixes and the older study');
+  p('Two mistakes were fixed for Ethereum: a token that nobody prices counted as nothing instead of making the profit unknown, and an address that several operators pay into counted as the winner\'s wallet. **Both only run for Ethereum.** That is why the Base and Robinhood Chain study came out identical, it does not show that the fixes have no effect there. So they were switched on in a copy. docs/liquidation-study.md was not changed.');
+  const name = { none: 'as published', tokens: 'unpriced tokens', shared: 'shared addresses', both: 'both' };
+  p(table(['60 days', 'Fix', 'Events with another kept profit', 'Now unknown', 'Kept, 60 days', 'Kept, calm', 'Top 3 by kept profit, calm', 'Newcomers, median', 'Top 25% from', 'Best', 'Verdict'], fixes.runs.map((x) => [NAMES[x.chain], name[x.v], `${n(x.changed)} of ${n(x.events)}`, n(x.nowUnknown), usd(x.kept60), usd(x.keptCalm), share(x.shares.kept), x.p75 === null ? 'not measured' : usd(x.median), x.p75 === null ? 'not measured' : usd(x.p75), x.p75 === null ? 'not measured' : usd(x.best), x.go ? 'GO' : 'NO-GO'])));
+  const flips = fixes.runs.filter((x) => { const b = fixes.runs.find((y) => y.chain === x.chain && y.v === 'none'); return x.go !== b.go || x.checks.some((c, i) => c !== b.checks[i]); });
+  p(flips.length ? `**A condition of the older study changes** with: ${flips.map((x) => `${NAMES[x.chain]}, ${name[x.v]}`).join('; ')}.` : 'No condition of the older study changes with any of them, so both verdicts stay NO-GO.');
+  p('Is the shared-address fix right there? It moves the money of these addresses out of the kept profit. An address without code that several liquidators pay everything into can also be the wallet of one owner with several contracts. Then the published number is right and the fix is wrong.');
+  p(table(['Shared addresses that only receive', 'Kind', 'Transactions', 'Liquidators', 'Kept profit that moves'], fixes.addresses.slice(0, 16).map((x) => [`${NAMES[x.chain]} \`${x.address}\``, x.code ? 'contract' : 'no code', n(x.txs), n(x.liquidators), usd(x.usd)])));
+  p(table(['Kept profit that moves with the shared-address fix', 'Contracts', 'No code'], ['base', 'robinhood'].map((c) => { const l = fixes.addresses.filter((x) => x.chain === c); return [NAMES[c], usd(sum(l.filter((x) => x.code), (x) => x.usd)), usd(sum(l.filter((x) => !x.code), (x) => x.usd))]; })));
+}
+
+export function writeEthReport({ s1, res, more, others, fixes, cu, file }) {
   const out = [];
   const p = (...x) => out.push(...x, '');
   const d = res ? decide(res, more) : null;
@@ -90,10 +114,12 @@ export function writeEthReport({ s1, res, more, others, cu, file }) {
     ]));
     p('GO needs all three. NOT PROVEN counts as a no.');
     if (res.stopped) p(`**Incomplete** (${res.stopped}): ${pct(res.doneRepaidUsd / res.keptRepaidUsd)} of the repaid value measured, calm period first.`);
+    strangeText(p, d);
     compare(p, d, others);
   }
   out.push(stage1Text(s1, !!d));
   if (d) stage2Text(p, res, more, d);
+  if (d) fixesText(p, fixes);
   p('## Excluded markets');
   p(exclusions(res ?? { markets: s1.markets.map((m) => { const ev = s1.all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, events: ev.length, excluded: s1.excluded[m.marketId] ?? null }; }) }));
   p(METHOD);
@@ -101,6 +127,18 @@ export function writeEthReport({ s1, res, more, others, cu, file }) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${out.join('\n').trimEnd()}\n`);
   return { go, d };
+}
+
+function strangeText(p, d) {
+  const l = d.calm.filter(strange).sort((a, b) => Math.abs(b.seenUsd) - Math.abs(a.seenUsd));
+  const out = l.filter((x) => keptUsd(x) === null);
+  p('### Events whose kept profit the liquidation cannot explain');
+  p(`In ${l.length} calm events the winner kept more than the bonus plus $50, or lost more than $50. ${out.length} of them were already unknown in the gate, because the profit is outside -50% to 150% of the bonus or a token has no price. The other ${l.length - out.length} count there as measured. The whole gate again, with all ${l.length} at what was measured and with none of them:`);
+  const row = (t, g) => [t, usd(g.w.leftMonth), g.checks[0].status, share(g.fig.shares.kept), share(g.checks[1].value), g.checks[1].status, usd(g.s.p75), g.checks[2].status, pct(g.coverage), g.go ? 'GO' : 'NO-GO'];
+  p(table(['Calm', 'Winnable, stripped', '', 'Top 3 by kept profit', 'Top 3, highest measure', '', 'Newcomers, top 25% from', '', 'Usable quotes', 'Verdict'], [row('**As the gate defines it**', d.plain), row('With all of them', d.withThem), row('Without them', d.without)]));
+  const flips = d.checks.filter((c) => c.flips);
+  p(flips.length ? `${flips.length} condition${flips.length > 1 ? 's change' : ' changes'}, so ${flips.length > 1 ? 'they are' : 'it is'} NOT PROVEN.` : 'No condition changes and the verdict is the same in all three.');
+  p(table(['Event', 'Market', 'Bonus', 'Paid to the builder', 'Kept, as measured', 'In the gate', 'Winner'], l.map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.bonusUsd), usd(x.payUsd), usd(x.seenUsd), keptUsd(x) === null ? 'unknown' : 'as measured', `\`${x.liquidator.slice(0, 10)}\``])));
 }
 
 function compare(p, d, others) {
@@ -195,7 +233,6 @@ function newcomerText(p, res, more, d) {
   const spent = (r) => Math.max(0, r.sent.calm - new Set(r.calm.map((x) => x.tx)).size) * (r.nCalls ? r.calls / r.nCalls : fee);
   p(table(['A month', 'Operators', 'Median', 'Top 25% starts at', 'Best', 'Lost money', 'At least $300'], [
     ['**Calm, realized**', ...col(rows, (r) => r.monthCalm)], ['Calm, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.monthCalm)], ['Calm, realized by the phase 2 formula', ...col(by(byShare), (r) => r.monthCalm)],
-    ['Calm, realized, without events whose profit the liquidation cannot explain', ...col(by((x) => (strange(x) ? 0 : x.realUsd)), (r) => r.monthCalm)],
     ['Calm, realized, only those with a calm liquidation', ...col(active, (r) => r.monthCalm)], ['Calm, realized, failed transactions not charged', ...col(rows, (r) => r.monthCalm + (r.failedCalm * 30) / days(r))],
     ['Calm, realized, every transaction their senders sent is charged', ...col(rows, (r) => r.monthCalm + ((r.failedCalm - spent(r)) * 30) / days(r))], ['All 60 days, realized', ...col(rows, (r) => r.month)], ['All 60 days, kept, unsold collateral included', ...col(by(keptUsd), (r) => r.month)],
   ]));
@@ -215,7 +252,7 @@ function limits(res, more, d, cu) {
 - **Quotes.** ${pct(1 - d.coverage)} of the calm gross bonus has no usable quote. Those events are not valued at the oracle price anywhere in the gates.
 - **Payments.** ${n(events.filter((x) => !Number.isFinite(x.payUsd)).length)} events have an unknown payment. A payment from a wallet of the winner that did not send the liquidation cannot be seen. An address that only receives counts as the winner's own, so a payment to an unknown third party can look like profit.
 - **Wallets.** ${usd(sum(d.calm, (x) => x.others))} of the calm bonus went to addresses that are not clearly the winner's, ${usd(sum(d.calm, (x) => x.rest))} does not add up.
-- **Mixed transactions.** ${n(d.calm.filter(strange).length)} calm events kept more than their bonus plus $50, or lost more than $50. The transaction did other business too, or a wallet is missing. They add up to ${usd(sum(d.calm.filter(strange), keptUsd))}. The gates use them as measured, a row in the newcomer table leaves them out.
+- **Mixed transactions.** ${n(d.calm.filter(strange).length)} calm events have a kept profit that the liquidation cannot explain. The section after the verdict shows the gate with and without them.
 - **Collateral that was kept.** What it brought later is not known.
 - **Operators.** Two contracts of one person with no link on chain count as two. A new address of an old operator with no link counts as a newcomer.
 - **Failed bundles** leave no trace, so nobody can say how often the newcomers tried.
