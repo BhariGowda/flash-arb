@@ -2,7 +2,7 @@ import './support/liq-dir.js';
 import assert from 'node:assert/strict';
 import { appendFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { exclusion, isSelf, readCode } from '../liq/filters.js';
+import { exclusion, isSelf, readCode, WHY } from '../liq/filters.js';
 import { bestSplit, bonusFactor, debt, delayBlocks, feed, impliedPrice, isLiquidatable, median, next, operators, startSearch, topShare, trigger, WAD, winnable } from '../liq/math.js';
 import { BID, flows, funders, keptProfit, ownAddresses, swapPools, WITHDRAWAL } from '../liq/kept.js';
 import { Scanner } from '../core.js';
@@ -105,18 +105,18 @@ test('median and top share', () => {
 
 const USDG = '0x5fc5360d0400a0fd4f2af552add042d716f1d168';
 const part = (address, x = {}) => ({ address, setters: [], spot: [], average: [], rate: false, isPool: false, isToken: false, ...x });
-const judge = (self, reads, loan = USDG, reviewed) => exclusion({ loan, genuineLoans: new Set([USDG]), oracle: { address: '0xo', self: part('0xo', self), reads }, reviewed })?.why ?? null;
+const judge = (self, reads, loan = USDG, reviewed, control) => exclusion({ loan, genuineLoans: new Set([USDG]), oracle: { address: '0xo', self: part('0xo', self), reads }, reviewed, control })?.why ?? null;
 const feedPart = part('0xf', { feedOwnerOk: true });
 test('filters', () => {
   assert.equal(judge({}, [feedPart]), null);
-  assert.equal(judge({}, [feedPart], '0x8C864e587D054CBA3fC8d79054A700DC93988796'), 'fake or unverified loan token');
+  assert.equal(judge({}, [feedPart], '0x8C864e587D054CBA3fC8d79054A700DC93988796'), WHY.loan);
   assert.equal(judge({}, [feedPart], USDG.toUpperCase().replace('0X', '0x')), null, 'address case does not matter');
-  assert.equal(judge({ setters: ['setPrice(uint256)'] }, [feedPart]), 'owner-settable price');
-  assert.equal(judge({}, [part('0xf', { feedOwnerOk: false })]), 'owner-settable price');
-  assert.equal(judge({}, []), 'owner-settable price', 'a stored price');
-  assert.equal(judge({}, [part('0xt', { isToken: true })]), 'owner-settable price');
+  assert.equal(judge({ setters: ['setPrice(uint256)'] }, [feedPart]), WHY.unclear, 'a name alone does not prove control');
+  assert.equal(judge({}, [part('0xf', { feedOwnerOk: false })]), WHY.unclear);
+  assert.equal(judge({}, []), WHY.fixed, 'a stored price');
+  assert.equal(judge({}, [part('0xt', { isToken: true })]), WHY.fixed);
   assert.equal(judge({}, [part('0xv', { isToken: true, rate: true })]), null, 'a vault share rate is an outside source');
-  assert.equal(judge({ spot: ['slot0'] }, [part('0xp', { isPool: true })]), 'DEX spot price');
+  assert.equal(judge({ spot: ['slot0'] }, [part('0xp', { isPool: true })]), WHY.spot);
   assert.equal(judge({}, [part('0xa', { average: ['observe'] }), part('0xp', { isPool: true, spot: ['slot0'] })]), null, 'a time-weighted pool price stays');
   assert.equal(judge({ setters: ['setPrice(uint256)'] }, [], USDG, { '0xo': { keep: true } }), null, 'read by hand');
 });

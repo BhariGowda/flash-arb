@@ -116,6 +116,22 @@ export async function priceRows(chain, rpc, rows) {
   return ethUsd;
 }
 
+/// Block of the last liquidation of a market.
+export const lastBlock = (rows) => { const m = new Map(); for (const x of rows) m.set(x.market, Math.max(m.get(x.market) ?? 0, x.block)); return (id) => m.get(id); };
+
+/// Every market with its number of events and, for the ones left out, the repaid value and the full bonus in dollars.
+export async function marketList(chain, rpc, all, markets, excluded) {
+  const out = all.filter((x) => excluded[x.market]).map((x) => ({ ...x }));
+  await priceRows(chain, rpc, out);
+  return markets.map((m) => {
+    const ev = all.filter((x) => x.market === m.marketId);
+    const left = out.filter((x) => x.market === m.marketId);
+    const total = (f) => left.reduce((s, x) => s + (x[f] ?? 0), 0);
+    return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals,
+      ...(excluded[m.marketId] && { repaidUsd: total('repaidUsd'), bonusUsd: total('bonusUsd'), unpriced: left.filter((x) => x.repaidUsd === null).length, borrowers: Object.fromEntries([...new Set(left.map((x) => x.borrower.toLowerCase()))].map((b) => [b, left.reduce((s, x) => s + (x.borrower.toLowerCase() === b ? x.repaidUsd ?? 0 : 0), 0)])) }), excluded: excluded[m.marketId] ?? null };
+  });
+}
+
 /// Hourly prices of every token that moved in these transactions: address -> [price(ts), decimals]. Tokens without a price are left out.
 async function tokenPrices(chain, rpc, rows) {
   const tokens = new Set();
@@ -150,7 +166,8 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
   say(chain, 'random events confirmed on Alchemy', JSON.stringify(spot));
 
   const markets = [...new Map(all.map((x) => [x.market, x.m])).values()];
-  const { excluded, facts } = await filterMarkets(chain, rpc, markets, end);
+  const { excluded, facts } = await filterMarkets(chain, rpc, markets, end, lastBlock(all));
+  const described = await marketList(chain, rpc, all, markets, excluded);
   const rowsIn = all.filter((x) => !excluded[x.market] && x.m.collateralAsset);
   say(chain, `markets ${markets.length}, excluded ${Object.keys(excluded).length}, events left ${rowsIn.length}`);
 
@@ -201,7 +218,7 @@ export async function run(chain, { minutes = 1e9, calmFirst = false, trace = fal
       delay: x.delay, capped: x.capped, trigger: x.trigger, sameTx: x.sameTx, paused: x.paused, session: x.session, stock: x.stock, win: x.win, early: x.early, crowd: x.crowd, bidUsd: x.bidUsd, paysGas: x.paysGas, pools: x.pools, others: x.others, gap: x.gap, rest: x.rest, held: x.held, swaps: x.swaps, paidDelay: x.paidDelay, paidNet: x.paidNet, openDelay: x.openDelay, openNet: x.openNet, implied: x.implied?.toString() ?? null,
       to: trace ? cached.get(x.tx)?.to : undefined, payUsd: x.payUsd, payUnknown: x.payUnknown, sideUsd: x.sideUsd, dark: x.dark, realUsd: x.realUsd, usable: x.usable }));
     const res = { chain, check, spot, sources, ...(trace && { replayed, builders: builders.size }), stopped, start: START, end: END, keptEvents: rowsIn.length, keptRepaidUsd: worth(rowsIn), doneRepaidUsd: worth(done), unpriced: rowsIn.filter((x) => x.usd === null).length,
-      markets: markets.map((m) => { const ev = all.filter((x) => x.market === m.marketId); return { id: m.marketId, pair: `${m.collateralAsset?.symbol}/${m.loanAsset.symbol}`, listed: m.listed, lltv: Number(m.lltv) / 1e18, events: ev.length, repaid: ev.reduce((s, x) => s + Number(x.repaidAssets), 0) / 10 ** m.loanAsset.decimals, excluded: excluded[m.marketId] ?? null }; }),
+      markets: described,
       firstSeen: hist, firstBlock: check.first, lastBlock: check.last, wallets: who[0], funderOf: who[1], ethUsd: Object.fromEntries(Array.from({ length: DAYS + 1 }, (_, i) => [new Date((START + i * 86_400) * 1000).toISOString().slice(0, 10), ethUsd(Math.min(END, START + i * 86_400))])), events: out };
     writeFileSync(join(DIR, `${name}.json`), JSON.stringify(res));
     return res;

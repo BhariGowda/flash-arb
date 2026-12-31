@@ -6,7 +6,7 @@ import { slim } from './measure.js';
 import { daysBetween, group, inCrash } from './newcomers.js';
 import { filterMarkets } from './oracles.js';
 import { hex, pool } from './rpc.js';
-import { bringsPrice, END, events, fromLog, LIQUIDATE, priceRows, same, say, spotCheck, START } from './study.js';
+import { bringsPrice, END, events, fromLog, lastBlock, LIQUIDATE, priceRows, same, say, spotCheck, START } from './study.js';
 
 export const CU = { stage1: 1_000, stage2: 400_000 };
 export const CALM_DAYS = daysBetween(START, END, true);
@@ -61,7 +61,7 @@ export async function stage1(rpc) {
   say(chain, 'events', JSON.stringify(check), 'random events', JSON.stringify(spot));
 
   const markets = [...new Map(all.map((x) => [x.market, x.m])).values()];
-  const { excluded, facts } = await filterMarkets(chain, rpc, markets, end);
+  const { excluded, facts } = await filterMarkets(chain, rpc, markets, end, lastBlock(all));
   const rows = all.filter((x) => !excluded[x.market] && x.m.collateralAsset);
   await priceRows(chain, rpc, rows);
   const receipts = new Map();
