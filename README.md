@@ -1,6 +1,6 @@
-# flash-arb
+# flash-lab
 
-[![tests](https://github.com/BhariGowda/flash-arb/actions/workflows/test.yml/badge.svg)](https://github.com/BhariGowda/flash-arb/actions/workflows/test.yml)
+[![tests](https://github.com/BhariGowda/flash-lab/actions/workflows/test.yml/badge.svg)](https://github.com/BhariGowda/flash-lab/actions/workflows/test.yml)
 
 Research on whether a newcomer can earn money with flash loans on Base, Robinhood Chain or Ethereum, by arbitrage between two pools or by Morpho Blue liquidations.
 
@@ -75,8 +75,8 @@ flowchart LR
 Needs [Foundry](https://getfoundry.sh) and Node.js. Version 24 was used here. No RPC URL is needed.
 
 ```bash
-git clone --recurse-submodules https://github.com/BhariGowda/flash-arb.git
-cd flash-arb
+git clone --recurse-submodules https://github.com/BhariGowda/flash-lab.git
+cd flash-lab
 forge test
 cd scanner
 npm ci
