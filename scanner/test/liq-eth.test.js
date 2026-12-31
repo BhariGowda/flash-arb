@@ -12,7 +12,7 @@ import { judge } from '../liq/kinds.js';
 import { bothEnds, pctRange, range, rangeSection, usdRange } from '../liq/ranges.js';
 import { agreed, finalGate, strip } from '../liq/eth-gate.js';
 import { entries, nonceCheck } from '../liq/eth-newcomers.js';
-import { strange, upperBound, winnableRow } from '../liq/eth-report.js';
+import { endsSentence, endsText, strange, upperBound, winnableRow } from '../liq/eth-report.js';
 import { winnable } from '../liq/math.js';
 
 const addr = (n) => `0x${n.toString(16).padStart(40, 'a')}`;
@@ -258,6 +258,15 @@ test('a condition that flips between two ways of counting is not proven', () => 
   assert.equal(agreed([good, good, bad]).go, false);
   assert.deepEqual(agreed([bad, bad]).checks.map((c) => c.status), ['FAILS', 'HOLDS', 'HOLDS']);
   assert.equal(agreed([good, good]).go, true);
+});
+test('a condition that differs between the ends is named at both, and the low end keeps its status', () => {
+  const at = (kept) => finalGate({ ...fine, p75: 0, shares: { quotes: 0.79, kept, bonus: 0.65 } });
+  const d = (low, high) => ({ checks: at(low).checks, plain: at(low), high: at(high) });
+  assert.equal(endsText(d(0.858, 0.915), 1), 'HOLDS at the low end, FAILS at the high end');
+  assert.equal(endsText(d(0.858, 0.915), 2), 'FAILS');
+  assert.equal(endsSentence(d(0.858, 0.915)), 'The verdict is NO-GO at both ends, but 1 of 3 conditions does not come out the same: the top 3 share holds at the low end, fails at the high end. The gate uses the low end.');
+  assert.equal(endsSentence(d(0.858, 0.86)), 'The verdict is NO-GO at both ends, and every condition comes out the same.');
+  assert.equal(endsText({ ...d(0.858, 0.915), high: null }, 1), 'HOLDS');
 });
 test('a profit above the bonus or a real loss is strange, a normal one is not', () => {
   const s = (seenUsd) => strange({ bonusUsd: 100, seenUsd });

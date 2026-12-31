@@ -13,7 +13,7 @@ const { CU, stage1 } = await import('./liq/eth.js');
 const { newcomers, real } = await import('./liq/eth-newcomers.js');
 const { group, newcomerRows } = await import('./liq/newcomers.js');
 const { withDelays } = await import('./liq/ranges.js');
-const { writeEthReport } = await import('./liq/eth-report.js');
+const { endsText, writeEthReport } = await import('./liq/eth-report.js');
 const { BudgetError, budget, DIR, Rpc } = await import('./liq/rpc.js');
 const { END, run, say, START } = await import('./liq/study.js');
 
@@ -25,7 +25,7 @@ const write = (x) => {
   const out = here('../docs/eth-liquidation-study.md');
   const r = writeEthReport({ ...x, cu: cu(), file: out });
   console.log(`\nethereum: ${r.go ? 'GO' : 'NO-GO'}`);
-  for (const c of r.d?.checks ?? []) console.log(`  ${c.id}: ${c.status} (${c.value})`);
+  for (const [i, c] of (r.d?.checks ?? []).entries()) console.log(`  ${c.id}: ${endsText(r.d, i)} (${c.value})`);
   if (r.d) console.log(`  usable quotes: ${(100 * r.d.coverage).toFixed(1)}% of the calm gross bonus`);
   console.log(`\nwritten to ${out}`);
 };

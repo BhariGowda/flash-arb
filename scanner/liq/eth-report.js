@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { calmFigures, operatorShare } from './compare.js';
 import { CALM_DAYS, monthly } from './eth.js';
-import { agreed, finalGate, HOLDS, LIMIT, strip, UNPROVEN } from './eth-gate.js';
+import { agreed, FAILS, finalGate, HOLDS, LIMIT, strip, UNPROVEN } from './eth-gate.js';
 import { byShare, nonceCheck, stats } from './eth-newcomers.js';
 import { median } from './math.js';
 import { daysBetween, inCrash, newcomerRows } from './newcomers.js';
@@ -53,9 +53,10 @@ function crashSection(p, d) {
   const all = d.crash;
   const word = (c) => (c.status === HOLDS ? true : c.status === UNPROVEN ? '**not proven**' : false);
   const both = (i, f) => [[f(d.plain.checks[i].value), word(d.checks[i])], [f(all.checks[i].value), word(all.checks[i])]];
+  const top3 = d.high ? [['top 3 operators, highest measure, low end, decides', 'under 90%', ...both(1, share)], ['the same at the high end, not deciding', '', ...[d.high, d.highCrash].map((g) => [share(g.checks[1].value), word(g.checks[1])])]] : [['top 3 operators, highest measure', 'under 90%', ...both(1, share)]];
   p('### With and without the crash');
   p(crashTable([{ name: 'Ethereum', decides: 'the first column decides', go: [d.go, all.go], conditions: [
-    ['winnable a month, without the largest event and the best minute', 'more than $300', ...both(0, usd)], ['top 3 operators, highest measure, low end', 'under 90%', ...both(1, share)], ['top 25% of newcomers starts at, realized a month', 'at least $300', ...both(2, usd)]] }]));
+    ['winnable a month, without the largest event and the best minute', 'more than $300', ...both(0, usd)], ...top3, ['top 25% of newcomers starts at, realized a month', 'at least $300', ...both(2, usd)]] }]));
   const c = all.checks[2];
   if (all.coverage < LIMIT.coverage) p(`With the crash only ${pct(all.coverage)} of the bonus has a usable quote, and ${pct(LIMIT.coverage)} is needed. That is why the first two conditions are not proven there.`);
   p(`Leaving the crash out ${d.go === all.go ? 'does not change this verdict' : '**changes this verdict**'}. ${c.status === HOLDS ? 'With it included the newcomer condition holds.' : `Even with it included the top 25% of newcomers starts at ${usd(c.value)} a month realized, and ${usd(LIMIT.month)} is needed.`}`);
@@ -88,13 +89,31 @@ export function decide(res, more) {
   const by = (f) => newcomerRows(res, groups, more.calls, f);
   const withThem = look(calm, raw('seenUsd'), by(raw('realUsd')));
   const without = look(calm.filter((x) => !strange(x)), keptUsd, by((x) => (strange(x) || keptUsd(x) === null ? null : x.realUsd)));
-  const high = more.high ? decide(more.high.res, more.high).plain : null; // the other end of the kept profit
+  const top = more.high ? decide(more.high.res, more.high) : null; // the other end of the kept profit
+  const high = top?.plain ?? null;
   const keptOf = (l) => sum(l, keptUsd);
   const calmHigh = more.high?.res.events.filter((x) => !x.self && !inCrash(x.ts));
   const ends = (f) => (high ? [f(gate), f(high)].sort((a, b) => a - b) : null);
   const ranges = high && { kept: [keptOf(calm), keptOf(calmHigh)].sort((a, b) => a - b), top3: ends((g) => g.fig.shares.kept), worst: ends((g) => g.checks[1].value), p75: ends((g) => g.s.p75), median: ends((g) => g.s.median) };
-  return { calm, crash: withCrash(res, more), ...gate, plain: gate, withThem, without, high, ranges, keptHigh: calmHigh, ...agreed([gate, withThem, without, ...(high ? [high] : [])]) };
+  return { calm, crash: withCrash(res, more), ...gate, plain: gate, withThem, without, high, highCrash: top?.crash, ranges, keptHigh: calmHigh,
+    // The low end decides every condition. A GO still needs the same answer at the high end.
+    checks: agreed([gate, withThem, without]).checks, go: agreed([gate, withThem, without, ...(high ? [high] : [])]).go };
 }
+
+/// Status of a condition. Where the two ends of the kept profit disagree it names both.
+export function endsText(d, i, word = (s) => s) {
+  const [a, b] = [d.checks[i].status, d.high?.checks[i].status ?? d.checks[i].status];
+  return a === b ? word(a) : `${word(a)} at the low end, ${word(b)} at the high end`;
+}
+
+/// What the high end of the kept profit does to the verdict and to each condition.
+export function endsSentence(d) {
+  const flips = d.checks.flatMap((c, i) => (c.status !== d.high.checks[i].status ? [i] : []));
+  const verdict = d.plain.go === d.high.go ? `The verdict is ${d.plain.go ? 'GO' : 'NO-GO'} at both ends` : '**The verdict changes inside the range, so it is not settled**';
+  const name = ['winnable profit', 'the top 3 share', 'the top 25% of newcomers'];
+  return flips.length ? `${verdict}, but ${flips.length} of 3 conditions ${flips.length > 1 ? 'do' : 'does'} not come out the same: ${flips.map((i) => `${name[i]} ${endsText(d, i, says)}`).join('; ')}. The gate uses the low end.` : `${verdict}, and every condition comes out the same.`;
+}
+const says = (s) => ({ [HOLDS]: 'holds', [FAILS]: 'fails', [UNPROVEN]: 'is not proven' })[s];
 
 const gateText = (d) => ({
   winnable: `winnable profit without the largest event and the best remaining minute is ${usd(d.w.leftMonth)} a month (needs more than $300)`,
@@ -168,11 +187,11 @@ export function writeEthReport({ s1, res, more, others, fixes, cu, file }) {
   const go = d?.go ?? false;
   p('# Could a new Morpho Blue liquidator earn $300 a month on Ethereum?');
   p(`Read-only study of the liquidations between ${day(s1.start)} and ${day(s1.end)} UTC (60 days). Written by \`npm run liq-study-eth\`. The calm period is that window without December 3 to 5, 2026 (${CALM_DAYS} days). December 3 to 5 was cut out after the Base data had been read and showed that the crash held most of the profit there. The limits below were written down before the Ethereum results were known, with that cut already in them. One status, NOT PROVEN for winnable profit that hangs on unquoted collateral, was added after the results were known.`);
-  p(`**Ethereum: ${go ? 'GO' : 'NO-GO'}.** ${d ? d.checks.map((c) => `${c.status === HOLDS ? 'Holds' : c.status === UNPROVEN ? 'Not proven' : 'Fails'}: ${gateText(d)[c.id]}.${whyUnproven(d, c)}`).join(' ') : 'The pre-screen did not pass.'}`);
+  p(`**Ethereum: ${go ? 'GO' : 'NO-GO'}.** ${d ? d.checks.map((c, i) => { const t = endsText(d, i, (s) => (s === UNPROVEN ? 'not proven' : says(s))); return `${t[0].toUpperCase()}${t.slice(1)}: ${gateText(d)[c.id]}.${d.high && d.high.checks[i].status !== c.status ? ' The gate uses the low end.' : ''}${whyUnproven(d, c)}`; }).join(' ') : 'The pre-screen did not pass.'}`);
   if (d) {
     p(table(['Final gate, calm period', 'Result', 'Status'], [
-      ['Winnable a month, without the largest event and the best minute', usd(d.w.leftMonth), d.checks[0].status], ['Top 3 operators, highest of three measures', pctRange(d.ranges?.worst) ?? share(d.checks[1].value), d.checks[1].status],
-      ['Top 25% of all independent newcomers starts at, realized', usd(d.s.p75), d.checks[2].status], ['Calm gross bonus with a usable quote', pct(d.coverage), d.coverage >= LIMIT.coverage ? 'enough' : 'under 70%'],
+      ['Winnable a month, without the largest event and the best minute', usd(d.w.leftMonth), endsText(d, 0)], ['Top 3 operators, highest of three measures', pctRange(d.ranges?.worst) ?? share(d.checks[1].value), endsText(d, 1)],
+      ['Top 25% of all independent newcomers starts at, realized', usd(d.s.p75), endsText(d, 2)], ['Calm gross bonus with a usable quote', pct(d.coverage), d.coverage >= LIMIT.coverage ? 'enough' : 'under 70%'],
     ]));
     p(`GO needs all three. NOT PROVEN counts as a no.${mark(d) && d.coverage >= LIMIT.coverage ? ' By the rule written down before the Ethereum results, 70% of the bonus quoted, the first condition was a plain fail. It was moved to NOT PROVEN after the results were known, because the answer hangs on collateral we cannot quote. That does not change the verdict.' : ''}`);
     crashSection(p, d);
@@ -202,7 +221,7 @@ function strangeText(p, d) {
   const row = (t, g) => [t, usd(g.w.leftMonth), g.checks[0].status, share(g.fig.shares.kept), share(g.checks[1].value), g.checks[1].status, usd(g.s.p75), g.checks[2].status, pct(g.coverage), g.go ? 'GO' : 'NO-GO'];
   p(table(['Calm', 'Winnable, stripped', '', 'Top 3 by kept profit', 'Top 3, highest measure', '', 'Newcomers, top 25% from', '', 'Usable quotes', 'Verdict'], [row('**As the gate defines it**', d.plain), row('With all of them', d.withThem), row('Without them', d.without)]));
   const flips = d.plain.checks.filter((c, i) => [d.withThem, d.without].some((g) => g.checks[i].status !== c.status));
-  p(flips.length ? `${flips.length} condition${flips.length > 1 ? 's change' : ' changes'}, so ${flips.length > 1 ? 'they are' : 'it is'} NOT PROVEN.` : 'No condition changes and the verdict is the same in all three.');
+  p(flips.length ? `${flips.length} condition${flips.length > 1 ? 's change' : ' changes'}, so ${flips.length > 1 ? 'they are' : 'it is'} NOT PROVEN.` : 'All three rows count the low end of the kept profit, described below. Between them every condition and the verdict stay the same.');
   p(table(['Event', 'Market', 'Bonus', 'Paid to the builder', 'Kept, as measured', 'In the gate', 'Operator'], l.map((x) => [`${day(x.ts)} \`${x.tx.slice(0, 12)}\``, x.pair, usd(x.bonusUsd), usd(x.payUsd), usd(x.seenUsd), keptUsd(x) === null ? 'unknown' : 'as measured', `\`${nameOf(d, x.liquidator).slice(0, 10)}\``])));
 }
 
@@ -212,8 +231,7 @@ function rangeText(p, d) {
   p(`${WHY} The gates use the low end.`);
   const row = (t, g) => [t, usd(monthly(sum(g === d.high ? d.keptHigh : d.calm, keptUsd))), share(g.fig.shares.kept), g.checks[1].status, usd(g.s.median), usd(g.s.p75), g.checks[2].status, usd(g.w.leftMonth), g.checks[0].status, g.go ? 'GO' : 'NO-GO'];
   p(table(['Calm', 'Kept a month', 'Top 3 by kept profit', '', 'Newcomers, median', 'Top 25% from', '', 'Winnable, stripped', '', 'Verdict'], [row('**Low end**, every shared address left out', d.plain), row('High end, only known contracts left out', d.high)]));
-  const flips = d.plain.checks.filter((c, i) => c.status !== d.high.checks[i].status).length;
-  p(`${d.plain.go === d.high.go ? `The verdict is ${d.plain.go ? 'GO' : 'NO-GO'} at both ends` : '**The verdict changes inside the range, so it is not settled**'}${flips ? `, but ${flips} of 3 conditions change and are NOT PROVEN` : ', and no condition changes'}.`);
+  p(endsSentence(d));
 }
 
 function compare(p, d, others, fixes) {
