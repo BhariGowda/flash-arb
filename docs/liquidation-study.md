@@ -230,13 +230,13 @@ The first condition leans on one moment. 94.2% of the calm profit ($13,961, 124 
 | --- | ---: | ---: | ---: | ---: |
 | Gross bonus at the oracle price | $27,658,263 | 100.0% | $10,940,043 | 100.0% |
 | Auction bids | $14,546,904 | 52.6% | $8,282,346 | 75.7% |
-| Swap fees, slippage and pools paying less than the oracle price | $6,210,221 | 22.5% | $613,801 | 5.6% |
+| Swap fees, slippage and pools paying less than the oracle price | $6,200,043 | 22.4% | $603,623 | 5.5% |
 | Stock kept, worth less in the pools than at the oracle price | $477,725 | 1.7% | $125,096 | 1.1% |
-| Gas | $514,542 | 1.9% | $167,696 | 1.5% |
+| Gas | $515,196 | 1.9% | $168,349 | 1.5% |
 | Went to another address that is not clearly the winner's | $392,227 | 1.4% | $94,922 | 0.9% |
 | **Kept by the winners** | $5,486,629 | 19.8% | $1,637,590 | 15.0% |
-| Events whose logs do not show the profit | $30,611 | 0.1% | $21,755 | 0.2% |
-| Does not add up | -$596.77 | -0.0% | -$3,163 | -0.0% |
+| Events whose logs do not show the profit | $39,810 | 0.1% | $30,955 | 0.3% |
+| Does not add up | -$270.60 | -0.0% | -$2,837 | -0.0% |
 
 | Kept the most | Events | Gross bonus | Bids | Kept | Share of all kept | Kept, calm |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -383,7 +383,7 @@ The profit kept on chain was also wrong in the first draft: auction bids are pai
 | Gas, all of it | $571,362 | $0.50 |
 | of which priority fee | $568,387 | $0.36 |
 | Auction bids paid by the winners | $14,547,664 | $0.00 |
-| Net profit by our quotes | -$11,510,519 | $1.07 |
+| Net profit by our quotes | -$11,506,846 | $1.07 |
 | Net profit kept on chain, 41,324 events where the logs show it | $5,486,629 | $0.99 |
 
 Our quotes add up to a loss because the pools the scanner knows cannot absorb the largest sales. The winners sold elsewhere or from stock, and the logs show a profit. The median is the fairer number.
@@ -396,7 +396,7 @@ Our quotes add up to a loss because the pools the scanner knows cannot absorb th
 | 1 | 980 | 2.4% | $7,603,014 | 1.3% | $51,255 |
 | 2 | 2,419 | 5.8% | $12,514,189 | 2.2% | $554.75 |
 | 3 to 4 | 2,411 | 5.8% | $19,530,907 | 3.4% | -$23,103 |
-| 5 to 49 | 7,232 | 17.4% | $34,573,040 | 6.0% | $14,011 |
+| 5 to 49 | 7,232 | 17.4% | $34,573,040 | 6.0% | $17,685 |
 | 50 to 4,999 | 6,960 | 16.7% | $19,784,015 | 3.4% | -$225,067 |
 | 5,000 and more | 770 | 1.9% | $908,868 | 0.2% | -$128,926 |
 
@@ -404,7 +404,7 @@ Our quotes add up to a loss because the pools the scanner knows cannot absorb th
 
 | Trigger | Events | Repaid | Landed in the same block | Next block | Later | Net profit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| oracle | 40,765 | $577,633,819 | 20,103 | 978 | 19,684 | -$11,510,403 |
+| oracle | 40,765 | $577,633,819 | 20,103 | 978 | 19,684 | -$11,506,729 |
 | interest | 142 | $4,767 | 65 | 2 | 75 | $182.04 |
 | unknown | 695 | $2,411 | 662 | 0 | 33 | -$302.90 |
 | user | 16 | $293.09 | 16 | 0 | 0 | $4.19 |
@@ -426,14 +426,14 @@ Of the liquidations an oracle update caused, 83.6% by value landed in the same b
 | of which profitable | 480 |
 | Share of profit, top 1 | 13.8% |
 | Share of profit, top 3 | 26.2% |
-| Share of profit, top 10 | 51.9% |
+| Share of profit, top 10 | 51.8% |
 | Active in the last 30 days | 376 |
 | of which made their first liquidation ever in the last 60 days | 348 |
 | Started in the last 60 days and profitable | 432 |
 | Share of profit kept on chain, top 3 | 72.6% |
 | Share of the gross bonus, top 3 | 63.0% |
 | Operators, when contracts called by the same sender count as one | 362 |
-| Share of profit, top 1 / 3 / 10 operators | 8.1% / 23.6% / 59.0% |
+| Share of profit, top 1 / 3 / 10 operators | 8.1% / 23.6% / 58.9% |
 | Operators with no address older than 60 days and a profit | 230 |
 
 | Liquidator | Events | Repaid | Net by our quotes | Kept on chain | Winnable part | First ever |
@@ -468,7 +468,7 @@ Best of the ones that started in the last 60 days:
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | cbBTC/USDC `0x9103c3` | 0.86 | 23,017 | $512,872,963 | -$3,822,503 | 357 | 11.3% | 26.2% | 54.2% | $172,015 |
 | WETH/USDC `0x8793cf` | 0.86 | 4,050 | $29,145,274 | $1,013,809 | 189 | 39.7% | 65.6% | 92.8% | $6,162 |
-| cbXRP/USDC `0xd4a903` | 0.625 | 6,297 | $20,781,347 | -$8,107,370 | 201 | 25.2% | 51.0% | 77.7% | $14,926 |
+| cbXRP/USDC `0xd4a903` | 0.625 | 6,297 | $20,781,347 | -$8,103,697 | 201 | 25.2% | 51.0% | 77.7% | $14,926 |
 | cbETH/USDC `0x0ca101` | 0.77 | 3,394 | $3,924,169 | -$267,925 | 199 | 32.5% | 51.5% | 76.6% | $3,606 |
 | cbBTC/EURC `0x67ebd8` | 0.86 | 104 | $3,418,199 | $70,834 | 43 | 30.2% | 67.8% | 98.7% | $5,246 |
 | SOL/USDC `0x7dc02f` | 0.625 | 958 | $2,040,855 | $49,737 | 92 | 23.0% | 59.0% | 92.1% | $541.94 |
@@ -532,7 +532,7 @@ The same question with other assumptions:
 | Assumption | A month | Without the largest | Events |
 | --- | ---: | ---: | ---: |
 | as defined | $204,305 | $197,396 | 13,517 |
-| profit really kept on chain instead of our quote | $261,906 | $256,564 | 14,371 |
+| profit really kept on chain instead of our quote | $261,905 | $256,563 | 14,372 |
 | unknown quotes replaced by the profit kept on chain | $205,349 | $198,439 | 13,945 |
 | delay of at least 1 block | $293,599 | $286,690 | 16,520 |
 | delay of at least 2 blocks | $234,538 | $227,629 | 15,657 |
