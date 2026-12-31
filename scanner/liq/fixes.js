@@ -37,23 +37,22 @@ async function figures(chain, v, before, rpc, wallets = JOINED[v]) {
   const was = new Map(before.events.map((x) => [key(x), keptUsd(x)]));
   const events = res.events.filter((x) => !x.self);
   const calm = events.filter((x) => !inCrash(x.ts));
-  let rows = null;
   let calls = []; // failed transactions are only known on Base, elsewhere the newcomer figures are an upper limit
   const { groups } = await group(rpc, res, res.lastBlock, { wallets });
   if (chain === 'base') {
     const fresh = [...new Set(res.events.map((x) => low(x.liquidator)))].filter((a) => res.firstSeen[a] >= res.start).sort();
     calls = await callsTo(fresh, fresh, samples(res.firstBlock, res.lastBlock));
-    rows = newcomerRows(res, groups, calls, keptUsd);
   }
-  const months = rows?.map((r) => r.monthCalm);
+  const rows = newcomerRows(res, groups, calls, keptUsd);
+  const months = rows.map((r) => r.monthCalm);
   const start = (f, k) => quantile(newcomerRows(res, groups, calls, f).map((r) => r[k]), 0.75);
   const p75s = (k) => ({ kept: start(keptUsd, k), share: start(byShare, k), cash: start(real, k) });
-  const verdict = rows ? revised(res, rows) : analyse(res);
+  const verdict = chain === 'base' ? revised(res, rows) : analyse(res);
   const count = (f) => events.filter((x) => f(was.get(key(x)), keptUsd(x))).length;
   return { chain, v, wallets, operators: groups.length, addresses: groups.flat().length, quarter: { calm: p75s('monthCalm'), crash: p75s('month') }, events: events.length, changed: count((a, b) => a !== null && b !== null && Math.abs(a - b) > 0.01), nowUnknown: count((a, b) => a !== null && b === null), nowKnown: count((a, b) => a === null && b !== null), kept60: sum(events, keptUsd), keptCalm: sum(calm, keptUsd), shares: calmFigures(res, groups).shares,
-    median: months ? median(months) : null, p75: months ? quantile(months, 0.75) : null, best: months ? Math.max(...months) : null, share60: operatorShare(events, groups, keptUsd),
-    ofBonus: keptShare(calm), shareCalm: operatorShare(calm, groups, keptUsd), byAddress: [events, calm].map((l) => topShare([...groupBy(l, (x) => low(x.liquidator))].map(([, y]) => sum(y, keptUsd)), 3)), p75Real: rows ? start(byShare, 'monthCalm') : null,
-    biggest: chain === 'base' ? { kept60: sum(events.filter((x) => low(x.liquidator) === BIGGEST), keptUsd), keptCalm: sum(calm.filter((x) => low(x.liquidator) === BIGGEST), keptUsd) } : null, newcomers: rows?.length ?? null, go: verdict.go, checks: verdict.checks.map((c) => c.ok) };
+    median: median(months), p75: quantile(months, 0.75), best: Math.max(...months), limit: chain !== 'base', share60: operatorShare(events, groups, keptUsd),
+    ofBonus: keptShare(calm), shareCalm: operatorShare(calm, groups, keptUsd), byAddress: [events, calm].map((l) => topShare([...groupBy(l, (x) => low(x.liquidator))].map(([, y]) => sum(y, keptUsd)), 3)), p75Real: start(byShare, 'monthCalm'),
+    biggest: chain === 'base' ? { kept60: sum(events.filter((x) => low(x.liquidator) === BIGGEST), keptUsd), keptCalm: sum(calm.filter((x) => low(x.liquidator) === BIGGEST), keptUsd) } : null, newcomers: rows.length, go: verdict.go, checks: verdict.checks.map((c) => c.ok) };
 }
 
 /// The shared addresses behind the events whose kept profit moved, biggest first.

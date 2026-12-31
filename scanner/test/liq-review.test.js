@@ -353,3 +353,13 @@ test('what was realized is taken only from a run with the same kept profit', () 
   assert.throws(() => withRealized({ events: [x] }, { events: [{ ...x, seenUsd: 6 }] }), /not the one of the study/);
   assert.throws(() => withRealized({ events: [x] }, { events: [{ ...x, seenUsd: null }] }), /not the one of the study/);
 });
+
+test('newcomer figures without failed transactions are written as an upper limit', () => {
+  const runs = ['base', 'robinhood'].flatMap((chain) => ['none', 'unjoined', 'shared', 'known'].map((v) => way(v, quarter(1, 1, 1), { chain, p75: 23.5, limit: chain !== 'base', checks: [true, false, true] })));
+  const text = rangeSection({ runs, addresses: [] }, { base: [{ wallet: eoa, list: [L1, L2], apart: 2 }], robinhood: [{ wallet: eoa, list: [L1, L2], apart: 2 }] }).join('\n');
+  assert.match(text, /Robinhood Chain, newcomers, top 25% starts at, calm \| at most \$23\.50/);
+  assert.match(text, /Base, newcomers, top 25% starts at, calm \| \$23\.50/);
+  assert.match(text, /Robinhood Chain, main count, with those joins \| 2 \| 2 \| at most \$1\.00/);
+  assert.match(text, /Base, main count, with those joins \| 2 \| 2 \| \$1\.00/);
+  assert.doesNotMatch(text, /not measured \|/);
+});

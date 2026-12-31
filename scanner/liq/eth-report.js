@@ -7,7 +7,7 @@ import { agreed, finalGate, HOLDS, LIMIT, strip, UNPROVEN } from './eth-gate.js'
 import { byShare, nonceCheck, stats } from './eth-newcomers.js';
 import { median } from './math.js';
 import { daysBetween, inCrash, newcomerRows } from './newcomers.js';
-import { bothEnds, pctRange, range, standing, usdRange, WHY } from './ranges.js';
+import { atMost, bothEnds, of, pctRange, range, standing, usdRange, WHY } from './ranges.js';
 import { chainReport, crashTable, day, exclusions, groups, joins, JOINS, keptShare, keptUsd, keptText, labelsOf, nameOf, ownOnce, pct, repriced, sum, table, unsold, usd, whereItWent } from './report.js';
 
 const NAMES = { ethereum: 'Ethereum', base: 'Base', robinhood: 'Robinhood Chain' };
@@ -149,14 +149,15 @@ function fixesText(p, fixes) {
   if (!fixes) return;
   p('## The two kept-profit fixes and the older study');
   p('Two mistakes were fixed for Ethereum: a token that nobody prices counted as nothing instead of making the profit unknown, and an address that several operators pay into counted as the winner\'s wallet. **Both only run for Ethereum.** That is why the Base and Robinhood Chain study came out identical, it does not show that the fixes have no effect there. So they were switched on in a copy. The numbers of that study were not replaced, it now gives the kept profit as the range below.');
-  const name = { none: 'main count of that study', unjoined: 'the same, without joins that rest only on a wallet', tokens: 'unpriced tokens', shared: 'shared addresses', both: 'both', known: 'only known contracts left out', knownTokens: 'the same, and unpriced tokens' };
-  p(table(['60 days', 'Fix', 'Events with another kept profit', 'Now unknown', 'Kept, 60 days', 'Kept, calm', 'Top 3 by kept profit, calm', 'Newcomers, median', 'Top 25% from', 'Best', 'Verdict'], fixes.runs.map((x) => [NAMES[x.chain], name[x.v], `${n(x.changed)} of ${n(x.events)}`, n(x.nowUnknown), usd(x.kept60), usd(x.keptCalm), share(x.shares.kept), x.p75 === null ? 'not measured' : usd(x.median), x.p75 === null ? 'not measured' : usd(x.p75), x.p75 === null ? 'not measured' : usd(x.best), x.go ? 'GO' : 'NO-GO'])));
+  const name = { none: 'main count of that study', unjoined: 'main count, without joins that rest only on a wallet', tokens: 'unpriced tokens', shared: 'shared addresses', both: 'both', known: 'only known contracts left out', knownTokens: 'the same, and unpriced tokens' };
+  p(table(['60 days', 'Fix', 'Events with another kept profit', 'Now unknown', 'Kept, 60 days', 'Kept, calm', 'Top 3 by kept profit, calm', 'Newcomers, median', 'Top 25% from', 'Best', 'Verdict'], fixes.runs.map((x) => [NAMES[x.chain], name[x.v], `${n(x.changed)} of ${n(x.events)}`, n(x.nowUnknown), usd(x.kept60), usd(x.keptCalm), share(x.shares.kept), atMost(x, usd(x.median)), atMost(x, usd(x.p75)), atMost(x, usd(x.best)), x.go ? 'GO' : 'NO-GO'])));
+  p('"At most" on Robinhood Chain, because failed transactions were not measured there and their gas is not taken off.');
   const flips = fixes.runs.filter((x) => { const b = fixes.runs.find((y) => y.chain === x.chain && y.v === 'none'); return x.go !== b.go || x.checks.some((c, i) => c !== b.checks[i]); });
   p(flips.length ? `**A condition of the older study changes** with: ${flips.map((x) => `${NAMES[x.chain]}, ${name[x.v]}`).join('; ')}.` : 'No condition of the older study changes with any of them, so both verdicts stay NO-GO.');
   p(`Is the shared-address fix right there? ${WHY} A contract is known when it is a token or a vault, or when its source is published and is not a wallet. Everything else stays unclear.`);
   p(table(['Shared addresses that only receive', 'What it is', 'Transactions', 'Liquidators', 'Kept profit that depends on it'], fixes.addresses.slice(0, 16).map((x) => [`${NAMES[x.chain]} \`${x.address}\``, standing(x), n(x.txs), n(x.liquidators), usd(x.usd)])));
   p(table(['Kept profit that depends on shared addresses, 60 days', 'Known contracts', 'Unclear'], ['base', 'robinhood'].map((c) => { const l = fixes.addresses.filter((x) => x.chain === c); return [NAMES[c], usd(sum(l.filter((x) => x.known), (x) => x.usd)), usd(sum(l.filter((x) => !x.known), (x) => x.usd))]; })));
-  p(table(['Range over all of it', 'Kept, 60 days', 'Kept, calm', 'Top 3 by kept profit, calm, operators', '`0x9cBb` kept, 60 days', '`0x9cBb` kept, calm', 'Newcomers, top 25% from', 'Verdict at both ends'], ['base', 'robinhood'].map((c) => { const [r2, e] = [(f) => range(fixes, c, f), bothEnds(fixes, c)]; return [NAMES[c], usdRange(r2((x) => x.kept60)), usdRange(r2((x) => x.keptCalm)), pctRange(r2((x) => x.shares.kept)), usdRange(r2((x) => x.biggest?.kept60)) ?? '', usdRange(r2((x) => x.biggest?.keptCalm)) ?? '', usdRange(r2((x) => x.p75)) ?? 'not measured', e.same ? (e.go ? 'GO' : 'NO-GO') : '**not the same**']; })));
+  p(table(['Range over all of it', 'Kept, 60 days', 'Kept, calm', 'Top 3 by kept profit, calm, operators', '`0x9cBb` kept, 60 days', '`0x9cBb` kept, calm', 'Newcomers, top 25% from', 'Verdict at both ends'], ['base', 'robinhood'].map((c) => { const [r2, e] = [(f) => range(fixes, c, f), bothEnds(fixes, c)]; return [NAMES[c], usdRange(r2((x) => x.kept60)), usdRange(r2((x) => x.keptCalm)), pctRange(r2((x) => x.shares.kept)), usdRange(r2((x) => x.biggest?.kept60)) ?? '', usdRange(r2((x) => x.biggest?.keptCalm)) ?? '', atMost(of(fixes, c, ['none'])[0], usdRange(r2((x) => x.p75))), e.same ? (e.go ? 'GO' : 'NO-GO') : '**not the same**']; })));
 }
 
 export function writeEthReport({ s1, res, more, others, fixes, cu, file }) {
