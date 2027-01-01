@@ -21,7 +21,7 @@ test('the gate is the one of the published study', () => {
 });
 
 test('every event of both inputs is in one class', () => {
-  assert.equal(morphoRows().length, 43_592);
+  assert.equal(morphoRows({ borrowers: false }).length, 43_592);
   assert.equal(sum(results.morpho.reconciliation.count), 43_592);
   const other = here('euler-ethereum.json').notEuler.length + here('euler-base.json').notEuler.length;
   assert.equal(sum(results.euler.reconciliation.count), eulerRows().length + other);
@@ -29,7 +29,7 @@ test('every event of both inputs is in one class', () => {
 });
 
 test('the ceilings follow from the rows again', () => {
-  const c = ceiling(morphoRows());
+  const c = ceiling(morphoRows({ borrowers: false }));
   assert.deepEqual([c.events, c.monthUsd, c.removed], [results.morpho.all.ceiling.events, results.morpho.all.ceiling.monthUsd, results.morpho.all.ceiling.removed]);
   assert.equal(ceiling(eulerRows().filter((e) => !e.excluded).map((e) => ({ ...e, seized: BigInt(e.seized) }))).events, 0);
   assert.equal(eulerRows().filter((e) => isNew(e.age)).length, 0);

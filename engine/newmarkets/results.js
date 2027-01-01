@@ -13,13 +13,14 @@ const chainOf = Object.fromEntries(Object.entries(CHAINS).map(([k, c]) => [c.nam
 const cutoff = Date.parse(WINDOW.from) / 1000 - NEW_DAYS * DAY;
 
 /// The events of data/liquidations.csv.gz with the age of their market. The borrower comes from the raw results of the studies.
-export function morphoRows() {
+/// Those are not in the repository. With borrowers: false they are not read, and every event counts as a position of its own.
+export function morphoRows({ borrowers = true } = {}) {
   const markets = new Map(loadMarkets().map((m) => [`${m.chain}|${m.market_id}`, m]));
-  const borrower = new Map(['scanner/data/liq-eth/results-ethereum.json', 'scanner/data/liq/results-base.json', 'scanner/data/liq/results-robinhood.json'].flatMap((p) => { const r = loadRaw(p); const name = CHAINS[r.chain].name; return r.events.map((x) => [`${name}:${x.tx.toLowerCase()}:${x.logIndex}`, x.borrower.toLowerCase()]); }));
+  const borrower = new Map(!borrowers ? [] : ['scanner/data/liq-eth/results-ethereum.json', 'scanner/data/liq/results-base.json', 'scanner/data/liq/results-robinhood.json'].flatMap((p) => { const r = loadRaw(p); const name = CHAINS[r.chain].name; return r.events.map((x) => [`${name}:${x.tx.toLowerCase()}:${x.logIndex}`, x.borrower.toLowerCase()]); }));
   return loadMain().map((r) => {
     const id = idOf(r), ts = Date.parse(r.time_utc) / 1000;
-    if (!borrower.has(id)) throw new Error(`${id} has no borrower`);
-    return { id, chain: r.chain, time: r.time_utc, ts, block: Number(r.block), txIndex: 0, logIndex: Number(r.log_index), market: r.market_id, symbol: `${r.collateral}/${r.loan}`, borrower: borrower.get(id), liquidator: r.liquidator.toLowerCase(), seized: 0n, wait: CHAINS[chainOf[r.chain]].wait, calm: r.calm === 'yes', age: ageDays(ts, markets.get(`${r.chain}|${r.market_id.toLowerCase()}`).ts), delay: num(r.delay_blocks), delayIsMinimum: r.delay_is_minimum === 'yes', repaidUsd: num(r.repaid_usd), bonusUsd: num(r.bonus_usd) };
+    if (borrowers && !borrower.has(id)) throw new Error(`${id} has no borrower`);
+    return { id, chain: r.chain, time: r.time_utc, ts, block: Number(r.block), txIndex: 0, logIndex: Number(r.log_index), market: r.market_id, symbol: `${r.collateral}/${r.loan}`, borrower: borrower.get(id) ?? id, liquidator: r.liquidator.toLowerCase(), seized: 0n, wait: CHAINS[chainOf[r.chain]].wait, calm: r.calm === 'yes', age: ageDays(ts, markets.get(`${r.chain}|${r.market_id.toLowerCase()}`).ts), delay: num(r.delay_blocks), delayIsMinimum: r.delay_is_minimum === 'yes', repaidUsd: num(r.repaid_usd), bonusUsd: num(r.bonus_usd) };
   });
 }
 export const eulerRows = () => Object.values(here('euler-rows.json')).flatMap((c) => c.events);
