@@ -1,0 +1,1217 @@
+{
+ "collaterals": {
+  "stUSDS": {
+   "what": "Staked USDS of Sky, an ERC-4626 vault on USDS. Its money is lent against SKY. Who wants out is paid from the part that is not lent.",
+   "contracts": {
+    "token": "0x99cd4ec3f88a45940936f469e4bb72a2a701eeb9",
+    "implementation": "0x7a61b7adcfd493f7cf0f86dfcecb94b72c227f22",
+    "implementationAtTheLastEvent": "0x7a61b7adcfd493f7cf0f86dfcecb94b72c227f22"
+   },
+   "price": "The markets use the vault rate of the token. The USDC market multiplies it with a feed pair. No market price of stUSDS is in it, so a discount on the market does not show.",
+   "exits": [
+    {
+     "way": "ERC-4626 withdraw and redeem",
+     "counts": true,
+     "note": "open to everybody, no delay, but only up to the money that is not lent"
+    },
+    {
+     "way": "Curve USDS/stUSDS 0x2C7C98A3b1582D83c43987202aEFf638312478aE",
+     "counts": true,
+     "note": "the main market. Adding stUSDS alone and taking USDS out alone pays a little more than a swap"
+    },
+    {
+     "way": "Uniswap V4, 85 pools against USDC, USDT or USDS",
+     "counts": true,
+     "note": "most are empty or hold a single order"
+    },
+    {
+     "way": "Uniswap V3 stUSDS/USDS 0.05% and 1%",
+     "counts": true,
+     "note": "almost empty"
+    },
+    {
+     "way": "Curve sUSDS/stUSDS 0xB0CEfaC820228827A3F40dEedBcA88D5De44bCa9",
+     "counts": false,
+     "note": "holds about 6 dollars"
+    },
+    {
+     "way": "orders signed off chain, through the 1inch router and CoW",
+     "counts": false,
+     "note": "needs a signature of somebody else. Winners and later sellers used them"
+    },
+    {
+     "way": "lend it again on Morpho",
+     "counts": false,
+     "note": "pays at most 86% of the oracle price, the repayment is 95.8% of it"
+    }
+   ],
+   "onward": "USDS to USDC is 1 to 1 through the PSM wrapper 0xA188EEC8F81263234dA3622A406892F3D630f98c without a fee, USDT to USDC through the 0.01% Uniswap V3 pool",
+   "markets": {
+    "0xd570c19c0dc0fbe4ab7faf4a37c4150e1c141c8aada8ca3e1b4b6c1b712af93d": {
+     "loan": "USDC",
+     "loanToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     "collateralToken": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+     "oracle": "0xba3D2Dc1670763c6729CC923A922C7513C0f9DD0",
+     "irm": "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC",
+     "lltv": "860000000000000000",
+     "repaymentShareOfPrice": 0.958,
+     "BASE_VAULT": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+     "BASE_FEED_1": "0xfF30586cD0F29eD462364C7e81375FC0C71219b1",
+     "QUOTE_FEED_1": "0x8fFfFfd4AfB6115b954Bd326cbe7B4BA576818f6"
+    },
+    "0x77e624dd9dd980810c2b804249e88f3598d9c7ec91f16aa5fbf6e3fdf6087f82": {
+     "loan": "USDS",
+     "loanToken": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+     "collateralToken": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+     "oracle": "0x0A976226d113B67Bd42D672Ac9f83f92B44b454C",
+     "irm": "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC",
+     "lltv": "860000000000000000",
+     "repaymentShareOfPrice": 0.958,
+     "BASE_VAULT": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9"
+    }
+   },
+   "readAtTheEndOfTheBlockBefore": [
+    {
+     "block": 26480032,
+     "vaultRateUsds": "1090975337744616804",
+     "redeemableUsds": "2",
+     "curveUsds": "85231215975310549760611",
+     "curveStUsds": "2008709198528461977253821",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1090931805216689118128368",
+      "USDS": "1090975337744616804000000000000000000"
+     }
+    },
+    {
+     "block": 26480092,
+     "vaultRateUsds": "1090985437161985286",
+     "redeemableUsds": "0",
+     "curveUsds": "85062509611959325133416",
+     "curveStUsds": "2008891518752660063384492",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1090941904231066667669988",
+      "USDS": "1090985437161985286000000000000000000"
+     }
+    },
+    {
+     "block": 26484691,
+     "vaultRateUsds": "1091761014904362938",
+     "redeemableUsds": "0",
+     "curveUsds": "88737845266291911528122",
+     "curveStUsds": "2028280358524011300098440",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1091717451026035554275750",
+      "USDS": "1091761014904362938000000000000000000"
+     }
+    },
+    {
+     "block": 26485072,
+     "vaultRateUsds": "1091825362432704716",
+     "redeemableUsds": "0",
+     "curveUsds": "88730576156616729831951",
+     "curveStUsds": "2028352278609841482160649",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1091781795986756894212524",
+      "USDS": "1091825362432704716000000000000000000"
+     }
+    },
+    {
+     "block": 26488786,
+     "vaultRateUsds": "1092452528246780560",
+     "redeemableUsds": "0",
+     "curveUsds": "105707608694441342699939",
+     "curveStUsds": "2005078634507874792832353",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1092477287066610528038125",
+      "USDS": "1092452528246780560000000000000000000"
+     }
+    },
+    {
+     "block": 26492802,
+     "vaultRateUsds": "1093132336315128578",
+     "redeemableUsds": "0",
+     "curveUsds": "123682645898858297340620",
+     "curveStUsds": "1990707642789917009128913",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093122431311903164273946",
+      "USDS": "1093132336315128578000000000000000000"
+     }
+    },
+    {
+     "block": 26494544,
+     "vaultRateUsds": "1093427523533165419",
+     "redeemableUsds": "2335689235082776",
+     "curveUsds": "105618328492308773456282",
+     "curveStUsds": "2009236207754054951943728",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093401103058626204676586",
+      "USDS": "1093427523533165419000000000000000000"
+     }
+    },
+    {
+     "block": 26494660,
+     "vaultRateUsds": "1093447093045518072",
+     "redeemableUsds": "2336502481954553",
+     "curveUsds": "103576624411115744441711",
+     "curveStUsds": "2011470588321493347188962",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093420672098120994004540",
+      "USDS": "1093447093045518072000000000000000000"
+     }
+    },
+    {
+     "block": 26494699,
+     "vaultRateUsds": "1093453672529204903",
+     "redeemableUsds": "2336516541144122",
+     "curveUsds": "107379365290497427540816",
+     "curveStUsds": "2007615717297321272166243",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093427251422827849205694",
+      "USDS": "1093453672529204903000000000000000000"
+     }
+    },
+    {
+     "block": 26494747,
+     "vaultRateUsds": "1093461939116109366",
+     "redeemableUsds": "2336534205374007",
+     "curveUsds": "107396216902511581984933",
+     "curveStUsds": "2007644286534220011794555",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093435517809986884058949",
+      "USDS": "1093461939116109366000000000000000000"
+     }
+    },
+    {
+     "block": 26495080,
+     "vaultRateUsds": "1093518288536618490",
+     "redeemableUsds": "2336654614090363",
+     "curveUsds": "111010014010079486035840",
+     "curveStUsds": "2004103899306662194640517",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093491865868925718470720",
+      "USDS": "1093518288536618490000000000000000000"
+     }
+    },
+    {
+     "block": 26495081,
+     "vaultRateUsds": "1093518457251818370",
+     "redeemableUsds": "2336654974604818",
+     "curveUsds": "111010014010079486035840",
+     "curveStUsds": "2004103899306662194640517",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093492034580048935366060",
+      "USDS": "1093518457251818370000000000000000000"
+     }
+    },
+    {
+     "block": 26495778,
+     "vaultRateUsds": "1093636226811726492",
+     "redeemableUsds": "0",
+     "curveUsds": "143443891688335837467713",
+     "curveStUsds": "1334809442855842077648467",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093609801294292765879404",
+      "USDS": "1093636226811726492000000000000000000"
+     }
+    },
+    {
+     "block": 26496333,
+     "vaultRateUsds": "1093730046596790909",
+     "redeemableUsds": "0",
+     "curveUsds": "86580162573231781195657",
+     "curveStUsds": "1389539459108747749842425",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093703618812390978700253",
+      "USDS": "1093730046596790909000000000000000000"
+     }
+    },
+    {
+     "block": 26497056,
+     "vaultRateUsds": "1093852564403516278",
+     "redeemableUsds": "0",
+     "curveUsds": "88990802421737389468704",
+     "curveStUsds": "1387487011280699025943384",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1093826133658720232255469",
+      "USDS": "1093852564403516278000000000000000000"
+     }
+    },
+    {
+     "block": 26499288,
+     "vaultRateUsds": "1094230160806075368",
+     "redeemableUsds": "0",
+     "curveUsds": "96222964741748621178692",
+     "curveStUsds": "1234505914137075446308873",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1094203720937422527728051",
+      "USDS": "1094230160806075368000000000000000000"
+     }
+    },
+    {
+     "block": 26499337,
+     "vaultRateUsds": "1094238433263285982",
+     "redeemableUsds": "0",
+     "curveUsds": "100959059711564679265313",
+     "curveStUsds": "1229967023677423103538667",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1094211993194745869452764",
+      "USDS": "1094238433263285982000000000000000000"
+     }
+    },
+    {
+     "block": 26499369,
+     "vaultRateUsds": "1094243835718079185",
+     "redeemableUsds": "0",
+     "curveUsds": "134312377364262990027190",
+     "curveStUsds": "1198389992487984614892529",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1094217395518999629973889",
+      "USDS": "1094243835718079185000000000000000000"
+     }
+    },
+    {
+     "block": 26499373,
+     "vaultRateUsds": "1094244511026803771",
+     "redeemableUsds": "0",
+     "curveUsds": "133700620041486811192564",
+     "curveStUsds": "1199021117130236984967648",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1094218070811406740347904",
+      "USDS": "1094244511026803771000000000000000000"
+     }
+    },
+    {
+     "block": 26506403,
+     "vaultRateUsds": "1095437249697938028",
+     "redeemableUsds": "0",
+     "curveUsds": "142931125469788200004638",
+     "curveStUsds": "1190540354580485746844313",
+     "psmFeeToUsdc": "0",
+     "oraclePrice": {
+      "USDC": "1095347087468253980137424",
+      "USDS": "1095437249697938028000000000000000000"
+     }
+    }
+   ]
+  },
+  "ynETHx": {
+   "what": "YieldNest ETH MAX vault, an ERC-4626 vault on WETH. It holds staked and restaked ETH. Who wants out at once is paid from a buffer, a MetaMorpho WETH vault.",
+   "contracts": {
+    "token": "0x657d9aba1dbb59e53f9f3ecaa878447dcfc96dcb",
+    "implementation": "0x9c1713bc42dcf621038f4016664ffab096a05410",
+    "implementationAtTheLastEvent": "0x9c1713bc42dcf621038f4016664ffab096a05410",
+    "buffer": "0x9a8bC3B04b7f3D87cfC09ba407dCED575f2d61D8"
+   },
+   "price": "The market uses the vault rate and counts 1 msETH as 1 ETH. Neither the market price of ynETHx nor the one of msETH is in it.",
+   "exits": [
+    {
+     "way": "ERC-4626 withdraw and redeem",
+     "counts": true,
+     "note": "open to everybody, but only up to what the buffer can pay"
+    },
+    {
+     "way": "withdrawAsset",
+     "counts": false,
+     "note": "only for accounts with a role"
+    },
+    {
+     "way": "Curve ynETHx/WETH 0xD65ed4BcE447195187f37cE7D82f56AdF1826F8F",
+     "counts": true,
+     "note": "the main market"
+    },
+    {
+     "way": "Curve ynETHx/YND, then Uniswap V4 YND/ETH",
+     "counts": true,
+     "note": "small, a winner used it"
+    },
+    {
+     "way": "Curve ynETH/ynETHx, then ynETH/wstETH and wstETH/WETH",
+     "counts": true,
+     "note": "small, a winner used it"
+    },
+    {
+     "way": "Curve xETH/ynETHx 0x0589AAa58d55D1A91745a8364Ac1Bb3303a235E7",
+     "counts": false,
+     "note": "xETH of Stream has no market left"
+    },
+    {
+     "way": "empty pools against OETH, scbdETH and ynETH, two Uniswap V4 pools with 88% and 90% fee",
+     "counts": false,
+     "note": "nothing in them, or the fee takes nearly everything"
+    },
+    {
+     "way": "lend it again on Morpho",
+     "counts": false,
+     "note": "pays at most 91.5% of the oracle price (94.5% in a market without money), the repayment is 97.5% of it"
+    }
+   ],
+   "onward": "WETH to msETH through Curve 0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4, which is deep, or the concentrated pool 0xf4eCde659EA8A84f10955d26E2910ABDfF484e81",
+   "markets": {
+    "0xd2630c0ebf33ba83c82e8cd400a8e6345370238ca695ce58773b2d3e43de1b0a": {
+     "loan": "msETH",
+     "loanToken": "0x64351fC9810aDAd17A690E4e1717Df5e7e085160",
+     "collateralToken": "0x657d9ABA1DBb59e53f9F3eCAA878447dCfC96dCb",
+     "oracle": "0xc28F86C86F79282E2d2A1f45442339C55f7eB22D",
+     "irm": "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC",
+     "lltv": "915000000000000000",
+     "repaymentShareOfPrice": 0.9745000000000001,
+     "BASE_VAULT": "0x657d9ABA1DBb59e53f9F3eCAA878447dCfC96dCb"
+    }
+   },
+   "readAtTheEndOfTheBlockBefore": [
+    {
+     "block": 26317644,
+     "vaultRateWeth": "1099608342720262883",
+     "redeemableWeth": "100418874",
+     "curveYnEthx": "288809569561265064461",
+     "curveWeth": "13202936663428186604",
+     "msEthFor1Weth": "1136227591364078201",
+     "msEthFor50Weth": "56086577730687965725",
+     "oraclePrice": {
+      "msETH": "1099608342720262883000000000000000000"
+     }
+    },
+    {
+     "block": 26319398,
+     "vaultRateWeth": "1099608342759828795",
+     "redeemableWeth": "100420102",
+     "curveYnEthx": "288809569561265064461",
+     "curveWeth": "13202936663428186604",
+     "msEthFor1Weth": "1137083088737857899",
+     "msEthFor50Weth": "56122822494498756815",
+     "oraclePrice": {
+      "msETH": "1099608342759828795000000000000000000"
+     }
+    },
+    {
+     "block": 26342362,
+     "vaultRateWeth": "1099777334456009606",
+     "redeemableWeth": "100434345",
+     "curveYnEthx": "288940155190562067127",
+     "curveWeth": "13085113197054331636",
+     "msEthFor1Weth": "1198626205606492886",
+     "msEthFor50Weth": "58687962642004909510",
+     "oraclePrice": {
+      "msETH": "1099777334456009606000000000000000000"
+     }
+    },
+    {
+     "block": 26350418,
+     "vaultRateWeth": "1099832870207441157",
+     "redeemableWeth": "100439107",
+     "curveYnEthx": "288722013963283612572",
+     "curveWeth": "13282302740582111072",
+     "msEthFor1Weth": "1168157649380032014",
+     "msEthFor50Weth": "57427414454303154977",
+     "oraclePrice": {
+      "msETH": "1099832870207441157000000000000000000"
+     }
+    },
+    {
+     "block": 26350419,
+     "vaultRateWeth": "1099832870207441157",
+     "redeemableWeth": "100439108",
+     "curveYnEthx": "288722013963283612572",
+     "curveWeth": "13282302740582111072",
+     "msEthFor1Weth": "1168157649380032014",
+     "msEthFor50Weth": "57427414454303154977",
+     "oraclePrice": {
+      "msETH": "1099832870207441157000000000000000000"
+     }
+    },
+    {
+     "block": 26350421,
+     "vaultRateWeth": "1099832870207441157",
+     "redeemableWeth": "100439109",
+     "curveYnEthx": "288722013963283612572",
+     "curveWeth": "13282302740582111072",
+     "msEthFor1Weth": "1168157649380032014",
+     "msEthFor50Weth": "57427414454303154977",
+     "oraclePrice": {
+      "msETH": "1099832870207441157000000000000000000"
+     }
+    },
+    {
+     "block": 26350422,
+     "vaultRateWeth": "1099832870207441157",
+     "redeemableWeth": "100439109",
+     "curveYnEthx": "288722013963283612572",
+     "curveWeth": "13282302740582111072",
+     "msEthFor1Weth": "1168157649380032014",
+     "msEthFor50Weth": "57427414454303154977",
+     "oraclePrice": {
+      "msETH": "1099832870207441157000000000000000000"
+     }
+    },
+    {
+     "block": 26353518,
+     "vaultRateWeth": "1099888124080827723",
+     "redeemableWeth": "100441049",
+     "curveYnEthx": "288722013963283612572",
+     "curveWeth": "13282302740582111072",
+     "msEthFor1Weth": "1186416184206648543",
+     "msEthFor50Weth": "58185438102689656976",
+     "oraclePrice": {
+      "msETH": "1099888124080827723000000000000000000"
+     }
+    },
+    {
+     "block": 26353519,
+     "vaultRateWeth": "1099888124080827723",
+     "redeemableWeth": "100441050",
+     "curveYnEthx": "288742007986169602014",
+     "curveWeth": "13264197408880770147",
+     "msEthFor1Weth": "1187826383700768458",
+     "msEthFor50Weth": "58243648546734644579",
+     "oraclePrice": {
+      "msETH": "1099888124080827723000000000000000000"
+     }
+    },
+    {
+     "block": 26353673,
+     "vaultRateWeth": "1099888124080827723",
+     "redeemableWeth": "100441144",
+     "curveYnEthx": "288883927761087860182",
+     "curveWeth": "13135934493181175618",
+     "msEthFor1Weth": "1155026980077852271",
+     "msEthFor50Weth": "56879314956833582258",
+     "oraclePrice": {
+      "msETH": "1099888124080827723000000000000000000"
+     }
+    },
+    {
+     "block": 26353681,
+     "vaultRateWeth": "1099888124080827723",
+     "redeemableWeth": "100441149",
+     "curveYnEthx": "288883927761087860182",
+     "curveWeth": "13135934493181175618",
+     "msEthFor1Weth": "1155026980077852271",
+     "msEthFor50Weth": "56879314956833582258",
+     "oraclePrice": {
+      "msETH": "1099888124080827723000000000000000000"
+     }
+    },
+    {
+     "block": 26413238,
+     "vaultRateWeth": "1100351711124962437",
+     "redeemableWeth": "100481551",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1144342790810919358",
+     "msEthFor50Weth": "56441108904416843366",
+     "oraclePrice": {
+      "msETH": "1100351711124962437000000000000000000"
+     }
+    },
+    {
+     "block": 26413273,
+     "vaultRateWeth": "1100351711124962444",
+     "redeemableWeth": "90108086",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1144342790810911993",
+     "msEthFor50Weth": "56441108904416531910",
+     "oraclePrice": {
+      "msETH": "1100351711124962444000000000000000000"
+     }
+    },
+    {
+     "block": 26413561,
+     "vaultRateWeth": "1100351711124962444",
+     "redeemableWeth": "90097874",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671988930",
+     "msEthFor50Weth": "56365999372615326011",
+     "oraclePrice": {
+      "msETH": "1100351711124962444000000000000000000"
+     }
+    },
+    {
+     "block": 26413562,
+     "vaultRateWeth": "1100351711124962452",
+     "redeemableWeth": "78765897",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671981031",
+     "msEthFor50Weth": "56365999372614991662",
+     "oraclePrice": {
+      "msETH": "1100351711124962452000000000000000000"
+     }
+    },
+    {
+     "block": 26413563,
+     "vaultRateWeth": "1100351711124962459",
+     "redeemableWeth": "67433917",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671973134",
+     "msEthFor50Weth": "56365999372614657314",
+     "oraclePrice": {
+      "msETH": "1100351711124962459000000000000000000"
+     }
+    },
+    {
+     "block": 26413564,
+     "vaultRateWeth": "1100351711124962466",
+     "redeemableWeth": "56101935",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671965236",
+     "msEthFor50Weth": "56365999372614322965",
+     "oraclePrice": {
+      "msETH": "1100351711124962466000000000000000000"
+     }
+    },
+    {
+     "block": 26413565,
+     "vaultRateWeth": "1100351711124962474",
+     "redeemableWeth": "44769951",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671957337",
+     "msEthFor50Weth": "56365999372613988616",
+     "oraclePrice": {
+      "msETH": "1100351711124962474000000000000000000"
+     }
+    },
+    {
+     "block": 26413570,
+     "vaultRateWeth": "1100351711124962481",
+     "redeemableWeth": "33437968",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671949438",
+     "msEthFor50Weth": "56365999372613654267",
+     "oraclePrice": {
+      "msETH": "1100351711124962481000000000000000000"
+     }
+    },
+    {
+     "block": 26413573,
+     "vaultRateWeth": "1100351711124962489",
+     "redeemableWeth": "22105975",
+     "curveYnEthx": "289555952927666910497",
+     "curveWeth": "12535327257908840555",
+     "msEthFor1Weth": "1142567513671941539",
+     "msEthFor50Weth": "56365999372613319919",
+     "oraclePrice": {
+      "msETH": "1100351711124962489000000000000000000"
+     }
+    },
+    {
+     "block": 26450020,
+     "vaultRateWeth": "1100629308197295076",
+     "redeemableWeth": "10776483",
+     "curveYnEthx": "289513502106249443422",
+     "curveWeth": "12574014122684016436",
+     "msEthFor1Weth": "1136692535191078748",
+     "msEthFor50Weth": "56118401214781283191",
+     "oraclePrice": {
+      "msETH": "1100629308197295076000000000000000000"
+     }
+    },
+    {
+     "block": 26450110,
+     "vaultRateWeth": "1100629308197295076",
+     "redeemableWeth": "10776489",
+     "curveYnEthx": "289513502106249443422",
+     "curveWeth": "12574014122684016436",
+     "msEthFor1Weth": "1136692535191078748",
+     "msEthFor50Weth": "56118401214781283191",
+     "oraclePrice": {
+      "msETH": "1100629308197295076000000000000000000"
+     }
+    },
+    {
+     "block": 26473661,
+     "vaultRateWeth": "1100880327045245083",
+     "redeemableWeth": "10777973",
+     "curveYnEthx": "289645977787432499573",
+     "curveWeth": "12456896389070915025",
+     "msEthFor1Weth": "1147147285836243081",
+     "msEthFor50Weth": "56561662439927316997",
+     "oraclePrice": {
+      "msETH": "1100880327045245083000000000000000000"
+     }
+    },
+    {
+     "block": 26592657,
+     "vaultRateWeth": "1101961764331685138",
+     "redeemableWeth": "10787263",
+     "curveYnEthx": "290605722446796276076",
+     "curveWeth": "11623326879577296275",
+     "msEthFor1Weth": "1191655707076312690",
+     "msEthFor50Weth": "58147801527491917368",
+     "oraclePrice": {
+      "msETH": "1101961764331685138000000000000000000"
+     }
+    },
+    {
+     "block": 26621603,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10788972",
+     "curveYnEthx": "289985199154146948385",
+     "curveWeth": "12165043983708744841",
+     "msEthFor1Weth": "1149087434920010626",
+     "msEthFor50Weth": "56451201912181905478",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26621670,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10788975",
+     "curveYnEthx": "289985199154146948385",
+     "curveWeth": "12165043983708744841",
+     "msEthFor1Weth": "1149065666696092233",
+     "msEthFor50Weth": "56450321631199547161",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26621703,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10788977",
+     "curveYnEthx": "289985199154146948385",
+     "curveWeth": "12165043983708744841",
+     "msEthFor1Weth": "1149058569384757801",
+     "msEthFor50Weth": "56450034621711953810",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26621934,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10788990",
+     "curveYnEthx": "289985199154146948385",
+     "curveWeth": "12165043983708744841",
+     "msEthFor1Weth": "1149052891897718733",
+     "msEthFor50Weth": "56449805027808941095",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26621967,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10788992",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149052182234464274",
+     "msEthFor50Weth": "56449776329426457861",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26621977,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10788993",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149051827404722439",
+     "msEthFor50Weth": "56449761980306497029",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26622478,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10789022",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149036528341794277",
+     "msEthFor50Weth": "56449143291453530749",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26622499,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10789023",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149025162623521127",
+     "msEthFor50Weth": "56448683661725334732",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26622519,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10789024",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149025162623521127",
+     "msEthFor50Weth": "56448683661725334732",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26622531,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10789025",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149025162623521127",
+     "msEthFor50Weth": "56448683661725334732",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26622545,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10789025",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149025162623521127",
+     "msEthFor50Weth": "56448683661725334732",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26622556,
+     "vaultRateWeth": "1102190564686605756",
+     "redeemableWeth": "10789026",
+     "curveYnEthx": "289988327995295904608",
+     "curveWeth": "12162298851115902283",
+     "msEthFor1Weth": "1149025162623521127",
+     "msEthFor50Weth": "56448683661725334732",
+     "oraclePrice": {
+      "msETH": "1102190564686605756000000000000000000"
+     }
+    },
+    {
+     "block": 26640093,
+     "vaultRateWeth": "1102364499268536450",
+     "redeemableWeth": "10790007",
+     "curveYnEthx": "289896208832756418089",
+     "curveWeth": "12246469701713385883",
+     "msEthFor1Weth": "1147473564369572650",
+     "msEthFor50Weth": "56386101084980211374",
+     "oraclePrice": {
+      "msETH": "1102364499268536450000000000000000000"
+     }
+    },
+    {
+     "block": 26659560,
+     "vaultRateWeth": "1102742736180505304",
+     "redeemableWeth": "10791168",
+     "curveYnEthx": "289673006670067531298",
+     "curveWeth": "12443593784622711271",
+     "msEthFor1Weth": "1140344111517314264",
+     "msEthFor50Weth": "56096978007152290235",
+     "oraclePrice": {
+      "msETH": "1102742736180505304000000000000000000"
+     }
+    },
+    {
+     "block": 26670917,
+     "vaultRateWeth": "1102808855245367746",
+     "redeemableWeth": "10791888",
+     "curveYnEthx": "288087669540837511946",
+     "curveWeth": "13877019565535540598",
+     "msEthFor1Weth": "1133538756581372048",
+     "msEthFor50Weth": "55819774996491968509",
+     "oraclePrice": {
+      "msETH": "1102808855245367746000000000000000000"
+     }
+    },
+    {
+     "block": 26670961,
+     "vaultRateWeth": "1102808855245367746",
+     "redeemableWeth": "10791891",
+     "curveYnEthx": "288087669540837511946",
+     "curveWeth": "13877019565535540598",
+     "msEthFor1Weth": "1133535545072746929",
+     "msEthFor50Weth": "55819643747422230574",
+     "oraclePrice": {
+      "msETH": "1102808855245367746000000000000000000"
+     }
+    },
+    {
+     "block": 26670985,
+     "vaultRateWeth": "1102808855245367746",
+     "redeemableWeth": "10791892",
+     "curveYnEthx": "288087669540837511946",
+     "curveWeth": "13877019565535540598",
+     "msEthFor1Weth": "1133533056232526973",
+     "msEthFor50Weth": "55819542032419780369",
+     "oraclePrice": {
+      "msETH": "1102808855245367746000000000000000000"
+     }
+    },
+    {
+     "block": 26670990,
+     "vaultRateWeth": "1102808855245367746",
+     "redeemableWeth": "10791893",
+     "curveYnEthx": "288087669540837511946",
+     "curveWeth": "13877019565535540598",
+     "msEthFor1Weth": "1133532654813142646",
+     "msEthFor50Weth": "55819525627021734975",
+     "oraclePrice": {
+      "msETH": "1102808855245367746000000000000000000"
+     }
+    },
+    {
+     "block": 26671108,
+     "vaultRateWeth": "1102808855245367746",
+     "redeemableWeth": "10791900",
+     "curveYnEthx": "288087669540837511946",
+     "curveWeth": "13877019565535540598",
+     "msEthFor1Weth": "1133523730246230735",
+     "msEthFor50Weth": "55819162930955926133",
+     "oraclePrice": {
+      "msETH": "1102808855245367746000000000000000000"
+     }
+    },
+    {
+     "block": 26671219,
+     "vaultRateWeth": "1102808855245367746",
+     "redeemableWeth": "10791907",
+     "curveYnEthx": "288087669540837511946",
+     "curveWeth": "13877019565535540598",
+     "msEthFor1Weth": "1133523529557698447",
+     "msEthFor50Weth": "55819154729065164499",
+     "oraclePrice": {
+      "msETH": "1102808855245367746000000000000000000"
+     }
+    },
+    {
+     "block": 26683196,
+     "vaultRateWeth": "1102934866500373202",
+     "redeemableWeth": "10792639",
+     "curveYnEthx": "288455333741128864337",
+     "curveWeth": "13539799545427022652",
+     "msEthFor1Weth": "1116881836217465943",
+     "msEthFor50Weth": "55135046682202206589",
+     "oraclePrice": {
+      "msETH": "1102934866500373202000000000000000000"
+     }
+    },
+    {
+     "block": 26683304,
+     "vaultRateWeth": "1102934866500373209",
+     "redeemableWeth": "0",
+     "curveYnEthx": "288455333741128864337",
+     "curveWeth": "13539799545427022652",
+     "msEthFor1Weth": "1116881836217459728",
+     "msEthFor50Weth": "55135046682201949475",
+     "oraclePrice": {
+      "msETH": "1102934866500373209000000000000000000"
+     }
+    },
+    {
+     "block": 26683413,
+     "vaultRateWeth": "1102934866500373209",
+     "redeemableWeth": "0",
+     "curveYnEthx": "288455413741128864337",
+     "curveWeth": "13539726468323425971",
+     "msEthFor1Weth": "1116880966759778324",
+     "msEthFor50Weth": "55135010720836753362",
+     "oraclePrice": {
+      "msETH": "1102934866500373209000000000000000000"
+     }
+    },
+    {
+     "block": 26683981,
+     "vaultRateWeth": "1102934866500373209",
+     "redeemableWeth": "0",
+     "curveYnEthx": "288455413741128864337",
+     "curveWeth": "13539726468323425971",
+     "msEthFor1Weth": "1113500140045808059",
+     "msEthFor50Weth": "54995001558838268700",
+     "oraclePrice": {
+      "msETH": "1102934866500373209000000000000000000"
+     }
+    },
+    {
+     "block": 26688979,
+     "vaultRateWeth": "1102998354869236446",
+     "redeemableWeth": "0",
+     "curveYnEthx": "288455413741128864337",
+     "curveWeth": "13539726468323425971",
+     "msEthFor1Weth": "1115048568339091576",
+     "msEthFor50Weth": "55059189107983754889",
+     "oraclePrice": {
+      "msETH": "1102998354869236446000000000000000000"
+     }
+    },
+    {
+     "block": 26718678,
+     "vaultRateWeth": "1103182739622960499",
+     "redeemableWeth": "0",
+     "curveYnEthx": "289022345095690379286",
+     "curveWeth": "13026710476664918744",
+     "msEthFor1Weth": "1118371518533608364",
+     "msEthFor50Weth": "55196952243893545804",
+     "oraclePrice": {
+      "msETH": "1103182739622960499000000000000000000"
+     }
+    },
+    {
+     "block": 26719464,
+     "vaultRateWeth": "1103182739622960499",
+     "redeemableWeth": "0",
+     "curveYnEthx": "289022345095690379286",
+     "curveWeth": "13026710476664918744",
+     "msEthFor1Weth": "1118352078973574642",
+     "msEthFor50Weth": "55196152972757661268",
+     "oraclePrice": {
+      "msETH": "1103182739622960499000000000000000000"
+     }
+    }
+   ]
+  },
+  "ROY-ST-apyUSD": {
+   "what": "Senior tranche of Royco on apyUSD. Redeeming it gives apyUSD.",
+   "contracts": {
+    "token": "0xbd373c9d3d8976a4fecc504a93c768bbe8c3227c",
+    "entryPoint": "0x63da1229be88fb4d20210147954a1a3e05f2581b",
+    "accessManager": "0x7cC6fB28eC7b5e7afC3cB3986141797ffc27253C",
+    "implementation": "0x687902746301742c02de741c6ee1c1d66040ab65",
+    "implementationAtTheLastEvent": "0x687902746301742c02de741c6ee1c1d66040ab65"
+   },
+   "price": "The USDC market uses one feed for the value of the tranche.",
+   "exits": [
+    {
+     "way": "redeem on the token",
+     "counts": false,
+     "note": "restricted to accounts with a role, an allow list"
+    },
+    {
+     "way": "requestRedemption on the Royco entry point",
+     "counts": false,
+     "note": "open to everybody, but it can be executed only after a delay"
+    },
+    {
+     "way": "Uniswap V4 ROY/USDC with a 99% fee",
+     "counts": true,
+     "note": "the only pool found. It takes the token, but pays almost nothing"
+    },
+    {
+     "way": "lend it again on Morpho",
+     "counts": false,
+     "note": "pays at most 91.5% of the oracle price, the repayment is 97.5% of it. Winners did this with their own capital"
+    }
+   ],
+   "onward": "not needed, the pool pays USDC",
+   "markets": {
+    "0x41b12bac98fdc74ffeb513771b0bd341a14733f57072f7236cf3730af06d7fa2": {
+     "loan": "USDC",
+     "loanToken": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+     "collateralToken": "0xBd373c9D3D8976a4FECC504a93c768BBE8C3227C",
+     "oracle": "0xfcC6676c57E70daA29478cc6633122D135cD5A6F",
+     "irm": "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC",
+     "lltv": "915000000000000000",
+     "repaymentShareOfPrice": 0.9745000000000001,
+     "BASE_FEED_1": "0x7793f0d6D384AF0FDbA3F2B853584A8d5e32FbeA"
+    }
+   },
+   "readAtTheEndOfTheBlockBefore": [
+    {
+     "block": 26443759,
+     "redeemable": "0",
+     "anybodyMayRedeem": [
+      false,
+      0
+     ],
+     "entryPoint": {
+      "asset": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+      "base": {
+       "enabled": true,
+       "yieldRecipient": 0,
+       "depositDelaySeconds": 300,
+       "redemptionDelaySeconds": 86400
+      }
+     },
+     "oraclePrice": {
+      "USDC": "1188293198888339934000000"
+     },
+     "poolTakesAndPays": [
+      [
+       "70291455007181900487623",
+       "99706954"
+      ]
+     ]
+    },
+    {
+     "block": 26450492,
+     "redeemable": "0",
+     "anybodyMayRedeem": [
+      false,
+      0
+     ],
+     "entryPoint": {
+      "asset": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+      "base": {
+       "enabled": true,
+       "yieldRecipient": 0,
+       "depositDelaySeconds": 300,
+       "redemptionDelaySeconds": 86400
+      }
+     },
+     "oraclePrice": {
+      "USDC": "1188293198888339934000000"
+     },
+     "poolTakesAndPays": [
+      [
+       "4291381414764098075094",
+       "95368442"
+      ]
+     ]
+    },
+    {
+     "block": 26523788,
+     "redeemable": "0",
+     "anybodyMayRedeem": [
+      false,
+      0
+     ],
+     "entryPoint": {
+      "asset": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+      "base": {
+       "enabled": true,
+       "yieldRecipient": 0,
+       "depositDelaySeconds": 300,
+       "redemptionDelaySeconds": 86400
+      }
+     },
+     "oraclePrice": {
+      "USDC": "1188293198888339934000000"
+     },
+     "poolTakesAndPays": [
+      [
+       "262468447426759398765",
+       "55726978"
+      ]
+     ]
+    },
+    {
+     "block": 26523803,
+     "redeemable": "0",
+     "anybodyMayRedeem": [
+      false,
+      0
+     ],
+     "entryPoint": {
+      "asset": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+      "base": {
+       "enabled": true,
+       "yieldRecipient": 0,
+       "depositDelaySeconds": 300,
+       "redemptionDelaySeconds": 86400
+      }
+     },
+     "oraclePrice": {
+      "USDC": "1188293198888339934000000"
+     },
+     "poolTakesAndPays": [
+      [
+       "14748109047830016933098",
+       "98608457"
+      ]
+     ]
+    },
+    {
+     "block": 26712609,
+     "redeemable": "0",
+     "anybodyMayRedeem": [
+      false,
+      0
+     ],
+     "entryPoint": {
+      "asset": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+      "base": {
+       "enabled": true,
+       "yieldRecipient": 0,
+       "depositDelaySeconds": 300,
+       "redemptionDelaySeconds": 86400
+      }
+     },
+     "oraclePrice": {
+      "USDC": "1197564682611237928000000"
+     },
+     "poolTakesAndPays": [
+      [
+       "0",
+       "0"
+      ]
+     ]
+    },
+    {
+     "block": 26712912,
+     "redeemable": "0",
+     "anybodyMayRedeem": [
+      false,
+      0
+     ],
+     "entryPoint": {
+      "asset": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+      "base": {
+       "enabled": true,
+       "yieldRecipient": 0,
+       "depositDelaySeconds": 300,
+       "redemptionDelaySeconds": 86400
+      }
+     },
+     "oraclePrice": {
+      "USDC": "1197564682611237928000000"
+     },
+     "poolTakesAndPays": [
+      [
+       "0",
+       "0"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "scope": {
+  "looked": [
+   "the verified source of each token, its vault and its access rules, on Sourcify",
+   "the pool lists of GeckoTerminal and DexScreener, read on 2027-01-01",
+   "the pool list of Curve itself, read on 2027-01-01",
+   "the token balances of the vaults of Balancer V2 and V3, Fluid and Euler, and the active markets of Pendle",
+   "every contract that moved one of the tokens inside the 125 winning transactions",
+   "the token balances of the Uniswap V4 manager, traced back to their pools"
+  ],
+  "limits": [
+   "The pool lists are of today. A pool that was emptied and removed from them before 2027-01-01 would be missed unless a winner used it",
+   "A Uniswap V4 pool that held none of the token and is in no list cannot be found",
+   "Private market makers and signed orders are not visible",
+   "A route over more than the steps listed here was not searched"
+  ],
+  "meaning": "A way out that is not listed here was not found. That does not prove that there is none."
+ }
+}

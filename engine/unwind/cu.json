@@ -1,0 +1,56 @@
+[
+ {
+  "stage": "Stage 0",
+  "what": "no RPC",
+  "start": 0,
+  "end": 0
+ },
+ {
+  "stage": "Stage 1",
+  "what": "no RPC",
+  "start": 0,
+  "end": 0
+ },
+ {
+  "stage": "Stage 2",
+  "what": "sources, pools and the winners, all three collaterals. This part was not measured per collateral",
+  "start": 0,
+  "end": 136632
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, stUSDS",
+  "start": 136632,
+  "end": 137178
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ynETHx",
+  "start": 137178,
+  "end": 138504
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ROY-ST-apyUSD",
+  "start": 138504,
+  "end": 138816
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, stUSDS",
+  "start": 138816,
+  "end": 139116
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ynETHx",
+  "start": 139116,
+  "end": 139312
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ROY-ST-apyUSD",
+  "start": 139312,
+  "end": 139482
+ }
+]
