@@ -59,7 +59,7 @@ export function gate(pools) {
   for (const p of pools) {
     if (!CLASSES.includes(p.cls)) throw new Error(`${p.id}: class ${p.cls}`);
     if (p.cls === 'PROFITABLE' && !(p.net > 0)) throw new Error(`${p.id}: profitable without a profit`);
-    if (p.cls === 'DROPPED' && !(p.bound < MIN_BOUND)) throw new Error(`${p.id}: dropped with a bound of ${p.bound}`);
+    if (p.cls === 'DROPPED' && !(Number.isFinite(p.bound) && p.bound < MIN_BOUND)) throw new Error(`${p.id}: dropped with a bound of ${p.bound}`);
   }
   if (new Set(pools.map((p) => p.id)).size !== pools.length) throw new Error('a pool is there twice');
   const calm = pools.filter((p) => isCalm(p.ts));

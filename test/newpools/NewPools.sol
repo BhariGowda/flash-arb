@@ -16,8 +16,10 @@ struct Try { bool ok; uint256 in_; int256 profit; uint256 gasUsed; bytes error; 
 struct Found { uint256 route; uint256 amountIn; int256 profit; uint256 in_; uint256 gasUsed; }
 /// routes and the smallest size that is tried for each of them. before are trades that come first on the same state (shared liquidity).
 struct Job { Leg[][] routes; uint256[] min; Leg[][] beforeLegs; uint256[] beforeIn; uint256 rounds; }
-struct Outcome { Found[] found; int256[] beforeProfit; Found[] firstOfRoute; uint256 totalGas; }
-struct State { bool ok; uint160 sqrtPriceX96; uint128 liquidity; uint256 out0; uint256 out1; bytes error; }
+/// quick: the profit of every route at four fixed sizes: min, 30 x min, 900 x min, 27,000 x min. The lowest number means that it failed.
+struct Outcome { Found[] found; int256[] beforeProfit; int256[4][] quick; bytes4[] errors; Found[] first; uint256 totalGas; }
+/// One pool on its own. buy is a swap of `unit` of the quote token into it, sell one of tokens that are worth `unit` at its own price.
+struct State { bool ok; uint160 sqrtPriceX96; uint128 liquidity; uint256 reserve0; uint256 reserve1; uint256 buyTook; uint256 buyOut; uint256 sellIn; uint256 sellTook; uint256 sellOut; bytes4 error; }
 
 interface IERC20 {
     function balanceOf(address) external view returns (uint256);
@@ -58,9 +60,11 @@ contract Runner {
     address internal immutable OWNER;
     address internal paying; // the V3 pool that may ask for its tokens now
     address internal payToken;
+    bool internal tasting;
 
     error Answer(uint256 in_, int256 profit, uint256 gasUsed);
     error Reach(uint256 out);
+    error Taste(uint256 took, uint256 out);
     error Stopped(string why);
 
     constructor(IPoolManager manager, IWETH weth) { MANAGER = manager; WETH = weth; OWNER = msg.sender; }
@@ -97,6 +101,14 @@ contract Runner {
         IV3Pool(leg.target).swap(address(this), leg.zeroForOne, type(int256).max, leg.zeroForOne ? MIN_PRICE : MAX_PRICE, "");
     }
 
+    /// One swap of an exact size in one pool, told through an error.
+    function taste(Leg calldata leg, uint256 amount) external {
+        tasting = true;
+        if (leg.kind == 0) MANAGER.unlock(abi.encode(uint8(3), abi.encode(leg, amount)));
+        IV3Pool(leg.target).swap(address(this), leg.zeroForOne, int256(amount), leg.zeroForOne ? MIN_PRICE : MAX_PRICE, "");
+        revert Taste(0, 0);
+    }
+
     function unlockCallback(bytes calldata raw) external returns (bytes memory) {
         require(msg.sender == address(MANAGER));
         (uint8 what, bytes memory data) = abi.decode(raw, (uint8, bytes));
@@ -105,6 +117,11 @@ contract Runner {
             int256 d = MANAGER.swap(leg.key, SwapParams(leg.zeroForOne, -int256(uint256(type(uint128).max >> 1)), leg.zeroForOne ? MIN_PRICE : MAX_PRICE), "");
             int128 out = leg.zeroForOne ? int128(d) : int128(d >> 128);
             revert Reach(out > 0 ? uint256(uint128(out)) : 0);
+        }
+        if (what == 3) {
+            (Leg memory one, uint256 amount) = abi.decode(data, (Leg, uint256));
+            (uint256 a, uint256 b) = _v4(one, amount);
+            revert Taste(a, b);
         }
         (Leg[] memory legs, uint256 amountIn) = abi.decode(data, (Leg[], uint256));
         (uint256 used, uint256 out_, bool inHand) = _cycle(legs, amountIn);
@@ -196,6 +213,7 @@ contract Runner {
     /// The swap callback of every V3 pool, whatever its name is. All of them have the same arguments.
     fallback() external {
         (int256 d0, int256 d1) = abi.decode(msg.data[4:68], (int256, int256));
+        if (tasting) revert Taste(uint256(d0 > 0 ? d0 : d1), uint256(-(d0 > 0 ? d1 : d0)));
         if (paying == address(0)) revert Reach(uint256(-(d0 < d1 ? d0 : d1)));
         if (msg.sender != paying) revert Stopped("not the pool");
         _send(payToken, msg.sender, uint256(d0 > 0 ? d0 : d1));
@@ -226,52 +244,12 @@ contract Runner {
 }
 
 contract Driver {
-    bytes32 internal constant POOLS_SLOT = bytes32(uint256(6));
     uint256 internal constant TRY_GAS = 30_000_000;
 
     IPoolManager internal immutable MANAGER;
     IWETH internal immutable WETH;
 
     constructor(IPoolManager manager, IWETH weth) { MANAGER = manager; WETH = weth; }
-
-    /// Price, active liquidity and what can be taken out of each pool.
-    function states(Leg[] calldata pools) external returns (State[] memory out) {
-        Runner r = new Runner(MANAGER, WETH);
-        out = new State[](pools.length);
-        for (uint256 i; i < pools.length; i++) {
-            Leg memory p = pools[i];
-            State memory s = out[i];
-            s.ok = true;
-            if (p.kind == 0) {
-                bytes32 slot = keccak256(abi.encode(keccak256(abi.encode(p.key)), POOLS_SLOT));
-                s.sqrtPriceX96 = uint160(uint256(MANAGER.extsload(slot)));
-                s.liquidity = uint128(uint256(MANAGER.extsload(bytes32(uint256(slot) + 3))));
-                if (s.sqrtPriceX96 == 0) { s.ok = false; continue; }
-            } else if (p.target.code.length == 0) { s.ok = false; continue; }
-            else if (p.kind == 1) {
-                (bool ok, bytes memory d) = p.target.staticcall(abi.encodeWithSelector(0x3850c7bd)); // slot0()
-                if (!ok || d.length < 32) { s.ok = false; continue; }
-                assembly { mstore(add(s, 32), and(mload(add(d, 32)), 0xffffffffffffffffffffffffffffffffffffffff)) }
-                s.liquidity = IV3Pool(p.target).liquidity();
-                if (s.sqrtPriceX96 == 0) { s.ok = false; continue; }
-            } else {
-                (s.out0, s.out1,) = IPair(p.target).getReserves();
-                continue;
-            }
-            p.zeroForOne = true;
-            (s.out1, s.error) = _reach(r, p);
-            p.zeroForOne = false;
-            bytes memory e;
-            (s.out0, e) = _reach(r, p);
-            if (e.length != 0) s.error = e;
-        }
-    }
-
-    function _reach(Runner r, Leg memory p) internal returns (uint256 out, bytes memory error) {
-        try r.reach{gas: TRY_GAS}(p) {} catch (bytes memory e) {
-            if (bytes4(e) == Runner.Reach.selector) assembly { out := mload(add(e, 36)) } else error = e.length > 200 ? abi.encodePacked(bytes32(e)) : e;
-        }
-    }
 
     function _try(Runner r, Leg[] memory legs, uint256 amount) internal returns (Try memory t) {
         uint256 g = gasleft();
@@ -281,25 +259,44 @@ contract Driver {
         }
     }
 
-    /// Fixed sizes for every route.
-    function tries(Leg[][] calldata routes, uint256[][] calldata sizes) external returns (Try[][] memory out) {
-        Runner r = new Runner(MANAGER, WETH);
-        out = new Try[][](routes.length);
-        for (uint256 i; i < routes.length; i++) {
-            out[i] = new Try[](sizes[i].length);
-            for (uint256 k; k < sizes[i].length; k++) out[i][k] = _try(r, routes[i], sizes[i][k]);
-        }
-    }
-
-    /// Finds the best size of every route, takes the best of them, and looks again on the changed state, up to `rounds` times. Then a second contract
-    /// that holds nothing repeats the found trades from the state as it was. The smallest size of a route is worth about ten cents.
+    /// Tries every route at four sizes, finds the best size of the best six, takes the best of them, and looks again on the changed state, up to
+    /// `rounds` times. Then a second contract that holds nothing repeats the found trades from the state as it was.
     function search(Job calldata job) external returns (Outcome memory o) {
         o.beforeProfit = new int256[](job.beforeIn.length);
         Runner first = new Runner(MANAGER, WETH);
         for (uint256 i; i < job.beforeIn.length; i++) try first.run(job.beforeLegs[i], job.beforeIn[i]) returns (uint256, uint256 p, uint256) { o.beforeProfit[i] = int256(p); } catch { o.beforeProfit[i] = -1; }
+        uint256[] memory top;
+        (o.quick, o.errors, top) = _quick(job.routes, job.min);
+        if (top.length == 0) return o;
         Plan[] memory plans;
-        (plans, o.firstOfRoute) = _look(job.routes, job.min, job.rounds);
+        (plans, o.first) = _look(job.routes, job.min, top, job.rounds);
         (o.found, o.totalGas) = _repeat(new Runner(MANAGER, WETH), job.routes, plans);
+    }
+
+    function _quick(Leg[][] calldata routes, uint256[] calldata min) internal returns (int256[4][] memory quick, bytes4[] memory errors, uint256[] memory top) {
+        Runner r = new Runner(MANAGER, WETH);
+        quick = new int256[4][](routes.length);
+        errors = new bytes4[](routes.length);
+        int256[] memory best = new int256[](routes.length);
+        uint256 good;
+        for (uint256 i; i < routes.length; i++) {
+            uint256 at = min[i];
+            for (uint256 k; k < 4; k++) {
+                quick[i][k] = type(int256).min;
+                if (k == 2 && best[i] <= 0) { quick[i][3] = type(int256).min; break; } // it loses at the two smallest sizes, so at every size
+                Try memory t = _try(r, routes[i], at);
+                if (t.ok) { quick[i][k] = t.profit; if (t.profit > best[i]) best[i] = t.profit; } else errors[i] = bytes4(t.error);
+                at *= 30;
+            }
+            if (best[i] > 0) good++;
+        }
+        top = new uint256[](good < 6 ? good : 6);
+        for (uint256 n; n < top.length; n++) {
+            uint256 m;
+            for (uint256 i; i < best.length; i++) if (best[i] > best[m]) m = i;
+            top[n] = m;
+            best[m] = 0;
+        }
     }
 
     function _repeat(Runner r, Leg[][] calldata routes, Plan[] memory plans) internal returns (Found[] memory found, uint256 totalGas) {
@@ -312,8 +309,8 @@ contract Driver {
         totalGas = g - gasleft();
     }
 
-    function _look(Leg[][] calldata routes, uint256[] calldata min, uint256 rounds) internal returns (Plan[] memory, Found[] memory) {
-        try this.look(routes, min, rounds) { revert(); } catch (bytes memory e) {
+    function _look(Leg[][] calldata routes, uint256[] calldata min, uint256[] memory top, uint256 rounds) internal returns (Plan[] memory, Found[] memory) {
+        try this.look(routes, min, top, rounds) { revert(); } catch (bytes memory e) {
             if (bytes4(e) != this.look.selector) assembly { revert(add(e, 32), mload(e)) }
             assembly { let n := mload(e) e := add(e, 4) mstore(e, sub(n, 4)) }
             return abi.decode(e, (Plan[], Found[]));
@@ -321,19 +318,18 @@ contract Driver {
     }
 
     /// Only for search. Undoes itself and tells the plans through an error.
-    function look(Leg[][] calldata routes, uint256[] calldata min, uint256 rounds) external {
+    function look(Leg[][] calldata routes, uint256[] calldata min, uint256[] calldata top, uint256 rounds) external {
         require(msg.sender == address(this));
         Runner r = new Runner(MANAGER, WETH);
         Plan[] memory plans = new Plan[](rounds);
-        Found[] memory firstOfRoute = new Found[](routes.length);
+        Found[] memory first = new Found[](top.length);
         uint256 n;
         for (; n < rounds; n++) {
             Found memory best;
-            for (uint256 i; i < routes.length; i++) {
-                if (n != 0 && firstOfRoute[i].profit <= 0) continue; // another trade never opens a closed route by enough to matter
-                Found memory f = _best(r, routes[i], min[i]);
-                f.route = i;
-                if (n == 0) firstOfRoute[i] = f;
+            for (uint256 i; i < top.length; i++) {
+                Found memory f = _best(r, routes[top[i]], min[top[i]]);
+                f.route = top[i];
+                if (n == 0) first[i] = f;
                 if (f.profit > best.profit) best = f;
             }
             if (best.profit <= 0) break;
@@ -341,7 +337,7 @@ contract Driver {
             r.run(routes[best.route], best.amountIn);
         }
         assembly { mstore(plans, n) }
-        bytes memory out = abi.encodeWithSelector(this.look.selector, plans, firstOfRoute);
+        bytes memory out = abi.encodeWithSelector(this.look.selector, plans, first);
         assembly { revert(add(out, 32), mload(out)) }
     }
 
@@ -372,5 +368,108 @@ contract Driver {
         if (!t.ok) return type(int256).min;
         if (t.profit > f.profit) { f.amountIn = at; f.profit = t.profit; f.in_ = t.in_; f.gasUsed = t.gasUsed; }
         return t.profit;
+    }
+}
+
+/// Looks at pools one by one. Nothing stays changed.
+contract Looker {
+    bytes32 internal constant POOLS_SLOT = bytes32(uint256(6));
+    uint256 internal constant TRY_GAS = 30_000_000;
+
+    IPoolManager internal immutable MANAGER;
+    IWETH internal immutable WETH;
+
+    constructor(IPoolManager manager, IWETH weth) { MANAGER = manager; WETH = weth; }
+
+    /// Price, active liquidity and a small swap in each direction. zeroForOne of a pool is the direction that buys with its quote token.
+    function states(Leg[] calldata pools, uint256[] calldata units) external returns (State[] memory out) {
+        Runner r = new Runner(MANAGER, WETH);
+        out = new State[](pools.length);
+        for (uint256 i; i < pools.length; i++) {
+            (Leg memory p, State memory s) = (pools[i], out[i]);
+            _price(p, s);
+            if (!s.ok) continue;
+            uint256 unit = units[i];
+            if (p.kind >= 2) {
+                if (s.reserve0 == 0 || s.reserve1 == 0) continue;
+                s.sellIn = p.zeroForOne ? unit * s.reserve1 / s.reserve0 : unit * s.reserve0 / s.reserve1;
+                (s.buyTook, s.buyOut) = (unit, _pairOut(p, s, unit));
+                p.zeroForOne = !p.zeroForOne;
+                (s.sellTook, s.sellOut) = (s.sellIn, _pairOut(p, s, s.sellIn));
+                continue;
+            }
+            s.sellIn = _worth(unit, s.sqrtPriceX96, p.zeroForOne);
+            (s.buyTook, s.buyOut, s.error) = _taste(r, p, unit);
+            p.zeroForOne = !p.zeroForOne;
+            bytes4 e;
+            if (s.sellIn != 0) (s.sellTook, s.sellOut, e) = _taste(r, p, s.sellIn);
+            if (e != 0) s.error = e;
+        }
+    }
+
+    function _price(Leg memory p, State memory s) internal view {
+        if (p.kind == 0) {
+            uint256 slot = uint256(keccak256(abi.encode(keccak256(abi.encode(p.key)), POOLS_SLOT)));
+            s.sqrtPriceX96 = uint160(uint256(MANAGER.extsload(bytes32(slot))));
+            s.liquidity = uint128(uint256(MANAGER.extsload(bytes32(slot + 3))));
+            s.ok = s.sqrtPriceX96 != 0;
+        } else if (p.target.code.length == 0) {
+            return;
+        } else if (p.kind == 1) {
+            (bool ok, bytes memory d) = p.target.staticcall(abi.encodeWithSelector(0x3850c7bd)); // slot0()
+            if (!ok || d.length < 32) return;
+            uint256 x;
+            assembly { x := mload(add(d, 32)) }
+            s.sqrtPriceX96 = uint160(x);
+            s.liquidity = IV3Pool(p.target).liquidity();
+            s.ok = x != 0;
+        } else {
+            (s.reserve0, s.reserve1,) = IPair(p.target).getReserves();
+            s.ok = true;
+        }
+    }
+
+    function _pairOut(Leg memory p, State memory s, uint256 amount) internal view returns (uint256) {
+        if (amount == 0) return 0;
+        if (p.kind == 3) return IPair(p.target).getAmountOut(amount, p.zeroForOne ? p.key.currency0 : p.key.currency1);
+        uint256 x = amount * (1e6 - p.key.fee);
+        return p.zeroForOne ? x * s.reserve1 / (s.reserve0 * 1e6 + x) : x * s.reserve0 / (s.reserve1 * 1e6 + x);
+    }
+
+    /// Tokens of the other side that are worth `amount` of the quote side at a price. 0 when that is no sensible number.
+    function _worth(uint256 amount, uint256 sqrt, bool quoteIsZero) internal pure returns (uint256) {
+        unchecked {
+            if (quoteIsZero) {
+                uint256 x = amount * sqrt >> 96;
+                return x != 0 && x < 2 ** 95 ? x * sqrt >> 96 : 0;
+            }
+            uint256 y = (amount << 96) / sqrt;
+            return y < 2 ** 120 ? (y << 96) / sqrt : 0;
+        }
+    }
+
+    function _taste(Runner r, Leg memory p, uint256 amount) internal returns (uint256 took, uint256 out, bytes4 error) {
+        try r.taste{gas: TRY_GAS}(p, amount) {} catch (bytes memory e) {
+            if (bytes4(e) == Runner.Taste.selector) assembly { took := mload(add(e, 36)) out := mload(add(e, 68)) } else error = e.length < 4 ? bytes4(0xffffffff) : bytes4(e);
+        }
+    }
+
+    /// Everything that each pool can pay out of its token0 and its token1.
+    function reaches(Leg[] calldata pools) external returns (uint256[2][] memory out) {
+        Runner r = new Runner(MANAGER, WETH);
+        out = new uint256[2][](pools.length);
+        for (uint256 i; i < pools.length; i++) {
+            Leg memory p = pools[i];
+            p.zeroForOne = true;
+            (out[i][1],) = _reach(r, p);
+            p.zeroForOne = false;
+            (out[i][0],) = _reach(r, p);
+        }
+    }
+
+    function _reach(Runner r, Leg memory p) internal returns (uint256 out, bytes memory error) {
+        try r.reach{gas: TRY_GAS}(p) {} catch (bytes memory e) {
+            if (bytes4(e) == Runner.Reach.selector) assembly { out := mload(add(e, 36)) } else error = e.length > 200 ? abi.encodePacked(bytes32(e)) : e;
+        }
     }
 }

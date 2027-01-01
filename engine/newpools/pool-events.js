@@ -32,7 +32,7 @@ const folder = (chain) => join(DIR, 'events', chain);
 export function* events(chain) {
   for (const f of readdirSync(folder(chain)).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y))) for (const l of gunzipSync(readFileSync(join(folder(chain), f))).toString().split('\n')) if (l) yield JSON.parse(l);
 }
-const IDS = 1000; // pool IDs in one request, the most that a node takes
+const IDS = 990; // pool IDs in one request. A node takes 1,000 values in all
 async function get(c, part, topics, ids, set) {
   try {
     const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [topics, ids], fromBlock: hex(part[0]), toBlock: hex(part[1]) }], c.scan.endpoint, { keep: false });

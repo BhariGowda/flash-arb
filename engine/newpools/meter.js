@@ -18,5 +18,12 @@ const server = createMeter({ urls: { ...PUBLIC, ...paid }, limit: LIMIT, dir: pr
 const [answer] = server.listeners('request');
 server.removeAllListeners('request');
 let line = Promise.resolve();
-server.on('request', (req, res) => { line = line.then(() => new Promise((done) => { res.on('close', done); answer(req, res); })); });
+server.on('request', (req, res) => {
+  if (req.method === 'GET') return answer(req, res); // only reads the counter
+  line = line.then(() => new Promise((done) => {
+    if (res.closed || res.destroyed) return done(); // who asked is gone, so nothing is asked
+    res.on('close', done);
+    answer(req, res);
+  }));
+});
 server.listen(Number(process.env.METER_PORT || 8549), HOST, () => console.log(`rpc-meter listens on ${HOST}:${server.address().port}, limit ${LIMIT} CU, paid endpoints for ${Object.keys(paid).join(', ')}`));

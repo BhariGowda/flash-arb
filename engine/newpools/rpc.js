@@ -37,7 +37,8 @@ async function send(method, params, endpoint) {
     let j;
     try { j = await (await fetch(`http://127.0.0.2:${PORT}/${endpoint}`, { method: 'POST', body: JSON.stringify({ id: 1, method, params }) })).json(); } catch (e) { j = { error: { message: hide(e.message) } }; }
     if (!j.error) return j.result;
-    if (n < 2 && /JSON input|HTTP (429|5\d\d)|per second|fetch failed/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 2000 * 2 ** n)); continue; }
+    if (n < 20 && /fetch failed/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
+    if (n < 2 && /JSON input|HTTP (429|5\d\d)|per second/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 2000 * 2 ** n)); continue; }
     throw new RpcError(j.error);
   }
 }
