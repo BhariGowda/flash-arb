@@ -8,7 +8,23 @@ const late = (stage) => [CLEAR, `        if (stage != ${stage}) (expected, expec
 const lateData = (stage) => ['        expectedData = 0;\n', `        if (stage != ${stage}) expectedData = 0;\n`];
 const NOW = ' (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);';
 
+/// The same check, but blind on one side: only too little, or only too much, is still noticed.
+const sides = (id, what, left, right, after, test) => [
+  T(`${id}-more`, `${what}: more is noticed too`, [[`${left} != ${right}`, `${left} < ${right}`, after]], test),
+  T(`${id}-less`, `${what}: less is noticed too`, [[`${left} != ${right}`, `${left} > ${right}`, after]], test),
+];
+
 export const mutants = [
+  ...sides('morpho-assets', 'amount that Morpho reports', 'assets', 'amount', 'function onMorphoFlashLoan', 'OneWrongThingTest.test_wrongAmount'),
+  ...sides('morpho-arrived', 'Morpho loan', '_balance(token, address(this))', 'startBalance + amount', 'function onMorphoFlashLoan', 'AttacksTest.test_inexactArrivals'),
+  ...sides('pool-input', 'amount that a pool asks for', 'input', 'int256(amount)', 'function _payPool', 'OneWrongThingTest.test_wrongAmount'),
+  ...sides('v3-arrived', 'output of a V3 pool', '_balance(tokenOut, address(this))', 'before + out', 'function _v3Leg', 'AttacksTest.test_inexactArrivals'),
+  ...sides('v2-arrived', 'output of a pair', '_balance(tokenOut, address(this))', 'before + out', 'function _v2Leg', 'AttacksTest.test_inexactArrivals'),
+  ...sides('v4-input', 'amount that V4 takes', 'input', '-int256(amountIn)', 'function _v4Swap', 'OneWrongThingTest.test_wrongAmount'),
+  ...sides('settle-paid', 'payment that PoolManager saw', 'IPoolManager(manager).settle()', 'amount', 'function _settle', 'AttacksTest.test_failedPayments'),
+  ...sides('take-arrived', 'tokens from PoolManager', '_balance(token, address(this))', 'before + amount', 'function _take', 'AttacksTest.test_inexactArrivals'),
+  ...sides('pay-receiver', 'tokens at the receiver', '_balance(token, to)', 'before + amount', 'function _pay(', 'AttacksTest.test_failedPayments'),
+  ...sides('pay-sender', 'tokens left in the engine', '_balance(token, address(this)) + amount', 'before', 'function _send', 'AttacksTest.test_failedPayments'),
   // ------------------------------------------------------------ constructor and entry
   T('setup-morpho', 'Morpho needs code', [['morpho_.code.length == 0 || ', '']], 'FlashEngineTest.test_setupNeedsContracts'),
   T('setup-manager', 'PoolManager needs code', [[' || manager_.code.length == 0', '']], 'FlashEngineTest.test_setupNeedsContracts'),
