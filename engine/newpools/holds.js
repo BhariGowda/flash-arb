@@ -1,6 +1,6 @@
 // The limit on what the pools hold: a round trip cannot bring more money than the pool it sells to has. The proof is in STUDY.md. It was decided after the
 // preliminary result on Robinhood Chain and after the first tighter bound.
-import { at } from './simulate.js';
+import { at, leg } from './simulate.js';
 import { RpcError } from './rpc.js';
 import { ZERO } from './chains.js';
 
@@ -29,7 +29,10 @@ export function inside({ sqrtPriceX96: s, tick, liquidity, ticks, nets }, zero) 
   }
   return l === 0n && now === liquidity ? sum : null;
 }
-const ACTS = 0xccn; // flags of a hook that is called in a swap. It could pay from what it has
+const CHANGES = 0xcn, ACTS = 0xccn; // flags of a hook that changes the amounts of a swap, and of any hook that is called in one
+/// Whether the limit is known for a pool. A hook that changes the amounts can pay with money from anywhere: `0x8adceeee` on Robinhood Chain holds $0.05, its
+/// hook holds nothing, and a real swap gets $659 out of it. Any other hook could only add liquidity, and what it has itself is added.
+export const readable = (p) => p.kind !== 0 || !(BigInt(p.hooks) & CHANGES);
 /// Everything that the pools in payers could pay, in raw quote tokens, as the sum over all of them. payers: { p: the pool, token: the one it pays, worth: raw
 /// quote tokens for one raw token of it }. What a hook has is added once for each token. { sum, why }: sum is null when one amount cannot be read.
 export async function money(c, endpoint, payers, block) {
@@ -39,6 +42,18 @@ export async function money(c, endpoint, payers, block) {
     if (x.p.kind !== 0) { add(x.token, x.p.pool, false, x.worth); continue; }
     worth.set(x.p.pool, { ...x, worth: Math.max(x.worth, worth.get(x.p.pool)?.worth ?? 0) });
     if (BigInt(x.p.hooks) & ACTS) for (const t of eth(x.token) ? [ZERO, c.weth] : [x.token]) { add(t, x.p.hooks, false, x.worth); add(t, x.p.hooks, true, x.worth); }
+  }
+  const strange = payers.find((x) => !readable(x.p));
+  if (strange) return no(`the hook of ${strange.p.pool} changes the amounts, so what it can pay cannot be read`);
+  // A real swap to the end of the price must not pay more than the positions and the hook have.
+  const hooked = [...worth.values()].filter((x) => BigInt(x.p.hooks) & ACTS);
+  for (let i = 0; i < hooked.length; i += 5) {
+    const some = hooked.slice(i, i + 5), list = some.flatMap((x) => (eth(x.token) ? [ZERO, c.weth] : [x.token]).flatMap((t) => [false, true].map((claim) => ({ token: t, who: x.p.hooks, claim })))), t = await at(c, endpoint, block, [{ on: 'Holds', fn: 'read', args: [c.manager, some.map((x) => ({ id: x.p.pool, spacing: x.p.spacing })), list] }, { on: 'Looker', fn: 'reaches', args: [some.map((x) => leg(x.p, x.p.c0))] }]).catch((e) => { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; return []; });
+    if (!t[0] || !t[1] || Number(t[0][1]) < some.length || t[0][3].includes(false)) return no('a pool with a hook could not be checked with a real swap');
+    for (const [k, x] of some.entries()) {
+      const zero = x.token === x.p.c0, raw = inside(t[0][0][k], zero), own = list.reduce((s, y, j) => (y.who === x.p.hooks && (y.token === x.token || eth(y.token) && eth(x.token)) ? s + t[0][2][j] : s), 0n);
+      if (raw === null || t[1][k][zero ? 0 : 1] > raw + own) return no(`the hook of ${x.p.pool} pays from somewhere else`);
+    }
   }
   let sum = 0, rest = [...worth.values()], size = 40, asked = [...who.values()];
   while (rest.length || asked.length) {

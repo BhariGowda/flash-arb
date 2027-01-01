@@ -92,8 +92,8 @@ Nothing is guessed. The bound is also calculated for every pool that pays, and m
 
 `N` is the quote money in the new pool at the block. `H` is the sum of what the older pools hold that take its token: for a V4 pool the tokens in its positions,
 added up exactly from its ticks, for every other pool its whole balance. An older pool against a third token counts with that token, valued at what it costs to
-buy $5 of it. When a V4 pool has a hook that is called in a swap, everything that the hook has of this token is added, in its own balance and as a credit at the
-pool manager. What our own earlier trades paid into an older pool within 24 hours is added too. The fees that nobody collected yet are not in the positions, and
+buy $5 of it. When a V4 pool has a hook that is called in a swap but does not change its amounts, everything that the hook has of this token is added, in its own
+balance and as a credit at the pool manager, and a real swap to the end of the price must not pay more than this sum. What our own earlier trades paid into an older pool within 24 hours is added too. The fees that nobody collected yet are not in the positions, and
 a swap cannot pay them.
 
 Claim: up to three round trips in one transaction win at most `N + H` together, before or after gas. When no older pool takes the token for a higher price than
@@ -105,15 +105,19 @@ another one gives it for, they win at most the larger of `N` and `H`.
    gives the token for money takes money in, so it adds nothing to the win and is not in `H`.
 3. The pools that change a third token into the quote asset win nothing for us when each token is valued at their own price before the trade, because
    their price moves against us and their fee is not negative. So the third token that an older pool paid is worth at most that price, and the cost of buying
-   $5 is never under it. Steps 1 to 3 give `N + H`. They need no price of the older pools, so they also hold for a pool whose hook changes the amounts.
+   $5 is never under it. Steps 1 to 3 give `N + H`. They need no price of the older pools.
 4. Now let no older pool take the token for more than another one gives it for. All tokens that we sell were bought before. When the new pool gave out as many
    tokens as it took, or more, it was not paid to do so: its price only moves with its own swaps, so it took at least as much money as it paid. Then the win is
    at most `H`. Otherwise the new pool took more tokens than it gave. The older pools together gave at least that many, and what they paid for tokens is not more
    than what the others took for the same number. So the older pools together paid nothing, and the win is at most `N`.
 5. When no older pool takes the token, or none gives it, only one kind of trip exists, and only its limit counts.
 
-Limits of the proof. A hook could also take money from a place that is not its own balance, for example from another contract. That cannot be read from the
-pool and is not in the limit. Step 4 needs the same as the tighter bound, pools whose price depends only on their own swaps, and is only used when all prices
+A hook that changes the amounts. The first version also counted such a hook with what it has itself. The test on the pools that pay showed that this is wrong:
+for `0x83c59f2c` the limit was $2.57 and the simulation won $4.02 before gas. Its older pool `0x8adceeee` holds $0.05 of ETH and its hook holds none, but a real
+swap gets 0.387 ETH ($659) out of it, so the hook pays with money from another place. That amount cannot be read. So for every older pool with such a hook
+the limit is not known, and the bound from before stays, as it was decided for amounts that cannot be read.
+
+Limits of the proof. Any other hook could add liquidity with money from another place during a swap of some other size than the one that is checked. Step 4 needs the same as the tighter bound, pools whose price depends only on their own swaps, and is only used when all prices
 are known. When an amount cannot be read, the bound from before stays. The limit is also calculated for every pool that pays, and must not be below its
 simulated profit before gas.
 

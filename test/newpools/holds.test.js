@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { verdict } from '../../engine/newpools/report.js';
 import { paidIn, second, third } from '../../engine/newpools/bounds.js';
-import { cap, inside, rootAt } from '../../engine/newpools/holds.js';
+import { cap, inside, money, readable, rootAt } from '../../engine/newpools/holds.js';
 import { held } from '../../engine/newpools/calc.js';
 
 const Q96 = 2n ** 96n;
@@ -68,4 +68,12 @@ test('the third bound is never over the other two, and without an amount the bou
   assert.equal(third({ bound: null }, undefined), null);
   const ts = Date.parse('2026-11-10T00:00:00Z') / 1000, pools = ['a', 'b', 'c'].map((id) => ({ id, chain: 'base', ts, cls: 'UNKNOWN', net: 0, bound: 1e9 })), bounds = Object.fromEntries(pools.map((p) => [p.id, { usd: 1e8, holds: { usd: 9 } }]));
   assert.deepEqual([second, third].map((rule) => verdict([{ chain: 'base', pools }], { bounds, rule }).gate.best.b), [2e8, 18]);
+});
+test('a hook that changes the amounts of a swap can pay from anywhere, so the limit is not known', async () => {
+  const pool = (flags) => ({ kind: 0, pool: '0xp', hooks: `0x${flags.toString(16).padStart(40, '0')}` });
+  assert.deepEqual([0, 0x80, 0x40, 0x8, 0x4, 0xcc].map((f) => readable(pool(f))), [true, true, true, false, false, false]);
+  assert.equal(readable({ kind: 1, pool: '0xv3' }), true);
+  const m = await money({ weth: '0xw' }, 'x', [{ p: pool(0x88), token: '0xt', worth: 1 }], 1); // decided without a call
+  assert.equal(m.sum, null);
+  assert.match(m.why, /changes the amounts/);
 });

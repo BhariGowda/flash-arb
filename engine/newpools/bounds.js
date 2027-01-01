@@ -43,7 +43,7 @@ async function main(chain, only) {
     if (added === null) return no('an earlier trade of ours paid a third token into an older pool');
     const of = new Map(p.older.map((o) => [o.pool, o])), best = new Map();
     for (const y of looks.flatMap((l) => l.payers)) best.set(y.pool, { ...y, worth: Math.max(y.worth, best.get(y.pool)?.worth ?? 0) });
-    const payers = [...best.values()].sort((a, b) => (a.pool < b.pool ? -1 : 1)), m = await once(['money', x.id, r.block, payers], () => money(c, chain, payers.map((y) => ({ p: of.get(y.pool), token: y.token, worth: y.worth })), r.block));
+    const payers = [...best.values()].sort((a, b) => (a.pool < b.pool ? -1 : 1)), m = await once(['money 2', x.id, r.block, payers], () => money(c, chain, payers.map((y) => ({ p: of.get(y.pool), token: y.token, worth: y.worth })), r.block));
     if (m.sum === null) return no(m.why);
     const old = (m.sum + added) * r.quoteUsd;
     return { usd: cap(r.quoteHeldUsd, old, v), why: null, newPool: r.quoteHeldUsd, olderPools: old };
