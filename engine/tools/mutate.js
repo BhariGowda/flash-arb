@@ -47,10 +47,10 @@ original.split('\n').forEach((text, i) => {
 
 function forge(dir, args) {
   return new Promise((done) => {
-    execFile('forge', ['test', '--json', ...args], { cwd: dir, encoding: 'utf8', maxBuffer: 1 << 28, timeout: 240_000, env: { ...process.env, BASE_RPC_URL: '', ETH_RPC_URL: '', FOUNDRY_DISABLE_NIGHTLY_WARNING: '1' } }, (e, stdout) => {
+    execFile('forge', ['test', '--json', ...args], { cwd: dir, encoding: 'utf8', maxBuffer: 1 << 28, timeout: 240_000, env: { ...process.env, BASE_RPC_URL: '', ETH_RPC_URL: '', FOUNDRY_DISABLE_NIGHTLY_WARNING: '1' } }, (e, stdout, stderr) => {
       if (e?.killed) return done({ error: 'timeout' });
       const json = stdout.split('\n').find((l) => l.startsWith('{"'));
-      if (!json) return done({ error: 'no result, most likely a compile error' });
+      if (!json) return done({ error: `no result: ${short((stdout + stderr).replace(/\s+/g, ' ').trim())}` });
       const r = { passed: 0, skipped: 0, failed: [] };
       for (const [suite, { test_results }] of Object.entries(JSON.parse(json))) for (const [name, t] of Object.entries(test_results)) {
         if (t.status === 'Success') r.passed++;
@@ -73,7 +73,7 @@ async function check(dir, m, baseline) {
     baseline.push(b.passed);
   }
   write(m.text);
-  const one = await forge(dir, ['--match-contract', `^${contract}$`, '--match-test', `^${name}$`]);
+  const one = await forge(dir, ['--match-contract', `^${contract}$`, '--match-test', `^${name}\\(`]);
   if (one.error) return { group: 'not verified', note: one.error };
   if (one.passed + one.failed.length !== 1) return { group: 'not verified', note: 'the intended test does not exist' };
   const [f] = one.failed;
