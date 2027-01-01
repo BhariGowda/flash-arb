@@ -10,13 +10,18 @@
       "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "runsOfTheWholeSuite": 25,
       "fewestTestsPassed": 66
+    },
+    {
+      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "runsOfTheWholeSuite": 3,
+      "fewestTestsPassed": 67
     }
   ],
   "counts": {
-    "killed": 116,
+    "killed": 119,
     "surviving": 0,
     "equivalent": 0,
-    "not verified": 2
+    "not verified": 0
   },
   "mutants": [
     {
@@ -715,10 +720,12 @@
           "to": ""
         }
       ],
-      "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
-      "group": "not verified",
-      "note": "only other tests fail: [{\"test\":\"AttacksTest.test_missingCallbackReverts\",\"reason\":\"revert reason: 0xeee5753a000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000003635..."
+      "intendedTest": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Leg",
+      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Leg",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
     },
     {
       "id": "called-any",
@@ -1808,11 +1815,40 @@
       "withoutTheCheck": "goes through"
     },
     {
-      "id": "pair-called-v4-leg-profit",
-      "what": "the callback of a V4 leg did come, and the profit",
+      "id": "pair-called-v4-leg-loan",
+      "what": "the callback of a last V4 leg did come, and the same check after the loan",
       "file": "src/engine/FlashEngine.sol",
-      "line": 121,
+      "line": 110,
       "change": [
+        {
+          "line": 110,
+          "from": "_requireConsumed();",
+          "to": ""
+        },
+        {
+          "line": 285,
+          "from": "_requireConsumed();",
+          "to": ""
+        }
+      ],
+      "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback_last",
+      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_v4LegWithoutCallback_last",
+      "failure": "revert reason: 0x4482de3e0000000000000000000000000000000000000000000000d8d726b7177a80000000000000000000000000000000000000000000000000010f0cf064dd59200000 != 0xe2481207",
+      "withoutTheCheck": "still reverts, with Unprofitable"
+    },
+    {
+      "id": "triple-called-v4-leg-loan-profit",
+      "what": "those two and the profit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 110,
+      "change": [
+        {
+          "line": 110,
+          "from": "_requireConsumed();",
+          "to": ""
+        },
         {
           "line": 121,
           "from": "if (end < start + minProfit) revert Unprofitable(end, start + minProfit);",
@@ -1824,10 +1860,12 @@
           "to": ""
         }
       ],
-      "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
-      "group": "not verified",
-      "note": "only other tests fail: [{\"test\":\"AtomicityTest.test_failureLeavesNothingBehind\",\"reason\":\"the first one must fail\"},{\"test\":\"AttacksTest.test_missingCallbackReverts\",\"reason\":\"revert reason: 0xeee5753a0000000000000000000000..."
+      "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback_last",
+      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_v4LegWithoutCallback_last",
+      "failure": "revert reason: 0x4e487b710000000000000000000000000000000000000000000000000000000000000011 != 0xe2481207",
+      "withoutTheCheck": "still reverts, with another error"
     },
     {
       "id": "header-size",
