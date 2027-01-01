@@ -14,7 +14,7 @@ const listen = (s) => new Promise((r) => { open.push(s); s.listen(0, HOST, () =>
 /// A node that gives the same answer to everything, and a meter in front of it.
 async function setup(answer, { dir = mkdtempSync(join(tmpdir(), 'meter-')), ...more } = {}) {
   let asked = 0;
-  const node = await listen(createServer((req, res) => { req.resume(); req.on('end', () => { asked++; const a = typeof answer === 'function' ? answer(asked) : answer; res.statusCode = a.status ?? 200; res.end(JSON.stringify(a.body ?? a)); }); }));
+  const node = await listen(createServer((req, res) => { req.resume(); req.on('end', () => { asked++; const a = typeof answer === 'function' ? answer(asked) : answer; res.statusCode = a.status ?? 200; res.end(a.raw ?? JSON.stringify(a.body ?? a)); }); }));
   const secret = `${node}/v2/SECRETKEY`;
   const meter = await listen(createMeter({ urls: { base: secret }, dir, pause: 1, ...more }));
   const send = async (method, params) => (await fetch(`${meter}/base`, { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) })).json();
@@ -88,4 +88,16 @@ test('its files cannot be inside the repository, and it listens on loopback only
   assert.throws(() => createMeter({ urls: {}, dir: join(repo, 'engine', 'cache') }), /outside the repository/);
   assert.throws(() => createMeter({ urls: {}, dir: repo }), /outside the repository/);
   assert.match(HOST, /^127\./);
+});
+
+test('an answer that is cut short with status 200 is asked again, counted, and never kept', async () => {
+  const m = await setup((n) => (n < 3 ? { raw: '{"jsonrpc":"2.0","id":1,"resu' } : { result: '0x01' }));
+  assert.equal((await m.send('eth_getCode', [A, '0x4a244d4'])).result, '0x01');
+  assert.equal(m.asked(), 3);
+  assert.equal(m.kept(), 1);
+  assert.equal((await (await fetch(m.meter)).json()).total, 60);
+  const never = await setup({ raw: '' });
+  assert.ok((await never.send('eth_getCode', [A, '0x4a244d4'])).error);
+  assert.equal(never.asked(), 7);
+  assert.equal(never.kept(), 0);
 });

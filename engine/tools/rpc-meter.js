@@ -64,7 +64,7 @@ export function createMeter({ urls, dir, limit = 200_000, pause = 250 }) {
         const res = await fetch(urls[chain], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: q.method, params: q.params ?? [] }), signal: AbortSignal.timeout(30_000) });
         status = res.status;
         body = await res.json();
-      } catch (e) { body = { error: { message: clean(e) } }; }
+      } catch (e) { body = { error: { message: clean(e) } }; if (status === 200) status = 0; } // cut short, so ask again
       const slow = status === 429 || status >= 500 || status === 0 || /rate limit|per second|throughput/i.test(body?.error?.message ?? '');
       if (slow && n < 6) { await wait(pause * 2 ** n); continue; }
       if (body?.error) return fail(body.error.message, body.error.code, body.error.data);

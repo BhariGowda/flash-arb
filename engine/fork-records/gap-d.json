@@ -1,0 +1,178 @@
+{
+  "name": "gap-d",
+  "chainId": 8453,
+  "block": {
+    "number": 77567393,
+    "hash": "0xf2e9d32b3a88e38d0ecf5d8a9ae21d7d1d4167e3e4df41682b2472ea0bb021ee",
+    "timestamp": 1798703854
+  },
+  "watcherGrossUsd": "0.0114",
+  "loanToken": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "otherToken": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+  "loan": "37997800",
+  "lenders": {
+    "morpho": "180690237164950",
+    "manager": "14806617385218"
+  },
+  "expected": {
+    "other": "1033883146290943324",
+    "out": "38009208",
+    "gross": "11408"
+  },
+  "contracts": [
+    {
+      "label": "Morpho",
+      "address": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+      "codeHash": "0xaa76348c0b91e5dfcece228ef6847b0c5081656d2def05c5617bcab659f0b819",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "PoolManager",
+      "address": "0x498581fF718922c3f8e6A244956aF099B2652b2b",
+      "codeHash": "0x83b2af6e9f3158defc2811cbcb0db71ecf8b2ba2abea39c39e370ac5c6f43eb6",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "loan token",
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "codeHash": "0xa6705a10bb756b5dea144591118be77d7af0c3eee3bf2dfe2583dcb0364fefab",
+      "points": "slot",
+      "slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+      "implementation": "0x2Ce6311ddAE708829bc0784C967b7d77D19FD779"
+    },
+    {
+      "label": "loan token, code behind it",
+      "address": "0x2Ce6311ddAE708829bc0784C967b7d77D19FD779",
+      "codeHash": "0x11b75a237997ab8328f65b2d5a55c10f0346d0a175741ed42ddf4f2c66b9e873",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "other token",
+      "address": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+      "codeHash": "0x67f0ec6b769503efc2611b3566ffae158a1a9fd8ba3dc30ccf320436d8c5745d",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "quoter 1",
+      "address": "0xE1A6C5803e3c44368b171BD680c7D32dfc92CA47",
+      "codeHash": "0x0db83a28f61d9261b79cefd2217ab6fa26fe355a066ff609c9f606edc4bcf4f5",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "StateView",
+      "address": "0xA3c0c9b65baD0b08107Aa264b0f3dB444b867A71",
+      "codeHash": "0xbbd5859677ef5491143133e8ed2b8faa0272f6fc2cbae94c53e79cc8c0538545",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "pool 2",
+      "address": "0x687e9ca2cF5777310EEe6d1913c625E7e73051CD",
+      "codeHash": "0xe826dc6eee8c03f6fe2364bffb9762d6b38009bf401f1d9469aa5f3544ba667e",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "quoter 2",
+      "address": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+      "codeHash": "0x945e158b4d4b58c41ade0a10f7e6df0a3c631468fcd762eced1b3fe38fe1f812",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "label": "factory 2",
+      "address": "0x0BFbCF9fa4f9C56B0F40a671Ad40E0805A091865",
+      "codeHash": "0x8191d3ab1d55d3da9822199f28865415c99566b6f1aee4a4b16713f57930678c",
+      "points": "no",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "implementation": "0x0000000000000000000000000000000000000000"
+    }
+  ],
+  "legs": [
+    {
+      "type": "uniswap-v4",
+      "kind": 4,
+      "pool": "0x498581fF718922c3f8e6A244956aF099B2652b2b",
+      "poolId": "0x363fe74e05aa32b2cf6fe11e632cae4eabc9238c09d3ca626ef3afd414e2944e",
+      "quoter": "0xE1A6C5803e3c44368b171BD680c7D32dfc92CA47",
+      "tokenIn": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "tokenOut": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+      "balance0": "14806617385218",
+      "balance1": "5991037612303114098018",
+      "fee": 3000,
+      "lpFee": 3000,
+      "protocolFee": 2048500,
+      "swapFee": 3499,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "13092633705155983599131803919866659",
+      "tick": 240316,
+      "liquidity": "45595753589744651",
+      "words": [
+        15
+      ],
+      "bitmaps": [
+        "0x43c72088300088222b09015211d08101000a0020000c00000000000000000000"
+      ],
+      "ticks": [],
+      "liquidityNet": [],
+      "expected": {
+        "amountIn": "37997800",
+        "amountOut": "1033883146290943324",
+        "crossed": [],
+        "steps": 1
+      }
+    },
+    {
+      "type": "pancake-v3",
+      "kind": 2,
+      "pool": "0x687e9ca2cF5777310EEe6d1913c625E7e73051CD",
+      "poolId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "quoter": "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997",
+      "tokenIn": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+      "tokenOut": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token0": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "token1": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+      "balance0": "9694006085",
+      "balance1": "126100212140795167684",
+      "fee": 100,
+      "lpFee": 100,
+      "protocolFee": 78644400,
+      "swapFee": 100,
+      "tickSpacing": 1,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "13065310239235745074716761512464380",
+      "tick": 240274,
+      "liquidity": "46212892331411579",
+      "words": [
+        938
+      ],
+      "bitmaps": [
+        "0x0000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "ticks": [],
+      "liquidityNet": [],
+      "expected": {
+        "amountIn": "1033883146290943324",
+        "amountOut": "38009208",
+        "crossed": [],
+        "steps": 1
+      }
+    }
+  ]
+}
