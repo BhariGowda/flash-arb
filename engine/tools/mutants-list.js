@@ -12,6 +12,14 @@ const SETTLE = ['if (IPoolManager(manager).settle() != amount) revert InexactTra
 const PROFIT = 'if (end < start + minProfit) revert Unprofitable(end, start + minProfit);';
 const NOW = ' (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);';
 
+const LIMITS = 'zeroForOne ? MIN_PRICE_LIMIT : MAX_PRICE_LIMIT';
+const SWAPPED_LIMITS = 'zeroForOne ? MAX_PRICE_LIMIT : MIN_PRICE_LIMIT';
+const ORDER = 'bool zeroForOne = tokenIn < tokenOut;';
+const OTHER_ORDER = 'bool zeroForOne = tokenIn > tokenOut;';
+
+/// A line that is no check but part of every trade. The test runs good trades of all kinds, which must then fail.
+const good = (id, what, edits) => [T(id, what, edits, 'FlashEngineTest.test_everySourceAndLegType', /must go through|profit|the first pool got|is whole|keeps nothing/)];
+
 /// The same check, but blind on one side: only too little, or only too much, is still noticed.
 const sides = (id, what, left, right, after, test) => [
   T(`${id}-more`, `${what}: more is noticed too`, [[`${left} != ${right}`, `${left} < ${right}`, after]], test),
@@ -113,6 +121,65 @@ export const mutants = [
   T('pair-called-v4-leg-loan', 'the callback of a last V4 leg did come, and the same check after the loan', [['        _requireConsumed();\n', '', '_expect(STAGE_V4_LEG'], ['            _requireConsumed();\n', '', 'IMorpho(morpho).flashLoan(']], 'OneWrongThingTest.test_v4LegWithoutCallback_last'),
   T('triple-called-v4-leg-loan-profit', 'those two and the profit', [['        _requireConsumed();\n', '', '_expect(STAGE_V4_LEG'], ['            _requireConsumed();\n', '', 'IMorpho(morpho).flashLoan('], [PROFIT, '']], 'OneWrongThingTest.test_v4LegWithoutCallback_last'),
 
+  // ------------------------------------------------------------ what a trade does, so a good trade must fail without it
+  // price limits
+  ...good('limit-min', 'the lowest price limit is inside the range', [['4295128739 + 1', '4295128739']]),
+  ...good('limit-max', 'the highest price limit is inside the range', [['1461446703485210103287273052203988822378723970342 - 1', '1461446703485210103287273052203988822378723970342']]),
+  ...good('limit-min-near', 'the lowest price limit does not stop a swap early', [['4295128739 + 1', '1 << 95']]),
+  ...good('limit-max-near', 'the highest price limit does not stop a swap early', [['1461446703485210103287273052203988822378723970342 - 1', '1 << 97']]),
+  ...good('limit-v3-side', 'V3: the limit is on the side of the swap', [[LIMITS, SWAPPED_LIMITS, 'IV3Pool(pool).swap(']]),
+  ...good('limit-v4-side', 'V4: the limit is on the side of the swap', [[LIMITS, SWAPPED_LIMITS, 'SwapParams(zeroForOne']]),
+  // direction
+  ...good('direction-v3', 'V3: direction from the order of the tokens', [[ORDER, OTHER_ORDER, 'function _v3Leg']]),
+  ...good('direction-v3-asked', 'V3: the pool is asked for that direction', [['address(this), zeroForOne, int256(amountIn)', 'address(this), !zeroForOne, int256(amountIn)']]),
+  ...good('direction-v3-output', 'V3: the output is the other amount', [['zeroForOne ? amount1 : amount0', 'zeroForOne ? amount0 : amount1']]),
+  ...good('direction-v3-callback', 'V3: the input is the amount of the input token in the callback', [['zeroForOne ? (amount0, amount1) : (amount1, amount0)', 'zeroForOne ? (amount1, amount0) : (amount0, amount1)']]),
+  ...good('direction-v2', 'V2: direction from the order of the tokens', [[ORDER, OTHER_ORDER, 'function _v2Leg']]),
+  ...good('direction-v2-reserves', 'V2: the reserves are not mixed up', [['zeroForOne ? (reserve0, reserve1) : (reserve1, reserve0)', 'zeroForOne ? (reserve1, reserve0) : (reserve0, reserve1)']]),
+  ...good('direction-v2-output', 'V2: the pair is asked for the output token', [['zeroForOne ? 0 : out, zeroForOne ? out : 0', 'zeroForOne ? out : 0, zeroForOne ? 0 : out']]),
+  ...good('direction-v4', 'V4: direction from the order of the tokens', [[ORDER, OTHER_ORDER, 'function _v4Swap']]),
+  ...good('direction-v4-key', 'V4: the key has the lower token first', [['zeroForOne ? (tokenIn, tokenOut) : (tokenOut, tokenIn)', 'zeroForOne ? (tokenOut, tokenIn) : (tokenIn, tokenOut)']]),
+  ...good('direction-v4-asked', 'V4: PoolManager is asked for that direction', [['SwapParams(zeroForOne', 'SwapParams(!zeroForOne']]),
+  ...good('direction-v4-delta', 'V4: amount0 is in the upper half of the delta', [['zeroForOne ? (delta >> 128, int256(int128(delta))) : (int256(int128(delta)), delta >> 128)', 'zeroForOne ? (int256(int128(delta)), delta >> 128) : (delta >> 128, int256(int128(delta)))']]),
+  // which expectation is set
+  ...good('expect-stage-morpho', 'Morpho loan: stage', [['_expect(STAGE_MORPHO_LOAN,', '_expect(STAGE_V4_LOAN,']]),
+  ...good('expect-stage-v4-loan', 'V4 loan: stage', [['_expect(STAGE_V4_LOAN,', '_expect(STAGE_MORPHO_LOAN,']]),
+  ...good('expect-stage-v4-leg', 'V4 leg: stage', [['_expect(STAGE_V4_LEG,', '_expect(STAGE_V4_LOAN,']]),
+  ...good('expect-stage-pools', 'V3 and Pancake legs: stage', [['kind == LEG_V3 ? STAGE_V3_PAY : STAGE_PANCAKE_PAY', 'kind == LEG_V3 ? STAGE_PANCAKE_PAY : STAGE_V3_PAY']]),
+  ...good('expect-caller-morpho', 'Morpho loan: caller', [['_expect(STAGE_MORPHO_LOAN, morpho', '_expect(STAGE_MORPHO_LOAN, manager']]),
+  ...good('expect-caller-v4-loan', 'V4 loan: caller', [['_expect(STAGE_V4_LOAN, manager', '_expect(STAGE_V4_LOAN, morpho']]),
+  ...good('expect-caller-v4-leg', 'V4 leg: caller', [['_expect(STAGE_V4_LEG, manager', '_expect(STAGE_V4_LEG, morpho']]),
+  ...good('expect-caller-pools', 'V3 and Pancake legs: caller', [['stage, pool, tokenIn, amountIn);', 'stage, manager, tokenIn, amountIn);']]),
+  ...good('expect-token-morpho', 'Morpho loan: token', [['_expect(STAGE_MORPHO_LOAN, morpho, token', '_expect(STAGE_MORPHO_LOAN, morpho, morpho']]),
+  ...good('expect-token-v4-loan', 'V4 loan: token', [['_expect(STAGE_V4_LOAN, manager, token', '_expect(STAGE_V4_LOAN, manager, manager']]),
+  ...good('expect-token-v4-leg', 'V4 leg: token', [['_expect(STAGE_V4_LEG, manager, tokenIn', '_expect(STAGE_V4_LEG, manager, manager']]),
+  ...good('expect-token-pools', 'V3 and Pancake legs: token', [['stage, pool, tokenIn, amountIn);', 'stage, pool, tokenOut, amountIn);']]),
+  ...good('expect-amount-morpho', 'Morpho loan: amount', [['_expect(STAGE_MORPHO_LOAN, morpho, token, amount)', '_expect(STAGE_MORPHO_LOAN, morpho, token, amount + 1)']]),
+  ...good('expect-amount-v4-loan', 'V4 loan: amount', [['_expect(STAGE_V4_LOAN, manager, token, amount)', '_expect(STAGE_V4_LOAN, manager, token, amount + 1)']]),
+  ...good('expect-amount-v4-leg', 'V4 leg: amount', [['_expect(STAGE_V4_LEG, manager, tokenIn, amountIn)', '_expect(STAGE_V4_LEG, manager, tokenIn, amountIn - 1)']]),
+  ...good('expect-amount-pools', 'V3 and Pancake legs: amount', [['stage, pool, tokenIn, amountIn);', 'stage, pool, tokenIn, amountIn + 1);']]),
+  ...good('expect-direction-set', 'V3 and Pancake legs: direction, when the lower token goes in', [['zeroForOne ? stage | 0x100 : stage,', 'stage,']]),
+  ...good('expect-direction-clear', 'V3 and Pancake legs: direction, when the higher token goes in', [['zeroForOne ? stage | 0x100 : stage,', 'stage | 0x100,']]),
+  ...good('expect-data-loan', 'the hash of the data is set for a loan', [['        expectedData = keccak256(legs);\n', '']]),
+  ...good('expect-data-leg', 'the hash of the data is set for a V4 leg', [['        expectedData = keccak256(leg);\n', '']]),
+  // V4 credit
+  ...good('credit-start', 'a V4 loan starts as a credit', [['(amount, v4Loan);', '(amount, false);']]),
+  ...good('credit-take', 'a credit is taken out before a pool outside V4', [['if (credit) _take(token, amount);', '']]),
+  ...good('credit-take-only', 'only a credit is taken out', [['if (credit) _take(token, amount);', '_take(token, amount);']]),
+  ...good('credit-gone', 'after that it is no credit any more', [['                credit = false;\n', '']]),
+  ...good('credit-settle', 'tokens in hand are paid to V4 for a V4 leg', [['if (!credit) _settle(token, amount);', '']]),
+  ...good('credit-settle-only', 'a credit is not paid a second time', [['if (!credit) _settle(token, amount);', '_settle(token, amount);']]),
+  ...good('credit-set', 'the output of a V4 leg is a credit', [['                credit = true;\n', '']]),
+  ...good('credit-end', 'at the end a credit is taken and tokens are paid, not the other way round', [['if (credit) _take(token, out - amount);', 'if (!credit) _take(token, out - amount);']]),
+  ...good('credit-end-amount', 'only what is left after the debt is taken', [['_take(token, out - amount);', '_take(token, out);']]),
+  ...good('v4-leg-own-unlock', 'a V4 leg of a Morpho loan gets an unlock of its own', [['} else if (v4Loan) {', '} else if (!v4Loan) {']]),
+  // from leg to leg
+  ...good('next-token', 'the next leg sells what this one bought', [['            token = tokenOut;\n', '']]),
+  ...good('next-amount', 'the next leg sells as much as this one bought', [['            amount = out;\n', '']]),
+  ...good('approve-more', 'the allowance to Morpho is not above the loan', [['IERC20.approve.selector, morpho, amount)', 'IERC20.approve.selector, morpho, amount + 1)']]),
+  ...good('approve-less', 'the allowance to Morpho is not below the loan', [['IERC20.approve.selector, morpho, amount)', 'IERC20.approve.selector, morpho, amount - 1)']]),
+  T('payout-old-balance', 'an old balance of the loan token is paid out too', [['_pay(token, owner, end);', '_pay(token, owner, profit);']], 'FlashEngineTest.test_oldBalanceIsPaidOutButIsNoProfit', /!=/),
+
   // ------------------------------------------------------------ decoder
   T('header-size', 'the header is complete', gone('if (payload.length < HEADER) revert PayloadTooShort();'), 'DecoderTest.test_length'),
   T('header-size-limit', 'a header without legs is not too short for the header', [['payload.length < HEADER', 'payload.length <= HEADER']], 'DecoderTest.test_length'),
@@ -141,4 +208,30 @@ export const mutants = [
   T('leg-v2-fee-limit', 'a fee of 100% is too much', [['fee >= 10_000', 'fee > 10_000']], 'DecoderTest.test_fees'),
   T('legs-end', 'nothing behind the last leg', gone('if (at != legs.length) revert PayloadTooLong();'), 'DecoderTest.test_length'),
   T('route-closed', 'the route ends in the loan token', gone('if (tokenIn != token) revert RouteNotClosed();'), 'DecoderTest.test_legs'),
+];
+
+/// Mutants that also run on the cached fork: real Morpho, PoolManager and pools. At least one for each callback, and
+/// for what the mocks only imitate: price limits, directions and the count of open deltas. [id, test, how it must fail]
+const gapA = (source) => `RealPoolsTest.test_gapA_${source}`;
+export const onFork = [
+  ['caller', 'RealCallbacksTest.test_uniswapV3Callback', REASON],
+  ['caller', 'RealCallbacksTest.test_pancakeV3Callback', REASON],
+  ['caller', 'RealCallbacksTest.test_morphoCallback', REASON],
+  ['stage', 'RealCallbacksTest.test_unlockCallback_loan', REASON],
+  ['stage', 'RealCallbacksTest.test_unlockCallback_leg', REASON],
+  ['settle-paid', 'RealCallbacksTest.test_shortPaymentToPoolManager', REASON],
+  ['covered-morpho', 'RealPoolsTest.test_gapA_next_morpho', REASON],
+  ['covered-v4', 'RealPoolsTest.test_gapA_next_v4', REASON],
+  ['profit', gapA('morpho'), REASON],
+  ['limit-min', 'RealPoolsTest.test_gapB_v4', REASON],
+  ['limit-max', gapA('morpho'), REASON],
+  ['limit-v3-side', gapA('morpho'), REASON],
+  ['limit-v4-side', 'RealPoolsTest.test_gapB_v4', REASON],
+  ['direction-v3', gapA('morpho'), REASON],
+  ['direction-v2', 'RealPoolsTest.test_gapC_morpho', REASON],
+  ['direction-v4', 'RealPoolsTest.test_gapD_v4First_v4', REASON],
+  ['direction-v4-delta', 'RealPoolsTest.test_gapD_v4First_morpho', REASON],
+  ['credit-take', gapA('v4'), REASON],
+  ['credit-settle', 'RealPoolsTest.test_gapB_v4', REASON],
+  ['credit-end-amount', 'RealPoolsTest.test_gapB_v4', REASON],
 ];

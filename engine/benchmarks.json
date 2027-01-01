@@ -1,0 +1,756 @@
+{
+  "rerun": "node engine/tools/benchmark.js, with the meter running and BASE_RPC_URL set to it",
+  "rules": "forge 1.7.1, solc 0.8.28, evm_version cancun, state at the end of the block, every call a transaction of its own",
+  "direct": {
+    "gap-a": {
+      "gas": 299703,
+      "refundOfItsTransaction": 19900
+    },
+    "gap-b": {
+      "gas": 337956,
+      "refundOfItsTransaction": 19900
+    },
+    "gap-c": {
+      "gas": 172471,
+      "refundOfItsTransaction": 25500
+    },
+    "gap-d": {
+      "gas": 181718,
+      "refundOfItsTransaction": 22700
+    },
+    "one": {
+      "gas": 172471,
+      "refundOfItsTransaction": 25500
+    }
+  },
+  "threeExecutors": {
+    "gap": "gap-c",
+    "block": 77715380,
+    "loan": "morpho",
+    "rows": {
+      "FlashArb": {
+        "direct": 172471,
+        "beforeRefund": 387747,
+        "refund": 77549,
+        "afterRefund": 310198,
+        "overhead": 215276,
+        "overheadAfterRefund": 163227,
+        "calldataBytes": 452
+      },
+      "AbiExecutor": {
+        "direct": 172471,
+        "beforeRefund": 388566,
+        "refund": 77713,
+        "afterRefund": 310853,
+        "overhead": 216095,
+        "overheadAfterRefund": 163882,
+        "calldataBytes": 1156
+      },
+      "FlashEngine": {
+        "direct": 172471,
+        "beforeRefund": 329813,
+        "refund": 65962,
+        "afterRefund": 263851,
+        "overhead": 157342,
+        "overheadAfterRefund": 116880,
+        "calldataBytes": 147
+      }
+    },
+    "againstFlashArb": {
+      "overhead": {
+        "change": -26.9,
+        "target": -50,
+        "met": false
+      },
+      "overheadAfterRefund": {
+        "change": -28.4,
+        "target": -50,
+        "met": false
+      },
+      "total": {
+        "change": -14.9,
+        "target": -20,
+        "met": false
+      },
+      "totalAfterRefund": {
+        "change": -14.9,
+        "target": -20,
+        "met": false
+      },
+      "calldata": {
+        "change": -67.5,
+        "target": -65,
+        "met": true
+      }
+    },
+    "againstAbiExecutor": {
+      "overhead": {
+        "change": -27.2,
+        "target": -50,
+        "met": false
+      },
+      "overheadAfterRefund": {
+        "change": -28.7,
+        "target": -50,
+        "met": false
+      },
+      "total": {
+        "change": -15.1,
+        "target": -20,
+        "met": false
+      },
+      "totalAfterRefund": {
+        "change": -15.1,
+        "target": -20,
+        "met": false
+      },
+      "calldata": {
+        "change": -87.3,
+        "target": -65,
+        "met": true
+      }
+    }
+  },
+  "loanSources": {
+    "gap-a": {
+      "morpho": {
+        "direct": 299703,
+        "beforeRefund": 456581,
+        "refund": 82400,
+        "afterRefund": 374181,
+        "overhead": 156878,
+        "overheadAfterRefund": 94378,
+        "calldataBytes": 145
+      },
+      "v4": {
+        "direct": 299703,
+        "beforeRefund": 437792,
+        "refund": 62500,
+        "afterRefund": 375292,
+        "overhead": 138089,
+        "overheadAfterRefund": 95489,
+        "calldataBytes": 145
+      }
+    },
+    "gap-b": {
+      "morpho": {
+        "direct": 337956,
+        "beforeRefund": 493654,
+        "refund": 82400,
+        "afterRefund": 411254,
+        "overhead": 155698,
+        "overheadAfterRefund": 93198,
+        "calldataBytes": 131
+      },
+      "v4": {
+        "direct": 337956,
+        "beforeRefund": 445833,
+        "refund": 59700,
+        "afterRefund": 386133,
+        "overhead": 107877,
+        "overheadAfterRefund": 68077,
+        "calldataBytes": 131
+      }
+    },
+    "gap-c": {
+      "morpho": {
+        "direct": 172471,
+        "beforeRefund": 329813,
+        "refund": 65962,
+        "afterRefund": 263851,
+        "overhead": 157342,
+        "overheadAfterRefund": 116880,
+        "calldataBytes": 147
+      },
+      "v4": {
+        "direct": 172471,
+        "beforeRefund": 311024,
+        "refund": 62204,
+        "afterRefund": 248820,
+        "overhead": 138553,
+        "overheadAfterRefund": 101849,
+        "calldataBytes": 147
+      }
+    },
+    "gap-d": {
+      "morpho": {
+        "direct": 181718,
+        "beforeRefund": 336209,
+        "refund": 67241,
+        "afterRefund": 268968,
+        "overhead": 154491,
+        "overheadAfterRefund": 109950,
+        "calldataBytes": 131
+      },
+      "v4": {
+        "direct": 181718,
+        "beforeRefund": 258186,
+        "refund": 42600,
+        "afterRefund": 215586,
+        "overhead": 76468,
+        "overheadAfterRefund": 56568,
+        "calldataBytes": 131
+      }
+    }
+  },
+  "safetyCost": {
+    "NoSenderBalance": {
+      "what": "sender balance: read around every payment of the engine",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 7561,
+          "afterRefund": 7561
+        },
+        "gap-a v4": {
+          "beforeRefund": 10610,
+          "afterRefund": 10610
+        },
+        "gap-b morpho": {
+          "beforeRefund": 7685,
+          "afterRefund": 7685
+        },
+        "gap-b v4": {
+          "beforeRefund": 7685,
+          "afterRefund": 7685
+        },
+        "gap-c morpho": {
+          "beforeRefund": 7561,
+          "afterRefund": 6049
+        },
+        "gap-c v4": {
+          "beforeRefund": 10610,
+          "afterRefund": 8488
+        },
+        "gap-d morpho": {
+          "beforeRefund": 7757,
+          "afterRefund": 6206
+        },
+        "gap-d v4": {
+          "beforeRefund": 7757,
+          "afterRefund": 7757
+        }
+      }
+    },
+    "NoReceiverBalance": {
+      "what": "receiver balance, others: read around every payment to a pool or the owner",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 7549,
+          "afterRefund": 7549
+        },
+        "gap-a v4": {
+          "beforeRefund": 7549,
+          "afterRefund": 7549
+        },
+        "gap-b morpho": {
+          "beforeRefund": 6090,
+          "afterRefund": 6090
+        },
+        "gap-b v4": {
+          "beforeRefund": 6090,
+          "afterRefund": 6090
+        },
+        "gap-c morpho": {
+          "beforeRefund": 7549,
+          "afterRefund": 6039
+        },
+        "gap-c v4": {
+          "beforeRefund": 7549,
+          "afterRefund": 6040
+        },
+        "gap-d morpho": {
+          "beforeRefund": 4700,
+          "afterRefund": 3760
+        },
+        "gap-d v4": {
+          "beforeRefund": 4700,
+          "afterRefund": 4700
+        }
+      }
+    },
+    "NoArrivalBalance": {
+      "what": "receiver balance, the engine: a loan, an output or a take arrived",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 6392,
+          "afterRefund": 6392
+        },
+        "gap-a v4": {
+          "beforeRefund": 7787,
+          "afterRefund": 7787
+        },
+        "gap-b morpho": {
+          "beforeRefund": 6527,
+          "afterRefund": 6527
+        },
+        "gap-b v4": {
+          "beforeRefund": 7922,
+          "afterRefund": 7922
+        },
+        "gap-c morpho": {
+          "beforeRefund": 6394,
+          "afterRefund": 5115
+        },
+        "gap-c v4": {
+          "beforeRefund": 7789,
+          "afterRefund": 6232
+        },
+        "gap-d morpho": {
+          "beforeRefund": 6599,
+          "afterRefund": 5280
+        },
+        "gap-d v4": {
+          "beforeRefund": 4936,
+          "afterRefund": 4936
+        }
+      }
+    },
+    "NoSettleValue": {
+      "what": "return value of settle",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 0,
+          "afterRefund": 0
+        },
+        "gap-a v4": {
+          "beforeRefund": 18,
+          "afterRefund": 18
+        },
+        "gap-b morpho": {
+          "beforeRefund": 18,
+          "afterRefund": 18
+        },
+        "gap-b v4": {
+          "beforeRefund": 18,
+          "afterRefund": 18
+        },
+        "gap-c morpho": {
+          "beforeRefund": 0,
+          "afterRefund": 0
+        },
+        "gap-c v4": {
+          "beforeRefund": 18,
+          "afterRefund": 15
+        },
+        "gap-d morpho": {
+          "beforeRefund": 18,
+          "afterRefund": 15
+        },
+        "gap-d v4": {
+          "beforeRefund": 18,
+          "afterRefund": 18
+        }
+      }
+    },
+    "NoAllowanceRead": {
+      "what": "allowance to Morpho read after the loan",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 1736,
+          "afterRefund": 1736
+        },
+        "gap-a v4": {
+          "beforeRefund": 0,
+          "afterRefund": 0
+        },
+        "gap-b morpho": {
+          "beforeRefund": 1736,
+          "afterRefund": 1736
+        },
+        "gap-b v4": {
+          "beforeRefund": 0,
+          "afterRefund": 0
+        },
+        "gap-c morpho": {
+          "beforeRefund": 1736,
+          "afterRefund": 1389
+        },
+        "gap-c v4": {
+          "beforeRefund": 0,
+          "afterRefund": 0
+        },
+        "gap-d morpho": {
+          "beforeRefund": 1736,
+          "afterRefund": 1389
+        },
+        "gap-d v4": {
+          "beforeRefund": 0,
+          "afterRefund": 0
+        }
+      }
+    },
+    "NoDataHash": {
+      "what": "hash of the callback data",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 661,
+          "afterRefund": 661
+        },
+        "gap-a v4": {
+          "beforeRefund": 661,
+          "afterRefund": 661
+        },
+        "gap-b morpho": {
+          "beforeRefund": 1286,
+          "afterRefund": 1286
+        },
+        "gap-b v4": {
+          "beforeRefund": 661,
+          "afterRefund": 661
+        },
+        "gap-c morpho": {
+          "beforeRefund": 661,
+          "afterRefund": 529
+        },
+        "gap-c v4": {
+          "beforeRefund": 661,
+          "afterRefund": 529
+        },
+        "gap-d morpho": {
+          "beforeRefund": 1286,
+          "afterRefund": 1029
+        },
+        "gap-d v4": {
+          "beforeRefund": 661,
+          "afterRefund": 661
+        }
+      }
+    },
+    "NoExpectations": {
+      "what": "transient expectations: stage, caller, clearing, callback did come",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 2608,
+          "afterRefund": 2608
+        },
+        "gap-a v4": {
+          "beforeRefund": 2719,
+          "afterRefund": 2719
+        },
+        "gap-b morpho": {
+          "beforeRefund": 2727,
+          "afterRefund": 2727
+        },
+        "gap-b v4": {
+          "beforeRefund": 1851,
+          "afterRefund": 1851
+        },
+        "gap-c morpho": {
+          "beforeRefund": 1740,
+          "afterRefund": 1392
+        },
+        "gap-c v4": {
+          "beforeRefund": 1851,
+          "afterRefund": 1481
+        },
+        "gap-d morpho": {
+          "beforeRefund": 2727,
+          "afterRefund": 2182
+        },
+        "gap-d v4": {
+          "beforeRefund": 1851,
+          "afterRefund": 1851
+        }
+      }
+    },
+    "NoChecks": {
+      "what": "all of the groups above",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 26572,
+          "afterRefund": 26572
+        },
+        "gap-a v4": {
+          "beforeRefund": 29408,
+          "afterRefund": 29408
+        },
+        "gap-b morpho": {
+          "beforeRefund": 26196,
+          "afterRefund": 26196
+        },
+        "gap-b v4": {
+          "beforeRefund": 24291,
+          "afterRefund": 24291
+        },
+        "gap-c morpho": {
+          "beforeRefund": 25706,
+          "afterRefund": 20565
+        },
+        "gap-c v4": {
+          "beforeRefund": 28542,
+          "afterRefund": 22834
+        },
+        "gap-d morpho": {
+          "beforeRefund": 24950,
+          "afterRefund": 19960
+        },
+        "gap-d v4": {
+          "beforeRefund": 19987,
+          "afterRefund": 19987
+        }
+      }
+    }
+  },
+  "yulSaves": {
+    "PlainHeader": {
+      "what": "decoder of the header in plain Solidity",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 963,
+          "afterRefund": 963
+        },
+        "gap-a v4": {
+          "beforeRefund": 963,
+          "afterRefund": 963
+        },
+        "gap-b morpho": {
+          "beforeRefund": 963,
+          "afterRefund": 963
+        },
+        "gap-b v4": {
+          "beforeRefund": 963,
+          "afterRefund": 963
+        },
+        "gap-c morpho": {
+          "beforeRefund": 963,
+          "afterRefund": 770
+        },
+        "gap-c v4": {
+          "beforeRefund": 963,
+          "afterRefund": 770
+        },
+        "gap-d morpho": {
+          "beforeRefund": 963,
+          "afterRefund": 770
+        },
+        "gap-d v4": {
+          "beforeRefund": 963,
+          "afterRefund": 963
+        }
+      }
+    },
+    "PlainLeg": {
+      "what": "decoder of a leg in plain Solidity",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 3528,
+          "afterRefund": 3528
+        },
+        "gap-a v4": {
+          "beforeRefund": 3528,
+          "afterRefund": 3528
+        },
+        "gap-b morpho": {
+          "beforeRefund": 5430,
+          "afterRefund": 5430
+        },
+        "gap-b v4": {
+          "beforeRefund": 4208,
+          "afterRefund": 4208
+        },
+        "gap-c morpho": {
+          "beforeRefund": 4196,
+          "afterRefund": 3357
+        },
+        "gap-c v4": {
+          "beforeRefund": 4196,
+          "afterRefund": 3356
+        },
+        "gap-d morpho": {
+          "beforeRefund": 5430,
+          "afterRefund": 4344
+        },
+        "gap-d v4": {
+          "beforeRefund": 4208,
+          "afterRefund": 4208
+        }
+      }
+    },
+    "PlainBalance": {
+      "what": "_balance in plain Solidity",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 8937,
+          "afterRefund": 8937
+        },
+        "gap-a v4": {
+          "beforeRefund": 10374,
+          "afterRefund": 10374
+        },
+        "gap-b morpho": {
+          "beforeRefund": 8000,
+          "afterRefund": 8000
+        },
+        "gap-b v4": {
+          "beforeRefund": 8478,
+          "afterRefund": 8478
+        },
+        "gap-c morpho": {
+          "beforeRefund": 8946,
+          "afterRefund": 7157
+        },
+        "gap-c v4": {
+          "beforeRefund": 10384,
+          "afterRefund": 8307
+        },
+        "gap-d morpho": {
+          "beforeRefund": 7994,
+          "afterRefund": 6395
+        },
+        "gap-d v4": {
+          "beforeRefund": 7538,
+          "afterRefund": 7538
+        }
+      }
+    },
+    "PlainCallToken": {
+      "what": "_callToken in plain Solidity",
+      "gas": {
+        "gap-a morpho": {
+          "beforeRefund": 2042,
+          "afterRefund": 2042
+        },
+        "gap-a v4": {
+          "beforeRefund": 2063,
+          "afterRefund": 2063
+        },
+        "gap-b morpho": {
+          "beforeRefund": 2045,
+          "afterRefund": 2045
+        },
+        "gap-b v4": {
+          "beforeRefund": 1533,
+          "afterRefund": 1533
+        },
+        "gap-c morpho": {
+          "beforeRefund": 2042,
+          "afterRefund": 1633
+        },
+        "gap-c v4": {
+          "beforeRefund": 2064,
+          "afterRefund": 1651
+        },
+        "gap-d morpho": {
+          "beforeRefund": 2039,
+          "afterRefund": 1631
+        },
+        "gap-d v4": {
+          "beforeRefund": 1539,
+          "afterRefund": 1539
+        }
+      }
+    }
+  },
+  "dollars": {
+    "gap-a": {
+      "block": 77742420,
+      "baseFeeWei": "5007322",
+      "medianTipWei": "1387501",
+      "ethUsd": 1584.88,
+      "grossUsd": 0.505299,
+      "grossNextBlockUsd": -0.300985,
+      "engine": {
+        "morpho": {
+          "l2Usd": 0.00297,
+          "l1Usd": 0.000005,
+          "operatorUsd": 0,
+          "totalUsd": 0.002974,
+          "withMedianTipUsd": 0.003797
+        },
+        "v4": {
+          "l2Usd": 0.002978,
+          "l1Usd": 0.000005,
+          "operatorUsd": 0,
+          "totalUsd": 0.002983,
+          "withMedianTipUsd": 0.003808
+        }
+      }
+    },
+    "gap-b": {
+      "block": 77727624,
+      "baseFeeWei": "5690834",
+      "medianTipWei": "1380000",
+      "ethUsd": 1579.96,
+      "grossUsd": 0.121183,
+      "grossNextBlockUsd": -0.335149,
+      "engine": {
+        "morpho": {
+          "l2Usd": 0.003698,
+          "l1Usd": 0.00002,
+          "operatorUsd": 0,
+          "totalUsd": 0.003718,
+          "withMedianTipUsd": 0.004615
+        },
+        "v4": {
+          "l2Usd": 0.003472,
+          "l1Usd": 0.00002,
+          "operatorUsd": 0,
+          "totalUsd": 0.003492,
+          "withMedianTipUsd": 0.004334
+        }
+      }
+    },
+    "gap-c": {
+      "block": 77715380,
+      "baseFeeWei": "6885016",
+      "medianTipWei": "10177381",
+      "ethUsd": 1598.08,
+      "grossUsd": 0.011575,
+      "grossNextBlockUsd": -0.015023,
+      "engine": {
+        "morpho": {
+          "l2Usd": 0.002903,
+          "l1Usd": 0.000017,
+          "operatorUsd": 0,
+          "totalUsd": 0.002921,
+          "withMedianTipUsd": 0.007212
+        },
+        "v4": {
+          "l2Usd": 0.002738,
+          "l1Usd": 0.000017,
+          "operatorUsd": 0,
+          "totalUsd": 0.002755,
+          "withMedianTipUsd": 0.006802
+        }
+      },
+      "FlashArb": {
+        "l2Usd": 0.003413,
+        "l1Usd": 0.000024,
+        "operatorUsd": 0,
+        "totalUsd": 0.003438,
+        "withMedianTipUsd": 0.008483
+      },
+      "AbiExecutor": {
+        "l2Usd": 0.00342,
+        "l1Usd": 0.000037,
+        "operatorUsd": 0,
+        "totalUsd": 0.003458,
+        "withMedianTipUsd": 0.008513
+      }
+    },
+    "gap-d": {
+      "block": 77567393,
+      "baseFeeWei": "5000000",
+      "medianTipWei": "2901824",
+      "ethUsd": 1643.84,
+      "grossUsd": 0.011408,
+      "grossNextBlockUsd": -0.011013,
+      "engine": {
+        "morpho": {
+          "l2Usd": 0.002211,
+          "l1Usd": 0.000009,
+          "operatorUsd": 0,
+          "totalUsd": 0.002219,
+          "withMedianTipUsd": 0.003503
+        },
+        "v4": {
+          "l2Usd": 0.001772,
+          "l1Usd": 0.000009,
+          "operatorUsd": 0,
+          "totalUsd": 0.001781,
+          "withMedianTipUsd": 0.002809
+        }
+      }
+    }
+  }
+}

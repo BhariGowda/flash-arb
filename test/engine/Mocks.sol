@@ -163,7 +163,12 @@ library Tokens {
 }
 
 /// Exchange rates of all mocks but the V2 pair: 1 A buys 2 B, 1 B buys 0.51 A. A full circle makes 2%.
+/// The price limit works as in the real pools, with a price that stands at 2^96: a limit on the wrong side of it or at
+/// the end of the range reverts, and one that is nearer than the last allowed stops the swap early.
 abstract contract Rates {
+    uint160 internal constant LOWEST = 4295128739;
+    uint160 internal constant HIGHEST = 1461446703485210103287273052203988822378723970342;
+
     address public a;
     address public b;
     Vm internal constant VM = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
@@ -174,6 +179,11 @@ abstract contract Rates {
 
     function quote(address tokenIn, uint256 x) public view returns (uint256) {
         return tokenIn == a ? x * 2 : x * 51 / 100;
+    }
+
+    function _filled(bool zeroForOne, uint256 x, uint160 limit) internal pure returns (uint256) {
+        require(zeroForOne ? limit > LOWEST && limit < 1 << 96 : limit < HIGHEST && limit > 1 << 96, "price limit");
+        return limit == (zeroForOne ? LOWEST + 1 : HIGHEST - 1) ? x : x / 2;
     }
 
     function _in(bool zeroForOne) internal view returns (address tokenIn, address tokenOut) {
@@ -251,11 +261,12 @@ contract MockV3Pool is Rates {
         (before_, after_, target, targetData) = (first, last, target_, data);
     }
 
-    function swap(address to, bool zeroForOne, int256 amount, uint160, bytes calldata data)
+    function swap(address to, bool zeroForOne, int256 amount, uint160 limit, bytes calldata data)
         external
         returns (int256 d0, int256 d1)
     {
         require(amount > 0, "exact input only");
+        amount = int256(_filled(zeroForOne, uint256(amount), limit));
         (address tokenIn, address tokenOut) = _in(zeroForOne);
         int256 out = -int256(quote(tokenIn, uint256(amount)));
         if (badOutToken != address(0)) tokenOut = badOutToken;
@@ -495,8 +506,9 @@ contract MockManager is Rates {
         if (!pools[keccak256(abi.encode(k))]) revert PoolNotInitialized();
         lastKey = k;
         address tokenIn = p.zeroForOne ? k.currency0 : k.currency1;
-        int256 input = overrides ? badInput : p.amountSpecified;
-        int256 output = overrides ? badOutput : int256(quote(tokenIn, uint256(-p.amountSpecified)));
+        uint256 filled = _filled(p.zeroForOne, uint256(-p.amountSpecified), p.sqrtPriceLimitX96);
+        int256 input = overrides ? badInput : -int256(filled);
+        int256 output = overrides ? badOutput : int256(quote(tokenIn, filled));
         (int256 d0, int256 d1) = p.zeroForOne ? (input, output) : (output, input);
         _add(msg.sender, k.currency0, d0);
         _add(msg.sender, k.currency1, d1);

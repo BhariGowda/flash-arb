@@ -36,7 +36,12 @@ const B = (b, usd) => gap(b, 202782700n, usd, USDT, pool('uniswap-v3', '0xD56da2
 const C = (b, usd) => gap(b, 71200900n, usd, WETH, pool('pancake-v3', '0x72AB388E2E2F6FaceF59E3C3FA2C4E29011c2D38'), pool('uniswap-v2', '0x88A43bbDF9D098eEC7bCEda4e2494615dfD9bB9C'));
 // not in the plan, added because it starts in a V4 pool and makes a profit: run3 in data/arbitrage-gaps.csv
 const D = (b, usd) => gap(b, 37997800n, usd, VVV, v4('0x363fe74e05aa32b2cf6fe11e632cae4eabc9238c09d3ca626ef3afd414e2944e', 3000, 60), pool('pancake-v3', '0x687e9ca2cF5777310EEe6d1913c625E7e73051CD'));
+// Not gaps. Two V4 pools next to each other, USDC to USDT and back, for what the route of gap A gives for 50 USDC.
+// The pair loses less than gap A makes, so the four legs together go through on real pools.
+const SMALL = { ...A(77742420), loan: 50000000n };
+const PAIR = gap(77742420, 50066901n, undefined, USDT, v4('0x841c1a22d9a505cbba3e9bf90fd43e1201a09932ca0a90816579346be5f092af', 100, 1), v4('0xf2ea2ff082a026f1a939674d78057b52f6d7d5927dea069ae3093dfc7b15c30b', 500, 10));
 const GAPS = {
+  'gap-a-50': SMALL, 'v4-pair': PAIR,
   'gap-a': A(77742420, '0.5053'), 'gap-a-next': A(77742421), 'gap-b': B(77727624, '0.1212'), 'gap-b-next': B(77727625),
   'gap-c': C(77715380, '0.0116'), 'gap-c-next': C(77715381), 'gap-d': D(77567393, '0.0114'), 'gap-d-next': D(77567394),
 };

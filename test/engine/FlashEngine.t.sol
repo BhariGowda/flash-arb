@@ -27,6 +27,10 @@ contract FlashEngineTest is EngineBase {
                         assertEq(e[0] + e[1], 0, "the engine keeps nothing");
                         assertEq(e[4] - s[4], profit, "the owner gets the profit");
                         if (source == MORPHO_LOAN) assertEq(e[28], s[28], "Morpho is whole");
+                        // Parties 3, 4 and 5 are the first pools. Where the second one is another, this is the loan.
+                        if (buy != 4 && (buy != sell || buy == 3)) {
+                            assertEq(e[(buy + 2) * 4] - s[(buy + 2) * 4], LOAN, "the first pool got the whole loan");
+                        }
                         for (uint256 i = 2; i < 36; i += 4) assertEq(e[i] + e[i + 1], 0, "no allowance");
                         assertEq(manager.open(), 0, "no open delta");
                         if (buy == 4 || sell == 4) assertEq(manager.key().hooks, address(0), "no hooks");
@@ -48,7 +52,7 @@ contract FlashEngineTest is EngineBase {
             bytes memory p = abi.encodePacked(
                 source, uint8(4), address(a), uint128(LOAN), uint128(1), uint40(block.timestamp), legs
             );
-            assertEq(_run(p), LOAN * 102 / 100 * 102 / 100 - LOAN);
+            assertEq(_works(p), LOAN * 102 / 100 * 102 / 100 - LOAN);
             assertEq(a.balanceOf(address(engine)) + b.balanceOf(address(engine)) + manager.open(), 0);
             vm.revertToState(snap);
         }
