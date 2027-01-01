@@ -346,8 +346,9 @@ The input has 43,592 events. The sum matches.
 | Stage 3 | crash events, ROY-ST-apyUSD | 231,256 | 231,532 | 276 |
 | Stage 3 | five events against the real transactions | 231,532 | 231,922 | 390 |
 | Stage 4 | markets and exits now, all three collaterals | 231,922 | 232,316 | 394 |
+| Finish | the 49 fork tests that were there before, run through the meter | 232,316 | 233,536 | 1,220 |
 
-232,316 of 500,000 were used. Before the full replay its cost was estimated from one event of each collateral at 62,419. It took 87,936. The estimate for ynETHx was too low, because a first attempt had failed halfway and its saved answers were not counted again. Calls that were not part of a measured step, such as tests of the routes, make up the gaps between the lines. They are in the total. Answers that the meter had already saved cost nothing and are not counted again.
+233,536 of 500,000 were used. Before the full replay its cost was estimated from one event of each collateral at 62,419. It took 87,936. The estimate for ynETHx was too low, because a first attempt had failed halfway and its saved answers were not counted again. Calls that were not part of a measured step, such as tests of the routes, make up the gaps between the lines. They are in the total. Answers that the meter had already saved cost nothing and are not counted again.
 
 ## Method
 
