@@ -83,7 +83,8 @@ async function main(chain) {
   }
   trips.sort((x, y) => y.netUsd - x.netUsd || (x.tx < y.tx ? -1 : 1));
   const u = trips.filter((t) => t.counted), sum = (l) => l.reduce((s, t) => s + t.netUsd, 0), calm = u.filter((t) => t.calm), won = u.filter((t) => t.netUsd > 0), FILE = new URL('real.json', import.meta.url), all = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : {};
-  all[chain] = { candidates: pools.length, poolsWithASwap: near.length, transactions: txs, kinds, roundTrips: u.length, pools: new Set(u.map((t) => t.pool)).size, senders: new Set(u.map((t) => t.from)).size, withProfit: won.length, netUsd: sum(u), profitOnlyUsd: sum(won), calmNetUsd: sum(calm), perMonthUsd: sum(calm) / WINDOW.calmDays * 30, perMonthProfitOnlyUsd: sum(calm.filter((t) => t.netUsd > 0)) / WINDOW.calmDays * 30, largestUsd: won[0]?.netUsd ?? 0, trips };
+  all[chain] = { candidates: pools.length, poolsWithASwap: near.length, transactions: txs, kinds, roundTrips: u.length, pools: new Set(u.map((t) => t.pool)).size, senders: new Set(u.map((t) => t.from)).size, withProfit: won.length, netUsd: sum(u), profitOnlyUsd: sum(won), calmNetUsd: sum(calm), perMonthUsd: sum(calm) / WINDOW.calmDays * 30, perMonthProfitOnlyUsd: sum(calm.filter((t) => t.netUsd > 0)) / WINDOW.calmDays * 30, largestUsd: won[0]?.netUsd ?? 0, perMonthWithoutTheLargestUsd: (sum(calm) - Math.max(0, ...calm.map((t) => t.netUsd))) / WINDOW.calmDays * 30,
+    when: [['F', 0, 0], ['F + 1 to F + L', 1, c.wait], ['after F + L, up to F + 2L', c.wait + 1, span]].map(([name, a, b]) => { const l = u.filter((t) => t.after >= a && t.after <= b); return { name, trips: l.length, netUsd: sum(l), tenLargest: sum(l.slice(0, 10)) }; }), unpricedGains: u.filter((t) => t.keepsOther).length, contracts: new Set(u.map((t) => t.to)).size, trips };
   writeFileSync(FILE, `${JSON.stringify(all, null, 1)}\n`);
   console.log(JSON.stringify({ ...all[chain], trips: trips.slice(0, 5) }, null, 1));
 }

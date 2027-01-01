@@ -103,13 +103,14 @@ names for it. Every program goes on from what is saved.
 - Robinhood Chain at F + L is final: second look, hook check, the tries of `passing.js`, classes, bounds and all verdicts. `results.js` reads `hooks-robinhood.json` and
   `passing-robinhood.json`, and gives the same classes without the second one except that all 3,089 pools stay open.
 - `winners.js` reads who traded first, `real.js` the real round trips between F and F + 2L. Both are information only.
+  The real traders earned $4,114.84, most of it inside block F behind the launch, which the state at the end of a block does not show.
 - **Open question for the user:** the simulations were sent from the zero address. Pool `0x02147916` pays $0.51 that way and loses with an ordinary sender. The other 111 PROFITABLE pools from before
   the tries were not repeated with an ordinary sender, because the user limited the last step to UNKNOWN pools. It would cost about 3,000 CU. Do not do it, and do not change a class
   for it, without an answer. The Base runs have the same sender.
 
 ## Still open, in this order
 
-1. When robinhood-2L is finished: `results.js robinhood 2L`, then `report.js`.
+1. Robinhood Chain is finished at F, F + L and F + 2L. Only the question about the sender is open.
 2. Base, when both lists are finished and the comparison shows 20 of 20: `links.js base`, `reconcile.js base`, a trial of 200 pools (`run.js base L 7800000 200 1`, then
    `trial.js base 200 1`), the compute units that are left against the expected ones, then `run.js base L` for all in the background, then `0` and `2L`.
    After that `refused.js base` (three times), `results.js base`, `bounds.js base`. results.js checks that the older pool of every pool that pays had code at

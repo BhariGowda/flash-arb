@@ -370,5 +370,23 @@
   "what": "shared liquidity and gas on Robinhood Chain",
   "start": 4025712,
   "end": 4047042
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 3858398,
+  "end": 4115222
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4036514,
+  "end": 4117262
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 4129682,
+  "end": 4131302
  }
 ]

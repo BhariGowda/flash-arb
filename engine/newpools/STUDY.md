@@ -356,6 +356,24 @@ One attempt for 3,089 pools that were open because of such a hook, with 82,108 C
 
 Groups of fewer than 5 pools are only in the file.
 
+### What really happened between F and F + 2L
+
+Information only, it changes no class. Real transactions that traded a new pool and an older pool of the same token in these blocks. A round trip bought in one and sold in the other, and paid in no currency on balance. The profit is after gas, and before what a hook or a token keeps.
+
+| Chain | new pools with a swap | transactions | round trips | new pools with one | senders | with a profit | net profit | largest | calm, a month | calm, a month, without the largest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Robinhood Chain | 1,867 | 2,649 | 1,980 | 1,505 | 1,349 | 1,946 | $4,114.84 | $1,302.04 | $2,148.55 | $1,463.27 |
+
+| Chain | Block of the trade | round trips | net profit | the ten largest of them |
+| --- | ---: | ---: | ---: | ---: |
+| Robinhood Chain | F | 135 | $3,225.23 | $2,902.76 |
+| Robinhood Chain | F + 1 to F + L | 1,731 | $818.23 | $324.67 |
+| Robinhood Chain | after F + L, up to F + 2L | 114 | $71.38 | $60.37 |
+
+This is what all traders together earned, not what one newcomer would get. The trades in block F came in the same block as the first liquidity, a few places behind it. The study looks at the end of a block, so it sees what these trades left over.
+
+Robinhood Chain, all transactions by kind: round trip 1,980, one pool 536, unknown pool 81, not closed 44, same direction 8. The round trips went through 1,149 contracts.
+
 ### Open and dropped pools by cause
 
 | Chain | Class | Cause | pools | calm | bound of $5 or more | without a bound |
