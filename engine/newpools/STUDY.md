@@ -1,6 +1,19 @@
 # New V4 pools on Base and Robinhood Chain
 
-There is no verdict yet. This file holds the rules that were changed before the large run. The report is added when the run is finished.
+The question: can a newcomer without money of its own earn something in one transaction from the price difference between a new Uniswap V4 pool and older
+pools? The window is 2026-10-31 18:00 to 2026-12-30 18:00 UTC. The numbers and the verdict are under Results, which a program writes from the saved results.
+
+## Method
+
+1. Every Initialize event of the window is read and gets one reason or the word candidate. A second node is asked for random parts.
+2. For each candidate the state at the end of block F + L is used. F is the block of the first liquidity, L is 3 blocks on Base and 5 on Robinhood Chain.
+3. A throwaway contract that holds nothing borrows from the V4 pool manager, which lends for free inside one call, makes the round trip with real transfers,
+   and repays. It is created inside a read-only call. Nothing was signed, sent or deployed.
+4. It looks at both directions through every older pool, searches the best size on up to six of them, and makes up to three round trips one after another.
+5. Gas is what the contract used, at the gas price of that block, with the cost of a transaction of 900 bytes.
+6. Pools that share an older pool and lie at most 10 blocks apart run on the same changing state. When our own trades take more out of an older pool within
+   24 hours than it held, the later ones are UNKNOWN.
+7. The gate was fixed before the first result and is tested for all three outcomes and for exactly $300.
 
 ## Amendments
 
@@ -28,6 +41,15 @@ pool, the old test for that was too weak, one call was spent for 40 older pools,
    $9,056 a month, which alone would prevent a NO-GO. Such a pool is only DROPPED when its simulation gives no answer. The calls are the same as before,
    because the call that reads the bound also runs the round trip.
 
+These two were added on 2027-01-02, after the run on Robinhood Chain. They close pools that had no answer. They cannot make a pool profitable or change the gate.
+
+10. A search that had too little gas is repeated with each older pool alone. When that is still too much, every round trip is tried at 16 fixed sizes. What a
+   round trip pays is concave in its size, so these sizes give a limit for all sizes. The pool is only closed when that limit is less than the gas that the
+   smallest trade really used. Otherwise it stays UNKNOWN. Of the 30 pools with an unfinished search, 10 were finished in the first way and 20 in the second.
+11. When every older pool failed and one of them had run out of gas, or the pool for changing a token did not work, the smallest round trip is tried through
+   each of them with all the gas of the call and with every pool that changes the token. When all of them lose, the class is NO OLDER ROUTE. 28 pools on
+   Robinhood Chain were closed like this. A transaction there may use at most 32,000,000 gas, read from the chain.
+
 ### The 14 pools of the trial without a usable older pool
 
 All 14 were looked at one by one. In 13 of them every older pool was an empty V4 pool: all liquidity had been taken out before, and a swap of any size in
@@ -50,3 +72,93 @@ Three real round trips between a new V4 pool and an older pool were run again on
 simulation finds $217.77, and its first trade has the same route and size. For $3.90 it finds $3.91. For the third one, $7.58, it finds nothing, because
 the gap was opened by another transaction earlier in the same block. All three are from one new pool, so they do not prove other kinds of routes. A token
 that can be bought but not sold gets the class NOT SELLABLE in a test that goes from the contract to the class. The numbers are in `control.json`.
+
+## Results
+
+Written by `node engine/newpools/report.js` from the saved results. No number below is typed by hand.
+
+**Verdict: INCONCLUSIVE, preliminary: only Robinhood Chain.** In the calm period, without the largest event: $12.94 a month, $15.01 in November, $9.57 in December. The bar is $300 for each of the three.
+
+13 calm pools are open with a bound of $5 or more, or without one (0 without). If every open and dropped pool had earned its full bound, the three numbers would be $12,352,968,753,138,560,000.00, $23,470,640,630,858,625,000.00 and $104,640,023.93. That is no profit, only what cannot be ruled out.
+
+All profits are an upper limit. They come from the state at the end of a block, without anybody who bids against us.
+
+### All events of the window
+
+| Chain | Initialize events | pool IDs | twice | holes | eligible | malformed event | the pool has hooks | the fee is dynamic | no side is a supported quote asset | no positive liquidity was ever added in the window | the liquidity events were not read | block F + 2L lies after the end of the window | the other token had no older pool at the block of the first liquidity | every older pool is against a token that no known pool changes into the quote asset |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Robinhood Chain | 156,028 | 156,028 | 0 | 0 | 25,621 | 0 | 81,496 | 0 | 4,130 | 145 | 0 | 0 | 44,101 | 535 |
+
+### Classes at F + L, with the rule on shared pools
+
+| Class | Both chains | Robinhood Chain |
+| --- | ---: | ---: |
+| PROFITABLE | 109 | 109 |
+| NOT PROFITABLE | 24,664 | 24,664 |
+| DROPPED | 0 | 0 |
+| NO OLDER ROUTE | 818 | 818 |
+| NOT SELLABLE | 17 | 17 |
+| UNKNOWN | 13 | 13 |
+| NOT CHECKED | 0 | 0 |
+| all | 25,621 | 25,621 |
+
+### Net profit at F + L
+
+|  | events | net | largest | without the largest | November | December |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Both chains | 109 | $40.79 | $16.20 | $24.60 | $31.21 | $9.58 |
+| Robinhood Chain | 109 | $40.79 | $16.20 | $24.60 | $31.21 | $9.58 |
+| Both chains, without the rule on shared pools | 122 | $42.87 | $16.20 | $26.67 | $33.21 | $9.65 |
+| Robinhood Chain, without the rule on shared pools | 122 | $42.87 | $16.20 | $26.67 | $33.21 | $9.65 |
+
+The calm period, without December 3, 4 and 5. November and December are here without the largest event, and not scaled.
+
+|  | events | net | largest | without the largest | a month | November | December |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Both chains | 108 | $40.78 | $16.20 | $24.59 | $12.94 | $15.01 | $9.57 |
+| Robinhood Chain | 108 | $40.78 | $16.20 | $24.59 | $12.94 | $15.01 | $9.57 |
+
+### The 20 pools with the most profit
+
+| Pool | Chain | First liquidity (UTC) | Transaction | F | F + L | F + 2L | goes in | older pool |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0xc43e88fb` | Robinhood Chain | 2026-11-07 12:29 | `0x4affbfbd` | not simulated | $16.20 | not simulated | $5,534.86 | `0x6707aeac` `0x982af6ff` |
+| `0x83c59f2c` | Robinhood Chain | 2026-11-23 02:56 | `0xc819a316` | not simulated | $3.99 | not simulated | $4.13 | `0x8adceeee` |
+| `0xcb77939e` | Robinhood Chain | 2026-11-15 14:58 | `0xcaac0bdb` | not simulated | $2.90 | not simulated | $2.62 | `0x2fcc657c` |
+| `0x0174439c` | Robinhood Chain | 2026-11-16 07:22 | `0x3da5f2f0` | not simulated | $1.80 | not simulated | $52.69 | `0xe3fa4c17` |
+| `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | not simulated | $1.73 | not simulated | $3.78 | `0x090b3b17` `0x75c3014d` |
+| `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | not simulated | $1.55 | not simulated | $35.77 | `0xe2c12a73` |
+| `0x68d5199b` | Robinhood Chain | 2026-11-04 05:59 | `0xad11166b` | not simulated | $0.75 | not simulated | $12.35 | `0xe2d4da4e` |
+| `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | not simulated | $0.68 | not simulated | $166.53 | `0xbb07552a` |
+| `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | not simulated | $0.67 | not simulated | $5.41 | `0x6961fee6` |
+| `0x543535ae` | Robinhood Chain | 2026-12-10 00:56 | `0x8486769d` | not simulated | $0.59 | not simulated | $2.79 | `0xcc921f20` `0x7795452a` |
+| `0x895b0453` | Robinhood Chain | 2026-12-17 13:05 | `0x7587f602` | not simulated | $0.49 | not simulated | $2.66 | `0xcc921f20` `0x7795452a` |
+| `0x672612eb` | Robinhood Chain | 2026-12-12 03:10 | `0xde36b095` | not simulated | $0.48 | not simulated | $1.36 | `0x25ba1b92` `0x23ffb2f6` `0x8cf7c105` |
+| `0x89cb7174` | Robinhood Chain | 2026-12-12 01:56 | `0x8b4e468d` | not simulated | $0.47 | not simulated | $1.07 | `0x25ba1b92` |
+| `0x2bd0a620` | Robinhood Chain | 2026-12-24 21:00 | `0x80503dc6` | not simulated | $0.46 | not simulated | $1.07 | `0x25ba1b92` |
+| `0xe324f899` | Robinhood Chain | 2026-12-10 02:08 | `0x89845fc0` | not simulated | $0.42 | not simulated | $2.44 | `0xcc921f20` `0x7795452a` |
+| `0x02147916` | Robinhood Chain | 2026-11-23 14:54 | `0xb763b926` | not simulated | $0.42 | not simulated | $1.78 | `0xcc921f20` |
+| `0x5bc37d95` | Robinhood Chain | 2026-11-09 01:12 | `0xe55bd4f8` | not simulated | $0.40 | not simulated | $11.14 | `0xe2d4da4e` |
+| `0x886c6588` | Robinhood Chain | 2026-11-23 06:35 | `0x29eea2ae` | not simulated | $0.40 | not simulated | $2.29 | `0xcc921f20` `0x7795452a` |
+| `0x8c275e67` | Robinhood Chain | 2026-12-13 01:49 | `0x54b968cd` | not simulated | $0.39 | not simulated | $2.50 | `0xcc921f20` `0x7795452a` |
+| `0x72b77026` | Robinhood Chain | 2026-11-04 05:59 | `0x5bcd8796` | not simulated | $0.35 | not simulated | $6.48 | `0xe2d4da4e` |
+
+### Sensitivity, calm period without the largest event
+
+|  | a month | November | December |
+| --- | ---: | ---: | ---: |
+| as measured | $12.94 | $15.01 | $9.57 |
+| gas costs twice as much | $10.96 | $13.29 | $7.53 |
+| gas costs ten times as much | $6.78 | $9.09 | $3.79 |
+| the loan costs 0.05 percent | $12.80 | $14.81 | $9.52 |
+| half of the profit goes to somebody else | $6.47 | $7.51 | $4.79 |
+| 90 percent of the profit goes to somebody else | $1.29 | $1.50 | $0.96 |
+
+### Open and dropped pools by cause
+
+| Chain | Class | Cause | pools | calm | bound of $5 or more | without a bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Robinhood Chain | UNKNOWN | our own trades used up an older pool within 24 hours | 12 | 12 | 12 | 0 |
+| Robinhood Chain | UNKNOWN | what an older pool of two of our trades held could not be read | 1 | 1 | 1 | 0 |
+
+Every pool with its class, bound and cause is in `results-robinhood.json.gz`.

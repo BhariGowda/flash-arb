@@ -37,4 +37,51 @@ export function verdict(chains, { alone = false } = {}) {
 export function sensitivity(pools, { gas = 1, share = 0, fee = 0 }) {
   return three(pools.filter((p) => p.calm && p.gross !== undefined).map((p) => ({ ts: p.ts, usd: (p.gross - gas * p.gasUsd - fee * sum(p.trades ?? [], (t) => t.inUsd)) * (1 - share) })));
 }
-export { gz, here, int, json, perMonth, REASONS, sum, table, MIN_BOUND, CHAINS, earlyStop, createHash, pathToFileURL, writeFileSync };
+const MARK = '## Results';
+const short = (x) => `\`${x.slice(0, 10)}\``;
+const money = (o) => [o.events, usd(o.net), usd(o.largest), usd(o.rest)];
+const NAMES = { base: CHAINS.base.name, robinhood: CHAINS.robinhood.name, both: 'Both chains' };
+/// The pools with the most profit at F + L, and what each of them pays at F and at F + 2L. null when the pool was not simulated there.
+export function best(chains, points, n = 20) {
+  const at = (p, k) => { const x = points[`${p.chain}-${k}`]?.get(p.id); return !x || x.cls === 'NOT CHECKED' ? null : counted(x); };
+  return chains.flatMap((c) => c.pools).filter((p) => p.cls === 'PROFITABLE').sort((x, y) => y.net - x.net || (x.id < y.id ? -1 : 1)).slice(0, n).map((p) => ({ ...p, before: at(p, '0'), after: at(p, '2L') }));
+}
+function write() {
+  const have = ['robinhood', 'base'].filter((c) => existsSync(here(`results-${c}.json.gz`))), chains = have.map((c) => gz(`results-${c}.json.gz`));
+  const points = Object.fromEntries(have.flatMap((c) => ['0', '2L'].map((k) => [`${c}-${k}`, gz(`results-${c}-${k}.json.gz`)]).filter(([, b]) => b).map(([k, b]) => [k, new Map(b.pools.map((p) => [p.id, p]))])));
+  const census = json('census.json'), v = verdict(chains), w = verdict(chains, { alone: true }), all = chains.flatMap((c) => c.pools), done = have.length === 2;
+  const say = done ? v.gate.verdict : `${v.gate.verdict}, preliminary: only ${have.map((c) => NAMES[c]).join(' and ')}`;
+  const open = all.filter((p) => p.calm && OPEN.includes(p.cls) && (p.bound === null || p.bound >= MIN_BOUND));
+  const inputs = Object.fromEntries(have.map((c) => [`results-${c}.json.gz`, createHash('sha256').update(gunzipSync(readFileSync(here(`results-${c}.json.gz`)))).digest('hex')]));
+  const parts = [['both', v.both], ...have.map((c) => [c, v.chains[c]])], alone = [['both', w.both], ...have.map((c) => [c, w.chains[c]])];
+  const whys = new Map(); for (const p of all.filter((x) => OPEN.includes(x.cls) || x.cls === 'DROPPED')) { const k = `${NAMES[p.chain]}|${p.cls}|${p.why}`, o = whys.get(k) ?? { n: 0, calm: 0, none: 0, five: 0 }; o.n++; if (p.calm) o.calm++; if (p.bound === null) o.none++; else if (p.bound >= MIN_BOUND) o.five++; whys.set(k, o); }
+  const moment = (k) => have.filter((c) => points[`${c}-${k}`]).map((c) => { const l = [...points[`${c}-${k}`].values()], a = aggregate(l); return [NAMES[c], k === '0' ? 'F' : 'F + 2L', l.filter((p) => p.cls !== 'NOT CHECKED').length, ...money(a)]; });
+  const sens = [['as measured', {}], ['gas costs twice as much', { gas: 2 }], ['gas costs ten times as much', { gas: 10 }], ['the loan costs 0.05 percent', { fee: 0.0005 }], ['half of the profit goes to somebody else', { share: 0.5 }], ['90 percent of the profit goes to somebody else', { share: 0.9 }]];
+  const text = [
+    MARK, '', `Written by \`node engine/newpools/report.js\` from the saved results. No number below is typed by hand.`, '',
+    `**Verdict: ${say}.** In the calm period, without the largest event: ${usd(v.gate.now.a)} a month, ${usd(v.gate.now.b)} in November, ${usd(v.gate.now.c)} in December. The bar is $300 for each of the three.`, '',
+    `${open.length} calm pools are open with a bound of $5 or more, or without one (${open.filter((p) => p.bound === null).length} without). If every open and dropped pool had earned its full bound, the three numbers would be ${usd(v.gate.best.a)}, ${usd(v.gate.best.b)} and ${usd(v.gate.best.c)}. That is no profit, only what cannot be ruled out.`, '',
+    'All profits are an upper limit. They come from the state at the end of a block, without anybody who bids against us.', '',
+    '### All events of the window', '',
+    table(['Chain', 'Initialize events', 'pool IDs', 'twice', 'holes', 'eligible', ...Object.keys(REASONS).map((k) => REASONS[k])], Object.entries(census).map(([c, x]) => [NAMES[c], int(x.events), int(x.poolIds), x.twice, x.holes.length, int(x.reasons.candidate ?? 0), ...Object.keys(REASONS).map((k) => int(x.reasons[k] ?? 0))])), '',
+    '### Classes at F + L, with the rule on shared pools', '',
+    table(['Class', ...parts.map(([k]) => NAMES[k])], [...CLASSES.map((c) => [c, ...parts.map(([, x]) => int(x.classes[c]))]), ['all', ...parts.map(([, x]) => int(x.pools))]]), '',
+    '### Net profit at F + L', '',
+    table(['', 'events', 'net', 'largest', 'without the largest', 'November', 'December'], [...parts.map(([k, x]) => [NAMES[k], ...money(x), usd(x.november), usd(x.december)]), ...alone.map(([k, x]) => [`${NAMES[k]}, without the rule on shared pools`, ...money(x), usd(x.november), usd(x.december)])]), '',
+    'The calm period, without December 3, 4 and 5. November and December are here without the largest event, and not scaled.', '',
+    table(['', 'events', 'net', 'largest', 'without the largest', 'a month', 'November', 'December'], parts.map(([k, x]) => [NAMES[k], ...money(x.calm), usd(x.calm.perMonth), usd(x.calm.november), usd(x.calm.december)])), '',
+    '### The 20 pools with the most profit', '',
+    table(['Pool', 'Chain', 'First liquidity (UTC)', 'Transaction', 'F', 'F + L', 'F + 2L', 'goes in', 'older pool'], best(chains, points).map((p) => [short(p.id), NAMES[p.chain], new Date(p.ts * 1000).toISOString().slice(0, 16).replace('T', ' '), short(p.tx), p.before === null ? 'not simulated' : usd(p.before), usd(p.net), p.after === null ? 'not simulated' : usd(p.after), usd(sum(p.trades ?? [], (t) => t.inUsd)), [...new Set((p.trades ?? []).map((t) => short(t.old)))].join(' ')])), '',
+    ...(moment('0').length + moment('2L').length ? ['### At F and at F + 2L', '', 'Only pools with a bound of $5 or more at F + L, or without one, are simulated there.', '', table(['Chain', 'State', 'simulated', 'events', 'net', 'largest', 'without the largest'], [...moment('0'), ...moment('2L')]), ''] : []),
+    '### Sensitivity, calm period without the largest event', '',
+    table(['', 'a month', 'November', 'December'], sens.map(([name, o]) => { const t = sensitivity(all, o); return [name, usd(t.a), usd(t.b), usd(t.c)]; })), '',
+    '### Open and dropped pools by cause', '',
+    table(['Chain', 'Class', 'Cause', 'pools', 'calm', 'bound of $5 or more', 'without a bound'], [...whys].sort((x, y) => y[1].n - x[1].n).map(([k, o]) => [...k.split('|'), int(o.n), int(o.calm), int(o.five), int(o.none)])), '',
+    `Every pool with its class, bound and cause is in ${have.map((c) => `\`results-${c}.json.gz\``).join(' and ')}.`, '',
+  ].join('\n');
+  const FILE = here('STUDY.md'), old = readFileSync(FILE, 'utf8'), cut = old.indexOf(`\n${MARK}\n`);
+  writeFileSync(FILE, `${(cut < 0 ? old : old.slice(0, cut + 1)).trimEnd()}\n\n${text}`);
+  writeFileSync(here('verdict.json'), `${JSON.stringify({ verdict: v.gate.verdict, complete: done, now: v.gate.now, ifAllOpenPoolsPaidTheirBound: Object.fromEntries(Object.entries(v.gate.best).map(([k, x]) => [k, Number.isFinite(x) ? x : 'no limit'])), openPools: open.length, earlyStop: earlyStop(all), both: v.both, chains: v.chains, withoutTheSharedRule: { verdict: w.gate.verdict, both: w.both }, inputs }, null, 1)}\n`);
+  console.log(`${say}\n${JSON.stringify(v.gate.now)}\nopen ${open.length}, without a bound ${v.gate.unbounded.length}`);
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) write();

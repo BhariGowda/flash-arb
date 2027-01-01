@@ -17,7 +17,7 @@ const built = new Map();
 function artifact(name, c) {
   const k = `${name}|${c.id}`;
   if (!built.has(k)) {
-    const a = JSON.parse(readFileSync(new URL(`../../out/${['Finder', 'Reverts'].includes(name) ? name : 'NewPools'}.sol/${name}.json`, import.meta.url), 'utf8'));
+    const a = JSON.parse(readFileSync(new URL(`../../out/${['Finder', 'Reverts', 'Refused'].includes(name) ? name : 'NewPools'}.sol/${name}.json`, import.meta.url), 'utf8'));
     const code = viem.encodeDeployData({ abi: a.abi, bytecode: a.bytecode.object, args: name === 'Maker' || name === 'Finder' ? [] : [c.manager, c.weth, artifact('Maker', c).address] });
     const hash = viem.keccak256(code).slice(2), file = join(DIR, 'code', hash);
     if (!existsSync(file)) { mkdirSync(join(DIR, 'code'), { recursive: true }); writeFileSync(file, code.slice(2)); }
@@ -43,7 +43,8 @@ export async function at(c, endpoint, block, calls, gas = 500_000_000) {
 }
 
 /// The same round trips as in the search, but one by one and with their gas. Each of them undoes itself and tells its answer through an error.
-/// tries: { legs, amountIn }. Gives { in_, profit, gas } for each, null for one that failed. Only for sizes that are known to work with little gas.
+/// tries: { legs, amountIn }. Gives { in_, profit, gas } for each, and { error } for one that failed. gas is 0 for a loss. Nothing
+/// limits the gas of a single try here, so a try that runs out of gas needs more than any transaction may use.
 export async function attempts(c, endpoint, block, tries, gas = 500_000_000) {
   const maker = artifact('Maker', c), runner = viem.getContractAddress({ from: maker.address, nonce: 1n });
   if (!built.has('Runner')) built.set('Runner', { abi: JSON.parse(readFileSync(new URL('../../out/NewPools.sol/Runner.json', import.meta.url), 'utf8')).abi });
@@ -57,8 +58,8 @@ export async function attempts(c, endpoint, block, tries, gas = 500_000_000) {
   const data = await ask('eth_call', [{ to: MULTICALL, gas: hex(gas), data: call }, hex(block)], endpoint);
   return viem.decodeFunctionResult({ abi: mcAbi, data }).slice(2).map((r) => {
     let e;
-    try { e = viem.decodeErrorResult({ abi, data: r.returnData }); } catch { return null; }
-    return e.errorName === 'Answer' ? { in_: e.args[0], profit: e.args[1], gas: Number(e.args[2]) } : null;
+    try { e = viem.decodeErrorResult({ abi, data: r.returnData }); } catch { return { error: r.returnData === '0x' ? '0xffffffff' : r.returnData.slice(0, 10) }; }
+    return e.errorName === 'Answer' ? { in_: e.args[0], profit: e.args[1], gas: Number(e.args[2]) } : { error: r.returnData.slice(0, 10) };
   });
 }
 

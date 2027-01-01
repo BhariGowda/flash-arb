@@ -7,6 +7,7 @@ import { depth, impossible } from '../../engine/newpools/links.js';
 import { hit } from '../../engine/newpools/base-older.js';
 import { viem } from '../../engine/newpools/rpc.js';
 import { expected, small } from '../../engine/newpools/trial.js';
+import { inner } from '../../engine/newpools/refused.js';
 import { latest } from '../../engine/newpools/run.js';
 import { linksAt, pack, paying, smaller, summary, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
@@ -131,4 +132,16 @@ test('a search with too little gas is repeated with less work, and never passes 
   assert.deepEqual(asked, ['123', '123', '13', '23', '21']);
   assert.equal(await smaller([1, 2], look((o) => o[0] === 1 && o.length === 1)), null);
   assert.equal(await smaller([], look(() => true)), null);
+});
+test('a pool whose older pools ran out of gas is only closed when every one of them was tried again and loses', () => {
+  const none = { passBuy: 0, passSell: 0, wentThrough: 0, outOfGas: 1, bound: null };
+  assert.equal(cls({ ...none, closer: { tried: 2, lost: 1, tooLarge: 1 } }), 'NO OLDER ROUTE');
+  assert.equal(cls({ ...none, closer: { tried: 2, lost: 1, tooLarge: 0, other: ['0x90bfb865'] } }), 'UNKNOWN');
+});
+test('the error of a hook is read out of the error of the pool manager', () => {
+  const word = (x) => x.toString(16).padStart(64, '0'), hook = 'ab'.repeat(20);
+  const wrapped = `0x90bfb865${hook.padStart(64, '0')}${'575e24b4'.padEnd(64, '0')}${word(128)}${word(192)}${word(4)}${'9e87fac8'.padEnd(64, '0')}${word(4)}${'a9e35b2f'.padEnd(64, '0')}`;
+  assert.deepEqual(inner(wrapped), { by: `0x${hook}`, code: '0x9e87fac8', data: '0x9e87fac8' });
+  assert.equal(inner('0x'), null);
+  assert.equal(inner('0x7c9c6e8f').by, null);
 });

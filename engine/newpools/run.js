@@ -37,7 +37,8 @@ export async function main(chain, point, budget, { only, n, seed = 1 } = {}) {
   if (point !== 'L' && !only) only = new Set(results(chain, 'L').filter((r) => r.bound == null || r.bound >= MIN_BOUND).map((r) => r.id));
   const old = results(chain, point), code = codeHashes(c).Scout;
   if (old.some((r) => r.code !== code)) throw new Error('the saved lines were made with another contract');
-  const have = new Set(old.filter((r) => !r.notLooked && !r.failed).map((r) => r.id));
+  const again = (r) => r.notLooked || r.failed || (!r.passBuy && !r.passSell && (r.outOfGas || r.noLink) && (!r.closer || r.closer.other) && r.olderAll <= 40); // the last ones were saved before screen.js looked closer
+  const have = new Set(old.filter((r) => !again(r)).map((r) => r.id));
   const list = (n ? sample(byId, n, seed) : pools).filter((p) => !have.has(p.id) && (!only || only.has(p.id)));
   let next = 0, done = 0, calls = 0, stop = false, lines = [];
   const start = Date.now();

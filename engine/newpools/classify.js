@@ -38,6 +38,7 @@ export function classify(chain, r, { baseFee } = {}) {
   if (r.notLooked) return open('some older pools could not be looked at');
   if (r.failed) return open('the search did not finish');
   if (!r.passBuy && !r.passSell) {
+    if (r.closer && !r.closer.other) return say('NO OLDER ROUTE', 'the smallest round trip through every older pool loses, or needs more gas than a transaction may use');
     if (r.outOfGas) return open('no older pool passed, and a swap in one of them ran out of gas');
     if (r.noLink) return open('no older pool passed, and the pool that changes its token into the quote asset did not work at this block');
     return say('NO OLDER ROUTE', 'a real swap of $5 went through in no older pool in the direction that is needed');

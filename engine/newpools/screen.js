@@ -149,7 +149,7 @@ export async function bySizes(c, endpoint, pool, used, t, links, part, block, co
     const best = tried.reduce((a, b) => (b[1] > a[1] ? b : a)), limit = most(tried.map(([a, b]) => [Number(a), Number(b)])) * part.quoteUsd;
     count(1);
     const [small, large] = await quiet(() => attempts(c, endpoint, block, [{ legs, amountIn: tried[0][0] }, { legs, amountIn: best[0] }])) ?? [];
-    if (!small || !large || !(limit < (small.gas * gasWei / 1e18) * part.ethUsd)) return null;
+    if (!small?.gas || !large?.gas || !(limit < (small.gas * gasWei / 1e18) * part.ethUsd)) return null;
     atMost += limit;
     trades.push({ old: p.pool, way, in_: large.in_.toString(), amountIn: best[0].toString(), usd: Number(large.profit) * part.quoteUsd, inUsd: Number(large.in_) * part.quoteUsd, gas: large.gas, legs });
   }
@@ -157,6 +157,31 @@ export async function bySizes(c, endpoint, pool, used, t, links, part, block, co
   const top = trades.reduce((a, b) => (b.usd > a.usd ? b : a));
   return { trades: [top], grossUsd: top.usd, gasUnits: top.gas, atMost };
 }
+/// For a new pool whose older pools all failed, some because a swap ran out of its 30,000,000 gas or because the pool for changing a token did not work.
+/// Tries the smallest round trip through each older pool alone, in both directions, with all the gas of the call, and with every pool that changes the token.
+/// lost: every one of them loses, so larger ones lose too. Or it needs more than 400,000,000 gas, which is over the limit of a transaction on both chains.
+export async function unlimited(c, endpoint, pool, olds, links, block, count) {
+  const amountIn = minOf(pool.quote, c), near = linksAt(links, block, c), out = { tried: 0, lost: 0, tooLarge: 0 };
+  for (const p of olds) {
+    const y = otherSide(p, pool.other, c), others = links.filter((l) => l.block < block && !same(y, pool.quote, c) && sideOf(l, y, c));
+    const sets = others.length ? others.map((l) => [l, ...near.filter((x) => !sideOf(x, y, c))]) : [near];
+    let some = false;
+    for (const set of sets) {
+      const trip = roundTrips(pool, p, set, c);
+      if (!trip) continue;
+      some = true;
+      for (const legs of [trip.buyNew, trip.buyOld]) {
+        count(1);
+        const [x] = await quiet(() => attempts(c, endpoint, block, [{ legs, amountIn }])) ?? [];
+        out.tried++;
+        if (x && x.profit <= 0n || x?.error === EMPTY) out.lost++; else if (x?.error === '0xffffffff') out.tooLarge++; else (out.other ??= []).push(x?.error ?? (x ? 'pays' : 'no answer'));
+      }
+    }
+    if (!some) (out.other ??= []).push('no way');
+  }
+  return out;
+}
+const EMPTY = '0x7c9c6e8f'; // PriceLimitAlreadyExceeded: an emptied V4 pool with its price at the end, so it has nothing to sell in this direction
 /// null instead of an error when a node refuses a call. The limit of the meter is never hidden.
 async function quiet(f) { try { return await f(); } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; return null; } }
 
@@ -188,6 +213,8 @@ export async function screen(chain, c, endpoint, pool, older, links, block, opti
     left += q.left;
     rest = done === q.used.length ? rest.slice(some.length) : [...q.used.slice(done), ...rest.slice(some.length)];
   } while (rest.length);
-  return { calls, noWay: left, notLooked, ...(notLooked && { error }), ...(parts.length && together(parts)) };
+  const all = parts.length ? together(parts) : null;
+  const closer = all && !all.passBuy && !all.passSell && (all.outOfGas || all.noLink) && older.length <= 40 ? await unlimited(c, endpoint, pool, older, links, block, (n) => { calls += n; }) : null;
+  return { calls, noWay: left, notLooked, ...(notLooked && { error }), ...all, ...(closer && { closer }) };
 }
 export { outOf };

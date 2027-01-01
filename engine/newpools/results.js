@@ -58,7 +58,7 @@ async function main(chain, point = 'L') {
   }
   // Our own trades against one older pool within 24 hours may not add up to more than it held before the first of them.
   const trades = paid.filter((m) => m.x.shared.cls === 'PROFITABLE').flatMap((m) => taken(m.now, m.x.shared).map((t) => ({ id: m.id, ts: m.x.p.first.t, pool: t.old, token: takes(t).side, amount: takes(t).amount, t, r: m.now, p: m.x.p, block: m.at })));
-  const often = new Map();
+  const often = new Map(), unread = new Set();
   for (const t of trades) { const k = `${t.pool}|${t.token}`; often.set(k, [...(often.get(k) ?? []), t]); }
   for (const l of often.values()) {
     if (new Set(l.map((t) => t.id)).size < 2) { for (const t of l) t.held = Infinity; continue; }
@@ -70,12 +70,13 @@ async function main(chain, point = 'L') {
       const usd = out in c.quotes ? (c.quotes[out].usd ? 10 ** -c.quotes[out].decimals : t.r.ethUsd / 1e18) : t.token === 'other' ? t.r.bestOlderPrice ?? t.r.ownPrice : null;
       if (!swapped) throw new Error(`${t.id}: ${t.pool} is not among its older pools`);
       t.held = usd === null ? 0 : raw * usd; // not known counts as used up
+      if (!t.held) unread.add(t.id);
     }
   }
   const over = usedUp(trades);
   const pick = (k) => Object.fromEntries(FIELDS.filter((f) => k[f] !== undefined).map((f) => [f, k[f]]));
   const out = rows.map(({ p, r, k, shared }) => {
-    const now = over.has(p.id) ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: 'our own trades used up an older pool within 24 hours' } : shared ?? k;
+    const now = over.has(p.id) ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: unread.has(p.id) ? 'what an older pool of two of our trades held could not be read' : 'our own trades used up an older pool within 24 hours' } : shared ?? k;
     const m = shared && paid.find((x) => x.id === p.id);
     return { id: p.id, chain, ts: p.first.t, calm: isCalm(p.first.t), month: month(p.first.t), block: p.first.b, tx: p.first.x, fee: p.fee, spacing: p.spacing, quote: p.quote, other: p.other, depositUsd: p.deposit.quoteUsd, depositOtherUsd: p.deposit.otherUsd, older: r?.olderAll ?? null, passed: r ? (r.passBuy ?? 0) + (r.passSell ?? 0) > 0 : null, ownPrice: r?.ownPrice ?? null, olderPrice: r?.bestOlderPrice ?? null, calls: r?.calls ?? 0, outOfGas: r?.outOfGas ?? 0, sellError: r?.sellError, ...pick(now), ...(shared && { alone: pick(k), trades: taken(m.now, shared).map((t) => ({ old: t.old, way: t.way, inUsd: t.inUsd, usd: t.usd })) }) };
   });

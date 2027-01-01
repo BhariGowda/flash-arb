@@ -22,12 +22,12 @@
   "reasons": {
    "hooks": 81496,
    "noOlder": 44101,
-   "candidate": 25583,
+   "candidate": 25621,
    "quote": 4130,
-   "noRoute": 573,
+   "noRoute": 535,
    "noLiquidity": 145
   },
-  "candidatesWithLiquidityInTheSameTransaction": 23829,
+  "candidatesWithLiquidityInTheSameTransaction": 23867,
   "sha256OfAllRows": "9684fd90ff6c02e973c9415a21dc4086c641dd20bf8df601f47992bbc59ed406"
  }
 }

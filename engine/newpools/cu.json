@@ -172,5 +172,47 @@
   "what": "first swaps on Base",
   "start": 1780320,
   "end": 1888242
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Base",
+  "start": 1891482,
+  "end": 1962038
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 1991348,
+  "end": 2010360
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 2012200,
+  "end": 2014932
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain",
+  "start": 1973796,
+  "end": 2040020
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 2052960,
+  "end": 2062070
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 2077810,
+  "end": 2079974
+ },
+ {
+  "stage": "0",
+  "what": "block hashes of Robinhood Chain",
+  "start": 2080026,
+  "end": 2081778
  }
 ]
