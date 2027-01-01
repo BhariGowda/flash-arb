@@ -92,4 +92,4 @@ export function olderBase() {
   for (const f of readdirSync(V4).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y))) out.push(...lines(join(V4, f)).filter((r) => r.pool));
   return out;
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('0', `older pools on Base, ${process.argv[2]}`, { factories, v4: () => v4() }[process.argv[2]]);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('0', `older pools on Base, ${process.argv[2]}`, { factories, v4: () => v4(process.argv[3]) }[process.argv[2]]);

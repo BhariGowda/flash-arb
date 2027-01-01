@@ -12,6 +12,7 @@ export const DIR = process.env.METER_DIR || join(homedir(), '.cache', 'flash-lab
 mkdirSync(DIR, { recursive: true });
 const KEEP = new Set(['eth_getTransactionByHash', 'eth_getTransactionReceipt', 'eth_getLogs']);
 export const RATE = /rate limit|too many requests/i;
+export const RANGE = /block range exceeds|block range too large|allowed number of requested blocks/i;
 const hide = (s) => String(s).replace(/(https?|wss?):\/\/[^ "]+/g, '<rpc>');
 
 export const hex = (n) => `0x${BigInt(n).toString(16)}`;
@@ -36,6 +37,7 @@ async function send(method, params, endpoint) {
     if (n < 40 && /fetch failed|terminated|socket|JSON input/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
     if (n < 2 && /JSON input|HTTP (429|5\d\d)|per second/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 2000 * 2 ** n)); continue; }
     if (n < 8 && RATE.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, Math.min(60_000, 5000 * 2 ** n))); continue; } // a free node wants a longer pause
+    if (n < 6 && RANGE.test(j.error.message ?? '')) continue; // one address with many nodes behind it, and only some of them refuse this range
     throw new RpcError(j.error);
   }
 }

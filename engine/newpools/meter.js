@@ -22,15 +22,17 @@ const isPaid = new Set(Object.values(paid));
 const PRICE = { eth_call: 26, eth_getLogs: 60, eth_blockNumber: 10, eth_chainId: 0 };
 
 // The pace is kept where a request really leaves, so the repeats of the meter count too. The configured nodes: up to 5 at once and never over 300 CU in
-// any second. The free endpoints: one at a time, all of them together.
-const fast = new Pace({ width: 5, perSecond: 300 }), slow = new Pace({ width: 1, perSecond: 600 });
+// any second. The free endpoints: one at a time for each node. What goes to them also counts against the 300 of the configured nodes.
+const fast = new Pace({ width: 5, perSecond: 300 }), slow = new Map();
+const lane = (url) => { if (!slow.has(url)) slow.set(url, new Pace({ width: 1, perSecond: 60 })); return slow.get(url); };
 const codes = new Map();
 /// The code of the throwaway contracts is the same in every call. A request names it by its hash, and it is put in here, so that the kept answers stay small.
 const withCode = (body) => body.replace(/@([0-9a-f]{64})@/g, (_, h) => { if (!codes.has(h)) codes.set(h, readFileSync(join(dir, 'code', h), 'utf8')); return codes.get(h); });
 const leave = globalThis.fetch;
 globalThis.fetch = (url, o) => {
-  const { method } = JSON.parse(o.body), pace = isPaid.has(url) ? fast : slow;
-  return pace.run(PRICE[method] ?? (isPaid.has(url) ? 60 : 20), async () => {
+  const { method } = JSON.parse(o.body), pace = isPaid.has(url) ? fast : lane(url), cost = PRICE[method] ?? (isPaid.has(url) ? 60 : 20);
+  return pace.run(cost, async () => {
+    if (pace !== fast) fast.sent.push({ t: Date.now(), cost });
     const res = await leave(url, { ...o, body: withCode(o.body), signal: AbortSignal.timeout(60_000) }); // the time starts when the request leaves, not when it waits
     const text = await res.text();
     return { refused: res.status === 429 || REFUSED.test(text.slice(0, 500)), value: new Response(text, { status: res.status === 204 ? 200 : res.status }) };

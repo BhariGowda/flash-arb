@@ -191,12 +191,10 @@ export async function screen(chain, c, endpoint, pool, older, links, block, opti
   const out = await pass(chain, c, endpoint, pool, older, links, block, options);
   let now = out, left = links, relinked = 0;
   while (now.dead?.length) {
-    const bad = new Set(now.dead.flatMap((y) => [change(y, pool.quote, linksAt(left, block, c), c)?.[0]]).filter(Boolean).map((l) => (l.kind === 0 ? keyOf(l.key) : l.target)));
-    const rest = left.filter((l) => !bad.has(l.kind === 0 ? keyOf({ currency0: l.c0, currency1: l.c1, fee: l.fee ?? 0, tickSpacing: l.spacing ?? 0, hooks: l.hooks }) : l.pool));
-    if (rest.length === left.length) break;
-    left = rest;
-    const near = linksAt(left, block, c), some = older.filter((p) => { const y = otherSide(p, pool.other, c); return now.dead.includes(asset(y, c)) && change(y, pool.quote, near, c) && change(pool.quote, y, near, c); });
-    if (!some.length) break;
+    const next = relink(now.dead, left, pool, older, block, c);
+    if (!next) break;
+    left = next.links;
+    const { some } = next;
     now = await pass(chain, c, endpoint, pool, some, left, block, options);
     relinked++; out.calls += now.calls; out.notLooked += now.notLooked;
     if (now.looked === undefined) break;
@@ -207,6 +205,16 @@ export async function screen(chain, c, endpoint, pool, older, links, block, opti
   const closer = out.looked !== undefined && !out.passBuy && !out.passSell && (out.outOfGas || out.noLink) && older.length <= 40 ? await unlimited(c, endpoint, pool, older, links, block, (n) => { out.calls += n; }) : null;
   return { ...out, ...(relinked && { relinked }), ...(closer && { closer }) };
 }
+/// Without the pools that did not change the tokens in `dead`: the links that are left, and the older pools against these tokens that have another way now.
+export function relink(dead, links, pool, older, block, c) {
+  const near = linksAt(links, block, c), bad = new Set(dead.flatMap((y) => [change(y, pool.quote, near, c)?.[0]]).filter(Boolean).map((l) => (l.kind === 0 ? keyOf(l.key) : l.target)));
+  const left = links.filter((l) => !bad.has(l.kind === 0 ? keyOf({ currency0: l.c0, currency1: l.c1, fee: l.fee ?? 0, tickSpacing: l.spacing ?? 0, hooks: l.hooks }) : l.pool));
+  if (left.length === links.length) return null;
+  const now = linksAt(left, block, c), some = older.filter((p) => { const y = otherSide(p, pool.other, c); return dead.includes(asset(y, c)) && change(y, pool.quote, now, c) && change(pool.quote, y, now, c); });
+  return some.length ? { links: left, some } : null;
+}
+export const otherOf = (p, token, c) => otherSide(p, token, c);
+export const sameToken = (a, b, c) => same(a, b, c);
 const keyOf = (k) => [k.currency0, k.currency1, k.fee, k.tickSpacing, k.hooks].join();
 async function pass(chain, c, endpoint, pool, older, links, block, options) {
   const near = linksAt(links, block, c), parts = [], dead = new Set();
