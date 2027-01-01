@@ -2,26 +2,22 @@
   "rerun": "node engine/tools/mutate.js",
   "suiteRuns": [
     {
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "runsOfTheWholeSuite": 111,
-      "fewestTestsPassed": 61
-    },
-    {
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
-      "runsOfTheWholeSuite": 25,
-      "fewestTestsPassed": 66
-    },
-    {
-      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
-      "runsOfTheWholeSuite": 3,
-      "fewestTestsPassed": 67
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "runsOfTheWholeSuite": 171,
+      "fewestTestsPassed": 68
     }
   ],
   "counts": {
-    "killed": 119,
+    "killed": 171,
     "surviving": 0,
     "equivalent": 0,
     "not verified": 0
+  },
+  "withoutTheCheck": {
+    "goes through": 60,
+    "still reverts, later": 38,
+    "the attack gets through and breaks the trade": 8,
+    "a good trade fails, or a slot is left": 65
   },
   "mutants": [
     {
@@ -36,11 +32,11 @@
           "to": "assets < amount"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -55,11 +51,11 @@
           "to": "assets > amount"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -74,11 +70,11 @@
           "to": "_balance(token, address(this)) < startBalance + amount"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -93,11 +89,11 @@
           "to": "_balance(token, address(this)) > startBalance + amount"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
@@ -112,11 +108,11 @@
           "to": "input < int256(amount)"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -131,11 +127,11 @@
           "to": "input > int256(amount)"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -150,11 +146,11 @@
           "to": "_balance(tokenOut, address(this)) < before + out"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -169,11 +165,11 @@
           "to": "_balance(tokenOut, address(this)) > before + out"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "revert reason: 0xfecb69b40000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
@@ -188,11 +184,11 @@
           "to": "_balance(tokenOut, address(this)) < before + out"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -207,11 +203,11 @@
           "to": "_balance(tokenOut, address(this)) > before + out"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -226,11 +222,11 @@
           "to": "input < -int256(amountIn)"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "revert reason: 0x5212cba1 != 0xf50b9e3d",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with CurrencyNotSettled"
     },
     {
@@ -245,11 +241,11 @@
           "to": "input > -int256(amountIn)"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "revert reason: 0x5212cba1 != 0xf50b9e3d",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with CurrencyNotSettled"
     },
     {
@@ -265,7 +261,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
       "failure": "must revert",
@@ -284,7 +280,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
       "failure": "must revert",
@@ -302,11 +298,11 @@
           "to": "_balance(token, address(this)) < before + amount"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -321,11 +317,11 @@
           "to": "_balance(token, address(this)) > before + amount"
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
@@ -341,7 +337,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
       "failure": "must revert",
@@ -360,7 +356,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
       "failure": "must revert",
@@ -379,7 +375,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
       "failure": "must revert",
@@ -398,7 +394,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
       "failure": "must revert",
@@ -416,11 +412,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "FlashEngineTest.test_setupNeedsContracts",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "FlashEngineTest.test_setupNeedsContracts",
       "failure": "next call did not revert as expected",
-      "intendedTest": "FlashEngineTest.test_setupNeedsContracts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -435,11 +431,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "FlashEngineTest.test_setupNeedsContracts",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "FlashEngineTest.test_setupNeedsContracts",
       "failure": "next call did not revert as expected",
-      "intendedTest": "FlashEngineTest.test_setupNeedsContracts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -454,11 +450,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_strangerBeforeAndAfter",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_strangerBeforeAndAfter",
       "failure": "the attack must fail",
-      "intendedTest": "AttacksTest.test_strangerBeforeAndAfter",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -473,11 +469,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_ownerCannotReenter",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_ownerCannotReenter",
       "failure": "the attack broke the trade",
-      "intendedTest": "AttacksTest.test_ownerCannotReenter",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -492,11 +488,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_ownerCannotReenter",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_ownerCannotReenter",
       "failure": "the attack broke the trade",
-      "intendedTest": "AttacksTest.test_ownerCannotReenter",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -511,11 +507,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
       "failure": "after the first",
-      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -531,7 +527,7 @@
         }
       ],
       "intendedTest": "FlashEngineTest.test_deadline",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "FlashEngineTest.test_deadline",
       "failure": "must revert",
@@ -550,7 +546,7 @@
         }
       ],
       "intendedTest": "FlashEngineTest.test_deadline",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "FlashEngineTest.test_deadline",
       "failure": "a good trade must go through: 0x203d82d8",
@@ -568,11 +564,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AtomicityTest.test_theWindowSeesSlotsInUse",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AtomicityTest.test_theWindowSeesSlotsInUse",
       "failure": "after the first",
-      "intendedTest": "AtomicityTest.test_theWindowSeesSlotsInUse",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -588,7 +584,7 @@
         }
       ],
       "intendedTest": "FlashEngineTest.test_minProfitIsExact",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "FlashEngineTest.test_minProfitIsExact",
       "failure": "must revert",
@@ -607,7 +603,7 @@
         }
       ],
       "intendedTest": "FlashEngineTest.test_minProfitIsExact",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "FlashEngineTest.test_minProfitIsExact",
       "failure": "a good trade must go through: 0x4482de3e000000000000000000000000000000000000000000000001158e460913d00000000000000000000000000000000000000000000000000001158e460913d00000",
@@ -625,11 +621,11 @@
           "to": "if (end < minProfit)"
         }
       ],
+      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_oldBalanceCannotHideALoss",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -644,11 +640,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_allowanceThatIsNotUsedUpReverts",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_allowanceThatIsNotUsedUpReverts",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_allowanceThatIsNotUsedUpReverts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -663,11 +659,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_missingCallbackReverts",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -683,7 +679,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
       "failure": "must revert",
@@ -701,11 +697,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_missingCallbackReverts",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -721,7 +717,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Leg",
-      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Leg",
       "failure": "must revert",
@@ -739,11 +735,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_missingCallbackReverts",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -758,11 +754,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongStage",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongStage",
       "failure": "the attack broke the trade",
-      "intendedTest": "OneWrongThingTest.test_wrongStage",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -777,11 +773,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongCaller",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongCaller",
       "failure": "the attack broke the trade",
-      "intendedTest": "OneWrongThingTest.test_wrongCaller",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -796,11 +792,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongData",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongData",
       "failure": "revert reason: 0xa05e34ba != 0x036896be",
-      "intendedTest": "OneWrongThingTest.test_wrongData",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with WrongStage"
     },
     {
@@ -815,11 +811,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongData",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongData",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongData",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -834,11 +830,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -853,11 +849,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
@@ -872,11 +868,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_oldBalanceCannotHideALoss",
       "failure": "revert reason: 0x4482de3e00000000000000000000000000000000000000000000d3c0ba2805891ce488d700000000000000000000000000000000000000000000d3c21bcecceda1000000 != 0xeee5753a000000000000000000000000000000000...",
-      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with Unprofitable"
     },
     {
@@ -891,11 +887,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_oldBalanceCannotHideALoss",
       "failure": "revert reason: 0x4482de3e00000000000000000000000000000000000000000000d3c0ba2805891ce488d700000000000000000000000000000000000000000000d3c21bcecceda1000000 != 0xeee5753a000000000000000000000000000000000...",
-      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with Unprofitable"
     },
     {
@@ -910,11 +906,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -929,11 +925,11 @@
           "to": "amount0 > 0 ? (amount0, amount1) : (amount1, amount0)"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongToken_asked",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongToken_asked",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongToken_asked",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -948,11 +944,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -967,11 +963,11 @@
           "to": "output > 0"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -987,7 +983,7 @@
         }
       ],
       "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
       "failure": "a good trade must go through: 0xe2481207",
@@ -1005,11 +1001,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
       "failure": "after the first",
-      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -1024,11 +1020,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
       "failure": "after the first",
-      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -1043,11 +1039,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
       "failure": "after the first",
-      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -1067,11 +1063,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_lateCallbacks",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_lateCallbacks",
       "failure": "attack revert reason: 0xf50b9e3d != 0xa05e34ba",
-      "intendedTest": "AttacksTest.test_lateCallbacks",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with WrongInput"
     },
     {
@@ -1091,11 +1087,11 @@
           "to": "if (stage != STAGE_V3_PAY) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
       "failure": "the attack broke the trade",
-      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -1115,11 +1111,11 @@
           "to": "if (stage != STAGE_V3_PAY) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
         }
       ],
+      "intendedTest": "AttacksTest.test_lateCallbacks",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_lateCallbacks",
       "failure": "the attack broke the trade",
-      "intendedTest": "AttacksTest.test_lateCallbacks",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -1139,11 +1135,11 @@
           "to": "if (stage != STAGE_PANCAKE_PAY) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
       "failure": "the attack broke the trade",
-      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -1168,11 +1164,11 @@
           "to": "if (stage != STAGE_MORPHO_LOAN) expectedData = 0;"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
       "failure": "the attack broke the trade",
-      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "the attack gets through and breaks the trade"
     },
     {
@@ -1197,11 +1193,11 @@
           "to": "if (stage != STAGE_V4_LOAN) expectedData = 0;"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
       "failure": "attack revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xa05e34ba",
-      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1226,12 +1222,12 @@
           "to": "if (stage != STAGE_V4_LEG) expectedData = 0;"
         }
       ],
-      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
-      "failure": "the attack broke the trade",
       "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
-      "withoutTheCheck": "the attack gets through and breaks the trade"
+      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "failure": "attack revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xa05e34ba",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
       "id": "v3-output",
@@ -1245,11 +1241,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
       "failure": "revert reason: 0x48a4274a000000000000000000000000212224d2f2d262cd093ee13240ca4873fccbba3c != 0x5a7cfa65",
-      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1264,11 +1260,11 @@
           "to": "output > 0"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
       "failure": "revert reason: 0x48a4274a000000000000000000000000212224d2f2d262cd093ee13240ca4873fccbba3c != 0x5a7cfa65",
-      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1283,11 +1279,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_wrongPoolOutput",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_wrongPoolOutput",
       "failure": "revert reason: 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x06250401",
-      "intendedTest": "AttacksTest.test_wrongPoolOutput",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1302,11 +1298,11 @@
           "to": "output <= -int256(MAX_AMOUNT)"
         }
       ],
+      "intendedTest": "AttacksTest.test_wrongPoolOutput",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_wrongPoolOutput",
       "failure": "revert reason: 0x06250401 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
-      "intendedTest": "AttacksTest.test_wrongPoolOutput",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with AmountTooLarge"
     },
     {
@@ -1321,11 +1317,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "revert reason: 0xfecb69b40000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
@@ -1340,12 +1336,12 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_deadV2Pair",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_deadV2Pair",
       "failure": "revert reason: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010657861637420696e707574206f6e6c79000000000000000...",
-      "intendedTest": "AttacksTest.test_deadV2Pair",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
-      "withoutTheCheck": "a good trade fails, or a slot is left"
+      "withoutTheCheck": "still reverts, with Error"
     },
     {
       "id": "v2-arrived",
@@ -1359,11 +1355,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1378,11 +1374,11 @@
           "to": "int24(uint24(spacing)), address(0xBEEF))"
         }
       ],
+      "intendedTest": "AttacksTest.test_v4KeysThatDoNotExist",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_v4KeysThatDoNotExist",
       "failure": "must revert",
-      "intendedTest": "AttacksTest.test_v4KeysThatDoNotExist",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1397,11 +1393,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongAmount",
       "failure": "revert reason: 0x5212cba1 != 0xf50b9e3d",
-      "intendedTest": "OneWrongThingTest.test_wrongAmount",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with CurrencyNotSettled"
     },
     {
@@ -1416,12 +1412,12 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
       "failure": "revert reason: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010657861637420696e707574206f6e6c79000000000000000...",
-      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
-      "withoutTheCheck": "a good trade fails, or a slot is left"
+      "withoutTheCheck": "still reverts, with Error"
     },
     {
       "id": "v4-output-limit",
@@ -1435,12 +1431,12 @@
           "to": "output < 0"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
       "failure": "revert reason: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010657861637420696e707574206f6e6c79000000000000000...",
-      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
-      "withoutTheCheck": "a good trade fails, or a slot is left"
+      "withoutTheCheck": "still reverts, with Error"
     },
     {
       "id": "settle-paid",
@@ -1455,7 +1451,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
       "failure": "must revert",
@@ -1473,11 +1469,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_inexactArrivals",
       "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "AttacksTest.test_inexactArrivals",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with TokenCallFailed"
     },
     {
@@ -1493,7 +1489,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
       "failure": "must revert",
@@ -1512,7 +1508,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
       "failure": "must revert",
@@ -1530,11 +1526,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_oddAnswersToBalanceOf",
       "failure": "revert reason: 0x != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with no reason"
     },
     {
@@ -1549,11 +1545,11 @@
           "to": "pop(staticcall(gas(), token, 0x1c, 0x24, 0x00, 0x20)) ok := 1"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_oddAnswersToBalanceOf",
       "failure": "revert reason: 0x00000000000000000000000000000000000000000000d3c21bcecceda1000000 != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with another error"
     },
     {
@@ -1568,11 +1564,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_oddAnswersToBalanceOf",
       "failure": "revert reason: 0x != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with no reason"
     },
     {
@@ -1587,11 +1583,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_failedPayments",
       "failure": "revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1606,11 +1602,11 @@
           "to": "pop(call(gas(), token, 0, p, 0x44, 0x00, 0x20)) ok := 1"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
       "failure": "revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1625,11 +1621,11 @@
           "to": "eq(mload(0x00), 1)"
         }
       ],
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
       "failure": "must revert",
-      "intendedTest": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1644,11 +1640,11 @@
           "to": "gt(returndatasize(), 0x1f)"
         }
       ],
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "AttacksTest.test_failedPayments",
       "failure": "revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with InexactTransfer"
     },
     {
@@ -1664,7 +1660,7 @@
         }
       ],
       "intendedTest": "FlashEngineTest.test_tokenThatReturnsNothing",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "FlashEngineTest.test_tokenThatReturnsNothing",
       "failure": "a good trade must go through: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
@@ -1688,7 +1684,7 @@
         }
       ],
       "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "AttacksTest.test_failedPayments",
       "failure": "must revert",
@@ -1712,7 +1708,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
       "failure": "must revert",
@@ -1736,7 +1732,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
       "failure": "must revert",
@@ -1760,7 +1756,7 @@
         }
       ],
       "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "AttacksTest.test_missingCallbackReverts",
       "failure": "must revert",
@@ -1784,7 +1780,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
       "failure": "must revert",
@@ -1808,7 +1804,7 @@
         }
       ],
       "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "AttacksTest.test_missingCallbackReverts",
       "failure": "must revert",
@@ -1832,7 +1828,7 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback_last",
-      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_v4LegWithoutCallback_last",
       "failure": "revert reason: 0x4482de3e0000000000000000000000000000000000000000000000d8d726b7177a80000000000000000000000000000000000000000000000000010f0cf064dd59200000 != 0xe2481207",
@@ -1861,11 +1857,999 @@
         }
       ],
       "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback_last",
-      "commit": "a642c7308fd8063cdcab63e10ddd75c009ac1bff",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "OneWrongThingTest.test_v4LegWithoutCallback_last",
       "failure": "revert reason: 0x4e487b710000000000000000000000000000000000000000000000000000000000000011 != 0xe2481207",
       "withoutTheCheck": "still reverts, with another error"
+    },
+    {
+      "id": "limit-min",
+      "what": "the lowest price limit is inside the range",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 53,
+      "change": [
+        {
+          "line": 53,
+          "from": "4295128739 + 1",
+          "to": "4295128739"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7072696365206c696d69740000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "limit-max",
+      "what": "the highest price limit is inside the range",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 54,
+      "change": [
+        {
+          "line": 54,
+          "from": "1461446703485210103287273052203988822378723970342 - 1",
+          "to": "1461446703485210103287273052203988822378723970342"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7072696365206c696d69740000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "limit-min-near",
+      "what": "the lowest price limit does not stop a swap early",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 53,
+      "change": [
+        {
+          "line": 53,
+          "from": "4295128739 + 1",
+          "to": "1 << 95"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "limit-max-near",
+      "what": "the highest price limit does not stop a swap early",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 54,
+      "change": [
+        {
+          "line": 54,
+          "from": "1461446703485210103287273052203988822378723970342 - 1",
+          "to": "1 << 97"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "limit-v3-side",
+      "what": "V3: the limit is on the side of the swap",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 252,
+      "change": [
+        {
+          "line": 252,
+          "from": "zeroForOne ? MIN_PRICE_LIMIT : MAX_PRICE_LIMIT",
+          "to": "zeroForOne ? MAX_PRICE_LIMIT : MIN_PRICE_LIMIT"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7072696365206c696d69740000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "limit-v4-side",
+      "what": "V4: the limit is on the side of the swap",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 298,
+      "change": [
+        {
+          "line": 298,
+          "from": "zeroForOne ? MIN_PRICE_LIMIT : MAX_PRICE_LIMIT",
+          "to": "zeroForOne ? MAX_PRICE_LIMIT : MIN_PRICE_LIMIT"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7072696365206c696d69740000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v3",
+      "what": "V3: direction from the order of the tokens",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 248,
+      "change": [
+        {
+          "line": 248,
+          "from": "bool zeroForOne = tokenIn < tokenOut;",
+          "to": "bool zeroForOne = tokenIn > tokenOut;"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000349494100000000000000000000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v3-asked",
+      "what": "V3: the pool is asked for that direction",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 252,
+      "change": [
+        {
+          "line": 252,
+          "from": "address(this), zeroForOne, int256(amountIn)",
+          "to": "address(this), !zeroForOne, int256(amountIn)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7072696365206c696d69740000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v3-output",
+      "what": "V3: the output is the other amount",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 255,
+      "change": [
+        {
+          "line": 255,
+          "from": "zeroForOne ? amount1 : amount0",
+          "to": "zeroForOne ? amount0 : amount1"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x5a7cfa65",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v3-callback",
+      "what": "V3: the input is the amount of the input token in the callback",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 166,
+      "change": [
+        {
+          "line": 166,
+          "from": "zeroForOne ? (amount0, amount1) : (amount1, amount0)",
+          "to": "zeroForOne ? (amount1, amount0) : (amount0, amount1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v2",
+      "what": "V2: direction from the order of the tokens",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 267,
+      "change": [
+        {
+          "line": 267,
+          "from": "bool zeroForOne = tokenIn < tokenOut;",
+          "to": "bool zeroForOne = tokenIn > tokenOut;"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000014b000000000000000000000000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v2-reserves",
+      "what": "V2: the reserves are not mixed up",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 269,
+      "change": [
+        {
+          "line": 269,
+          "from": "zeroForOne ? (reserve0, reserve1) : (reserve1, reserve0)",
+          "to": "zeroForOne ? (reserve1, reserve0) : (reserve0, reserve1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000014b000000000000000000000000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v2-output",
+      "what": "V2: the pair is asked for the output token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 276,
+      "change": [
+        {
+          "line": 276,
+          "from": "zeroForOne ? 0 : out, zeroForOne ? out : 0",
+          "to": "zeroForOne ? out : 0, zeroForOne ? 0 : out"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x48a4274a00000000000000000000000094771550282853f6e0124c302f7de1cf50aa45ca",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v4",
+      "what": "V4: direction from the order of the tokens",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 293,
+      "change": [
+        {
+          "line": 293,
+          "from": "bool zeroForOne = tokenIn < tokenOut;",
+          "to": "bool zeroForOne = tokenIn > tokenOut;"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056f726465720000000000000000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v4-key",
+      "what": "V4: the key has the lower token first",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 294,
+      "change": [
+        {
+          "line": 294,
+          "from": "zeroForOne ? (tokenIn, tokenOut) : (tokenOut, tokenIn)",
+          "to": "zeroForOne ? (tokenOut, tokenIn) : (tokenIn, tokenOut)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000056f726465720000000000000000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v4-asked",
+      "what": "V4: PoolManager is asked for that direction",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 298,
+      "change": [
+        {
+          "line": 298,
+          "from": "SwapParams(zeroForOne",
+          "to": "SwapParams(!zeroForOne"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b7072696365206c696d69740000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "direction-v4-delta",
+      "what": "V4: amount0 is in the upper half of the delta",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 302,
+      "change": [
+        {
+          "line": 302,
+          "from": "zeroForOne ? (delta >> 128, int256(int128(delta))) : (int256(int128(delta)), delta >> 128)",
+          "to": "zeroForOne ? (int256(int128(delta)), delta >> 128) : (delta >> 128, int256(int128(delta)))"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-stage-morpho",
+      "what": "Morpho loan: stage",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 108,
+      "change": [
+        {
+          "line": 108,
+          "from": "_expect(STAGE_MORPHO_LOAN,",
+          "to": "_expect(STAGE_V4_LOAN,"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xa05e34ba",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-stage-v4-loan",
+      "what": "V4 loan: stage",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 113,
+      "change": [
+        {
+          "line": 113,
+          "from": "_expect(STAGE_V4_LOAN,",
+          "to": "_expect(STAGE_MORPHO_LOAN,"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xa05e34ba",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-stage-v4-leg",
+      "what": "V4 leg: stage",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 283,
+      "change": [
+        {
+          "line": 283,
+          "from": "_expect(STAGE_V4_LEG,",
+          "to": "_expect(STAGE_V4_LOAN,"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xeee5753a0000000000000000000000000000000000000000000000374b57f3cef270000000000000000000000000000000000000000000000000006c6b935b8bbd400000",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-stage-pools",
+      "what": "V3 and Pancake legs: stage",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 241,
+      "change": [
+        {
+          "line": 241,
+          "from": "kind == LEG_V3 ? STAGE_V3_PAY : STAGE_PANCAKE_PAY",
+          "to": "kind == LEG_V3 ? STAGE_PANCAKE_PAY : STAGE_V3_PAY"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xa05e34ba",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-caller-morpho",
+      "what": "Morpho loan: caller",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 108,
+      "change": [
+        {
+          "line": 108,
+          "from": "_expect(STAGE_MORPHO_LOAN, morpho",
+          "to": "_expect(STAGE_MORPHO_LOAN, manager"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x0d0d217e",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-caller-v4-loan",
+      "what": "V4 loan: caller",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 113,
+      "change": [
+        {
+          "line": 113,
+          "from": "_expect(STAGE_V4_LOAN, manager",
+          "to": "_expect(STAGE_V4_LOAN, morpho"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x0d0d217e",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-caller-v4-leg",
+      "what": "V4 leg: caller",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 283,
+      "change": [
+        {
+          "line": 283,
+          "from": "_expect(STAGE_V4_LEG, manager",
+          "to": "_expect(STAGE_V4_LEG, morpho"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x0d0d217e",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-caller-pools",
+      "what": "V3 and Pancake legs: caller",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 250,
+      "change": [
+        {
+          "line": 250,
+          "from": "stage, pool, tokenIn, amountIn);",
+          "to": "stage, manager, tokenIn, amountIn);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x0d0d217e",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-token-morpho",
+      "what": "Morpho loan: token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 108,
+      "change": [
+        {
+          "line": 108,
+          "from": "_expect(STAGE_MORPHO_LOAN, morpho, token",
+          "to": "_expect(STAGE_MORPHO_LOAN, morpho, morpho"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b40000000000000000000000002a07706473244bc757e10f2a9e86fb532828afe3",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-token-v4-loan",
+      "what": "V4 loan: token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 113,
+      "change": [
+        {
+          "line": 113,
+          "from": "_expect(STAGE_V4_LOAN, manager, token",
+          "to": "_expect(STAGE_V4_LOAN, manager, manager"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b400000000000000000000000034a15df27558fa039c7033906e5d6c434c7639ef",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-token-v4-leg",
+      "what": "V4 leg: token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 283,
+      "change": [
+        {
+          "line": 283,
+          "from": "_expect(STAGE_V4_LEG, manager, tokenIn",
+          "to": "_expect(STAGE_V4_LEG, manager, manager"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x486aa307",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-token-pools",
+      "what": "V3 and Pancake legs: token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 250,
+      "change": [
+        {
+          "line": 250,
+          "from": "stage, pool, tokenIn, amountIn);",
+          "to": "stage, pool, tokenOut, amountIn);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000349494100000000000000000000000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-amount-morpho",
+      "what": "Morpho loan: amount",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 108,
+      "change": [
+        {
+          "line": 108,
+          "from": "_expect(STAGE_MORPHO_LOAN, morpho, token, amount)",
+          "to": "_expect(STAGE_MORPHO_LOAN, morpho, token, amount + 1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-amount-v4-loan",
+      "what": "V4 loan: amount",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 113,
+      "change": [
+        {
+          "line": 113,
+          "from": "_expect(STAGE_V4_LOAN, manager, token, amount)",
+          "to": "_expect(STAGE_V4_LOAN, manager, token, amount + 1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "the first pool got the whole loan: 1000000000000000000001 != 1000000000000000000000",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-amount-v4-leg",
+      "what": "V4 leg: amount",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 283,
+      "change": [
+        {
+          "line": 283,
+          "from": "_expect(STAGE_V4_LEG, manager, tokenIn, amountIn)",
+          "to": "_expect(STAGE_V4_LEG, manager, tokenIn, amountIn - 1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "profit: 19999999999999999999 != 20000000000000000000",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-amount-pools",
+      "what": "V3 and Pancake legs: amount",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 250,
+      "change": [
+        {
+          "line": 250,
+          "from": "stage, pool, tokenIn, amountIn);",
+          "to": "stage, pool, tokenIn, amountIn + 1);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-direction-set",
+      "what": "V3 and Pancake legs: direction, when the lower token goes in",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 250,
+      "change": [
+        {
+          "line": 250,
+          "from": "zeroForOne ? stage | 0x100 : stage,",
+          "to": "stage,"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-direction-clear",
+      "what": "V3 and Pancake legs: direction, when the higher token goes in",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 250,
+      "change": [
+        {
+          "line": 250,
+          "from": "zeroForOne ? stage | 0x100 : stage,",
+          "to": "stage | 0x100,"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xf50b9e3d",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-data-loan",
+      "what": "the hash of the data is set for a loan",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 106,
+      "change": [
+        {
+          "line": 106,
+          "from": "expectedData = keccak256(legs);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x036896be",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "expect-data-leg",
+      "what": "the hash of the data is set for a V4 leg",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 282,
+      "change": [
+        {
+          "line": 282,
+          "from": "expectedData = keccak256(leg);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x036896be",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-start",
+      "what": "a V4 loan starts as a credit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 211,
+      "change": [
+        {
+          "line": 211,
+          "from": "(amount, v4Loan);",
+          "to": "(amount, false);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b40000000000000000000000002a684237f3bba487433990cf508488af3b9a2230",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-take",
+      "what": "a credit is taken out before a pool outside V4",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 222,
+      "change": [
+        {
+          "line": 222,
+          "from": "if (credit) _take(token, amount);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b40000000000000000000000002a684237f3bba487433990cf508488af3b9a2230",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-take-only",
+      "what": "only a credit is taken out",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 222,
+      "change": [
+        {
+          "line": 222,
+          "from": "if (credit) _take(token, amount);",
+          "to": "_take(token, amount);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d4d616e616765724c6f636b6564000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-gone",
+      "what": "after that it is no credit any more",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 223,
+      "change": [
+        {
+          "line": 223,
+          "from": "credit = false;",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x5212cba1",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-settle",
+      "what": "tokens in hand are paid to V4 for a V4 leg",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 227,
+      "change": [
+        {
+          "line": 227,
+          "from": "if (!credit) _settle(token, amount);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x5212cba1",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-settle-only",
+      "what": "a credit is not paid a second time",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 227,
+      "change": [
+        {
+          "line": 227,
+          "from": "if (!credit) _settle(token, amount);",
+          "to": "_settle(token, amount);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b400000000000000000000000013fe5256cfeb54f85b20fc95b197ecf0613247cd",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-set",
+      "what": "the output of a V4 leg is a credit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 228,
+      "change": [
+        {
+          "line": 228,
+          "from": "credit = true;",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b4000000000000000000000000ca4cc63ec993d718316b3b28a0761a2c44b7d827",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-end",
+      "what": "at the end a credit is taken and tokens are paid, not the other way round",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 151,
+      "change": [
+        {
+          "line": 151,
+          "from": "if (credit) _take(token, out - amount);",
+          "to": "if (!credit) _take(token, out - amount);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x5212cba1",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "credit-end-amount",
+      "what": "only what is left after the debt is taken",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 151,
+      "change": [
+        {
+          "line": 151,
+          "from": "_take(token, out - amount);",
+          "to": "_take(token, out);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x5212cba1",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "v4-leg-own-unlock",
+      "what": "a V4 leg of a Morpho loan gets an unlock of its own",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 225,
+      "change": [
+        {
+          "line": 225,
+          "from": "} else if (v4Loan) {",
+          "to": "} else if (!v4Loan) {"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000d4d616e616765724c6f636b6564000000...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "next-token",
+      "what": "the next leg sells what this one bought",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 232,
+      "change": [
+        {
+          "line": 232,
+          "from": "token = tokenOut;",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xfecb69b400000000000000000000000015cf58144ef33af1e14b5208015d11f9143e27b9",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "next-amount",
+      "what": "the next leg sells as much as this one bought",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 214,
+      "change": [
+        {
+          "line": 214,
+          "from": "amount = out;",
+          "to": ""
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xeee5753a00000000000000000000000000000000000000000000001ba5abf9e77938000000000000000000000000000000000000000000000000003635c9adc5dea00000",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "approve-more",
+      "what": "the allowance to Morpho is not above the loan",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 136,
+      "change": [
+        {
+          "line": 136,
+          "from": "IERC20.approve.selector, morpho, amount)",
+          "to": "IERC20.approve.selector, morpho, amount + 1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x43e05022",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "approve-less",
+      "what": "the allowance to Morpho is not below the loan",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 136,
+      "change": [
+        {
+          "line": 136,
+          "from": "IERC20.approve.selector, morpho, amount)",
+          "to": "IERC20.approve.selector, morpho, amount - 1)"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000011746f6b656e2063616c6c206661696c65...",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "payout-old-balance",
+      "what": "an old balance of the loan token is paid out too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 123,
+      "change": [
+        {
+          "line": 123,
+          "from": "_pay(token, owner, end);",
+          "to": "_pay(token, owner, profit);"
+        }
+      ],
+      "intendedTest": "FlashEngineTest.test_oldBalanceIsPaidOutButIsNoProfit",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
+      "caughtBy": "FlashEngineTest.test_oldBalanceIsPaidOutButIsNoProfit",
+      "failure": "assertion failed: 20000000000000000000 != 27000000000000000000",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
       "id": "header-size",
@@ -1879,11 +2863,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "revert reason: 0xa56213c20000000000000000000000000000000000000000000000000000000000000000 != 0x97da9c1c",
-      "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with UnknownSource"
     },
     {
@@ -1899,7 +2883,7 @@
         }
       ],
       "intendedTest": "DecoderTest.test_length",
-      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
       "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "revert reason: 0x97da9c1c != 0xa56213c20000000000000000000000000000000000000000000000000000000000000003",
@@ -1917,11 +2901,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1936,11 +2920,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "revert reason: 0x51ded21e != 0xad1991f5",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with RouteNotClosed"
     },
     {
@@ -1955,11 +2939,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1974,11 +2958,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1993,11 +2977,11 @@
           "to": "amount >= MAX_AMOUNT"
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "one accepts, the other does not: false != true",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -2012,11 +2996,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "revert reason: 0xfad7e68e != 0x17784304",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with PayloadTooLong"
     },
     {
@@ -2031,11 +3015,11 @@
           "to": "count < 1"
         }
       ],
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_header",
       "failure": "revert reason: 0xfad7e68e != 0x17784304",
-      "intendedTest": "DecoderTest.test_header",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with PayloadTooLong"
     },
     {
@@ -2050,11 +3034,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "revert reason: 0x2ed767e60000000000000000000000000000000000000000000000000000000000000000 != 0x97da9c1c",
-      "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with UnknownLeg"
     },
     {
@@ -2069,11 +3053,11 @@
           "to": "at > legs.length"
         }
       ],
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "revert reason: 0x2ed767e60000000000000000000000000000000000000000000000000000000000000000 != 0x97da9c1c",
-      "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with UnknownLeg"
     },
     {
@@ -2088,11 +3072,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_legs",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_legs",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2107,11 +3091,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_legs",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_legs",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2126,11 +3110,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "revert reason: 0xad1991f5 != 0x97da9c1c",
-      "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "still reverts, with ZeroToken"
     },
     {
@@ -2145,11 +3129,11 @@
           "to": "next >= legs.length"
         }
       ],
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "one accepts, the other does not: false != true",
-      "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -2164,11 +3148,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_legs",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_legs",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2183,11 +3167,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_legs",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_legs",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2202,11 +3186,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2221,11 +3205,11 @@
           "to": "fee >= MAX_V4_FEE"
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "one accepts, the other does not: false != true",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -2240,11 +3224,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2259,11 +3243,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2278,11 +3262,11 @@
           "to": "spacing >= MAX_TICK_SPACING"
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "one accepts, the other does not: false != true",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -2297,11 +3281,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_legs",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_legs",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2316,11 +3300,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2335,11 +3319,11 @@
           "to": "fee > 10_000"
         }
       ],
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_fees",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_fees",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2354,11 +3338,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_length",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -2373,12 +3357,171 @@
           "to": ""
         }
       ],
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+      "group": "killed",
       "caughtBy": "DecoderTest.test_legs",
       "failure": "must be rejected",
-      "intendedTest": "DecoderTest.test_legs",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     }
-  ]
+  ],
+  "fork": {
+    "rerun": "node engine/tools/mutate.js --fork, with the meter",
+    "commit": "61d6cf4611e96109d3a64d0df70624c3537cef13",
+    "runsOfBothForkSuites": 20,
+    "fewestTestsPassed": 28,
+    "counts": {
+      "killed": 20,
+      "surviving": 0,
+      "equivalent": 0,
+      "not verified": 0
+    },
+    "withoutTheCheck": {
+      "the attack gets through and breaks the trade": 2,
+      "still reverts, later": 17,
+      "goes through": 1
+    },
+    "mutants": [
+      {
+        "id": "caller",
+        "intendedTest": "RealCallbacksTest.test_uniswapV3Callback",
+        "group": "killed",
+        "failure": "the attack broke the trade",
+        "withoutTheCheck": "the attack gets through and breaks the trade"
+      },
+      {
+        "id": "caller",
+        "intendedTest": "RealCallbacksTest.test_pancakeV3Callback",
+        "group": "killed",
+        "failure": "the attack broke the trade",
+        "withoutTheCheck": "the attack gets through and breaks the trade"
+      },
+      {
+        "id": "caller",
+        "intendedTest": "RealCallbacksTest.test_morphoCallback",
+        "group": "killed",
+        "failure": "attack revert reason: 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x0d0d217e",
+        "withoutTheCheck": "still reverts, with InexactTransfer"
+      },
+      {
+        "id": "stage",
+        "intendedTest": "RealCallbacksTest.test_unlockCallback_loan",
+        "group": "killed",
+        "failure": "attack revert reason: 0x0d0d217e != 0xa05e34ba",
+        "withoutTheCheck": "still reverts, with WrongCaller"
+      },
+      {
+        "id": "stage",
+        "intendedTest": "RealCallbacksTest.test_unlockCallback_leg",
+        "group": "killed",
+        "failure": "attack revert reason: 0x0d0d217e != 0xa05e34ba",
+        "withoutTheCheck": "still reverts, with WrongCaller"
+      },
+      {
+        "id": "settle-paid",
+        "intendedTest": "RealCallbacksTest.test_shortPaymentToPoolManager",
+        "group": "killed",
+        "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+        "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+      },
+      {
+        "id": "covered-morpho",
+        "intendedTest": "RealPoolsTest.test_gapA_next_morpho",
+        "group": "killed",
+        "failure": "revert reason: 0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000157472616e7366657246726f6d20726576657274656400000...",
+        "withoutTheCheck": "still reverts, with Error"
+      },
+      {
+        "id": "covered-v4",
+        "intendedTest": "RealPoolsTest.test_gapA_next_v4",
+        "group": "killed",
+        "failure": "revert reason: 0xfecb69b4000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913 != 0xeee5753a000000000000000000000000000000000000000000000000000000002a6bcd6f000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with TokenCallFailed"
+      },
+      {
+        "id": "profit",
+        "intendedTest": "RealPoolsTest.test_gapA_morpho",
+        "group": "killed",
+        "failure": "must revert",
+        "withoutTheCheck": "goes through"
+      },
+      {
+        "id": "limit-min",
+        "intendedTest": "RealPoolsTest.test_gapB_v4",
+        "group": "killed",
+        "failure": "revert reason: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000353504c00000000000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with Error"
+      },
+      {
+        "id": "limit-max",
+        "intendedTest": "RealPoolsTest.test_gapA_morpho",
+        "group": "killed",
+        "failure": "revert reason: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000353504c00000000000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with Error"
+      },
+      {
+        "id": "limit-v3-side",
+        "intendedTest": "RealPoolsTest.test_gapA_morpho",
+        "group": "killed",
+        "failure": "revert reason: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000353504c00000000000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with Error"
+      },
+      {
+        "id": "limit-v4-side",
+        "intendedTest": "RealPoolsTest.test_gapB_v4",
+        "group": "killed",
+        "failure": "revert reason: 0x7c9c6e8f00000000000000000000000000000000000000010005bf538a2bc0d67a49923700000000000000000000000000000000000000000000000000000001000276a4 != 0x4482de3e000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with another error"
+      },
+      {
+        "id": "direction-v3",
+        "intendedTest": "RealPoolsTest.test_gapA_morpho",
+        "group": "killed",
+        "failure": "revert reason: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000349494100000000000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with Error"
+      },
+      {
+        "id": "direction-v2",
+        "intendedTest": "RealPoolsTest.test_gapC_morpho",
+        "group": "killed",
+        "failure": "revert reason: 0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000c556e697377617056323a204b00000000000000000000000...",
+        "withoutTheCheck": "still reverts, with Error"
+      },
+      {
+        "id": "direction-v4",
+        "intendedTest": "RealPoolsTest.test_gapD_v4First_v4",
+        "group": "killed",
+        "failure": "revert reason: 0x486aa307 != 0x4482de3e0000000000000000000000000000000000000000000000000000000000002c900000000000000000000000000000000000000000000000000000000000002c91",
+        "withoutTheCheck": "still reverts, with PoolNotInitialized"
+      },
+      {
+        "id": "direction-v4-delta",
+        "intendedTest": "RealPoolsTest.test_gapD_v4First_morpho",
+        "group": "killed",
+        "failure": "revert reason: 0xf50b9e3d != 0x4482de3e0000000000000000000000000000000000000000000000000000000000002c900000000000000000000000000000000000000000000000000000000000002c91",
+        "withoutTheCheck": "still reverts, with WrongInput"
+      },
+      {
+        "id": "credit-take",
+        "intendedTest": "RealPoolsTest.test_gapA_v4",
+        "group": "killed",
+        "failure": "revert reason: 0xfecb69b4000000000000000000000000833589fcd6edb6e08f4c7c32d4f71b54bda02913 != 0x4482de3e000000000000000000000000000000000000000000000000000000000007b5d3000000000000000000000000000000000...",
+        "withoutTheCheck": "still reverts, with TokenCallFailed"
+      },
+      {
+        "id": "credit-settle",
+        "intendedTest": "RealPoolsTest.test_gapB_v4",
+        "group": "killed",
+        "failure": "revert reason: 0x5212cba1 != 0x4482de3e000000000000000000000000000000000000000000000000000000000001d95f000000000000000000000000000000000000000000000000000000000001d960",
+        "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+      },
+      {
+        "id": "credit-end-amount",
+        "intendedTest": "RealPoolsTest.test_gapB_v4",
+        "group": "killed",
+        "failure": "revert reason: 0x5212cba1 != 0x4482de3e000000000000000000000000000000000000000000000000000000000001d95f000000000000000000000000000000000000000000000000000000000001d960",
+        "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+      }
+    ]
+  }
 }
