@@ -49,7 +49,7 @@ export function candidates(chain, { extra = chain === 'robinhood' ? older() : []
     const withRoute = olds.filter((p) => hasRoute(asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c), asset(r.quote, c)));
     if (!withRoute.length) { reasons.set(r.id, 'noRoute'); count.noRoute++; continue; }
     const d = deposit(r, c);
-    pools.push({ ...r, older: withRoute, olderAll: olds.length, deposit: d, size: Math.max(d.quoteUsd, d.otherUsd) });
+    pools.push({ ...r, kind: 0, pool: r.id, older: withRoute, olderAll: olds.length, deposit: d, size: Math.max(d.quoteUsd, d.otherUsd) });
   }
   if (forLinks) return { index, quotes, wanted: [...wanted].sort((x, y) => y[1] - x[1]).map(([t]) => t) };
   pools.sort((x, y) => y.size - x.size || x.first.b - y.first.b || (x.id < y.id ? -1 : 1));
