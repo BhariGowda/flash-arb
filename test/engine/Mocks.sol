@@ -30,13 +30,23 @@ contract MockToken {
         ShortForReceiver, // fee on transfer
         ExtraFromSender, // fee on top, paid by the sender
         GrowsSender, // rebases while it moves
-        GrowsReceiver
+        GrowsReceiver,
+        ShortReturn, // moves the tokens, returns 31 bytes
+        RevertsEmpty,
+        RevertsWithOne // fails, and the reason looks like a success
     }
 
-    mapping(address => uint256) public balanceOf;
+    enum Read {
+        Good,
+        Short, // 31 bytes
+        RevertsWithNumber // fails, and the reason looks like a balance
+    }
+
+    mapping(address => uint256) internal held;
     mapping(address => mapping(address => uint256)) public allowance;
 
     Mode public mode;
+    Read public read;
     address public onlyFrom; // zero means any
     address public onlyTo;
     Mode public approveMode;
@@ -46,7 +56,21 @@ contract MockToken {
     bytes public hookData;
 
     function mint(address to, uint256 a) external {
-        balanceOf[to] += a;
+        held[to] += a;
+    }
+
+    function balanceOf(address who) external view returns (uint256 x) {
+        x = held[who];
+        Read r = read;
+        assembly {
+            mstore(0, x)
+            if eq(r, 1) { return(0, 31) }
+            if eq(r, 2) { revert(0, 32) }
+        }
+    }
+
+    function setRead(Read r) external {
+        read = r;
     }
 
     function setMode(Mode m, address from, address to) external {
@@ -68,6 +92,7 @@ contract MockToken {
 
     function approve(address s, uint256 a) external returns (bool) {
         if (approveMode == Mode.Reverts) revert("approve");
+        _revertOddly(approveMode);
         if (approveMode == Mode.ReturnsFalse) return false;
         if (approveMode != Mode.MovesNothing) allowance[msg.sender][s] = a;
         return _result(approveMode);
@@ -89,13 +114,24 @@ contract MockToken {
             if (address(hook) != address(0)) hook.go(hookTarget, hookData);
         }
         if (m == Mode.Reverts) revert("transfer");
+        _revertOddly(m);
         if (m == Mode.ReturnsFalse || m == Mode.MovesNothing) return m;
-        require(balanceOf[from] >= a, "balance");
-        balanceOf[from] -= a;
-        balanceOf[to] += m == Mode.ShortForReceiver ? a - 1 : a;
-        if (m == Mode.ExtraFromSender) balanceOf[from] -= 1;
-        if (m == Mode.GrowsSender) balanceOf[from] += 1;
-        if (m == Mode.GrowsReceiver) balanceOf[to] += 1;
+        require(held[from] >= a, "balance");
+        held[from] -= a;
+        held[to] += m == Mode.ShortForReceiver ? a - 1 : a;
+        if (m == Mode.ExtraFromSender) held[from] -= 1;
+        if (m == Mode.GrowsSender) held[from] += 1;
+        if (m == Mode.GrowsReceiver) held[to] += 1;
+    }
+
+    function _revertOddly(Mode m) private pure {
+        assembly {
+            if eq(m, 11) { revert(0, 0) }
+            if eq(m, 12) {
+                mstore(0, 1)
+                revert(0, 32)
+            }
+        }
     }
 
     function _result(Mode m) private pure returns (bool) {
@@ -104,6 +140,7 @@ contract MockToken {
             mstore(0, 1)
             if eq(m, 2) { mstore(0, 0) }
             if eq(m, 3) { mstore(0, 2) }
+            if eq(m, 10) { return(0, 31) }
             return(0, 32)
         }
     }
@@ -162,6 +199,7 @@ contract MockV3Pool is Rates {
     bytes public badData;
     uint256 public callbacks = 1;
     bool public badShortOutput; // sends one unit less than it reports
+    address public badOutToken; // pays with this token instead
     address public etch; // this token loses its code just before the callback
     Caller public before_; // runs before the callback
     Caller public after_; // runs after the callback, when it is no longer expected
@@ -196,6 +234,10 @@ contract MockV3Pool is Rates {
         badShortOutput = true;
     }
 
+    function setOutToken(address token) external {
+        badOutToken = token;
+    }
+
     function setEtch(address token) external {
         etch = token;
     }
@@ -211,6 +253,7 @@ contract MockV3Pool is Rates {
         require(amount > 0, "exact input only");
         (address tokenIn, address tokenOut) = _in(zeroForOne);
         int256 out = -int256(quote(tokenIn, uint256(amount)));
+        if (badOutToken != address(0)) tokenOut = badOutToken;
         Tokens.send(tokenOut, to, badShortOutput ? uint256(-out) - 1 : uint256(-out));
         uint256 had = MockToken(tokenIn).balanceOf(address(this));
         if (address(before_) != address(0)) before_.go(target, targetData);
@@ -293,6 +336,7 @@ contract MockMorpho {
     bytes public badData;
     bool public badShortLoan;
     bool public noPull;
+    address public badToken; // lends this token instead
     Caller public last; // runs after the callback
     address public target;
     bytes public targetData;
@@ -301,13 +345,27 @@ contract MockMorpho {
         (callbacks, badAssets, badData, badShortLoan, noPull) = (callbacks_, assets, data, short, noPull_);
     }
 
+    /// Lets the test make a call that comes from this lender.
+    function relay(address to, bytes calldata data) external {
+        (bool ok, bytes memory ret) = to.call(data);
+        if (!ok) {
+            assembly {
+                revert(add(ret, 32), mload(ret))
+            }
+        }
+    }
+
+    function setToken(address token) external {
+        badToken = token;
+    }
+
     function setCall(Caller c, address t, bytes calldata d) external {
         (last, target, targetData) = (c, t, d);
     }
 
     function flashLoan(address token, uint256 assets, bytes calldata data) external {
         require(assets != 0, "zero assets");
-        Tokens.send(token, msg.sender, badShortLoan ? assets - 1 : assets);
+        Tokens.send(badToken == address(0) ? token : badToken, msg.sender, badShortLoan ? assets - 1 : assets);
         bytes memory sent = data;
         if (badData.length != 0) sent = badData;
         for (uint256 i; i < callbacks; ++i) {
@@ -333,6 +391,7 @@ contract MockManager is Rates {
     int256 public badInput; // as seen from the caller
     int256 public badOutput;
     address public etch;
+    address public badToken; // take pays with this token instead
     Caller public first; // runs while the unlock callback is still expected
     Caller public last; // runs after it
     address public target;
@@ -363,6 +422,20 @@ contract MockManager is Rates {
 
     function setCalls(Caller first_, Caller last_, address t, bytes calldata d) external {
         (first, last, target, targetData) = (first_, last_, t, d);
+    }
+
+    /// Lets the test make a call that comes from this lender.
+    function relay(address to, bytes calldata data) external {
+        (bool ok, bytes memory ret) = to.call(data);
+        if (!ok) {
+            assembly {
+                revert(add(ret, 32), mload(ret))
+            }
+        }
+    }
+
+    function setToken(address token) external {
+        badToken = token;
     }
 
     function key() external view returns (PoolKey memory) {
@@ -415,7 +488,7 @@ contract MockManager is Rates {
     function take(address token, address to, uint256 amount) external {
         require(unlocked, "ManagerLocked");
         _add(msg.sender, token, -int256(amount));
-        Tokens.send(token, to, amount);
+        Tokens.send(badToken == address(0) ? token : badToken, to, amount);
     }
 
     function settle() external payable returns (uint256 paid) {
