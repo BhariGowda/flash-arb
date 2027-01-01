@@ -46,7 +46,7 @@ export const mutants = [
   T('called-morpho', 'the Morpho callback did come', gone('            _requireConsumed();\n', 'IMorpho(morpho).flashLoan('), 'AttacksTest.test_missingCallbackReverts'),
   T('called-v4-loan', 'the unlock callback of a loan did come', gone('            _requireConsumed();\n', '_expect(STAGE_V4_LOAN'), 'OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan'),
   T('called-v3', 'the swap callback did come', gone('        _requireConsumed();\n', 'IV3Pool(pool).swap('), 'AttacksTest.test_missingCallbackReverts'),
-  T('called-v4-leg', 'the unlock callback of a leg did come', gone('        _requireConsumed();\n', '_expect(STAGE_V4_LEG'), 'OneWrongThingTest.test_v4LegWithoutCallback'),
+  T('called-v4-leg', 'the unlock callback of a leg did come', gone('        _requireConsumed();\n', '_expect(STAGE_V4_LEG'), 'OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Leg'),
   T('called-any', 'the check of all four itself', gone('if (expected != 0) revert CallbackMissing();'), 'AttacksTest.test_missingCallbackReverts'),
 
   // ------------------------------------------------------------ callbacks
@@ -110,7 +110,8 @@ export const mutants = [
   T('pair-called-morpho-profit', 'the Morpho callback did come, and the profit', [['            _requireConsumed();\n', '', 'IMorpho(morpho).flashLoan('], [PROFIT, '']], 'AttacksTest.test_missingCallbackReverts'),
   T('pair-called-v4-loan-profit', 'the callback of a V4 loan did come, and the profit', [['            _requireConsumed();\n', '', '_expect(STAGE_V4_LOAN'], [PROFIT, '']], 'OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan'),
   T('pair-called-v3-arrived', 'the swap callback did come, and the output of a V3 pool', [['        _requireConsumed();\n', '', 'IV3Pool(pool).swap('], ['if (_balance(tokenOut, address(this)) != before + out) revert InexactTransfer(tokenOut);', '', 'function _v3Leg']], 'AttacksTest.test_missingCallbackReverts'),
-  T('pair-called-v4-leg-profit', 'the callback of a V4 leg did come, and the profit', [['        _requireConsumed();\n', '', '_expect(STAGE_V4_LEG'], [PROFIT, '']], 'OneWrongThingTest.test_v4LegWithoutCallback'),
+  T('pair-called-v4-leg-loan', 'the callback of a last V4 leg did come, and the same check after the loan', [['        _requireConsumed();\n', '', '_expect(STAGE_V4_LEG'], ['            _requireConsumed();\n', '', 'IMorpho(morpho).flashLoan(']], 'OneWrongThingTest.test_v4LegWithoutCallback_last'),
+  T('triple-called-v4-leg-loan-profit', 'those two and the profit', [['        _requireConsumed();\n', '', '_expect(STAGE_V4_LEG'], ['            _requireConsumed();\n', '', 'IMorpho(morpho).flashLoan('], [PROFIT, '']], 'OneWrongThingTest.test_v4LegWithoutCallback_last'),
 
   // ------------------------------------------------------------ decoder
   T('header-size', 'the header is complete', gone('if (payload.length < HEADER) revert PayloadTooShort();'), 'DecoderTest.test_length'),

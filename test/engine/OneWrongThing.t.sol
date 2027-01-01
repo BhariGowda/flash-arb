@@ -368,9 +368,20 @@ contract OneWrongThingTest is EngineBase {
         _assertState(s);
     }
 
-    /// The leg claims an output without a callback. Nothing of it is there, so without the check the balance at the
-    /// end shows it, unless the minimum is not met for another reason first.
-    function test_v4LegWithoutCallback() public {
+    /// A first leg in V4 claims an output without a callback, and the engine has that much of the token from before.
+    /// The next leg sets its own expectation, so the check after the loan finds nothing. Only the one after the leg can.
+    function test_onlyTheCallbackCheckCanSee_v4Leg() public {
+        manager.setUnlock(0, "");
+        manager.setUnlockResult(2 * LOAN);
+        b.mint(address(engine), 2 * LOAN);
+        uint256[36] memory s = _state();
+        _fails(_route(MORPHO_LOAN, 4, 1), _err(FlashEngine.CallbackMissing.selector));
+        _assertState(s);
+    }
+
+    /// The same in the last leg. Here three checks can see it: the one after the leg, the one after the loan, because
+    /// the expectation is still there, and the minimum profit, because nothing of the output arrived.
+    function test_v4LegWithoutCallback_last() public {
         manager.setUnlock(0, "");
         manager.setUnlockResult(LOAN + 7);
         a.mint(address(engine), 5 * LOAN); // enough to pay Morpho back from old money

@@ -5,11 +5,18 @@
       "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
       "runsOfTheWholeSuite": 111,
       "fewestTestsPassed": 61
+    },
+    {
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "runsOfTheWholeSuite": 25,
+      "fewestTestsPassed": 66
     }
   ],
   "counts": {
-    "killed": 110,
-    "not verified": 1
+    "killed": 116,
+    "surviving": 0,
+    "equivalent": 0,
+    "not verified": 2
   },
   "mutants": [
     {
@@ -252,12 +259,12 @@
           "to": "IPoolManager(manager).settle() < amount"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
-      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+      "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
     },
     {
       "id": "settle-paid-less",
@@ -271,12 +278,12 @@
           "to": "IPoolManager(manager).settle() > amount"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
-      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+      "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
     },
     {
       "id": "take-arrived-more",
@@ -328,11 +335,11 @@
           "to": "_balance(token, to) < before + amount"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "must revert",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
+      "failure": "must revert",
       "withoutTheCheck": "goes through"
     },
     {
@@ -347,11 +354,11 @@
           "to": "_balance(token, to) > before + amount"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "must revert",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
+      "failure": "must revert",
       "withoutTheCheck": "goes through"
     },
     {
@@ -366,11 +373,11 @@
           "to": "_balance(token, address(this)) + amount < before"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "must revert",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "failure": "must revert",
       "withoutTheCheck": "goes through"
     },
     {
@@ -385,11 +392,11 @@
           "to": "_balance(token, address(this)) + amount > before"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "must revert",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "failure": "must revert",
       "withoutTheCheck": "goes through"
     },
     {
@@ -518,11 +525,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "FlashEngineTest.test_deadline",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
       "caughtBy": "FlashEngineTest.test_deadline",
       "failure": "must revert",
-      "intendedTest": "FlashEngineTest.test_deadline",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -537,11 +544,11 @@
           "to": "block.timestamp >= deadline"
         }
       ],
-      "caughtBy": "FlashEngineTest.test_deadline",
-      "failure": "Expired()",
       "intendedTest": "FlashEngineTest.test_deadline",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "FlashEngineTest.test_deadline",
+      "failure": "a good trade must go through: 0x203d82d8",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -575,11 +582,11 @@
           "to": ""
         }
       ],
+      "intendedTest": "FlashEngineTest.test_minProfitIsExact",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
       "caughtBy": "FlashEngineTest.test_minProfitIsExact",
       "failure": "must revert",
-      "intendedTest": "FlashEngineTest.test_minProfitIsExact",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
       "withoutTheCheck": "goes through"
     },
     {
@@ -594,11 +601,11 @@
           "to": "end <= start + minProfit"
         }
       ],
-      "caughtBy": "FlashEngineTest.test_minProfitIsExact",
-      "failure": "Unprofitable(20000000000000000000 [2e19], 20000000000000000000 [2e19])",
       "intendedTest": "FlashEngineTest.test_minProfitIsExact",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "FlashEngineTest.test_minProfitIsExact",
+      "failure": "a good trade must go through: 0x4482de3e000000000000000000000000000000000000000000000001158e460913d00000000000000000000000000000000000000000000000000001158e460913d00000",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -670,12 +677,12 @@
           "to": ""
         }
       ],
-      "caughtBy": "AttacksTest.test_missingCallbackReverts",
-      "failure": "revert reason: 0x4482de3e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001 != 0xe2481207",
-      "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
-      "withoutTheCheck": "still reverts, with Unprofitable"
+      "caughtBy": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
     },
     {
       "id": "called-v3",
@@ -708,12 +715,10 @@
           "to": ""
         }
       ],
-      "caughtBy": "AttacksTest.test_missingCallbackReverts",
-      "failure": "revert reason: 0xeee5753a000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000003635c9adc5dea00000 != 0xe2481207",
-      "intendedTest": "AttacksTest.test_missingCallbackReverts",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "killed",
-      "withoutTheCheck": "still reverts, with LoanNotCovered"
+      "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "not verified",
+      "note": "only other tests fail: [{\"test\":\"AttacksTest.test_missingCallbackReverts\",\"reason\":\"revert reason: 0xeee5753a000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000003635..."
     },
     {
       "id": "called-any",
@@ -974,11 +979,11 @@
           "to": ""
         }
       ],
-      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
-      "failure": "CallbackMissing()",
       "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "a good trade must go through: 0xe2481207",
       "withoutTheCheck": "a good trade fails, or a slot is left"
     },
     {
@@ -1442,12 +1447,12 @@
           "to": "IPoolManager(manager).settle();"
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
-      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+      "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
     },
     {
       "id": "take-arrived",
@@ -1480,11 +1485,11 @@
           "to": ""
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "must revert",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheReceiverSideCanSee",
+      "failure": "must revert",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1499,11 +1504,11 @@
           "to": ""
         }
       ],
-      "caughtBy": "AttacksTest.test_failedPayments",
-      "failure": "must revert",
-      "intendedTest": "AttacksTest.test_failedPayments",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "failure": "must revert",
       "withoutTheCheck": "goes through"
     },
     {
@@ -1651,12 +1656,178 @@
           "to": "and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))"
         }
       ],
-      "caughtBy": "FlashEngineTest.test_tokenThatReturnsNothing",
-      "failure": "TokenCallFailed(0x2e234DAe75C793f67A35089C9d99245E1C58470b)",
       "intendedTest": "FlashEngineTest.test_tokenThatReturnsNothing",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
       "group": "killed",
+      "caughtBy": "FlashEngineTest.test_tokenThatReturnsNothing",
+      "failure": "a good trade must go through: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
       "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "pair-pay-sender-receiver",
+      "what": "sender and receiver side of a payment to a pool",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 326,
+      "change": [
+        {
+          "line": 326,
+          "from": "if (_balance(token, to) != before + amount) revert InexactTransfer(token);",
+          "to": ""
+        },
+        {
+          "line": 332,
+          "from": "if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pair-settle-sender",
+      "what": "sender side and settle for a payment to PoolManager",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 314,
+      "change": [
+        {
+          "line": 314,
+          "from": "if (IPoolManager(manager).settle() != amount) revert InexactTransfer(token);",
+          "to": "IPoolManager(manager).settle();"
+        },
+        {
+          "line": 332,
+          "from": "if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "OneWrongThingTest.test_onlySettleCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlySettleCanSee",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pair-sender-settle",
+      "what": "the same two, with a fault that only the sender side shows",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 314,
+      "change": [
+        {
+          "line": 314,
+          "from": "if (IPoolManager(manager).settle() != amount) revert InexactTransfer(token);",
+          "to": "IPoolManager(manager).settle();"
+        },
+        {
+          "line": 332,
+          "from": "if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheSenderSideCanSee",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pair-called-morpho-profit",
+      "what": "the Morpho callback did come, and the profit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 110,
+      "change": [
+        {
+          "line": 110,
+          "from": "_requireConsumed();",
+          "to": ""
+        },
+        {
+          "line": 121,
+          "from": "if (end < start + minProfit) revert Unprofitable(end, start + minProfit);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pair-called-v4-loan-profit",
+      "what": "the callback of a V4 loan did come, and the profit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 115,
+      "change": [
+        {
+          "line": 115,
+          "from": "_requireConsumed();",
+          "to": ""
+        },
+        {
+          "line": 121,
+          "from": "if (end < start + minProfit) revert Unprofitable(end, start + minProfit);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pair-called-v3-arrived",
+      "what": "the swap callback did come, and the output of a V3 pool",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 254,
+      "change": [
+        {
+          "line": 254,
+          "from": "_requireConsumed();",
+          "to": ""
+        },
+        {
+          "line": 259,
+          "from": "if (_balance(tokenOut, address(this)) != before + out) revert InexactTransfer(tokenOut);",
+          "to": ""
+        }
+      ],
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "must revert",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pair-called-v4-leg-profit",
+      "what": "the callback of a V4 leg did come, and the profit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 121,
+      "change": [
+        {
+          "line": 121,
+          "from": "if (end < start + minProfit) revert Unprofitable(end, start + minProfit);",
+          "to": ""
+        },
+        {
+          "line": 285,
+          "from": "_requireConsumed();",
+          "to": ""
+        }
+      ],
+      "intendedTest": "OneWrongThingTest.test_v4LegWithoutCallback",
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "not verified",
+      "note": "only other tests fail: [{\"test\":\"AtomicityTest.test_failureLeavesNothingBehind\",\"reason\":\"the first one must fail\"},{\"test\":\"AttacksTest.test_missingCallbackReverts\",\"reason\":\"revert reason: 0xeee5753a0000000000000000000000..."
     },
     {
       "id": "header-size",
@@ -1689,10 +1860,12 @@
           "to": "payload.length <= HEADER"
         }
       ],
-      "note": "only other tests fail: [{\"test\":\"DecoderTest.testFuzz_anyBytes\",\"reason\":\"different answer: 0x97da9c1c != 0xa56213c200000000000000000000000000000000000000000000000000000000000000c7\"}]",
       "intendedTest": "DecoderTest.test_length",
-      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
-      "group": "not verified"
+      "commit": "3d069a4caf8e884b537e0830ac6ad2e38807811f",
+      "group": "killed",
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "revert reason: 0x97da9c1c != 0xa56213c20000000000000000000000000000000000000000000000000000000000000003",
+      "withoutTheCheck": "still reverts, with PayloadTooShort"
     },
     {
       "id": "source",
