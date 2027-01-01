@@ -24,6 +24,29 @@ export const takes = (t) => (t.way === 'buyNew' ? { side: 'paid', amount: t.inUs
 /// The swap of a trade inside its older pool.
 export const oldLeg = (t) => t.legs.find((l) => (l.kind === 0 ? null : l.target) === t.old) ?? (t.way === 'buyNew' ? t.legs[1] : t.legs.at(-2));
 
+/// Base only: the factories do not tell when a pool was created. An older pool of a round trip that pays must have had code at the block before the first
+/// liquidity of the new pool. When it had none, the new pool is looked at again without it.
+async function aged(chain, c, pools, links, by, baseFee) {
+  const FILE = join(DIR, 'scout', `${chain}-L-aged.jsonl`), kept = new Map(existsSync(FILE) ? readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => { const y = JSON.parse(l); return [y.key, y.r]; }) : []);
+  const some = pools.filter((p) => by.get(p.id)?.trades?.length);
+  let young = 0;
+  for (const p of some) {
+    const out = new Set();
+    for (;;) {
+      const r = by.get(p.id);
+      if (classify(chain, r, { baseFee: await baseFee(r) }).cls !== 'PROFITABLE') break;
+      const more = [];
+      for (const a of new Set(r.trades.map((t) => t.old))) if (a.length === 42 && !out.has(a) && (await ask('eth_getCode', [a, hex(p.first.b - 1)], chain)) === '0x') more.push(a);
+      if (!more.length) break;
+      for (const a of more) out.add(a);
+      const key = `${p.id}|${[...out].sort().join()}`;
+      if (!kept.has(key)) { const x = { id: p.id, block: r.block, code: r.code, olderAll: r.olderAll, ...await screen(chain, c, chain, p, p.older.filter((o) => !out.has(o.pool)), links, r.block) }; kept.set(key, x); appendFileSync(FILE, `${JSON.stringify({ key, r: x })}\n`); }
+      by.set(p.id, kept.get(key));
+    }
+    if (out.size) young++;
+  }
+  console.log(`${young} pools that pay had an older pool that was not older`);
+}
 async function main(chain, point = 'L') {
   const c = CHAINS[chain], { pools, links, count } = await candidates(chain);
   const by = new Map(results(chain, point).map((r) => [r.id, r]));
@@ -35,6 +58,7 @@ async function main(chain, point = 'L') {
   };
   const rows = [], need = pools.filter((p) => by.get(p.id)?.trades?.length);
   for (let i = 0; i < need.length; i += 5) await Promise.all(need.slice(i, i + 5).map((p) => baseFee(by.get(p.id))));
+  if (chain === 'base' && point === 'L') await aged(chain, c, pools, links, by, baseFee);
   for (const p of pools) { const r = by.get(p.id); rows.push({ p, r, k: classify(chain, r, { baseFee: await baseFee(r) }) }); }
   const rowOf = new Map(rows.map((x) => [x.p.id, x]));
   // Pools that share an older pool and lie close together run in time order on the same changing state.
@@ -74,9 +98,11 @@ async function main(chain, point = 'L') {
     }
   }
   const over = usedUp(trades);
+  // A hook that refuses us while real traders swap in the same older pool: what that older pool would have paid is not known.
+  const H = new URL(`hooks-${chain}.json`, import.meta.url), hooks = point === 'L' && existsSync(H) ? JSON.parse(readFileSync(H, 'utf8')).pools : {};
   const pick = (k) => Object.fromEntries(FIELDS.filter((f) => k[f] !== undefined).map((f) => [f, k[f]]));
   const out = rows.map(({ p, r, k, shared }) => {
-    const now = over.has(p.id) ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: unread.has(p.id) ? 'what an older pool of two of our trades held could not be read' : 'our own trades used up an older pool within 24 hours' } : shared ?? k;
+    const now = over.has(p.id) ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: unread.has(p.id) ? 'what an older pool of two of our trades held could not be read' : 'our own trades used up an older pool within 24 hours' } : hooks[p.id] && (shared ?? k).cls !== 'PROFITABLE' ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: 'the hook of an older pool refuses our contract, and real traders swapped there within a day' } : shared ?? k;
     const m = shared && paid.find((x) => x.id === p.id);
     return { id: p.id, chain, ts: p.first.t, calm: isCalm(p.first.t), month: month(p.first.t), block: p.first.b, tx: p.first.x, fee: p.fee, spacing: p.spacing, quote: p.quote, other: p.other, depositUsd: p.deposit.quoteUsd, depositOtherUsd: p.deposit.otherUsd, older: r?.olderAll ?? null, passed: r ? (r.passBuy ?? 0) + (r.passSell ?? 0) > 0 : null, ownPrice: r?.ownPrice ?? null, olderPrice: r?.bestOlderPrice ?? null, calls: r?.calls ?? 0, outOfGas: r?.outOfGas ?? 0, sellError: r?.sellError, ...pick(now), ...(shared && { alone: pick(k), trades: taken(m.now, shared).map((t) => ({ old: t.old, way: t.way, inUsd: t.inUsd, usd: t.usd })) }) };
   });

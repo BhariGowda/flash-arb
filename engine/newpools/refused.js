@@ -2,9 +2,12 @@
 //
 //   node --max-old-space-size=3000 engine/newpools/refused.js robinhood      # needs the meter. Writes scout/<chain>-refused.jsonl next to its counter, and goes on after a stop
 //   node --max-old-space-size=3000 engine/newpools/refused.js robinhood swaps  # the real swaps of those pools in the whole window, in parts
+//   node --max-old-space-size=3000 engine/newpools/refused.js robinhood pools  # which new pools this leaves open. Writes hooks-<chain>.json
 //
 // The time of the study is cut into parts. Every older pool with a hook that can act on a swap is tried once at the end of every part in which a new pool has
-// it as an older pool, in both directions, many pools in one call. A swap that reverts keeps its whole error. What needs a closer look is told by pools.js.
+// it as an older pool, in both directions, many pools in one call. A swap that reverts keeps its whole error.
+// A refusal counts against a new pool when a hook refuses us at the block of the new pool and a real trader swapped in the same older pool, in the same
+// direction, within a day. Then our contract may be what the hook does not want, and the new pool is UNKNOWN unless another round trip paid.
 import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,7 +18,8 @@ import { chunks } from './census.js';
 import { get, SWAP } from './pool-events.js';
 import { CHAINS, ZERO } from './chains.js';
 import { DIR, RpcError, spent } from './rpc.js';
-import { pointBlock } from './run.js';
+import { classify } from './classify.js';
+import { pointBlock, results } from './run.js';
 import { at, leg } from './simulate.js';
 import { sqrtOf } from './calc.js';
 
@@ -88,4 +92,52 @@ async function swaps(chain) {
   }
   console.log(`${chain}: the swaps of ${ids.length} pools are complete`);
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('check', `hooks that refuse a swap on ${CHAINS[process.argv[2]].name}${process.argv[3] ? ', real swaps' : ''}`, () => (process.argv[3] === 'swaps' ? swaps : main)(process.argv[2]));
+/// Pools with a real swap in a direction (0: the first token goes in, 1: the second one) not further than `near` blocks away. swaps: what realSwaps gives.
+export function index(swaps) {
+  const m = new Map();
+  for (const x of swaps) for (const d of [0, 1]) if (BigInt(d ? x.a1 : x.a0) < 0n) { const k = `${x.p}|${d}`; if (!m.has(k)) m.set(k, []); m.get(k).push(x); }
+  for (const l of m.values()) l.sort((a, b) => a.b - b.b || a.i - b.i);
+  return m;
+}
+export function nearest(m, pool, d, block, near) {
+  const l = m.get(`${pool}|${d}`);
+  if (!l) return null;
+  let [a, b] = [0, l.length];
+  while (a < b) { const i = (a + b) >> 1; if (l[i].b < block) a = i + 1; else b = i; }
+  const x = [l[a - 1], l[a]].filter(Boolean).sort((p, q) => Math.abs(p.b - block) - Math.abs(q.b - block))[0];
+  return Math.abs(x.b - block) <= near ? x : null;
+}
+async function open(chain) {
+  const c = CHAINS[chain], looks = refused(chain), bad = new Set(refusing(looks)), real = index(realSwaps(chain)), day = Math.round((c.last - c.first) / 60), by = new Map(results(chain, 'L').map((r) => [r.id, r]));
+  const q = new Map(looks.map((x) => [x.pool, x.q])), out = {}, count = { looked: 0, notRead: 0 }, causes = { hook: 0, gas: 0, emptied: 0, pools: 0 }, todo = [];
+  const baseFee = 0n; // only asks for the class, which the gas price of Base can only change from PROFITABLE to NOT PROFITABLE
+  const { pools } = candidates(chain);
+  for (const p of pools) {
+    const r = by.get(p.id), k = classify(chain, r, { baseFee });
+    if (k.cls === 'PROFITABLE') continue;
+    const olds = p.older, hook = olds.some((o) => bad.has(o.pool)), failed = 2 * (r?.looked ?? 0) - (r?.passBuy ?? 0) - (r?.passSell ?? 0);
+    if (k.cls === 'NOT PROFITABLE' && failed > 0) { causes.pools++; if (hook) causes.hook++; if (r.outOfGas) causes.gas++; if (!hook && !r.outOfGas) causes.emptied++; }
+    const some = olds.filter((o) => bad.has(o.pool) && [0, 1].some((d) => nearest(real, o.pool, d, r.block, day)));
+    if (some.length) todo.push({ p, r, cls: k.cls, some });
+  }
+  console.log(`${todo.length} new pools have an older one that refused us and that a real trader used within a day`);
+  const one = async ({ p, r, cls, some }) => {
+    for (let i = 0; i < some.length; i += 15) {
+      const l = some.slice(i, i + 15), ask = l.flatMap((o) => [o.c0, o.c1].map((t) => ({ o, t })));
+      let got = null;
+      try { [got] = await at(c, chain, r.block, [{ on: 'Refused', fn: 'ask', args: [ask.map((x) => leg(x.o, x.t)), ask.map((x) => amountFor(x.o, x.t, sqrtOf(q.get(x.o.pool)), c)), 15_000_000n] }]); } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; }
+      count.looked += ask.length;
+      ask.forEach((x, j) => {
+        const answer = got && j < Number(got[1]) ? got[0][j] : null, real1 = nearest(real, x.o.pool, j % 2, r.block, day), why = answer && inner(answer.error);
+        if (!answer) count.notRead++;
+        if (real1 && (!answer || why?.by)) (out[p.id] ??= { cls, bound: r.bound, older: [] }).older.push({ pool: x.o.pool, hook: x.o.hooks, zeroForOne: j % 2 === 0, error: why?.code ?? 'not read', real: { tx: real1.x, block: real1.b, blocksAway: real1.b - r.block, caller: real1.s } });
+      });
+    }
+  };
+  let i = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => { while (i < todo.length) await one(todo[i++]); }));
+  const ids = Object.keys(out).sort();
+  writeFileSync(new URL(`hooks-${chain}.json`, import.meta.url), `${JSON.stringify({ chain, blocksOfADay: day, olderPoolsWithAHook: new Set(looks.map((x) => x.pool)).size, olderPoolsThatRefuse: bad.size, ofThemWithARealSwap: [...bad].filter((p) => real.has(`${p}|0`) || real.has(`${p}|1`)).length, ...count, notProfitableWithAFailedSwap: causes, newPools: ids.length, pools: Object.fromEntries(ids.map((k) => [k, out[k]])) }, null, 1)}\n`);
+  console.log(`${ids.length} new pools stay open, ${ids.filter((k) => !(out[k].bound < 5)).length} of them with a bound of $5 or more or without one`, JSON.stringify(causes), JSON.stringify(count));
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('check', `hooks that refuse a swap on ${CHAINS[process.argv[2]].name}${process.argv[3] ? `, ${process.argv[3]}` : ''}`, () => (({ swaps, pools: open })[process.argv[3]] ?? main)(process.argv[2]));

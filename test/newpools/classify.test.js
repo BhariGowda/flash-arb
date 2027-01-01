@@ -7,7 +7,7 @@ import { depth, impossible } from '../../engine/newpools/links.js';
 import { hit } from '../../engine/newpools/base-older.js';
 import { viem } from '../../engine/newpools/rpc.js';
 import { expected, small } from '../../engine/newpools/trial.js';
-import { inner } from '../../engine/newpools/refused.js';
+import { index, inner, nearest } from '../../engine/newpools/refused.js';
 import { latest } from '../../engine/newpools/run.js';
 import { linksAt, pack, paying, smaller, summary, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
@@ -144,4 +144,12 @@ test('the error of a hook is read out of the error of the pool manager', () => {
   assert.deepEqual(inner(wrapped), { by: `0x${hook}`, code: '0x9e87fac8', data: '0x9e87fac8' });
   assert.equal(inner('0x'), null);
   assert.equal(inner('0x7c9c6e8f').by, null);
+});
+test('a real swap only counts in its own direction and within the time', () => {
+  const m = index([{ p: 'a', b: 100, i: 0, a0: '-5', a1: '4' }, { p: 'a', b: 300, i: 0, a0: '-5', a1: '4' }]);
+  assert.equal(nearest(m, 'a', 0, 120, 50).b, 100);
+  assert.equal(nearest(m, 'a', 0, 290, 50).b, 300);
+  assert.equal(nearest(m, 'a', 0, 200, 50), null);
+  assert.equal(nearest(m, 'a', 1, 120, 50), null);
+  assert.equal(nearest(m, 'b', 0, 120, 50), null);
 });
