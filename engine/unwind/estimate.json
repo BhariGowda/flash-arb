@@ -1,0 +1,21 @@
+{
+ "stUSDS": {
+  "estimateEventCu": 1250,
+  "replaysOfIt": 17,
+  "plannedReplays": 358,
+  "expectedCu": 26324
+ },
+ "ynETHx": {
+  "estimateEventCu": 546,
+  "replaysOfIt": 24,
+  "plannedReplays": 1303,
+  "expectedCu": 29643
+ },
+ "ROY-ST-apyUSD": {
+  "estimateEventCu": 788,
+  "replaysOfIt": 16,
+  "plannedReplays": 131,
+  "expectedCu": 6452
+ },
+ "expectedCu": 62419
+}

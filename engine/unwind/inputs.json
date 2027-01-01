@@ -1,0 +1,813 @@
+{
+ "window": {
+  "from": "2026-10-31T18:00:00Z",
+  "to": "2026-12-30T18:00:00Z",
+  "crash": [
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05"
+  ]
+ },
+ "eventId": "chain:transaction:log index",
+ "files": [
+  {
+   "path": "data/liquidations.csv.gz",
+   "what": "the published open data, the main input",
+   "bytes": 2623661,
+   "sha256": "94f4edf3c451ea06845fe1f8316187390ba2d58ad22d5ebbf36463ec5da30f49",
+   "inRepository": true,
+   "schema": [
+    "chain",
+    "time_utc",
+    "block",
+    "tx",
+    "log_index",
+    "market_id",
+    "collateral",
+    "loan",
+    "collateral_address",
+    "stock_collateral",
+    "liquidator",
+    "repaid_usd",
+    "bonus_usd",
+    "delay_blocks",
+    "delay_is_minimum",
+    "trigger",
+    "payment_type",
+    "payment_usd",
+    "gas_usd",
+    "kept_usd",
+    "kept_unsold_usd",
+    "quote_profit_usd",
+    "profitable_delay_blocks",
+    "profitable_delay_profit_usd",
+    "calm"
+   ],
+   "events": 43592
+  },
+  {
+   "path": "scanner/data/liq/results-base.json",
+   "what": "results of the Base study, one object per liquidation",
+   "bytes": 42153073,
+   "sha256": "54b8f5beef4d01f17488171c94b55d8c70b9bc7c517661335100ae19ae782800",
+   "inRepository": false,
+   "schema": {
+    "top": [
+     "chain",
+     "check",
+     "spot",
+     "sources",
+     "stopped",
+     "start",
+     "end",
+     "keptEvents",
+     "keptRepaidUsd",
+     "doneRepaidUsd",
+     "unpriced",
+     "markets",
+     "firstSeen",
+     "firstBlock",
+     "lastBlock",
+     "wallets",
+     "funderOf",
+     "ethUsd",
+     "events"
+    ],
+    "event": [
+     "badDebtUsd",
+     "bidUsd",
+     "block",
+     "bonusUsd",
+     "borrower",
+     "capped",
+     "collateral",
+     "crowd",
+     "delay",
+     "early",
+     "from",
+     "gap",
+     "gasUsd",
+     "held",
+     "implied",
+     "liquidator",
+     "listed",
+     "lltv",
+     "logIndex",
+     "market",
+     "netUsd",
+     "openDelay",
+     "openNet",
+     "others",
+     "paidDelay",
+     "paidNet",
+     "pair",
+     "paused",
+     "paysGas",
+     "pools",
+     "repaidUsd",
+     "rest",
+     "sameTx",
+     "seenUsd",
+     "self",
+     "session",
+     "stock",
+     "swaps",
+     "tipUsd",
+     "trigger",
+     "ts",
+     "tx",
+     "win"
+    ]
+   },
+   "events": 41632
+  },
+  {
+   "path": "scanner/data/liq/results-robinhood.json",
+   "what": "results of the Robinhood Chain study, one object per liquidation",
+   "bytes": 163462,
+   "sha256": "35766124f430e7ea74c7fe4328f155371203acdb1b21b2b090fd453303e7b732",
+   "inRepository": false,
+   "schema": {
+    "top": [
+     "chain",
+     "check",
+     "spot",
+     "sources",
+     "stopped",
+     "start",
+     "end",
+     "keptEvents",
+     "keptRepaidUsd",
+     "doneRepaidUsd",
+     "unpriced",
+     "markets",
+     "firstSeen",
+     "firstBlock",
+     "lastBlock",
+     "wallets",
+     "funderOf",
+     "ethUsd",
+     "events"
+    ],
+    "event": [
+     "badDebtUsd",
+     "bidUsd",
+     "block",
+     "bonusUsd",
+     "borrower",
+     "capped",
+     "collateral",
+     "crowd",
+     "delay",
+     "early",
+     "from",
+     "gap",
+     "gasUsd",
+     "held",
+     "implied",
+     "liquidator",
+     "listed",
+     "lltv",
+     "logIndex",
+     "market",
+     "netUsd",
+     "openDelay",
+     "openNet",
+     "others",
+     "paidDelay",
+     "paidNet",
+     "pair",
+     "paused",
+     "paysGas",
+     "pools",
+     "repaidUsd",
+     "rest",
+     "sameTx",
+     "seenUsd",
+     "self",
+     "session",
+     "stock",
+     "swaps",
+     "tipUsd",
+     "trigger",
+     "ts",
+     "tx",
+     "win"
+    ]
+   },
+   "events": 142
+  },
+  {
+   "path": "scanner/data/liq-eth/results-ethereum.json",
+   "what": "results of the Ethereum study, one object per liquidation. Gives borrower, sender and payments",
+   "bytes": 2142296,
+   "sha256": "113559e815f8881510420969b09174fefe4d0ff51367bc516343fedc8c625407",
+   "inRepository": false,
+   "schema": {
+    "top": [
+     "chain",
+     "check",
+     "spot",
+     "sources",
+     "replayed",
+     "builders",
+     "stopped",
+     "start",
+     "end",
+     "keptEvents",
+     "keptRepaidUsd",
+     "doneRepaidUsd",
+     "unpriced",
+     "markets",
+     "firstSeen",
+     "firstBlock",
+     "lastBlock",
+     "wallets",
+     "funderOf",
+     "ethUsd",
+     "events"
+    ],
+    "event": [
+     "badDebtUsd",
+     "bidUsd",
+     "block",
+     "bonusUsd",
+     "borrower",
+     "capped",
+     "collateral",
+     "crowd",
+     "dark",
+     "delay",
+     "early",
+     "from",
+     "gap",
+     "gasUsd",
+     "held",
+     "implied",
+     "liquidator",
+     "listed",
+     "lltv",
+     "logIndex",
+     "market",
+     "netUsd",
+     "openDelay",
+     "openNet",
+     "others",
+     "paidDelay",
+     "paidNet",
+     "pair",
+     "paused",
+     "payUsd",
+     "paysGas",
+     "pools",
+     "realUsd",
+     "repaidUsd",
+     "rest",
+     "sameTx",
+     "seenUsd",
+     "self",
+     "session",
+     "sideUsd",
+     "stock",
+     "swaps",
+     "tipUsd",
+     "to",
+     "trigger",
+     "ts",
+     "tx",
+     "usable",
+     "win"
+    ]
+   },
+   "events": 1834
+  },
+  {
+   "path": "scanner/data/liq-eth/rpc-ethereum.jsonl",
+   "what": "saved node answers of the Ethereum study. Gives the evidence for the builder payments",
+   "bytes": 181097738,
+   "sha256": "44e29579fa5c0d0c92c814ad00a67a359646de527e8159147814b51ca27fa07d",
+   "inRepository": false,
+   "schema": [
+    "k: hash of the request",
+    "v: answer"
+   ],
+   "events": null
+  }
+ ],
+ "events": 43592,
+ "uniqueIds": 43592,
+ "totals": {
+  "Ethereum": {
+   "events": 1832,
+   "calm": 591,
+   "delayUnknown": 0,
+   "withQuote": 843,
+   "repaidUsd": 83210227.4,
+   "bonusUsd": 4450725.03,
+   "paymentUsd": 2588864.08,
+   "gasUsd": 91281.51,
+   "firstBlock": 26315099,
+   "lastBlock": 26734148
+  },
+  "Base": {
+   "events": 41618,
+   "calm": 16375,
+   "delayUnknown": 0,
+   "withQuote": 39214,
+   "repaidUsd": 577641290.42,
+   "bonusUsd": 27658263.39,
+   "paymentUsd": 14547664.21,
+   "gasUsd": 571362,
+   "firstBlock": 53345597,
+   "lastBlock": 76890873
+  },
+  "Robinhood Chain": {
+   "events": 142,
+   "calm": 128,
+   "delayUnknown": 0,
+   "withQuote": 113,
+   "repaidUsd": 511859.91,
+   "bonusUsd": 61866.48,
+   "paymentUsd": 0,
+   "gasUsd": 14.2,
+   "firstBlock": 103353517,
+   "lastBlock": 140642689
+  }
+ },
+ "rawAgainstMain": {
+  "base": {
+   "same": 41618,
+   "selfLiquidationsLeftOut": 14,
+   "problems": 0
+  },
+  "robinhood": {
+   "same": 142,
+   "selfLiquidationsLeftOut": 0,
+   "problems": 0
+  },
+  "ethereum": {
+   "same": 1832,
+   "selfLiquidationsLeftOut": 2,
+   "problems": 0
+  }
+ },
+ "againstReports": {
+  "compared": 198,
+  "same": 198,
+  "liquidationTotals": [
+   {
+    "what": "Robinhood Chain, 60 days, measured liquidations",
+    "file": "142",
+    "report": "142"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, repaid",
+    "file": "$511,860",
+    "report": "$511,860"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, bonus",
+    "file": "$61,866",
+    "report": "$61,866"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, payments",
+    "file": "$0.00",
+    "report": "$0.00"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, gas",
+    "file": "$14.20",
+    "report": "$14.20"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, kept",
+    "file": "$37,800",
+    "report": "$37,800"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, events with known kept profit",
+    "file": "138",
+    "report": "138"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, kept but unsold",
+    "file": "$27.80",
+    "report": "$27.80"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, taken in the same block",
+    "file": "83",
+    "report": "83"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, trigger unknown",
+    "file": "6",
+    "report": "6"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, trigger interest",
+    "file": "17",
+    "report": "17"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, trigger oracle",
+    "file": "113",
+    "report": "113"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, trigger user",
+    "file": "6",
+    "report": "6"
+   },
+   {
+    "what": "Robinhood Chain, 60 days, winnable a month without the largest",
+    "file": "$0.00",
+    "report": "$0.00"
+   },
+   {
+    "what": "Base, 60 days, measured liquidations",
+    "file": "41,618",
+    "report": "41,618"
+   },
+   {
+    "what": "Base, 60 days, repaid",
+    "file": "$577,641,290",
+    "report": "$577,641,290"
+   },
+   {
+    "what": "Base, 60 days, bonus",
+    "file": "$27,658,263",
+    "report": "$27,658,263"
+   },
+   {
+    "what": "Base, 60 days, payments",
+    "file": "$14,547,664",
+    "report": "$14,547,664"
+   },
+   {
+    "what": "Base, 60 days, gas",
+    "file": "$571,362",
+    "report": "$571,362"
+   },
+   {
+    "what": "Base, 60 days, kept",
+    "file": "$5,486,629",
+    "report": "$5,486,629"
+   },
+   {
+    "what": "Base, 60 days, events with known kept profit",
+    "file": "41,324",
+    "report": "41,324"
+   },
+   {
+    "what": "Base, 60 days, kept but unsold",
+    "file": "$3,849,077",
+    "report": "$3,849,077"
+   },
+   {
+    "what": "Base, 60 days, taken in the same block",
+    "file": "20,846",
+    "report": "20,846"
+   },
+   {
+    "what": "Base, 60 days, trigger unknown",
+    "file": "695",
+    "report": "695"
+   },
+   {
+    "what": "Base, 60 days, trigger interest",
+    "file": "142",
+    "report": "142"
+   },
+   {
+    "what": "Base, 60 days, trigger oracle",
+    "file": "40,765",
+    "report": "40,765"
+   },
+   {
+    "what": "Base, 60 days, trigger user",
+    "file": "16",
+    "report": "16"
+   },
+   {
+    "what": "Base, 60 days, winnable a month without the largest",
+    "file": "$197,396",
+    "report": "$197,396"
+   },
+   {
+    "what": "Base, calm, repaid",
+    "file": "$220,329,169",
+    "report": "$220,329,169"
+   },
+   {
+    "what": "Base, calm, bonus",
+    "file": "$10,940,043",
+    "report": "$10,940,043"
+   },
+   {
+    "what": "Base, calm, payments",
+    "file": "$8,282,357",
+    "report": "$8,282,357"
+   },
+   {
+    "what": "Base, calm, gas",
+    "file": "$206,480",
+    "report": "$206,480"
+   },
+   {
+    "what": "Base, calm, kept",
+    "file": "$1,637,590",
+    "report": "$1,637,590"
+   },
+   {
+    "what": "Base, calm, events with known kept profit",
+    "file": "16,160",
+    "report": "16,160"
+   },
+   {
+    "what": "Base, calm, kept but unsold",
+    "file": "$1,315,843",
+    "report": "$1,315,843"
+   },
+   {
+    "what": "Base, calm, taken in the same block",
+    "file": "13,064",
+    "report": "13,064"
+   },
+   {
+    "what": "Base, calm, trigger unknown",
+    "file": "541",
+    "report": "541"
+   },
+   {
+    "what": "Base, calm, trigger interest",
+    "file": "135",
+    "report": "135"
+   },
+   {
+    "what": "Base, calm, trigger oracle",
+    "file": "15,686",
+    "report": "15,686"
+   },
+   {
+    "what": "Base, calm, trigger user",
+    "file": "13",
+    "report": "13"
+   },
+   {
+    "what": "Base, calm, winnable a month without the largest",
+    "file": "$4,531",
+    "report": "$4,531"
+   },
+   {
+    "what": "Ethereum, 60 days, measured liquidations",
+    "file": "1,832",
+    "report": "1,832"
+   },
+   {
+    "what": "Ethereum, 60 days, repaid",
+    "file": "$83,210,227",
+    "report": "$83,210,227"
+   },
+   {
+    "what": "Ethereum, 60 days, bonus",
+    "file": "$4,450,725",
+    "report": "$4,450,725"
+   },
+   {
+    "what": "Ethereum, 60 days, payments",
+    "file": "$2,588,864",
+    "report": "$2,588,864"
+   },
+   {
+    "what": "Ethereum, 60 days, gas",
+    "file": "$91,282",
+    "report": "$91,282"
+   },
+   {
+    "what": "Ethereum, 60 days, kept",
+    "file": "$181,971",
+    "report": "$181,971"
+   },
+   {
+    "what": "Ethereum, 60 days, events with known kept profit",
+    "file": "1,578",
+    "report": "1,578"
+   },
+   {
+    "what": "Ethereum, 60 days, kept but unsold",
+    "file": "-$26,305",
+    "report": "-$26,305"
+   },
+   {
+    "what": "Ethereum, 60 days, taken in the same block",
+    "file": "533",
+    "report": "533"
+   },
+   {
+    "what": "Ethereum, 60 days, trigger unknown",
+    "file": "4",
+    "report": "4"
+   },
+   {
+    "what": "Ethereum, 60 days, trigger interest",
+    "file": "254",
+    "report": "254"
+   },
+   {
+    "what": "Ethereum, 60 days, trigger mixed",
+    "file": "1",
+    "report": "1"
+   },
+   {
+    "what": "Ethereum, 60 days, trigger oracle",
+    "file": "1,557",
+    "report": "1,557"
+   },
+   {
+    "what": "Ethereum, 60 days, trigger oracle came back",
+    "file": "3",
+    "report": "3"
+   },
+   {
+    "what": "Ethereum, 60 days, trigger user",
+    "file": "13",
+    "report": "13"
+   },
+   {
+    "what": "Ethereum, 60 days, winnable a month without the largest",
+    "file": "$2,448",
+    "report": "$2,448"
+   },
+   {
+    "what": "Ethereum, calm, repaid",
+    "file": "$20,460,911",
+    "report": "$20,460,911"
+   },
+   {
+    "what": "Ethereum, calm, bonus",
+    "file": "$877,157",
+    "report": "$877,157"
+   },
+   {
+    "what": "Ethereum, calm, payments",
+    "file": "$765,229",
+    "report": "$765,229"
+   },
+   {
+    "what": "Ethereum, calm, gas",
+    "file": "$1,173",
+    "report": "$1,173"
+   },
+   {
+    "what": "Ethereum, calm, kept",
+    "file": "$22,483",
+    "report": "$22,483"
+   },
+   {
+    "what": "Ethereum, calm, events with known kept profit",
+    "file": "489",
+    "report": "489"
+   },
+   {
+    "what": "Ethereum, calm, kept but unsold",
+    "file": "$404.34",
+    "report": "$404.34"
+   },
+   {
+    "what": "Ethereum, calm, taken in the same block",
+    "file": "255",
+    "report": "255"
+   },
+   {
+    "what": "Ethereum, calm, trigger unknown",
+    "file": "4",
+    "report": "4"
+   },
+   {
+    "what": "Ethereum, calm, trigger interest",
+    "file": "237",
+    "report": "237"
+   },
+   {
+    "what": "Ethereum, calm, trigger mixed",
+    "file": "1",
+    "report": "1"
+   },
+   {
+    "what": "Ethereum, calm, trigger oracle",
+    "file": "334",
+    "report": "334"
+   },
+   {
+    "what": "Ethereum, calm, trigger oracle came back",
+    "file": "2",
+    "report": "2"
+   },
+   {
+    "what": "Ethereum, calm, trigger user",
+    "file": "13",
+    "report": "13"
+   },
+   {
+    "what": "Ethereum, calm, winnable a month without the largest",
+    "file": "$0.58",
+    "report": "$0.58"
+   },
+   {
+    "what": "Ethereum, calm, liquidations",
+    "file": "591",
+    "report": "591"
+   },
+   {
+    "what": "Ethereum, calm, gross bonus a month",
+    "file": "$461,661",
+    "report": "$461,661"
+   },
+   {
+    "what": "Ethereum, calm, payments as a share of the bonus",
+    "file": "87.2%",
+    "report": "87.2%"
+   },
+   {
+    "what": "Ethereum, calm, bonus taken in the same block",
+    "file": "93.8%",
+    "report": "93.8%"
+   },
+   {
+    "what": "Ethereum, calm, winnable from the first profitable block, a month",
+    "file": "$1.45",
+    "report": "$1.45"
+   },
+   {
+    "what": "Ethereum, calm, the same without the largest event",
+    "file": "$0.58",
+    "report": "$0.58"
+   },
+   {
+    "what": "Base, calm, liquidations",
+    "file": "16,375",
+    "report": "16,375"
+   },
+   {
+    "what": "Base, calm, gross bonus a month",
+    "file": "$5,757,918",
+    "report": "$5,757,918"
+   },
+   {
+    "what": "Base, calm, payments as a share of the bonus",
+    "file": "75.7%",
+    "report": "75.7%"
+   },
+   {
+    "what": "Base, calm, bonus taken in the same block",
+    "file": "98.6%",
+    "report": "98.6%"
+   },
+   {
+    "what": "Base, calm, winnable from the first profitable block, a month",
+    "file": "$7,797",
+    "report": "$7,797"
+   },
+   {
+    "what": "Base, calm, the same without the largest event",
+    "file": "$3,790",
+    "report": "$3,790"
+   },
+   {
+    "what": "Robinhood Chain, calm, liquidations",
+    "file": "128",
+    "report": "128"
+   },
+   {
+    "what": "Robinhood Chain, calm, gross bonus a month",
+    "file": "$31,890",
+    "report": "$31,890"
+   },
+   {
+    "what": "Robinhood Chain, calm, payments as a share of the bonus",
+    "file": "0.0%",
+    "report": "0.0%"
+   },
+   {
+    "what": "Robinhood Chain, calm, bonus taken in the same block",
+    "file": "95.5%",
+    "report": "95.5%"
+   },
+   {
+    "what": "Robinhood Chain, calm, winnable from the first profitable block, a month",
+    "file": "$0.00",
+    "report": "$0.00"
+   },
+   {
+    "what": "Robinhood Chain, calm, the same without the largest event",
+    "file": "$0.00",
+    "report": "$0.00"
+   }
+  ]
+ },
+ "rebuiltData": "none",
+ "reconciles": true,
+ "problems": []
+}

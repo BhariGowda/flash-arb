@@ -1,0 +1,122 @@
+[
+ {
+  "stage": "Stage 0",
+  "what": "no RPC",
+  "start": 0,
+  "end": 0
+ },
+ {
+  "stage": "Stage 1",
+  "what": "no RPC",
+  "start": 0,
+  "end": 0
+ },
+ {
+  "stage": "Stage 2",
+  "what": "sources, pools and the winners, all three collaterals. This part was not measured per collateral",
+  "start": 0,
+  "end": 136632
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, stUSDS",
+  "start": 136632,
+  "end": 137178
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ynETHx",
+  "start": 137178,
+  "end": 138504
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ROY-ST-apyUSD",
+  "start": 138504,
+  "end": 138816
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, stUSDS",
+  "start": 138816,
+  "end": 139116
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ynETHx",
+  "start": 139116,
+  "end": 139312
+ },
+ {
+  "stage": "Stage 2",
+  "what": "exits at every event, ROY-ST-apyUSD",
+  "start": 139312,
+  "end": 139482
+ },
+ {
+  "stage": "Stage 3",
+  "what": "estimate from 1 event, ROY-ST-apyUSD",
+  "start": 139482,
+  "end": 140270
+ },
+ {
+  "stage": "Stage 3",
+  "what": "estimate from 1 event, stUSDS",
+  "start": 140270,
+  "end": 141520
+ },
+ {
+  "stage": "Stage 3",
+  "what": "estimate from 1 event, ynETHx",
+  "start": 142130,
+  "end": 142676
+ },
+ {
+  "stage": "Stage 3",
+  "what": "replay, ROY-ST-apyUSD",
+  "start": 142676,
+  "end": 148016
+ },
+ {
+  "stage": "Stage 3",
+  "what": "replay, stUSDS",
+  "start": 148016,
+  "end": 172476
+ },
+ {
+  "stage": "Stage 3",
+  "what": "replay, ynETHx",
+  "start": 172476,
+  "end": 230612
+ },
+ {
+  "stage": "Stage 3",
+  "what": "crash events, ynETHx",
+  "start": 230612,
+  "end": 231256
+ },
+ {
+  "stage": "Stage 3",
+  "what": "crash events, ROY-ST-apyUSD",
+  "start": 231256,
+  "end": 231532
+ },
+ {
+  "stage": "Stage 3",
+  "what": "five events against the real transactions",
+  "start": 231532,
+  "end": 231922
+ },
+ {
+  "stage": "Stage 4",
+  "what": "markets and exits now, all three collaterals",
+  "start": 231922,
+  "end": 232316
+ },
+ {
+  "stage": "Finish",
+  "what": "the 49 fork tests that were there before, run through the meter",
+  "start": 232316,
+  "end": 233536
+ }
+]

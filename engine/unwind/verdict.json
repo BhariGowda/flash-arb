@@ -1,0 +1,230 @@
+{
+ "gate": {
+  "usdAMonth": 300,
+  "waitBlocks": {
+   "Ethereum": 1,
+   "Base": 3,
+   "Robinhood Chain": 5
+  }
+ },
+ "collaterals": {
+  "stUSDS": {
+   "verdict": "NO-GO",
+   "why": [
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 1,
+   "removed": "Ethereum:0x4fc2eeb639f7b87ac3d98e5204d46993c325ced1d44c2fe457b9ada55bfc09f0:355",
+   "removedUsd": 1.18503522183,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "notDeciding": {
+    "without the best remaining minute": {
+     "profitable": 1,
+     "removed": "Ethereum:0x4fc2eeb639f7b87ac3d98e5204d46993c325ced1d44c2fe457b9ada55bfc09f0:355",
+     "removedUsd": 1.18503522183,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "with L plus 1, before the winner": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "without merging": {
+     "profitable": 2,
+     "removed": "Ethereum:0xf643cb008f66cc6411c900514d0a9a582885db0610ebe2094729d28060ae3041:3",
+     "removedUsd": 7.17309954152,
+     "removedMinute": null,
+     "a": 0.623702748331579,
+     "b": 1.18503522183,
+     "c": 0
+    },
+    "with the crash, 60 days": {
+     "profitable": 1,
+     "removed": "Ethereum:0x4fc2eeb639f7b87ac3d98e5204d46993c325ced1d44c2fe457b9ada55bfc09f0:355",
+     "removedUsd": 1.18503522183,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    }
+   }
+  },
+  "ynETHx": {
+   "verdict": "NO-GO",
+   "why": [
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 0,
+   "removed": null,
+   "removedUsd": 0,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "notDeciding": {
+    "without the best remaining minute": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "with L plus 1, before the winner": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "without merging": {
+     "profitable": 1,
+     "removed": "Ethereum:0x726d7ff6d282324019ac38d951fd6951e95fbb913691405947eaea2967a29954:74",
+     "removedUsd": 0.0889809715115,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "with the crash, 60 days": {
+     "profitable": 3,
+     "removed": "Ethereum:0xabb58b293b3e756ffcb826ad77cd9ce28fb654eecbf56c6fa550626e3cda8729:208",
+     "removedUsd": 8.49133750193,
+     "removedMinute": null,
+     "a": 5.170651579350001,
+     "b": 0,
+     "c": 10.3413031587
+    }
+   }
+  },
+  "ROY-ST-apyUSD": {
+   "verdict": "NO-GO",
+   "why": [
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 0,
+   "removed": null,
+   "removedUsd": 0,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "notDeciding": {
+    "without the best remaining minute": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "with L plus 1, before the winner": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "without merging": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    },
+    "with the crash, 60 days": {
+     "profitable": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "removedMinute": null,
+     "a": 0,
+     "b": 0,
+     "c": 0
+    }
+   }
+  }
+ },
+ "reconciliation": {
+  "count": {
+   "crash period": {
+    "Base": 25243,
+    "Robinhood Chain": 14,
+    "Ethereum": 1241
+   },
+   "delay under 1 block": {
+    "Base": 13064,
+    "Robinhood Chain": 76,
+    "Ethereum": 255
+   },
+   "delay unknown": {},
+   "has a quote": {
+    "Base": 3081,
+    "Robinhood Chain": 42,
+    "Ethereum": 100
+   },
+   "collateral dropped in Stage 1": {
+    "Base": 230,
+    "Robinhood Chain": 10,
+    "Ethereum": 111
+   },
+   "no atomic exit found": {},
+   "merged": {
+    "Ethereum": 69
+   },
+   "NOT CHECKED": {},
+   "UNKNOWN": {},
+   "not profitable": {
+    "Ethereum": 55
+   },
+   "profitable": {
+    "Ethereum": 1
+   }
+  },
+  "total": 43592
+ }
+}
