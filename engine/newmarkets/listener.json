@@ -1,0 +1,122 @@
+{
+ "price": {
+  "plan": "Free",
+  "method": "eth_subscribe with the type \"logs\", over a WebSocket",
+  "cuPerByte": 0.04,
+  "subscribeCu": 10,
+  "getLogsCu": 60,
+  "getLogsBlocks": 10,
+  "freeCuAMonth": 30000000,
+  "paid": {
+   "plan": "Pay As You Go",
+   "usdPerMillionCu": 0.525,
+   "getLogsBlocks": "unlimited on these three chains"
+  },
+  "pages": {
+   "price": "https://www.alchemy.com/docs/reference/compute-unit-costs",
+   "method": "https://www.alchemy.com/docs/reference/logs",
+   "plan": "https://www.alchemy.com/docs/reference/pricing-plans",
+   "blockRange": "https://www.alchemy.com/docs/reference/eth-getlogs"
+  }
+ },
+ "budgetPerDay": 50000,
+ "days": 60,
+ "chains": {
+  "Ethereum": {
+   "morpho": {
+    "events": 103,
+    "perDay": 1.7166666666666666,
+    "encodedBytes": 23072,
+    "messageBytes": 96813,
+    "encodedEach": 224,
+    "messageEach": 939.9320388349514
+   },
+   "euler": {
+    "events": 28,
+    "perDay": 0.4666666666666667,
+    "encodedBytes": 7168,
+    "messageBytes": 28103,
+    "encodedEach": 256,
+    "messageEach": 1003.6785714285714
+   },
+   "busiestDayBytes": 11276,
+   "blocksPerDay": 7172.816666666667,
+   "subscription": {
+    "cuPerDay": 83.27733333333333,
+    "cuBusiestDay": 451.04
+   },
+   "backfillOneHour": {
+    "requests": 30,
+    "cu": 1800
+   },
+   "polling": {
+    "requestsPerDay": 718,
+    "cuPerDay": 43080
+   }
+  },
+  "Base": {
+   "morpho": {
+    "events": 162,
+    "perDay": 2.7,
+    "encodedBytes": 36288,
+    "messageBytes": 152011,
+    "encodedEach": 224,
+    "messageEach": 938.3395061728395
+   },
+   "euler": {
+    "events": 32,
+    "perDay": 0.5333333333333333,
+    "encodedBytes": 8192,
+    "messageBytes": 32084,
+    "encodedEach": 256,
+    "messageEach": 1002.625
+   },
+   "busiestDayBytes": 23453,
+   "blocksPerDay": 399599.9166666667,
+   "subscription": {
+    "cuPerDay": 122.73,
+    "cuBusiestDay": 938.12
+   },
+   "backfillOneHour": {
+    "requests": 1665,
+    "cu": 99900
+   },
+   "polling": {
+    "requestsPerDay": 39960,
+    "cuPerDay": 2397600
+   }
+  },
+  "Robinhood Chain": {
+   "morpho": {
+    "events": 404,
+    "perDay": 6.733333333333333,
+    "encodedBytes": 90496,
+    "messageBytes": 378655,
+    "encodedEach": 224,
+    "messageEach": 937.2648514851485
+   },
+   "euler": null,
+   "busiestDayBytes": 327098,
+   "blocksPerDay": 786772.9166666666,
+   "subscription": {
+    "cuPerDay": 252.4366666666667,
+    "cuBusiestDay": 13083.92
+   },
+   "backfillOneHour": {
+    "requests": 3279,
+    "cu": 196740
+   },
+   "polling": {
+    "requestsPerDay": 78678,
+    "cuPerDay": 4720680
+   }
+  }
+ },
+ "total": {
+  "subscribeOnceADayCu": 30,
+  "deliveredCuPerDay": 458.4440000000001,
+  "deliveredCuBusiestDays": 14473.08,
+  "backfillOneHourCu": 298440,
+  "pollingCuPerDay": 7161360
+ }
+}
