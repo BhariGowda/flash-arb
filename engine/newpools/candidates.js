@@ -27,7 +27,7 @@ export function deposit(r, c) {
   return { quote, other, quoteUsd: quote * usd, otherUsd: other * price * usd };
 }
 /// { pools, links, reasons: pool ID -> reason }. extra: pools that are not in the events of the window.
-export function candidates(chain, { extra = chain === 'robinhood' ? older() : [], changes = changesByPool(chain) } = {}) {
+export function candidates(chain, { extra = chain === 'robinhood' ? older() : [], changes = changesByPool(chain), forLinks = false } = {}) {
   const c = CHAINS[chain], links = linksOf(chain);
   const index = new Index(c);
   for (const p of extra) index.add(p);
@@ -35,6 +35,7 @@ export function candidates(chain, { extra = chain === 'robinhood' ? older() : []
   const quotes = new Set(Object.keys(c.quotes).map((t) => asset(t, c)));
   const reasons = new Map(), pools = [];
   const count = { noOlder: 0, noRoute: 0 };
+  const wanted = new Map(); // tokens that are no quote asset -> how many new pools have an older pool against it
   for (const r of joined(chain, c, changes)) {
     if (r.reason) { reasons.set(r.id, r.reason); continue; }
     if (r.first.b + 2 * c.wait > c.last) { reasons.set(r.id, 'late'); continue; }
@@ -42,11 +43,13 @@ export function candidates(chain, { extra = chain === 'robinhood' ? older() : []
     // When both sides are quote assets, every pool of ETH would be an older pool of the other token. Only those of the same pair count then.
     if (quotes.has(asset(r.c0, c)) && quotes.has(asset(r.c1, c))) olds = olds.filter((p) => quotes.has(asset(p.c0, c)) && quotes.has(asset(p.c1, c)));
     if (!olds.length) { reasons.set(r.id, 'noOlder'); count.noOlder++; continue; }
+    if (forLinks) { for (const y of new Set(olds.map((p) => asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c)))) if (!quotes.has(y)) wanted.set(y, (wanted.get(y) ?? 0) + 1); continue; }
     const withRoute = olds.filter((p) => roundTrips(r, p, links, c));
     if (!withRoute.length) { reasons.set(r.id, 'noRoute'); count.noRoute++; continue; }
     const d = deposit(r, c);
     pools.push({ ...r, older: withRoute, olderAll: olds.length, deposit: d, size: Math.max(d.quoteUsd, d.otherUsd) });
   }
+  if (forLinks) return { index, quotes, wanted: [...wanted].sort((x, y) => y[1] - x[1]).map(([t]) => t) };
   pools.sort((x, y) => y.size - x.size || x.first.b - y.first.b || (x.id < y.id ? -1 : 1));
   return { pools, links, reasons, count };
 }

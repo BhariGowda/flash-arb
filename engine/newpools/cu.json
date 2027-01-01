@@ -22,5 +22,17 @@
   "what": "liquidity and swaps of new pools on Robinhood Chain",
   "start": 23340,
   "end": 43320
+ },
+ {
+  "stage": "0",
+  "what": "second node on Robinhood Chain",
+  "start": 73946,
+  "end": 78806
+ },
+ {
+  "stage": "0",
+  "what": "liquidity and swaps of new pools on Robinhood Chain",
+  "start": 52440,
+  "end": 84926
  }
 ]
