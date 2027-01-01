@@ -37,7 +37,7 @@ export async function main(chain, point, budget, { only, n, seed = 1 } = {}) {
   if (point !== 'L' && !only) only = new Set(results(chain, 'L').filter((r) => r.bound == null || r.bound >= MIN_BOUND).map((r) => r.id));
   const old = results(chain, point), code = codeHashes(c).Scout;
   if (old.some((r) => r.code !== code)) throw new Error('the saved lines were made with another contract');
-  const again = (r) => r.notLooked || r.failed || (!r.passBuy && !r.passSell && (r.outOfGas || r.noLink) && (!r.closer || r.closer.other) && r.olderAll <= 40); // the last ones were saved before screen.js looked closer
+  const again = (r) => r.notLooked || r.failed || (point === 'L' && r.noLink && r.relinked === undefined && !r.linksTried) || (!r.passBuy && !r.passSell && (r.outOfGas || r.noLink) && (!r.closer || r.closer.other) && r.olderAll <= 40); // the last ones were saved before screen.js looked closer
   const have = new Set(old.filter((r) => !again(r)).map((r) => r.id));
   const list = (n ? sample(byId, n, seed) : pools).filter((p) => !have.has(p.id) && (!only || only.has(p.id)));
   let next = 0, done = 0, calls = 0, stop = false, lines = [];
@@ -49,7 +49,7 @@ export async function main(chain, point, budget, { only, n, seed = 1 } = {}) {
       if (next % 20 === 0 && await cu() > budget) { stop = true; break; }
       const r = await screen(chain, c, chain, p, p.older, links, block);
       calls += r.calls; // the counter of the meter also holds what other programs ask at the same time
-      lines.push(`${JSON.stringify({ id: p.id, block, code, olderAll: p.older.length, ...r })}\n`);
+      lines.push(`${JSON.stringify({ id: p.id, block, code, olderAll: p.older.length, linksTried: true, ...r })}\n`);
       if (++done % SAVE === 0) { save(); const s = (Date.now() - start) / 1000; console.log(`${chain} ${point}: ${done} done, ${list.length - done} left, ${Math.round(s)} s, ${calls * 26} CU`); }
     }
   };

@@ -186,8 +186,30 @@ const EMPTY = '0x7c9c6e8f'; // PriceLimitAlreadyExceeded: an emptied V4 pool wit
 async function quiet(f) { try { return await f(); } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; return null; } }
 
 /// pool: { ..., quote, other, changes }, older: list of pools, links: pools for changing tokens. before: { legs, amountIn } of trades that come first.
+/// When the pool that changes a token did not work at this block, the older pools against that token are looked at again with the other pools for it.
 export async function screen(chain, c, endpoint, pool, older, links, block, options = {}) {
-  const near = linksAt(links, block, c), parts = [];
+  const out = await pass(chain, c, endpoint, pool, older, links, block, options);
+  let now = out, left = links, relinked = 0;
+  while (now.dead?.length) {
+    const bad = new Set(now.dead.flatMap((y) => [change(y, pool.quote, linksAt(left, block, c), c)?.[0]]).filter(Boolean).map((l) => (l.kind === 0 ? keyOf(l.key) : l.target)));
+    const rest = left.filter((l) => !bad.has(l.kind === 0 ? keyOf({ currency0: l.c0, currency1: l.c1, fee: l.fee ?? 0, tickSpacing: l.spacing ?? 0, hooks: l.hooks }) : l.pool));
+    if (rest.length === left.length) break;
+    left = rest;
+    const near = linksAt(left, block, c), some = older.filter((p) => { const y = otherSide(p, pool.other, c); return now.dead.includes(asset(y, c)) && change(y, pool.quote, near, c) && change(pool.quote, y, near, c); });
+    if (!some.length) break;
+    now = await pass(chain, c, endpoint, pool, some, left, block, options);
+    relinked++; out.calls += now.calls; out.notLooked += now.notLooked;
+    if (now.looked === undefined) break;
+    const { looked, noLink, noWay } = out;
+    Object.assign(out, together([out, now]), { looked, noLink: noLink - some.length + now.noLink, noWay });
+  }
+  delete out.dead;
+  const closer = out.looked !== undefined && !out.passBuy && !out.passSell && (out.outOfGas || out.noLink) && older.length <= 40 ? await unlimited(c, endpoint, pool, older, links, block, (n) => { out.calls += n; }) : null;
+  return { ...out, ...(relinked && { relinked }), ...(closer && { closer }) };
+}
+const keyOf = (k) => [k.currency0, k.currency1, k.fee, k.tickSpacing, k.hooks].join();
+async function pass(chain, c, endpoint, pool, older, links, block, options) {
+  const near = linksAt(links, block, c), parts = [], dead = new Set();
   let rest = older, size = MOST, left = 0, calls = 0, notLooked = 0, error;
   do {
     const some = rest.slice(0, size), q = question(pool, some, near, c, options);
@@ -210,11 +232,10 @@ export async function screen(chain, c, endpoint, pool, older, links, block, opti
       if (x) Object.assign(part, { failed: false, trades: x.trades, grossUsd: x.grossUsd, gasUnits: x.gasUnits, ...(x.alone && { alone: x.alone }), ...(x.atMost !== undefined && { atMost: x.atMost }) });
     }
     parts.push(part);
+    q.ys.forEach((y, i) => { if (i < t.fives.length && (t.fives[i] === 0n || t.backs[i] === 0n) && !same(y, pool.quote, c)) dead.add(asset(y, c)); });
     left += q.left;
     rest = done === q.used.length ? rest.slice(some.length) : [...q.used.slice(done), ...rest.slice(some.length)];
   } while (rest.length);
-  const all = parts.length ? together(parts) : null;
-  const closer = all && !all.passBuy && !all.passSell && (all.outOfGas || all.noLink) && older.length <= 40 ? await unlimited(c, endpoint, pool, older, links, block, (n) => { calls += n; }) : null;
-  return { calls, noWay: left, notLooked, ...(notLooked && { error }), ...all, ...(closer && { closer }) };
+  return { calls, noWay: left, notLooked, ...(notLooked && { error }), ...(parts.length && together(parts)), dead: [...dead] };
 }
 export { outOf };
