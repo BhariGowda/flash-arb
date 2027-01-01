@@ -8,6 +8,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { MIN_BOUND } from './calc.js';
 import { candidates } from './candidates.js';
 import { random } from './check.js';
 import { CHAINS } from './chains.js';
@@ -31,6 +32,8 @@ export async function main(chain, point, budget, { only, n, seed = 1 } = {}) {
   mkdirSync(join(DIR, 'scout'), { recursive: true });
   const { pools, links } = await candidates(chain);
   const byId = [...pools].sort((x, y) => (x.id < y.id ? -1 : 1));
+  // F and F + 2L are only looked at for pools with a bound of $5 or more at F + L, or without one.
+  if (point !== 'L' && !only) only = new Set(results(chain, 'L').filter((r) => r.bound == null || r.bound >= MIN_BOUND).map((r) => r.id));
   const old = results(chain, point), code = codeHashes(c).Scout;
   if (old.some((r) => r.code !== code)) throw new Error('the saved lines were made with another contract');
   const have = new Set(old.filter((r) => !r.notLooked && !r.failed).map((r) => r.id));
