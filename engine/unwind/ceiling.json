@@ -1,0 +1,1335 @@
+{
+ "limitUsdAMonth": 300,
+ "events": 476,
+ "collaterals": 94,
+ "left": [
+  "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+  "0x657d9ABA1DBb59e53f9F3eCAA878447dCfC96dCb",
+  "0xBd373c9D3D8976a4FECC504a93c768BBE8C3227C"
+ ],
+ "all": [
+  {
+   "chain": "Ethereum",
+   "collateral": "stUSDS",
+   "address": "0x99CD4Ec3f88A45940936F469E4bB72A2A701EEB9",
+   "loans": [
+    "USDC",
+    "USDS"
+   ],
+   "events": 20,
+   "unknownBonus": 0,
+   "bonusUsd": 27188.910847,
+   "largestUsd": 10575.74153,
+   "monthUsd": 14309.95307736842,
+   "monthWithoutLargestUsd": 8743.773324736841
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "ynETHx",
+   "address": "0x657d9ABA1DBb59e53f9F3eCAA878447dCfC96dCb",
+   "loans": [
+    "msETH"
+   ],
+   "events": 99,
+   "unknownBonus": 0,
+   "bonusUsd": 11623.793538999997,
+   "largestUsd": 3435.823648,
+   "monthUsd": 6117.786073157893,
+   "monthWithoutLargestUsd": 4309.457837368418
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "ROY-ST-apyUSD",
+   "address": "0xBd373c9D3D8976a4FECC504a93c768BBE8C3227C",
+   "loans": [
+    "USDC"
+   ],
+   "events": 6,
+   "unknownBonus": 0,
+   "bonusUsd": 2720.5974030000007,
+   "largestUsd": 2129.934877,
+   "monthUsd": 1431.8933700000005,
+   "monthWithoutLargestUsd": 310.8750136842105
+  },
+  {
+   "chain": "Base",
+   "collateral": "cbDOGE",
+   "address": "0xcbD06E5A2B0C65597161de254AA074E489dEb510",
+   "loans": [
+    "USDC"
+   ],
+   "events": 40,
+   "unknownBonus": 0,
+   "bonusUsd": 475.0576840000001,
+   "largestUsd": 198.293151,
+   "monthUsd": 250.03036000000006,
+   "monthWithoutLargestUsd": 145.66554368421058
+  },
+  {
+   "chain": "Base",
+   "collateral": "cbADA",
+   "address": "0xcbADA732173e39521CDBE8bf59a6Dc85A9fc7b8c",
+   "loans": [
+    "USDC"
+   ],
+   "events": 11,
+   "unknownBonus": 0,
+   "bonusUsd": 508.78644699999995,
+   "largestUsd": 259.159555,
+   "monthUsd": 267.78234052631575,
+   "monthWithoutLargestUsd": 131.38257473684212
+  },
+  {
+   "chain": "Base",
+   "collateral": "WXRWA1",
+   "address": "0xce827d203dC317CB8823098DCbE88fD3aE447482",
+   "loans": [
+    "USDC"
+   ],
+   "events": 43,
+   "unknownBonus": 0,
+   "bonusUsd": 18.063827000000018,
+   "largestUsd": 0.420089,
+   "monthUsd": 9.507277368421063,
+   "monthWithoutLargestUsd": 9.28617789473685
+  },
+  {
+   "chain": "Base",
+   "collateral": "JitoSOL",
+   "address": "0x97bE14Dd8f994A5364573BC035D85309E7CB34de",
+   "loans": [
+    "USDC"
+   ],
+   "events": 29,
+   "unknownBonus": 0,
+   "bonusUsd": 18.496711000000005,
+   "largestUsd": 2.733944,
+   "monthUsd": 9.73511105263158,
+   "monthWithoutLargestUsd": 8.296193157894738
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "wsNET",
+   "address": "0x63C12667638f2Ae6fC6ae09B43D98Ec84a8586eA",
+   "loans": [
+    "USDG"
+   ],
+   "events": 4,
+   "unknownBonus": 0,
+   "bonusUsd": 2689.653944,
+   "largestUsd": 2676.725317,
+   "monthUsd": 1415.6073389473686,
+   "monthWithoutLargestUsd": 6.804540526315789
+  },
+  {
+   "chain": "Base",
+   "collateral": "deSPXA",
+   "address": "0x9c5C365e764829876243d0b289733B9D2b729685",
+   "loans": [
+    "USDC"
+   ],
+   "events": 4,
+   "unknownBonus": 0,
+   "bonusUsd": 49.951131000000004,
+   "largestUsd": 39.8534,
+   "monthUsd": 26.29006894736842,
+   "monthWithoutLargestUsd": 5.314595263157894
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "srRoyUSDC",
+   "address": "0xcD9f5907F92818bC06c9Ad70217f089E190d2a32",
+   "loans": [
+    "USDC"
+   ],
+   "events": 8,
+   "unknownBonus": 0,
+   "bonusUsd": 12.863142,
+   "largestUsd": 2.946223,
+   "monthUsd": 6.770074736842105,
+   "monthWithoutLargestUsd": 5.21943105263158
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "yETH",
+   "address": "0x8464F6eCAe1EA58EC816C13f964030eAb8Ec123A",
+   "loans": [
+    "WETH"
+   ],
+   "events": 3,
+   "unknownBonus": 0,
+   "bonusUsd": 14.752369999999999,
+   "largestUsd": 7.589531,
+   "monthUsd": 7.764405263157895,
+   "monthWithoutLargestUsd": 3.7699152631578947
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "RLP",
+   "address": "0x4956b52aE2fF65D74CA2d61207523288e4528f96",
+   "loans": [
+    "AUSD"
+   ],
+   "events": 6,
+   "unknownBonus": 0,
+   "bonusUsd": 24.600011000000002,
+   "largestUsd": 17.861116,
+   "monthUsd": 12.947374210526316,
+   "monthWithoutLargestUsd": 3.546786842105263
+  },
+  {
+   "chain": "Base",
+   "collateral": "wbCOIN",
+   "address": "0xDEc933e2392AD908263e70A386fbF34e703Ffe8F",
+   "loans": [
+    "USDC"
+   ],
+   "events": 30,
+   "unknownBonus": 0,
+   "bonusUsd": 5.693613999999998,
+   "largestUsd": 1.746915,
+   "monthUsd": 2.99663894736842,
+   "monthWithoutLargestUsd": 2.0772099999999996
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "yUSD",
+   "address": "0x19Ebd191f7A24ECE672ba13A302212b5eF7F35cb",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 3.759138,
+   "largestUsd": 2.243714,
+   "monthUsd": 1.9784936842105263,
+   "monthWithoutLargestUsd": 0.7975915789473685
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "Wrapped-LP-srUSDe-15JAN2026",
+   "address": "0x5F0E654410a281E7Ed04c370B9D25d2A0286b935",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 1.167068,
+   "largestUsd": 0.778118,
+   "monthUsd": 0.6142463157894736,
+   "monthWithoutLargestUsd": 0.20471052631578948
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "wSPYx",
+   "address": "0xc88FcD8B874fDb3256E8B55b3decB8c24EAb4c02",
+   "loans": [
+    "AUSD"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.774753,
+   "largestUsd": 0.410997,
+   "monthUsd": 0.40776473684210524,
+   "monthWithoutLargestUsd": 0.19145052631578946
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "stGLD",
+   "address": "0x8d301801d899dC81fEabBDE69407A53b82bdBF19",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.524347,
+   "largestUsd": 0.280086,
+   "monthUsd": 0.2759721052631579,
+   "monthWithoutLargestUsd": 0.1285584210526316
+  },
+  {
+   "chain": "Base",
+   "collateral": "RLP",
+   "address": "0xC31389794Ffac23331E0D9F611b7953f90AA5fDC",
+   "loans": [
+    "USDC"
+   ],
+   "events": 7,
+   "unknownBonus": 0,
+   "bonusUsd": 0.568546,
+   "largestUsd": 0.324419,
+   "monthUsd": 0.2992347368421053,
+   "monthWithoutLargestUsd": 0.1284878947368421
+  },
+  {
+   "chain": "Base",
+   "collateral": "PT-USR-25SEP2025",
+   "address": "0xa6F0A4D18B6f6DdD408936e81b7b3A8BEFA18e77",
+   "loans": [
+    "USDC"
+   ],
+   "events": 13,
+   "unknownBonus": 0,
+   "bonusUsd": 0.243099,
+   "largestUsd": 0.074798,
+   "monthUsd": 0.12794684210526316,
+   "monthWithoutLargestUsd": 0.08857947368421054
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "cbBTC",
+   "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+   "loans": [
+    "EURe"
+   ],
+   "events": 3,
+   "unknownBonus": 0,
+   "bonusUsd": 0.254242,
+   "largestUsd": 0.101649,
+   "monthUsd": 0.13381157894736842,
+   "monthWithoutLargestUsd": 0.08031210526315788
+  },
+  {
+   "chain": "Base",
+   "collateral": "superOETHb",
+   "address": "0xDBFeFD2e8460a6Ee4955A68582F85708BAEA60A3",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 8.193331,
+   "largestUsd": 8.043245,
+   "monthUsd": 4.312279473684211,
+   "monthWithoutLargestUsd": 0.07899263157894737
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USD0++-27MAR2025",
+   "address": "0x5BaE9a5D67d1CA5b09B14c91935f635CFBF3b685",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.289418,
+   "largestUsd": 0.153997,
+   "monthUsd": 0.15232526315789474,
+   "monthWithoutLargestUsd": 0.0712742105263158
+  },
+  {
+   "chain": "Base",
+   "collateral": "USR",
+   "address": "0x35E5dB674D8e93a03d814FA0ADa70731efe8a4b9",
+   "loans": [
+    "USDC"
+   ],
+   "events": 32,
+   "unknownBonus": 0,
+   "bonusUsd": 0.42989499999999997,
+   "largestUsd": 0.29923,
+   "monthUsd": 0.22626052631578944,
+   "monthWithoutLargestUsd": 0.06877105263157897
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-apyUSD-5NOV2026",
+   "address": "0xb5Be35D8fF83D431899b95851CB17a2B4bcEF150",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 28.446497,
+   "largestUsd": 28.333427,
+   "monthUsd": 14.97184052631579,
+   "monthWithoutLargestUsd": 0.05951052631578948
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PST",
+   "address": "0x22aE3D9a738471f405169Af055d31c687087d4c7",
+   "loans": [
+    "PYUSD",
+    "USDT"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.571024,
+   "largestUsd": 0.510362,
+   "monthUsd": 0.30053894736842107,
+   "monthWithoutLargestUsd": 0.031927368421052635
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "Wrapped-LP-sUSDE-31JUL2025",
+   "address": "0x7bAFb26A485bf7bB4B0D0b02996c79C5Af6493bc",
+   "loans": [
+    "USDC",
+    "USDT"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.10308999999999999,
+   "largestUsd": 0.051597,
+   "monthUsd": 0.0542578947368421,
+   "monthWithoutLargestUsd": 0.027101578947368418
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "nBASIS",
+   "address": "0x11113Ff3a60C2450F4b22515cB760417259eE94B",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.308168,
+   "largestUsd": 0.270367,
+   "monthUsd": 0.1621936842105263,
+   "monthWithoutLargestUsd": 0.01989526315789474
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-EBTC-26JUN2025",
+   "address": "0xc653F79de1274eE65674BeFda54986020d6f8FC1",
+   "loans": [
+    "LBTC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.08919,
+   "largestUsd": 0.059165,
+   "monthUsd": 0.046942105263157896,
+   "monthWithoutLargestUsd": 0.015802631578947367
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "FXRP",
+   "address": "0xCE6170EA245dC8D1f275A710a062b70f125F0110",
+   "loans": [
+    "RLUSD"
+   ],
+   "events": 11,
+   "unknownBonus": 0,
+   "bonusUsd": 0.40074800000000005,
+   "largestUsd": 0.372556,
+   "monthUsd": 0.21092000000000002,
+   "monthWithoutLargestUsd": 0.014837894736842107
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-sUSDE-27MAR2025",
+   "address": "0xE00bd3Df25fb187d6ABBB620b3dfd19839947b81",
+   "loans": [
+    "DAI"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.114302,
+   "largestUsd": 0.087397,
+   "monthUsd": 0.060158947368421055,
+   "monthWithoutLargestUsd": 0.014160526315789472
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-tUSDe-25SEP2025",
+   "address": "0xd0a4B74A6B62aA2b6C02349463D9041606608F36",
+   "loans": [
+    "USDe"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.064944,
+   "largestUsd": 0.038918,
+   "monthUsd": 0.034181052631578945,
+   "monthWithoutLargestUsd": 0.013697894736842105
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "SPYx",
+   "address": "0x90A2a4c76b5D8c0bc892A69EA28Aa775a8f2dD48",
+   "loans": [
+    "AUSD"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.38573300000000005,
+   "largestUsd": 0.36742,
+   "monthUsd": 0.20301736842105267,
+   "monthWithoutLargestUsd": 0.009638421052631577
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-cUSD-23JUL2026",
+   "address": "0x928FB6ED39100a92B2480f5cbB93453f98D9F4cE",
+   "loans": [
+    "USDT"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.180659,
+   "largestUsd": 0.165146,
+   "monthUsd": 0.0950836842105263,
+   "monthWithoutLargestUsd": 0.008164736842105263
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "hETH",
+   "address": "0x270B7748CdF8243bFe68FaCE7230ef0fCE695389",
+   "loans": [
+    "WETH"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.38914699999999997,
+   "largestUsd": 0.374652,
+   "monthUsd": 0.20481421052631577,
+   "monthWithoutLargestUsd": 0.007628947368421052
+  },
+  {
+   "chain": "Base",
+   "collateral": "stkWELL",
+   "address": "0xe66E3A37C3274Ac24FE8590f7D84A2427194DC17",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.526041,
+   "largestUsd": 0.519285,
+   "monthUsd": 0.2768636842105263,
+   "monthWithoutLargestUsd": 0.0035557894736842105
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USDS-14AUG2025",
+   "address": "0xFfEc096c087C13Cc268497B89A613cACE4DF9A48",
+   "loans": [
+    "DAI"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.016975999999999998,
+   "largestUsd": 0.011219,
+   "monthUsd": 0.008934736842105263,
+   "monthWithoutLargestUsd": 0.00303
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "USD0USD0++",
+   "address": "0x1d08E7adC263CfC70b1BaBe6dC5Bb339c16Eec52",
+   "loans": [
+    "USDC"
+   ],
+   "events": 3,
+   "unknownBonus": 0,
+   "bonusUsd": 0.026498,
+   "largestUsd": 0.021,
+   "monthUsd": 0.013946315789473683,
+   "monthWithoutLargestUsd": 0.0028936842105263157
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "USDC",
+   "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+   "loans": [
+    "EURe"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.06757099999999999,
+   "largestUsd": 0.064589,
+   "monthUsd": 0.03556368421052631,
+   "monthWithoutLargestUsd": 0.0015694736842105262
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "LBTC",
+   "address": "0x8236a87084f8B84306f72007F36F2618A5634494",
+   "loans": [
+    "USDT",
+    "WBTC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.004937,
+   "largestUsd": 0.003275,
+   "monthUsd": 0.0025984210526315793,
+   "monthWithoutLargestUsd": 0.0008747368421052632
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "USD0++",
+   "address": "0x35D8949372D46B7a3D5A56006AE77B215fc69bC0",
+   "loans": [
+    "USD0",
+    "USDC"
+   ],
+   "events": 3,
+   "unknownBonus": 0,
+   "bonusUsd": 0.001403,
+   "largestUsd": 0.001052,
+   "monthUsd": 0.0007384210526315788,
+   "monthWithoutLargestUsd": 0.00018473684210526317
+  },
+  {
+   "chain": "Base",
+   "collateral": "cbBTC",
+   "address": "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf",
+   "loans": [
+    "EURC",
+    "USDC"
+   ],
+   "events": 5,
+   "unknownBonus": 0,
+   "bonusUsd": 0.000128,
+   "largestUsd": 0.000031,
+   "monthUsd": 0.00006736842105263157,
+   "monthWithoutLargestUsd": 0.00005105263157894737
+  },
+  {
+   "chain": "Base",
+   "collateral": "mBASIS",
+   "address": "0x1C2757c1FeF1038428b5bEF062495ce94BBe92b2",
+   "loans": [
+    "USDC"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.001355,
+   "largestUsd": 0.001302,
+   "monthUsd": 0.0007131578947368422,
+   "monthWithoutLargestUsd": 0.000027894736842105263
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "ynRWAx",
+   "address": "0x01Ba69727E2860b37bc1a2bd56999c1aFb4C15D8",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.129426,
+   "largestUsd": 0.129426,
+   "monthUsd": 0.06811894736842106,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "USUALX",
+   "address": "0x06B964d96f5dCF7Eae9d7C559B09EDCe244d4B8E",
+   "loans": [
+    "USUAL"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.000071,
+   "largestUsd": 0.000071,
+   "monthUsd": 0.000037368421052631575,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "BondETH",
+   "address": "0x091A5Abe6616e26268e5eEcFF256c2212fcE2707",
+   "loans": [
+    "WETH"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "QQQon",
+   "address": "0x0e397938C1Aa0680954093495B70A9F5e2249aBa",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.046657,
+   "largestUsd": 0.046657,
+   "monthUsd": 0.024556315789473683,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "ORBIT",
+   "address": "0x104D8f490916146F9654D161892eDcC718410000",
+   "loans": [
+    "SPCX"
+   ],
+   "events": 1,
+   "unknownBonus": 1,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "Wrapped-LP-eUSDE-14AUG2025",
+   "address": "0x10cbdAe955725baC7bCc20335e304b4A48fD8919",
+   "loans": [
+    "USDT"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.051143,
+   "largestUsd": 0.051143,
+   "monthUsd": 0.02691736842105263,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "ORBIT",
+   "address": "0x1373d1B2f086a873fD5E40Eb89Db11c3700B0000",
+   "loans": [
+    "SPCX"
+   ],
+   "events": 1,
+   "unknownBonus": 1,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-eUSDE-14AUG2025",
+   "address": "0x14Bdc3A3AE09f5518b923b69489CBcAfB238e617",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.0255,
+   "largestUsd": 0.0255,
+   "monthUsd": 0.013421052631578946,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USDat-27AUG2026",
+   "address": "0x1D69402390657308C91179aa184bF992908c1e08",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.085197,
+   "largestUsd": 0.085197,
+   "monthUsd": 0.04484052631578947,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "WBTC",
+   "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+   "loans": [
+    "eUSD"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.199755,
+   "largestUsd": 0.199755,
+   "monthUsd": 0.10513421052631577,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "ysyBOLD",
+   "address": "0x23346B04a7f55b8760E5860AA5A77383D63491cD",
+   "loans": [
+    "BOLD"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.026971,
+   "largestUsd": 0.026971,
+   "monthUsd": 0.014195263157894735,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-apyUSD-18JUN2026",
+   "address": "0x3365554a61CeFF74A76528f9e86C1E87946d16a5",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.225819,
+   "largestUsd": 0.225819,
+   "monthUsd": 0.11885210526315788,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "apyUSD",
+   "address": "0x38EEb52F0771140d10c4E9A9a72349A329Fe8a6A",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 386.549269,
+   "largestUsd": 386.549269,
+   "monthUsd": 203.44698368421052,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "WETH",
+   "address": "0x4200000000000000000000000000000000000006",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "CRNC",
+   "address": "0x47d13Fb0803409c7fE169A210d4e906165F1A432",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.750316,
+   "largestUsd": 0.750316,
+   "monthUsd": 0.39490315789473684,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "eUSDC-49",
+   "address": "0x4C1aeda9B43EfcF1da1d1755b18802aAbe90f61E",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.055589,
+   "largestUsd": 0.055589,
+   "monthUsd": 0.029257368421052633,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "bNVDA",
+   "address": "0x508E23274C39C60c345e35B1f0188bE180717CB9",
+   "loans": [
+    "USDG"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 6.260922,
+   "largestUsd": 6.260922,
+   "monthUsd": 3.295222105263158,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "sBOLD",
+   "address": "0x50Bd66D59911F5e086Ec87aE43C811e0D059DD11",
+   "loans": [
+    "BOLD"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.027364,
+   "largestUsd": 0.027364,
+   "monthUsd": 0.014402105263157895,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "aMUSD",
+   "address": "0x52317a47585A6ACDfbD7a29B494c3E2baAE96aBc",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.036947,
+   "largestUsd": 0.036947,
+   "monthUsd": 0.01944578947368421,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "IONQ",
+   "address": "0x558378E000D634A36593E338eBacdd6207640EfE",
+   "loans": [
+    "USDG"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.089632,
+   "largestUsd": 0.089632,
+   "monthUsd": 0.04717473684210527,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-mMEV-30OCT2025",
+   "address": "0x61da65F0534C6A4F4c9757f2979A923c08d6D2aa",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.052014,
+   "largestUsd": 0.052014,
+   "monthUsd": 0.027375789473684208,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-LBTC-26JUN2025",
+   "address": "0x6cA4d5d2eCb72E3Bbf17543B3367746B80D22694",
+   "loans": [
+    "LBTC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.045692,
+   "largestUsd": 0.045692,
+   "monthUsd": 0.024048421052631583,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-apxUSD-11FEB2027",
+   "address": "0x70A3B0fD5D7781b759A60398a1e9EDB465Aa420E",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.003151,
+   "largestUsd": 0.003151,
+   "monthUsd": 0.001658421052631579,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "ETH0",
+   "address": "0x734eec7930bc84eC5732022B9EB949A81fB89AbE",
+   "loans": [
+    "WETH"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.003151,
+   "largestUsd": 0.003151,
+   "monthUsd": 0.001658421052631579,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "kBTC",
+   "address": "0x73E0C0d45E048D25Fc26Fa3159b0aA04BfA4Db98",
+   "loans": [
+    "RLUSD"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 1.1423,
+   "largestUsd": 1.1423,
+   "monthUsd": 0.6012105263157895,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "wsuperOETHb",
+   "address": "0x7FcD174E80f264448ebeE8c88a7C4476AAF58Ea6",
+   "loans": [
+    "msETH"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.044029,
+   "largestUsd": 0.044029,
+   "monthUsd": 0.023173157894736843,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "wstETH",
+   "address": "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+   "loans": [
+    "EURe",
+    "RLUSD"
+   ],
+   "events": 2,
+   "unknownBonus": 0,
+   "bonusUsd": 0.101797,
+   "largestUsd": 0.101797,
+   "monthUsd": 0.05357736842105263,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USD3-17DEC2026",
+   "address": "0x7f47c3e6b2c00fC4eB4d5Ae50d0Ab0Ab6888Eb4D",
+   "loans": [
+    "USDT"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.002602,
+   "largestUsd": 0.002602,
+   "monthUsd": 0.0013694736842105263,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "BONDUSD",
+   "address": "0x8413D2a624A9fA8b6D3eC7b22CF7F62E55D6Bc83",
+   "loans": [
+    "USR"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.000069,
+   "largestUsd": 0.000069,
+   "monthUsd": 0.00003631578947368421,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USDe-27MAR2025",
+   "address": "0x8A47b431A7D947c6a3ED6E42d501803615a97EAa",
+   "loans": [
+    "DAI"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.094572,
+   "largestUsd": 0.094572,
+   "monthUsd": 0.04977473684210526,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "uniBTC",
+   "address": "0x93919784C523f39CACaa98Ee0a9d96c3F32b593e",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.010471,
+   "largestUsd": 0.010471,
+   "monthUsd": 0.005511052631578947,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-trUSD-25FEB2027",
+   "address": "0x93D246C13d880702eA1fE6c47bd022A1027FC7fB",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 1.192035,
+   "largestUsd": 1.192035,
+   "monthUsd": 0.6273868421052631,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-mAPOLLO-29JAN2026",
+   "address": "0x955E979D243907917fda6A3a811Fb55c555b7DBA",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.051406,
+   "largestUsd": 0.051406,
+   "monthUsd": 0.027055789473684214,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "apxETH",
+   "address": "0x9Ba021B0a9b958B5E75cE9f6dff97C7eE52cb3E6",
+   "loans": [
+    "WETH"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.000963,
+   "largestUsd": 0.000963,
+   "monthUsd": 0.0005068421052631579,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "sUSDe",
+   "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
+   "loans": [
+    "DAI"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "mHYPER",
+   "address": "0x9b5528528656DBC094765E2abB79F293c21191B9",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.039262,
+   "largestUsd": 0.039262,
+   "monthUsd": 0.02066421052631579,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "steakUSDG",
+   "address": "0xBeEff033F34C046626B8D0A041844C5d1A5409dd",
+   "loans": [
+    "QQQ"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 4.756984,
+   "largestUsd": 4.756984,
+   "monthUsd": 2.503675789473684,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "WETH",
+   "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+   "loans": [
+    "EURe"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.101839,
+   "largestUsd": 0.101839,
+   "monthUsd": 0.05359947368421052,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-syrupUSDC-28AUG2025",
+   "address": "0xCcE7D12f683c6dAe700154f0BAdf779C0bA1F89A",
+   "loans": [
+    "USDT"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.052203,
+   "largestUsd": 0.052203,
+   "monthUsd": 0.027475263157894735,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "alUSD",
+   "address": "0xDCD0f5ab30856F28385F641580Bbd85f88349124",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.01372,
+   "largestUsd": 0.01372,
+   "monthUsd": 0.007221052631578947,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "wrsETH",
+   "address": "0xEDfa23602D0EC14714057867A78d01e94176BEA0",
+   "loans": [
+    "WETH"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.226717,
+   "largestUsd": 0.226717,
+   "monthUsd": 0.11932473684210528,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-sUSDE-29MAY2025",
+   "address": "0xb7de5dFCb74d25c2f21841fbd6230355C50d9308",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.080432,
+   "largestUsd": 0.080432,
+   "monthUsd": 0.04233263157894737,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "csUSDL",
+   "address": "0xbEeFc011e94f43b8B7b455eBaB290C7Ab4E216f1",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USDat-14JAN2027",
+   "address": "0xba96292eE7673E3b546cC90dB6d97111Cd9A314F",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.002604,
+   "largestUsd": 0.002604,
+   "monthUsd": 0.0013705263157894735,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-USDG-24SEP2026",
+   "address": "0xc1906aeCf868749a2DeE203F59b904c0cf212140",
+   "loans": [
+    "USDT"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.19426,
+   "largestUsd": 0.19426,
+   "monthUsd": 0.1022421052631579,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-sUSDat-27AUG2026",
+   "address": "0xc689f76F90FE1762faC55983Ff25ae71033A84F7",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.51909,
+   "largestUsd": 0.51909,
+   "monthUsd": 0.27320526315789473,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "cbLTC",
+   "address": "0xcb17C9Db87B595717C857a08468793f5bAb6445F",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0,
+   "largestUsd": 0,
+   "monthUsd": 0,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-apxUSD-27AUG2026",
+   "address": "0xd28B0D694b8E814FA905A8b480B30691e18396EB",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.048936,
+   "largestUsd": 0.048936,
+   "monthUsd": 0.02575578947368421,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Ethereum",
+   "collateral": "PT-sUSDE-27NOV2025",
+   "address": "0xe6A934089BBEe34F832060CE98848359883749B3",
+   "loans": [
+    "USDS"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.025788,
+   "largestUsd": 0.025788,
+   "monthUsd": 0.01357263157894737,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "PT-USR-24APR2025",
+   "address": "0xec443e7E0e745348E500084892C89218B3ba4683",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.000558,
+   "largestUsd": 0.000558,
+   "monthUsd": 0.00029368421052631584,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Base",
+   "collateral": "LBTC",
+   "address": "0xecAc9C5F704e954931349Da37F60E39f515c11c1",
+   "loans": [
+    "USDC"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 3.657975,
+   "largestUsd": 3.657975,
+   "monthUsd": 1.92525,
+   "monthWithoutLargestUsd": 0
+  },
+  {
+   "chain": "Robinhood Chain",
+   "collateral": "BIGTECH",
+   "address": "0xf23942801CD33c75a2D6e4832BC2FB05Ca1044ec",
+   "loans": [
+    "USDG"
+   ],
+   "events": 1,
+   "unknownBonus": 0,
+   "bonusUsd": 0.000008,
+   "largestUsd": 0.000008,
+   "monthUsd": 0.000004210526315789473,
+   "monthWithoutLargestUsd": 0
+  }
+ ]
+}
