@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { CHAINS } from './chains.js';
-import { ask, DIR, hex, spent, viem } from './rpc.js';
+import { ask, DIR, hex, RATE, spent, viem } from './rpc.js';
 
 export const INITIALIZE = viem.toEventSelector('Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)');
 const DATA = viem.parseAbiParameters('uint24 fee, int24 tickSpacing, address hooks, uint160 sqrtPriceX96, int24 tick');
@@ -52,7 +52,7 @@ export async function readChunk(c, part, endpoint = c.scan.endpoint) {
     if (!Array.isArray(logs)) throw new Error(`blocks ${part}: no list of logs`);
     return logs.map((l) => parse(l, part, c.manager));
   } catch (e) {
-    if (part[1] === part[0] || !/too many|more than|exceed|size|timeout|large|aborted|invalid params/i.test(e.message) || /limit of \d+ CU/.test(e.message)) throw e;
+    if (part[1] === part[0] || RATE.test(e.message) || !/too many|more than|exceed|size|timeout|large|aborted|invalid params/i.test(e.message) || /limit of \d+ CU/.test(e.message)) throw e;
     const mid = Math.floor((part[0] + part[1]) / 2); // too many logs for one answer
     return [...await readChunk(c, [part[0], mid], endpoint), ...await readChunk(c, [mid + 1, part[1]], endpoint)];
   }

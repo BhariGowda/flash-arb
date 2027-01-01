@@ -85,6 +85,22 @@ export function net({ profitUsd, gasUnits, gasPriceWei, l1FeeWei = 0, financingU
   return { gasUsd, netUsd: profitUsd - financingUsd - gasUsd };
 }
 
+/// The most that a round trip can pay at any size, from a few sizes that were really tried: [size, profit]. What a cycle pays is concave in its size and
+/// zero at size zero, so between two tried sizes it stays under the lines through their neighbours. Infinity when it still grows at the largest size.
+export function most(tried) {
+  const p = [[0, 0], ...[...tried].sort((x, y) => x[0] - y[0])], slope = (i) => (p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]);
+  if (p.length < 3 || slope(p.length - 2) > 0) return Infinity;
+  let top = Math.max(...p.map((x) => x[1]));
+  for (let i = 0; i < p.length - 1; i++) {
+    const [[a, fa], [b, fb]] = [p[i], p[i + 1]], left = i > 0 ? slope(i - 1) : Infinity, right = i < p.length - 2 ? slope(i + 1) : -Infinity;
+    if (left <= 0 || right >= 0) continue; // it falls already before this part, or does not fall after it
+    if (left === Infinity) top = Math.max(top, fb - right * (b - a));
+    else if (right === -Infinity) top = Math.max(top, fa + left * (b - a));
+    else top = Math.max(top, fa + left * Math.min(b - a, Math.max(0, (fb - fa - right * (b - a)) / (left - right))));
+  }
+  return top;
+}
+
 /// Groups of pools that must share one changing state: same older pool, and evaluation blocks at most near apart from the one before.
 export function groups(pools, near = 10) {
   const out = [];

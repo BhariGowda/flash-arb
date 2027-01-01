@@ -112,5 +112,65 @@
   "what": "control find",
   "start": 490354,
   "end": 497190
+ },
+ {
+  "stage": "0",
+  "what": "liquidity and swaps of new pools on Base",
+  "start": 529412,
+  "end": 584874
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 584874,
+  "end": 871288
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 876982,
+  "end": 928444
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 931148,
+  "end": 1013992
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 1022468,
+  "end": 1125748
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 529412,
+  "end": 1575304
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Robinhood Chain",
+  "start": 1134276,
+  "end": 1780294
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 1764590,
+  "end": 1792968
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 1851742,
+  "end": 1864282
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Base",
+  "start": 1780320,
+  "end": 1888242
  }
 ]

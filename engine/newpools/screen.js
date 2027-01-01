@@ -1,8 +1,8 @@
 // Stage 1 to 3. Looks at one new pool and its older pools on the real state at the end of a block: a real swap of $5 through every older pool, the round
 // trips and the search for the best size, all in one eth_call. Pools with too many older ones for one call take several, and the best result counts.
 import { asset } from './rules.js';
-import { bound as boundOf, holdings, sqrtOf } from './calc.js';
-import { at, leg, outOf } from './simulate.js';
+import { bound as boundOf, holdings, most, sqrtOf } from './calc.js';
+import { at, attempts, leg, LOWEST as FAILED, outOf } from './simulate.js';
 import { RpcError, viem } from './rpc.js';
 
 export const MOST = 400; // older pools in one call at the start
@@ -117,6 +117,49 @@ export function paying(used, seen) {
   return used.map((p, i) => ({ p, b: seen[i] ? best(seen[i]) : 0 })).filter((x) => x.b > 0).sort((x, y) => y.b - x.b).slice(0, 6).map((x) => x.p);
 }
 
+/// Repeats a search that had too little gas with less and less work: the older pools that paid together, then each one alone, then each one alone with one
+/// round trip. look gives null when that was still too much. alone tells how many were searched on their own: their round trips were not combined.
+export async function smaller(olds, look) {
+  if (!olds.length) return null;
+  const all = await look(olds, 3n);
+  if (all) return all;
+  const found = [];
+  for (const p of olds) { const x = (olds.length > 1 ? await look([p], 3n) : null) ?? await look([p], 1n); if (!x) return null; found.push(x); }
+  return { ...found.reduce((a, b) => (b.grossUsd > a.grossUsd ? b : a)), alone: found.length };
+}
+
+const STEPS = [10n, 23n, 55n, 128n]; // tenths of the smallest size. With the four sizes of each call this gives 16 sizes, each 2.3 times the one before
+/// For a search that has too little gas even for one pool, because swaps of some sizes walk over thousands of empty ticks. Every round trip that paid in the
+/// first look is tried at 16 fixed sizes, and its gas is measured at the smallest one. The answer counts only when the most that each of them can pay at any
+/// size is less than that gas: then no round trip pays. Otherwise null, and the pool stays open.
+export async function bySizes(c, endpoint, pool, used, t, links, part, block, count) {
+  const gasWei = part.gas && Number(part.gas[5] ?? NaN), min = minOf(pool.quote, c), trades = [];
+  if (!Number.isFinite(gasWei) || !Number.isFinite(part.ethUsd) || !Number.isFinite(part.quoteUsd)) return null;
+  const ways = used.flatMap((p, i) => ['buyNew', 'buyOld'].filter((w) => t.seen[i] && t.seen[i][w] > 0n).map((way) => ({ p, way })));
+  let atMost = 0;
+  for (const { p, way } of ways) {
+    const legs = roundTrips(pool, p, links, c)[way], tried = [];
+    for (const s of STEPS) {
+      count(1);
+      const first = min * s / 10n, got = await quiet(() => at(c, endpoint, block, [{ on: 'Scout', fn: 'search', args: [{ routes: [legs], min: [first], beforeLegs: [], beforeIn: [], rounds: 0n }] }]));
+      got?.[0]?.quick[0].forEach((x, k) => { if (x !== FAILED) tried.push([first * 30n ** BigInt(k), x]); });
+    }
+    if (!tried.length) return null;
+    tried.sort((x, y) => (x[0] < y[0] ? -1 : 1));
+    const best = tried.reduce((a, b) => (b[1] > a[1] ? b : a)), limit = most(tried.map(([a, b]) => [Number(a), Number(b)])) * part.quoteUsd;
+    count(1);
+    const [small, large] = await quiet(() => attempts(c, endpoint, block, [{ legs, amountIn: tried[0][0] }, { legs, amountIn: best[0] }])) ?? [];
+    if (!small || !large || !(limit < (small.gas * gasWei / 1e18) * part.ethUsd)) return null;
+    atMost += limit;
+    trades.push({ old: p.pool, way, in_: large.in_.toString(), amountIn: best[0].toString(), usd: Number(large.profit) * part.quoteUsd, inUsd: Number(large.in_) * part.quoteUsd, gas: large.gas, legs });
+  }
+  if (!trades.length) return null;
+  const top = trades.reduce((a, b) => (b.usd > a.usd ? b : a));
+  return { trades: [top], grossUsd: top.usd, gasUnits: top.gas, atMost };
+}
+/// null instead of an error when a node refuses a call. The limit of the meter is never hidden.
+async function quiet(f) { try { return await f(); } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; return null; } }
+
 /// pool: { ..., quote, other, changes }, older: list of pools, links: pools for changing tokens. before: { legs, amountIn } of trades that come first.
 export async function screen(chain, c, endpoint, pool, older, links, block, options = {}) {
   const near = linksAt(links, block, c), parts = [];
@@ -133,9 +176,13 @@ export async function screen(chain, c, endpoint, pool, older, links, block, opti
     const t = got[0], done = Number(t.looked);
     const part = summary(chain, c, pool, q, t, got[1], block);
     if (part.failed) { // the older pools left too little gas for the search, so it runs again with only the ones that paid in the first look
-      const few = question(pool, paying(q.used, t.seen), near, c, options);
-      calls++;
-      try { const [again, g] = await at(c, endpoint, block, [{ on: 'Scout', fn: 'scout', args: [few.ask] }, gasCall(chain)]); if (again && !again.searchFailed) { const x = summary(chain, c, pool, few, again, g, block); Object.assign(part, { failed: false, trades: x.trades, grossUsd: x.grossUsd, gasUnits: x.gasUnits }); } } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; }
+      const look = async (olds, rounds) => {
+        const few = question(pool, olds, near, c, { ...options, rounds });
+        calls++;
+        try { const [again, g] = await at(c, endpoint, block, [{ on: 'Scout', fn: 'scout', args: [few.ask] }, gasCall(chain)]); return again && !again.searchFailed ? summary(chain, c, pool, few, again, g, block) : null; } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; return null; }
+      };
+      const x = await smaller(paying(q.used, t.seen), look) ?? await bySizes(c, endpoint, pool, q.used, t, near, part, block, (n) => { calls += n; });
+      if (x) Object.assign(part, { failed: false, trades: x.trades, grossUsd: x.grossUsd, gasUnits: x.gasUnits, ...(x.alone && { alone: x.alone }), ...(x.atMost !== undefined && { atMost: x.atMost }) });
     }
     parts.push(part);
     left += q.left;

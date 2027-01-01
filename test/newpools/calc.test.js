@@ -2,7 +2,7 @@
 // The sums and the gate with numbers that can be checked by hand. No file and no network.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bound, counted, DAY, earlyStop, gate, groups, held, holdings, isCalm, month, net, perMonth, sqrtAt, sqrtOf, three, usedUp } from '../../engine/newpools/calc.js';
+import { bound, counted, DAY, earlyStop, gate, groups, held, holdings, isCalm, month, most, net, perMonth, sqrtAt, sqrtOf, three, usedUp } from '../../engine/newpools/calc.js';
 
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e * Math.max(1, Math.abs(b)), `${a} is not ${b}`);
 const at = (s) => Date.parse(s) / 1000;
@@ -131,4 +131,12 @@ test('trades that use up an older pool within 24 hours make the later ones unkno
   assert.deepEqual([...usedUp([t('a', 0, 60), t('b', DAY + 1, 60)])], []);
   assert.deepEqual([...usedUp([t('a', 0, 60), t('b', 10, 60, { pool: 'y' })])], []);
   assert.deepEqual([...usedUp([t('a', 0, 60), t('b', 10, 60, { token: 'other' })])], []);
+});
+test('the most that a round trip can pay lies above every concave curve through the sizes that were tried', () => {
+  const f = (x) => 10 * Math.sqrt(x) - x, tried = (l) => l.map((x) => [x, f(x)]); // its top is 25 at size 25
+  assert.ok(most(tried([1, 10, 40, 100])) >= 25 && most(tried([1, 10, 40, 100])) < 60);
+  assert.ok(most(tried([30, 60])) >= 25); // the top lies before the first size
+  assert.ok(Math.abs(most([[1, 3], [2, 3], [3, 3]]) - 3) < 1e-9); // flat: nothing more to win
+  assert.equal(most(tried([1, 10])), Infinity); // it still grows
+  assert.equal(most([[1, -1]]), Infinity); // one size says too little
 });

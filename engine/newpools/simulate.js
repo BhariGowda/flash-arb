@@ -42,6 +42,26 @@ export async function at(c, endpoint, block, calls, gas = 500_000_000) {
   });
 }
 
+/// The same round trips as in the search, but one by one and with their gas. Each of them undoes itself and tells its answer through an error.
+/// tries: { legs, amountIn }. Gives { in_, profit, gas } for each, null for one that failed. Only for sizes that are known to work with little gas.
+export async function attempts(c, endpoint, block, tries, gas = 500_000_000) {
+  const maker = artifact('Maker', c), runner = viem.getContractAddress({ from: maker.address, nonce: 1n });
+  if (!built.has('Runner')) built.set('Runner', { abi: JSON.parse(readFileSync(new URL('../../out/NewPools.sol/Runner.json', import.meta.url), 'utf8')).abi });
+  const { abi } = built.get('Runner');
+  const list = [
+    { target: FACTORY, allowFailure: false, callData: viem.concatHex([SALT, maker.code]) },
+    { target: maker.address, allowFailure: false, callData: viem.encodeFunctionData({ abi: maker.abi, functionName: 'make', args: [c.manager, c.weth] }) },
+    ...tries.map((t) => ({ target: runner, allowFailure: true, callData: viem.encodeFunctionData({ abi, functionName: 'attempt', args: [t.legs, t.amountIn] }) })),
+  ];
+  const call = viem.encodeFunctionData({ abi: mcAbi, args: [list] }).replace(maker.code.slice(2), `@${maker.hash}@`);
+  const data = await ask('eth_call', [{ to: MULTICALL, gas: hex(gas), data: call }, hex(block)], endpoint);
+  return viem.decodeFunctionResult({ abi: mcAbi, data }).slice(2).map((r) => {
+    let e;
+    try { e = viem.decodeErrorResult({ abi, data: r.returnData }); } catch { return null; }
+    return e.errorName === 'Answer' ? { in_: e.args[0], profit: e.args[1], gas: Number(e.args[2]) } : null;
+  });
+}
+
 const low = (x) => x.toLowerCase();
 /// A swap in a pool { kind, pool, c0, c1, fee, spacing, hooks } that gives tokenIn.
 export function leg(p, tokenIn) {

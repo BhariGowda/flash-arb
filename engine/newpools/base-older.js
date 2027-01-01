@@ -68,14 +68,14 @@ async function factories() {
   const n = {}; for (const p of all) n[p.name] = (n[p.name] ?? 0) + 1;
   console.log(`${list.length} tokens, ${all.length} pools`, JSON.stringify(n));
 }
-async function v4() {
+async function v4(endpoint = c.scan.logs) {
   mkdirSync(V4, { recursive: true });
   const want = new Set([...Object.values(YS), ...tokens()]), all = chunks(V4_FIRST, c.first - 1, 10_000);
   let n = 0;
   for (const [i, part] of all.entries()) {
     const f = join(V4, `${part[0]}-${part[1]}.jsonl.gz`);
     if (existsSync(f)) continue;
-    const got = await readChunk(c, part);
+    const got = await readChunk(c, part, endpoint);
     const bad = got.find((r) => r.bad);
     if (bad) throw new Error(`${bad.id}: ${bad.bad}`);
     // Only the pools of tokens that matter are kept, and for the linking tokens only pools without hooks. The first line tells how many there were.
@@ -92,4 +92,4 @@ export function olderBase() {
   for (const f of readdirSync(V4).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y))) out.push(...lines(join(V4, f)).filter((r) => r.pool));
   return out;
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('0', `older pools on Base, ${process.argv[2]}`, { factories, v4 }[process.argv[2]]);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('0', `older pools on Base, ${process.argv[2]}`, { factories, v4: () => v4() }[process.argv[2]]);

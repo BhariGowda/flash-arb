@@ -4,7 +4,7 @@ export const ZERO = '0x0000000000000000000000000000000000000000';
 export const DYNAMIC_FEE = 0x800000; // the flag of a V4 pool whose fee is set by its hook
 export const CHAINS = {
   base: {
-    name: 'Base', id: 8453, first: 53_340_127, last: 77_316_121, wait: 3, scan: { endpoint: 'base.tenderly', size: 10_000 },
+    name: 'Base', id: 8453, first: 53_340_127, last: 77_316_121, wait: 3, scan: { endpoint: 'base.tenderly', size: 10_000, logs: 'base.pocket' }, // logs: the node for the long lists after the first one. base.tenderly refused them from 2027-01-01 18:17 UTC on
     manager: '0x498581ff718922c3f8e6a244956af099b2652b2b', view: '0xa3c0c9b65bad0b08107aa264b0f3db444b867a71',
     weth: '0x4200000000000000000000000000000000000006',
     quotes: {

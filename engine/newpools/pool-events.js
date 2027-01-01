@@ -12,7 +12,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { chunks, rows } from './census.js';
 import { CHAINS } from './chains.js';
 import { staticReason } from './rules.js';
-import { ask, DIR, hex, spent, viem } from './rpc.js';
+import { ask, DIR, hex, RATE, spent, viem } from './rpc.js';
 
 export const MODIFY = viem.toEventSelector('ModifyLiquidity(bytes32,address,int24,int24,int256,bytes32)');
 export const SWAP = viem.toEventSelector('Swap(bytes32,address,int128,int128,uint160,uint128,int24,uint24)');
@@ -35,11 +35,11 @@ export function* events(chain) {
 const IDS = 990; // pool IDs in one request. A node takes 1,000 values in all
 export async function get(c, part, topics, ids, set) {
   try {
-    const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [topics, ids], fromBlock: hex(part[0]), toBlock: hex(part[1]) }], c.scan.endpoint, { keep: false });
+    const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [topics, ids], fromBlock: hex(part[0]), toBlock: hex(part[1]) }], c.scan.logs ?? c.scan.endpoint, { keep: false });
     if (!Array.isArray(logs)) throw new Error(`blocks ${part}: no list of logs`);
     return logs.map((l) => parseEvent(l, part, c.manager, set));
   } catch (e) {
-    if (part[1] === part[0] || !/too many|more than|exceed|limit|size|timeout|large|aborted/i.test(e.message) || /limit of \d+ CU/.test(e.message)) throw e;
+    if (part[1] === part[0] || RATE.test(e.message) || !/too many|more than|exceed|limit|size|timeout|large|aborted/i.test(e.message) || /limit of \d+ CU/.test(e.message)) throw e;
     const mid = Math.floor((part[0] + part[1]) / 2);
     return [...await get(c, [part[0], mid], topics, ids, set), ...await get(c, [mid + 1, part[1]], topics, ids, set)];
   }

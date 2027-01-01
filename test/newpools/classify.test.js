@@ -7,7 +7,8 @@ import { depth, impossible } from '../../engine/newpools/links.js';
 import { hit } from '../../engine/newpools/base-older.js';
 import { viem } from '../../engine/newpools/rpc.js';
 import { expected, small } from '../../engine/newpools/trial.js';
-import { linksAt, pack, paying, summary, together } from '../../engine/newpools/screen.js';
+import { latest } from '../../engine/newpools/run.js';
+import { linksAt, pack, paying, smaller, summary, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
 
 const c = CHAINS.robinhood;
@@ -118,4 +119,16 @@ test('a token that can be bought but not sold ends as NOT SELLABLE, from the ans
   assert.deepEqual([r.bought, r.soldBack, r.wentThrough], [true, false, 0]);
   assert.equal(classify('robinhood', r).cls, 'NOT SELLABLE');
   for (const more of [{ passBuy: 0, passSell: 0 }, { bound: 1 }, { bound: null }]) assert.equal(classify('robinhood', { ...r, ...more }).cls, 'NOT SELLABLE'); // never NO OLDER ROUTE or DROPPED
+});
+test('a pool that was saved twice counts once, with its later line', () => {
+  const l = latest('{"id":"a","failed":true}\n{"id":"b","failed":false}\n{"id":"a","failed":false}\n');
+  assert.deepEqual(l, [{ id: 'a', failed: false }, { id: 'b', failed: false }]);
+});
+test('a search with too little gas is repeated with less work, and never passes when one part has no answer', async () => {
+  const asked = [], look = (ok) => async (olds, rounds) => { asked.push(`${olds.join('')}${rounds}`); return ok(olds, rounds) ? { grossUsd: olds[0], trades: olds } : null; };
+  assert.equal((await smaller([1, 2], look(() => true))).alone, undefined);
+  assert.deepEqual(await smaller([1, 2], look((o, r) => r === 1n || o[0] === 1 && o.length === 1)), { grossUsd: 2, trades: [2], alone: 2 });
+  assert.deepEqual(asked, ['123', '123', '13', '23', '21']);
+  assert.equal(await smaller([1, 2], look((o) => o[0] === 1 && o.length === 1)), null);
+  assert.equal(await smaller([], look(() => true)), null);
 });

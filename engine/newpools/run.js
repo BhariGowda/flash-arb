@@ -19,7 +19,8 @@ import { screen } from './screen.js';
 const AT_ONCE = 5, SAVE = 100;
 const fileOf = (chain, point) => join(DIR, 'scout', `${chain}-${point}.jsonl`);
 /// The saved lines. A pool that had to be asked again has two, and the later one counts.
-export const results = (chain, point) => [...new Map(existsSync(fileOf(chain, point)) ? readFileSync(fileOf(chain, point), 'utf8').split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return [r.id, r]; }) : []).values()];
+export const latest = (text) => [...new Map(text.split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return [r.id, r]; })).values()];
+export const results = (chain, point) => (existsSync(fileOf(chain, point)) ? latest(readFileSync(fileOf(chain, point), 'utf8')) : []);
 export const pointBlock = (pool, c, point) => pool.first.b + { 0: 0, L: c.wait, '2L': 2 * c.wait }[point];
 /// n different things of a list, the same ones for the same seed.
 export function sample(list, n, seed) {
