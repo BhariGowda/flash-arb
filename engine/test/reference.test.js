@@ -35,8 +35,8 @@ test('a pool that lacks a word or a tick stops the calculation instead of guessi
 
 test('V2 formula', () => assert.equal(v2Swap(1000n, 1000n, 100n, 30), 90n)); // 99.7 * 1000 / 1099.7
 
-test('all eight records give their own expected amounts', () => {
-  assert.equal(names.length, 8);
+test('all records give their own expected amounts', () => {
+  assert.equal(names.length, 10);
   for (const n of names) {
     const r = read(n);
     let amount = BigInt(r.loan);

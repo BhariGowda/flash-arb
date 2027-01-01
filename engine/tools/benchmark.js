@@ -42,7 +42,7 @@ export function row(run, direct) {
 }
 
 export function targets(engine, other) {
-  const t = (now, was, target) => ({ change: change(now, was), target, met: (now / was - 1) * 100 <= target });
+  const t = (now, was, target) => ({ change: change(now, was), target, met: now * 100 <= was * (100 + target) });
   return {
     overhead: t(engine.overhead, other.overhead, TARGETS.overhead),
     overheadAfterRefund: t(engine.overheadAfterRefund, other.overheadAfterRefund, TARGETS.overhead),
