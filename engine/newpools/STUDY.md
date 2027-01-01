@@ -253,26 +253,26 @@ The calm period, without December 3, 4 and 5. November and December are here wit
 
 | Pool | Chain | First liquidity (UTC) | Transaction | F | F + L | F + 2L | goes in | older pool |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0xc43e88fb` | Robinhood Chain | 2026-11-07 12:29 | `0x4affbfbd` | $217.77 | $16.20 | not simulated | $5,534.86 | `0x6707aeac` `0x982af6ff` |
-| `0x83c59f2c` | Robinhood Chain | 2026-11-23 02:56 | `0xc819a316` | $5.00 | $3.99 | not simulated | $4.13 | `0x8adceeee` |
-| `0xcb77939e` | Robinhood Chain | 2026-11-15 14:58 | `0xcaac0bdb` | $2.90 | $2.90 | not simulated | $2.62 | `0x2fcc657c` |
-| `0x0174439c` | Robinhood Chain | 2026-11-16 07:22 | `0x3da5f2f0` | $1.80 | $1.80 | not simulated | $52.69 | `0xe3fa4c17` |
-| `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | $0.00 | $1.73 | not simulated | $3.78 | `0x090b3b17` `0x75c3014d` |
-| `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | $0.02 | $1.55 | not simulated | $35.77 | `0xe2c12a73` |
-| `0x68d5199b` | Robinhood Chain | 2026-11-04 05:59 | `0xad11166b` | $0.74 | $0.75 | not simulated | $12.35 | `0xe2d4da4e` |
-| `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | $0.68 | $0.68 | not simulated | $166.53 | `0xbb07552a` |
-| `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | $0.68 | $0.67 | not simulated | $5.41 | `0x6961fee6` |
-| `0x0529868d` | Robinhood Chain | 2026-11-06 01:18 | `0x5d4720c2` | $0.00 | $0.60 | not simulated | $4.95 | `0x7a14df92` |
-| `0x0cbc0e96` | Robinhood Chain | 2026-11-06 01:14 | `0x20a0312e` | $0.00 | $0.59 | not simulated | $4.69 | `0x7a14df92` |
-| `0x543535ae` | Robinhood Chain | 2026-12-10 00:56 | `0x8486769d` | $0.59 | $0.59 | not simulated | $2.79 | `0xcc921f20` `0x7795452a` |
-| `0xafed0718` | Robinhood Chain | 2026-11-06 01:18 | `0x02935588` | $0.00 | $0.51 | not simulated | $4.32 | `0x7a14df92` |
-| `0x895b0453` | Robinhood Chain | 2026-12-17 13:05 | `0x7587f602` | $0.49 | $0.49 | not simulated | $2.66 | `0xcc921f20` `0x7795452a` |
-| `0x672612eb` | Robinhood Chain | 2026-12-12 03:10 | `0xde36b095` | $1.10 | $0.48 | not simulated | $1.36 | `0x25ba1b92` `0x23ffb2f6` `0x8cf7c105` |
-| `0x89cb7174` | Robinhood Chain | 2026-12-12 01:56 | `0x8b4e468d` | $0.00 | $0.47 | not simulated | $1.07 | `0x25ba1b92` |
-| `0x2bd0a620` | Robinhood Chain | 2026-12-24 21:00 | `0x80503dc6` | $0.46 | $0.46 | not simulated | $1.07 | `0x25ba1b92` |
-| `0xe324f899` | Robinhood Chain | 2026-12-10 02:08 | `0x89845fc0` | $0.44 | $0.42 | not simulated | $2.44 | `0xcc921f20` `0x7795452a` |
-| `0x02147916` | Robinhood Chain | 2026-11-23 14:54 | `0xb763b926` | $0.00 | $0.42 | not simulated | $1.78 | `0xcc921f20` |
-| `0x5bc37d95` | Robinhood Chain | 2026-11-09 01:12 | `0xe55bd4f8` | $0.40 | $0.40 | not simulated | $11.14 | `0xe2d4da4e` |
+| `0xc43e88fb` | Robinhood Chain | 2026-11-07 12:29 | `0x4affbfbd` | $217.77 | $16.20 | $0.03 | $5,534.86 | `0x6707aeac` `0x982af6ff` |
+| `0x83c59f2c` | Robinhood Chain | 2026-11-23 02:56 | `0xc819a316` | $5.00 | $3.99 | $0.00 | $4.13 | `0x8adceeee` |
+| `0xcb77939e` | Robinhood Chain | 2026-11-15 14:58 | `0xcaac0bdb` | $2.90 | $2.90 | $2.90 | $2.62 | `0x2fcc657c` |
+| `0x0174439c` | Robinhood Chain | 2026-11-16 07:22 | `0x3da5f2f0` | $1.80 | $1.80 | $1.80 | $52.69 | `0xe3fa4c17` |
+| `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | $0.00 | $1.73 | $0.00 | $3.78 | `0x090b3b17` `0x75c3014d` |
+| `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | $0.02 | $1.55 | $0.00 | $35.77 | `0xe2c12a73` |
+| `0x68d5199b` | Robinhood Chain | 2026-11-04 05:59 | `0xad11166b` | $0.74 | $0.75 | $0.75 | $12.35 | `0xe2d4da4e` |
+| `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | $0.68 | $0.68 | $0.71 | $166.53 | `0xbb07552a` |
+| `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | $0.68 | $0.67 | $0.68 | $5.41 | `0x6961fee6` |
+| `0x0529868d` | Robinhood Chain | 2026-11-06 01:18 | `0x5d4720c2` | $0.00 | $0.60 | $0.60 | $4.95 | `0x7a14df92` |
+| `0x0cbc0e96` | Robinhood Chain | 2026-11-06 01:14 | `0x20a0312e` | $0.00 | $0.59 | $0.58 | $4.69 | `0x7a14df92` |
+| `0x543535ae` | Robinhood Chain | 2026-12-10 00:56 | `0x8486769d` | $0.59 | $0.59 | $0.59 | $2.79 | `0xcc921f20` `0x7795452a` |
+| `0xafed0718` | Robinhood Chain | 2026-11-06 01:18 | `0x02935588` | $0.00 | $0.51 | $0.51 | $4.32 | `0x7a14df92` |
+| `0x895b0453` | Robinhood Chain | 2026-12-17 13:05 | `0x7587f602` | $0.49 | $0.49 | $0.49 | $2.66 | `0xcc921f20` `0x7795452a` |
+| `0x672612eb` | Robinhood Chain | 2026-12-12 03:10 | `0xde36b095` | $1.10 | $0.48 | $0.48 | $1.36 | `0x25ba1b92` `0x23ffb2f6` `0x8cf7c105` |
+| `0x89cb7174` | Robinhood Chain | 2026-12-12 01:56 | `0x8b4e468d` | $0.00 | $0.47 | $0.47 | $1.07 | `0x25ba1b92` |
+| `0x2bd0a620` | Robinhood Chain | 2026-12-24 21:00 | `0x80503dc6` | $0.46 | $0.46 | $0.46 | $1.07 | `0x25ba1b92` |
+| `0xe324f899` | Robinhood Chain | 2026-12-10 02:08 | `0x89845fc0` | $0.44 | $0.42 | $0.42 | $2.44 | `0xcc921f20` `0x7795452a` |
+| `0x02147916` | Robinhood Chain | 2026-11-23 14:54 | `0xb763b926` | $0.00 | $0.42 | $0.42 | $1.78 | `0xcc921f20` |
+| `0x5bc37d95` | Robinhood Chain | 2026-11-09 01:12 | `0xe55bd4f8` | $0.40 | $0.40 | $0.40 | $11.14 | `0xe2d4da4e` |
 
 ### At F and at F + 2L
 
@@ -281,6 +281,7 @@ Only pools with a bound of $5 or more at F + L, or without one, are simulated th
 | Chain | State | simulated | events | net | largest | without the largest |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | F | 8988 | 584 | $666.25 | $217.77 | $448.48 |
+| Robinhood Chain | F + 2L | 8988 | 88 | $20.11 | $2.90 | $17.21 |
 
 ### Sensitivity, calm period without the largest event
 
