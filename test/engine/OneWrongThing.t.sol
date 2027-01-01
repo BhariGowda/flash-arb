@@ -282,4 +282,100 @@ contract OneWrongThingTest is EngineBase {
             _assertState(s);
         }
     }
+
+    // ------------------------------------------------------------ checks that could cover for each other
+
+    struct Paid {
+        bytes route;
+        MockToken token;
+        address to;
+    }
+
+    function _paid() internal view returns (Paid[6] memory p) {
+        p[0] = Paid(_route(MORPHO_LOAN, 1, 2), a, address(v3));
+        p[1] = Paid(_route(MORPHO_LOAN, 2, 1), a, address(cake));
+        p[2] = Paid(_route(MORPHO_LOAN, 3, 1), a, address(buyPair));
+        p[3] = Paid(_route(MORPHO_LOAN, 1, 4), b, address(manager));
+        p[4] = Paid(_route(V4_LOAN, 1, 2), a, address(manager));
+        p[5] = Paid(_route(V4_LOAN, 1, 4), b, address(manager));
+    }
+
+    /// Nobody but the engine looks at the payment, and it has a unit more than the trade needs.
+    function _onlyTheEngineLooks() internal {
+        v3.setChecks(false);
+        cake.setChecks(false);
+        buyPair.setChecks(false);
+        manager.setLenient();
+        a.mint(address(engine), 10);
+        b.mint(address(engine), 10);
+    }
+
+    /// What one transfer from the engine does to both sides in this mode: too much (1), too little (-1) or exact (0).
+    function _sides(Paid memory p, MockToken.Mode m) internal returns (int256 sender, int256 receiver) {
+        uint256 snap = vm.snapshotState();
+        p.token.mint(address(engine), 100);
+        p.token.setMode(m, address(engine), p.to);
+        uint256 s = p.token.balanceOf(address(engine));
+        uint256 r = p.token.balanceOf(p.to);
+        vm.prank(address(engine));
+        p.token.transfer(p.to, 100);
+        sender = int256(s) - int256(p.token.balanceOf(address(engine))) - 100;
+        receiver = int256(p.token.balanceOf(p.to)) - int256(r) - 100;
+        vm.revertToState(snap);
+    }
+
+    function _onlyOneSide(Paid memory p, MockToken.Mode m, int256 sender, int256 receiver) internal {
+        (int256 x, int256 y) = _sides(p, m);
+        assertEq(x, sender, "what the sender paid");
+        assertEq(y, receiver, "what the receiver got");
+        p.token.setMode(m, address(engine), p.to);
+        _fails(p.route, _err(FlashEngine.InexactTransfer.selector, address(p.token)));
+        p.token.setMode(MockToken.Mode.Good, address(0), address(0));
+    }
+
+    /// The receiver has exactly the amount, so neither its balance nor settle can show the fault.
+    function test_onlyTheSenderSideCanSee() public {
+        _onlyTheEngineLooks();
+        for (uint256 i; i < 6; ++i) {
+            _onlyOneSide(_paid()[i], MockToken.Mode.ExtraFromSender, 1, 0);
+            _onlyOneSide(_paid()[i], MockToken.Mode.GrowsSender, -1, 0);
+        }
+    }
+
+    /// The engine paid exactly the amount, so its own balance cannot show the fault. Pools only.
+    function test_onlyTheReceiverSideCanSee() public {
+        _onlyTheEngineLooks();
+        for (uint256 i; i < 3; ++i) {
+            _onlyOneSide(_paid()[i], MockToken.Mode.ShortForReceiver, 0, -1);
+            _onlyOneSide(_paid()[i], MockToken.Mode.GrowsReceiver, 0, 1);
+        }
+    }
+
+    /// The same for payments to PoolManager. Its balance is read by settle, and this one lets open deltas pass.
+    function test_onlySettleCanSee() public {
+        _onlyTheEngineLooks();
+        for (uint256 i = 3; i < 6; ++i) {
+            _onlyOneSide(_paid()[i], MockToken.Mode.ShortForReceiver, 0, -1);
+            _onlyOneSide(_paid()[i], MockToken.Mode.GrowsReceiver, 0, 1);
+        }
+    }
+
+    /// No unlock callback for the loan, and a minimum profit of zero. Nothing moved, so every balance is right.
+    function test_onlyTheCallbackCheckCanSee_v4Loan() public {
+        manager.setUnlock(0, "");
+        uint256[36] memory s = _state();
+        _fails(_payload(V4_LOAN, address(a), LOAN, 0, _buy(1), _sell(2)), _err(FlashEngine.CallbackMissing.selector));
+        _assertState(s);
+    }
+
+    /// The leg claims an output without a callback. Nothing of it is there, so without the check the balance at the
+    /// end shows it, unless the minimum is not met for another reason first.
+    function test_v4LegWithoutCallback() public {
+        manager.setUnlock(0, "");
+        manager.setUnlockResult(LOAN + 7);
+        a.mint(address(engine), 5 * LOAN); // enough to pay Morpho back from old money
+        uint256[36] memory s = _state();
+        _fails(_payload(MORPHO_LOAN, address(a), LOAN, 0, _buy(1), _sell(4)), _err(FlashEngine.CallbackMissing.selector));
+        _assertState(s);
+    }
 }

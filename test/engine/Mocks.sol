@@ -401,6 +401,8 @@ contract MockManager is Rates {
     int256 public badOutput;
     address public etch;
     address public badToken; // take pays with this token instead
+    bool public lenient; // lets open deltas pass, which the real one never does
+    uint256 public unlockResult = 1; // what unlock returns when it makes no callback
     Caller public first; // runs while the unlock callback is still expected
     Caller public last; // runs after it
     address public target;
@@ -419,6 +421,14 @@ contract MockManager is Rates {
 
     function setUnlock(uint256 callbacks_, bytes calldata data) external {
         (callbacks, badData) = (callbacks_, data);
+    }
+
+    function setLenient() external {
+        lenient = true;
+    }
+
+    function setUnlockResult(uint256 x) external {
+        unlockResult = x;
     }
 
     function setAmounts(int256 input, int256 output) external {
@@ -465,8 +475,8 @@ contract MockManager is Rates {
             result = ICallbacks(msg.sender).unlockCallback(sent);
         }
         if (address(last) != address(0)) last.go(target, targetData);
-        if (callbacks == 0) result = abi.encode(1);
-        if (open != 0) revert CurrencyNotSettled();
+        if (callbacks == 0) result = abi.encode(unlockResult);
+        if (open != 0 && !lenient) revert CurrencyNotSettled();
         unlocked = false;
     }
 

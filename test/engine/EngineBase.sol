@@ -132,6 +132,13 @@ abstract contract EngineBase is Test, Payloads {
         assertTrue(ok, "the attack broke the trade");
     }
 
+    /// A good trade. If the engine refuses it, the test says so and does not just end in the engine's error.
+    function _works(bytes memory payload) internal returns (uint256) {
+        (bool ok, bytes memory ret) = address(engine).call(bytes.concat(FlashEngine.execute.selector, payload));
+        assertTrue(ok, string.concat("a good trade must go through: ", vm.toString(ret)));
+        return abi.decode(ret, (uint256));
+    }
+
     /// The execution must revert with exactly this data.
     function _fails(bytes memory payload, bytes memory reason) internal {
         (bool ok, bytes memory ret) = address(engine).call(bytes.concat(FlashEngine.execute.selector, payload));

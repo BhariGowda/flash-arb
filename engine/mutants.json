@@ -1,0 +1,2173 @@
+{
+  "rerun": "node engine/tools/mutate.js",
+  "suiteRuns": [
+    {
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "runsOfTheWholeSuite": 111,
+      "fewestTestsPassed": 61
+    }
+  ],
+  "counts": {
+    "killed": 110,
+    "not verified": 1
+  },
+  "mutants": [
+    {
+      "id": "morpho-assets-more",
+      "what": "amount that Morpho reports: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 131,
+      "change": [
+        {
+          "line": 131,
+          "from": "assets != amount",
+          "to": "assets < amount"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "morpho-assets-less",
+      "what": "amount that Morpho reports: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 131,
+      "change": [
+        {
+          "line": 131,
+          "from": "assets != amount",
+          "to": "assets > amount"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "morpho-arrived-more",
+      "what": "Morpho loan: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 132,
+      "change": [
+        {
+          "line": 132,
+          "from": "_balance(token, address(this)) != startBalance + amount",
+          "to": "_balance(token, address(this)) < startBalance + amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "morpho-arrived-less",
+      "what": "Morpho loan: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 132,
+      "change": [
+        {
+          "line": 132,
+          "from": "_balance(token, address(this)) != startBalance + amount",
+          "to": "_balance(token, address(this)) > startBalance + amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
+    },
+    {
+      "id": "pool-input-more",
+      "what": "amount that a pool asks for: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 167,
+      "change": [
+        {
+          "line": 167,
+          "from": "input != int256(amount)",
+          "to": "input < int256(amount)"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pool-input-less",
+      "what": "amount that a pool asks for: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 167,
+      "change": [
+        {
+          "line": 167,
+          "from": "input != int256(amount)",
+          "to": "input > int256(amount)"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "v3-arrived-more",
+      "what": "output of a V3 pool: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 259,
+      "change": [
+        {
+          "line": 259,
+          "from": "_balance(tokenOut, address(this)) != before + out",
+          "to": "_balance(tokenOut, address(this)) < before + out"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "v3-arrived-less",
+      "what": "output of a V3 pool: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 259,
+      "change": [
+        {
+          "line": 259,
+          "from": "_balance(tokenOut, address(this)) != before + out",
+          "to": "_balance(tokenOut, address(this)) > before + out"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "revert reason: 0xfecb69b40000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
+    },
+    {
+      "id": "v2-arrived-more",
+      "what": "output of a pair: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 277,
+      "change": [
+        {
+          "line": 277,
+          "from": "_balance(tokenOut, address(this)) != before + out",
+          "to": "_balance(tokenOut, address(this)) < before + out"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "v2-arrived-less",
+      "what": "output of a pair: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 277,
+      "change": [
+        {
+          "line": 277,
+          "from": "_balance(tokenOut, address(this)) != before + out",
+          "to": "_balance(tokenOut, address(this)) > before + out"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "v4-input-more",
+      "what": "amount that V4 takes: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 303,
+      "change": [
+        {
+          "line": 303,
+          "from": "input != -int256(amountIn)",
+          "to": "input < -int256(amountIn)"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "revert reason: 0x5212cba1 != 0xf50b9e3d",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+    },
+    {
+      "id": "v4-input-less",
+      "what": "amount that V4 takes: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 303,
+      "change": [
+        {
+          "line": 303,
+          "from": "input != -int256(amountIn)",
+          "to": "input > -int256(amountIn)"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "revert reason: 0x5212cba1 != 0xf50b9e3d",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+    },
+    {
+      "id": "settle-paid-more",
+      "what": "payment that PoolManager saw: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 314,
+      "change": [
+        {
+          "line": 314,
+          "from": "IPoolManager(manager).settle() != amount",
+          "to": "IPoolManager(manager).settle() < amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+    },
+    {
+      "id": "settle-paid-less",
+      "what": "payment that PoolManager saw: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 314,
+      "change": [
+        {
+          "line": 314,
+          "from": "IPoolManager(manager).settle() != amount",
+          "to": "IPoolManager(manager).settle() > amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+    },
+    {
+      "id": "take-arrived-more",
+      "what": "tokens from PoolManager: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 320,
+      "change": [
+        {
+          "line": 320,
+          "from": "_balance(token, address(this)) != before + amount",
+          "to": "_balance(token, address(this)) < before + amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "take-arrived-less",
+      "what": "tokens from PoolManager: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 320,
+      "change": [
+        {
+          "line": 320,
+          "from": "_balance(token, address(this)) != before + amount",
+          "to": "_balance(token, address(this)) > before + amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
+    },
+    {
+      "id": "pay-receiver-more",
+      "what": "tokens at the receiver: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 326,
+      "change": [
+        {
+          "line": 326,
+          "from": "_balance(token, to) != before + amount",
+          "to": "_balance(token, to) < before + amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pay-receiver-less",
+      "what": "tokens at the receiver: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 326,
+      "change": [
+        {
+          "line": 326,
+          "from": "_balance(token, to) != before + amount",
+          "to": "_balance(token, to) > before + amount"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pay-sender-more",
+      "what": "tokens left in the engine: more is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 332,
+      "change": [
+        {
+          "line": 332,
+          "from": "_balance(token, address(this)) + amount != before",
+          "to": "_balance(token, address(this)) + amount < before"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pay-sender-less",
+      "what": "tokens left in the engine: less is noticed too",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 332,
+      "change": [
+        {
+          "line": 332,
+          "from": "_balance(token, address(this)) + amount != before",
+          "to": "_balance(token, address(this)) + amount > before"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "setup-morpho",
+      "what": "Morpho needs code",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 90,
+      "change": [
+        {
+          "line": 90,
+          "from": "morpho_.code.length == 0 ||",
+          "to": ""
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_setupNeedsContracts",
+      "failure": "next call did not revert as expected",
+      "intendedTest": "FlashEngineTest.test_setupNeedsContracts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "setup-manager",
+      "what": "PoolManager needs code",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 90,
+      "change": [
+        {
+          "line": 90,
+          "from": "|| manager_.code.length == 0",
+          "to": ""
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_setupNeedsContracts",
+      "failure": "next call did not revert as expected",
+      "intendedTest": "FlashEngineTest.test_setupNeedsContracts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "owner",
+      "what": "only the owner",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 97,
+      "change": [
+        {
+          "line": 97,
+          "from": "if (msg.sender != owner) revert NotOwner();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_strangerBeforeAndAfter",
+      "failure": "the attack must fail",
+      "intendedTest": "AttacksTest.test_strangerBeforeAndAfter",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "lock-check",
+      "what": "no second execute inside the first",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 98,
+      "change": [
+        {
+          "line": 98,
+          "from": "if (lock != 0) revert Reentered();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_ownerCannotReenter",
+      "failure": "the attack broke the trade",
+      "intendedTest": "AttacksTest.test_ownerCannotReenter",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "lock-set",
+      "what": "the lock is taken",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 99,
+      "change": [
+        {
+          "line": 99,
+          "from": "lock = 1;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_ownerCannotReenter",
+      "failure": "the attack broke the trade",
+      "intendedTest": "AttacksTest.test_ownerCannotReenter",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "lock-clear",
+      "what": "the lock is released",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 124,
+      "change": [
+        {
+          "line": 124,
+          "from": "lock = 0;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "failure": "after the first",
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "deadline",
+      "what": "deadline",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 102,
+      "change": [
+        {
+          "line": 102,
+          "from": "if (block.timestamp > deadline) revert Expired();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_deadline",
+      "failure": "must revert",
+      "intendedTest": "FlashEngineTest.test_deadline",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "deadline-limit",
+      "what": "the deadline itself is still in time",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 102,
+      "change": [
+        {
+          "line": 102,
+          "from": "block.timestamp > deadline",
+          "to": "block.timestamp >= deadline"
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_deadline",
+      "failure": "Expired()",
+      "intendedTest": "FlashEngineTest.test_deadline",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "start-clear",
+      "what": "the start balance is cleared",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 117,
+      "change": [
+        {
+          "line": 117,
+          "from": "startBalance = 0;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AtomicityTest.test_theWindowSeesSlotsInUse",
+      "failure": "after the first",
+      "intendedTest": "AtomicityTest.test_theWindowSeesSlotsInUse",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "profit",
+      "what": "minimum profit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 121,
+      "change": [
+        {
+          "line": 121,
+          "from": "if (end < start + minProfit) revert Unprofitable(end, start + minProfit);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_minProfitIsExact",
+      "failure": "must revert",
+      "intendedTest": "FlashEngineTest.test_minProfitIsExact",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "profit-limit",
+      "what": "exactly the minimum is enough",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 121,
+      "change": [
+        {
+          "line": 121,
+          "from": "end < start + minProfit",
+          "to": "end <= start + minProfit"
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_minProfitIsExact",
+      "failure": "Unprofitable(20000000000000000000 [2e19], 20000000000000000000 [2e19])",
+      "intendedTest": "FlashEngineTest.test_minProfitIsExact",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "profit-old-balance",
+      "what": "an old balance is not a profit",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 121,
+      "change": [
+        {
+          "line": 121,
+          "from": "if (end < start + minProfit)",
+          "to": "if (end < minProfit)"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "allowance",
+      "what": "no allowance stays with Morpho",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 111,
+      "change": [
+        {
+          "line": 111,
+          "from": "if (IERC20(token).allowance(address(this), morpho) != 0) revert AllowanceLeft();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_allowanceThatIsNotUsedUpReverts",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_allowanceThatIsNotUsedUpReverts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "called-morpho",
+      "what": "the Morpho callback did come",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 110,
+      "change": [
+        {
+          "line": 110,
+          "from": "_requireConsumed();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "called-v4-loan",
+      "what": "the unlock callback of a loan did come",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 115,
+      "change": [
+        {
+          "line": 115,
+          "from": "_requireConsumed();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "revert reason: 0x4482de3e00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001 != 0xe2481207",
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with Unprofitable"
+    },
+    {
+      "id": "called-v3",
+      "what": "the swap callback did come",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 254,
+      "change": [
+        {
+          "line": 254,
+          "from": "_requireConsumed();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "called-v4-leg",
+      "what": "the unlock callback of a leg did come",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 285,
+      "change": [
+        {
+          "line": 285,
+          "from": "_requireConsumed();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "revert reason: 0xeee5753a000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000003635c9adc5dea00000 != 0xe2481207",
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with LoanNotCovered"
+    },
+    {
+      "id": "called-any",
+      "what": "the check of all four itself",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 198,
+      "change": [
+        {
+          "line": 198,
+          "from": "if (expected != 0) revert CallbackMissing();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_missingCallbackReverts",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_missingCallbackReverts",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "stage",
+      "what": "right stage",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 183,
+      "change": [
+        {
+          "line": 183,
+          "from": "if ((e >> 160) & 0xff != stage) revert WrongStage();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongStage",
+      "failure": "the attack broke the trade",
+      "intendedTest": "OneWrongThingTest.test_wrongStage",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "caller",
+      "what": "right caller",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 184,
+      "change": [
+        {
+          "line": 184,
+          "from": "if (address(uint160(e)) != msg.sender) revert WrongCaller();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongCaller",
+      "failure": "the attack broke the trade",
+      "intendedTest": "OneWrongThingTest.test_wrongCaller",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "loan-data",
+      "what": "the data of a loan or unlock is ours",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 193,
+      "change": [
+        {
+          "line": 193,
+          "from": "if (keccak256(data) != expectedData) revert WrongData();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongData",
+      "failure": "revert reason: 0xa05e34ba != 0x036896be",
+      "intendedTest": "OneWrongThingTest.test_wrongData",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with WrongStage"
+    },
+    {
+      "id": "pool-data",
+      "what": "a pool sends no data",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 165,
+      "change": [
+        {
+          "line": 165,
+          "from": "if (data.length != 0) revert WrongData();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongData",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongData",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "morpho-assets",
+      "what": "Morpho reports the amount agreed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 131,
+      "change": [
+        {
+          "line": 131,
+          "from": "if (assets != amount) revert WrongInput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "morpho-arrived",
+      "what": "the Morpho loan arrived",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 132,
+      "change": [
+        {
+          "line": 132,
+          "from": "if (_balance(token, address(this)) != startBalance + amount) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
+    },
+    {
+      "id": "covered-morpho",
+      "what": "the output covers a Morpho loan",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 135,
+      "change": [
+        {
+          "line": 135,
+          "from": "if (out < amount) revert LoanNotCovered(out, amount);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "failure": "revert reason: 0x4482de3e00000000000000000000000000000000000000000000d3c0ba2805891ce488d700000000000000000000000000000000000000000000d3c21bcecceda1000000 != 0xeee5753a000000000000000000000000000000000...",
+      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with Unprofitable"
+    },
+    {
+      "id": "covered-v4",
+      "what": "the output covers a V4 loan",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 150,
+      "change": [
+        {
+          "line": 150,
+          "from": "if (out < amount) revert LoanNotCovered(out, amount);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "failure": "revert reason: 0x4482de3e00000000000000000000000000000000000000000000d3c0ba2805891ce488d700000000000000000000000000000000000000000000d3c21bcecceda1000000 != 0xeee5753a000000000000000000000000000000000...",
+      "intendedTest": "AttacksTest.test_oldBalanceCannotHideALoss",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with Unprofitable"
+    },
+    {
+      "id": "pool-input",
+      "what": "a pool asks for the amount agreed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 167,
+      "change": [
+        {
+          "line": 167,
+          "from": "if (input != int256(amount)) revert WrongInput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pool-input-token",
+      "what": "a pool asks for the token agreed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 166,
+      "change": [
+        {
+          "line": 166,
+          "from": "zeroForOne ? (amount0, amount1) : (amount1, amount0)",
+          "to": "amount0 > 0 ? (amount0, amount1) : (amount1, amount0)"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongToken_asked",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongToken_asked",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pool-output",
+      "what": "a pool pays something, as told in the callback",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 168,
+      "change": [
+        {
+          "line": 168,
+          "from": "if (output >= 0) revert NoOutput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pool-output-limit",
+      "what": "zero is no output, in the callback",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 168,
+      "change": [
+        {
+          "line": 168,
+          "from": "output >= 0",
+          "to": "output > 0"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "clear-expected",
+      "what": "the expectation is cleared",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 186,
+      "change": [
+        {
+          "line": 186,
+          "from": "expected = 0;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_everySourceAndLegType",
+      "failure": "CallbackMissing()",
+      "intendedTest": "FlashEngineTest.test_everySourceAndLegType",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "clear-token",
+      "what": "the expected token is cleared",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 187,
+      "change": [
+        {
+          "line": 187,
+          "from": "expectedToken = 0;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "failure": "after the first",
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "clear-amount",
+      "what": "the expected amount is cleared",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 188,
+      "change": [
+        {
+          "line": 188,
+          "from": "expectedAmount = 0;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "failure": "after the first",
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "clear-data",
+      "what": "the data hash is cleared",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 194,
+      "change": [
+        {
+          "line": 194,
+          "from": "expectedData = 0;",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "failure": "after the first",
+      "intendedTest": "AtomicityTest.test_twoGoodTradesInOneTransaction",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "clear-expected-and-called-any",
+      "what": "the expectation is cleared, with the check that would notice also removed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 186,
+      "change": [
+        {
+          "line": 186,
+          "from": "expected = 0;",
+          "to": ""
+        },
+        {
+          "line": 198,
+          "from": "if (expected != 0) revert CallbackMissing();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_lateCallbacks",
+      "failure": "attack revert reason: 0xf50b9e3d != 0xa05e34ba",
+      "intendedTest": "AttacksTest.test_lateCallbacks",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with WrongInput"
+    },
+    {
+      "id": "order-v3",
+      "what": "cleared before the payment to a V3 pool, not after",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 169,
+      "change": [
+        {
+          "line": 169,
+          "from": "_pay(token, msg.sender, amount);",
+          "to": "_pay(token, msg.sender, amount); (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);"
+        },
+        {
+          "line": 186,
+          "from": "expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;",
+          "to": "if (stage != STAGE_V3_PAY) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "failure": "the attack broke the trade",
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "order-v3-late-test",
+      "what": "the same change, against the test that did not notice it at first",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 169,
+      "change": [
+        {
+          "line": 169,
+          "from": "_pay(token, msg.sender, amount);",
+          "to": "_pay(token, msg.sender, amount); (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);"
+        },
+        {
+          "line": 186,
+          "from": "expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;",
+          "to": "if (stage != STAGE_V3_PAY) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_lateCallbacks",
+      "failure": "the attack broke the trade",
+      "intendedTest": "AttacksTest.test_lateCallbacks",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "order-pancake",
+      "what": "cleared before the payment to a Pancake pool, not after",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 169,
+      "change": [
+        {
+          "line": 169,
+          "from": "_pay(token, msg.sender, amount);",
+          "to": "_pay(token, msg.sender, amount); (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);"
+        },
+        {
+          "line": 186,
+          "from": "expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;",
+          "to": "if (stage != STAGE_PANCAKE_PAY) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "failure": "the attack broke the trade",
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "order-morpho",
+      "what": "cleared before the trade of a Morpho loan, not after",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 136,
+      "change": [
+        {
+          "line": 136,
+          "from": "_callToken(token, IERC20.approve.selector, morpho, amount);",
+          "to": "_callToken(token, IERC20.approve.selector, morpho, amount); (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);"
+        },
+        {
+          "line": 186,
+          "from": "expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;",
+          "to": "if (stage != STAGE_MORPHO_LOAN) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
+        },
+        {
+          "line": 194,
+          "from": "expectedData = 0;",
+          "to": "if (stage != STAGE_MORPHO_LOAN) expectedData = 0;"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "failure": "the attack broke the trade",
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "order-v4-loan",
+      "what": "cleared before the trade of a V4 loan, not after",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 152,
+      "change": [
+        {
+          "line": 152,
+          "from": "else _settle(token, amount);",
+          "to": "else _settle(token, amount); (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);"
+        },
+        {
+          "line": 186,
+          "from": "expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;",
+          "to": "if (stage != STAGE_V4_LOAN) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
+        },
+        {
+          "line": 194,
+          "from": "expectedData = 0;",
+          "to": "if (stage != STAGE_V4_LOAN) expectedData = 0;"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "failure": "attack revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xa05e34ba",
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "order-v4-leg",
+      "what": "cleared before the payment of a V4 leg, not after",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 145,
+      "change": [
+        {
+          "line": 145,
+          "from": "_take(tokenOut, bought);",
+          "to": "_take(tokenOut, bought); (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);"
+        },
+        {
+          "line": 186,
+          "from": "expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;",
+          "to": "if (stage != STAGE_V4_LEG) (expected, expectedToken, expectedAmount) = (0, 0, 0);"
+        },
+        {
+          "line": 194,
+          "from": "expectedData = 0;",
+          "to": "if (stage != STAGE_V4_LEG) expectedData = 0;"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "failure": "the attack broke the trade",
+      "intendedTest": "OneWrongThingTest.test_secondCallInsideTheFirst",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "the attack gets through and breaks the trade"
+    },
+    {
+      "id": "v3-output",
+      "what": "swap returns an output",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 256,
+      "change": [
+        {
+          "line": 256,
+          "from": "if (output >= 0) revert NoOutput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
+      "failure": "revert reason: 0x48a4274a000000000000000000000000212224d2f2d262cd093ee13240ca4873fccbba3c != 0x5a7cfa65",
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "v3-output-limit",
+      "what": "zero is no output, from swap",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 256,
+      "change": [
+        {
+          "line": 256,
+          "from": "output >= 0",
+          "to": "output > 0"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
+      "failure": "revert reason: 0x48a4274a000000000000000000000000212224d2f2d262cd093ee13240ca4873fccbba3c != 0x5a7cfa65",
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "v3-output-size",
+      "what": "the output of a V3 pool fits into int128",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 257,
+      "change": [
+        {
+          "line": 257,
+          "from": "if (output < -int256(MAX_AMOUNT)) revert AmountTooLarge();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_wrongPoolOutput",
+      "failure": "revert reason: 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x06250401",
+      "intendedTest": "AttacksTest.test_wrongPoolOutput",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "v3-output-size-limit",
+      "what": "the largest int128 is still allowed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 257,
+      "change": [
+        {
+          "line": 257,
+          "from": "output < -int256(MAX_AMOUNT)",
+          "to": "output <= -int256(MAX_AMOUNT)"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_wrongPoolOutput",
+      "failure": "revert reason: 0x06250401 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+      "intendedTest": "AttacksTest.test_wrongPoolOutput",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with AmountTooLarge"
+    },
+    {
+      "id": "v3-arrived",
+      "what": "the output of a V3 pool arrived",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 259,
+      "change": [
+        {
+          "line": 259,
+          "from": "if (_balance(tokenOut, address(this)) != before + out) revert InexactTransfer(tokenOut);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "revert reason: 0xfecb69b40000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
+    },
+    {
+      "id": "v2-output",
+      "what": "a pair gives something",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 272,
+      "change": [
+        {
+          "line": 272,
+          "from": "if (out == 0) revert NoOutput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_deadV2Pair",
+      "failure": "revert reason: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010657861637420696e707574206f6e6c79000000000000000...",
+      "intendedTest": "AttacksTest.test_deadV2Pair",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "v2-arrived",
+      "what": "the output of a pair arrived",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 277,
+      "change": [
+        {
+          "line": 277,
+          "from": "if (_balance(tokenOut, address(this)) != before + out) revert InexactTransfer(tokenOut);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "v4-no-hook",
+      "what": "a V4 key has no hook",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 297,
+      "change": [
+        {
+          "line": 297,
+          "from": "int24(uint24(spacing)), address(0))",
+          "to": "int24(uint24(spacing)), address(0xBEEF))"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_v4KeysThatDoNotExist",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_v4KeysThatDoNotExist",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "v4-input",
+      "what": "V4 takes the amount agreed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 303,
+      "change": [
+        {
+          "line": 303,
+          "from": "if (input != -int256(amountIn)) revert WrongInput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongAmount",
+      "failure": "revert reason: 0x5212cba1 != 0xf50b9e3d",
+      "intendedTest": "OneWrongThingTest.test_wrongAmount",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+    },
+    {
+      "id": "v4-output",
+      "what": "V4 gives something",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 304,
+      "change": [
+        {
+          "line": 304,
+          "from": "if (output <= 0) revert NoOutput();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
+      "failure": "revert reason: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010657861637420696e707574206f6e6c79000000000000000...",
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "v4-output-limit",
+      "what": "zero is no output, in V4",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 304,
+      "change": [
+        {
+          "line": 304,
+          "from": "output <= 0",
+          "to": "output < 0"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_wrongOutputSign",
+      "failure": "revert reason: 0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010657861637420696e707574206f6e6c79000000000000000...",
+      "intendedTest": "OneWrongThingTest.test_wrongOutputSign",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "settle-paid",
+      "what": "PoolManager saw the payment arrive",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 314,
+      "change": [
+        {
+          "line": 314,
+          "from": "if (IPoolManager(manager).settle() != amount) revert InexactTransfer(token);",
+          "to": "IPoolManager(manager).settle();"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "revert reason: 0x5212cba1 != 0x48a4274a0000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with CurrencyNotSettled"
+    },
+    {
+      "id": "take-arrived",
+      "what": "what PoolManager sent arrived",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 320,
+      "change": [
+        {
+          "line": 320,
+          "from": "if (_balance(token, address(this)) != before + amount) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_inexactArrivals",
+      "failure": "revert reason: 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "AttacksTest.test_inexactArrivals",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with TokenCallFailed"
+    },
+    {
+      "id": "pay-receiver",
+      "what": "the receiver has the payment",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 326,
+      "change": [
+        {
+          "line": 326,
+          "from": "if (_balance(token, to) != before + amount) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "pay-sender",
+      "what": "the engine paid no more and no less",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 332,
+      "change": [
+        {
+          "line": 332,
+          "from": "if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "must revert",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "balance-failed",
+      "what": "a failed balance read stops the trade",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 345,
+      "change": [
+        {
+          "line": 345,
+          "from": "if (!ok) revert TokenCallFailed(token);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "failure": "revert reason: 0x != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with no reason"
+    },
+    {
+      "id": "balance-call",
+      "what": "a balance read that reverts is no balance",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 341,
+      "change": [
+        {
+          "line": 341,
+          "from": "ok := staticcall(gas(), token, 0x1c, 0x24, 0x00, 0x20)",
+          "to": "pop(staticcall(gas(), token, 0x1c, 0x24, 0x00, 0x20)) ok := 1"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "failure": "revert reason: 0x00000000000000000000000000000000000000000000d3c21bcecceda1000000 != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with another error"
+    },
+    {
+      "id": "balance-size",
+      "what": "a balance has 32 bytes",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 342,
+      "change": [
+        {
+          "line": 342,
+          "from": "ok := and(ok, gt(returndatasize(), 0x1f))",
+          "to": ""
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "failure": "revert reason: 0x != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToBalanceOf",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with no reason"
+    },
+    {
+      "id": "token-failed",
+      "what": "a failed transfer or approve stops the trade",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 360,
+      "change": [
+        {
+          "line": 360,
+          "from": "if (!ok) revert TokenCallFailed(token);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "token-call",
+      "what": "a transfer that reverts has failed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 357,
+      "change": [
+        {
+          "line": 357,
+          "from": "ok := call(gas(), token, 0, p, 0x44, 0x00, 0x20)",
+          "to": "pop(call(gas(), token, 0, p, 0x44, 0x00, 0x20)) ok := 1"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
+      "failure": "revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "token-size",
+      "what": "an answer that is not empty has 32 bytes",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 358,
+      "change": [
+        {
+          "line": 358,
+          "from": "and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))",
+          "to": "eq(mload(0x00), 1)"
+        }
+      ],
+      "caughtBy": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
+      "failure": "must revert",
+      "intendedTest": "OneWrongThingTest.test_oddAnswersToTransferAndApprove",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "token-true",
+      "what": "an answer must be true",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 358,
+      "change": [
+        {
+          "line": 358,
+          "from": "and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))",
+          "to": "gt(returndatasize(), 0x1f)"
+        }
+      ],
+      "caughtBy": "AttacksTest.test_failedPayments",
+      "failure": "revert reason: 0x48a4274a0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b != 0xfecb69b40000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b",
+      "intendedTest": "AttacksTest.test_failedPayments",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with InexactTransfer"
+    },
+    {
+      "id": "token-empty",
+      "what": "no answer is fine",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 358,
+      "change": [
+        {
+          "line": 358,
+          "from": "or(iszero(returndatasize()), and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1)))",
+          "to": "and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))"
+        }
+      ],
+      "caughtBy": "FlashEngineTest.test_tokenThatReturnsNothing",
+      "failure": "TokenCallFailed(0x2e234DAe75C793f67A35089C9d99245E1C58470b)",
+      "intendedTest": "FlashEngineTest.test_tokenThatReturnsNothing",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "header-size",
+      "what": "the header is complete",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 378,
+      "change": [
+        {
+          "line": 378,
+          "from": "if (payload.length < HEADER) revert PayloadTooShort();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "revert reason: 0xa56213c20000000000000000000000000000000000000000000000000000000000000000 != 0x97da9c1c",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with UnknownSource"
+    },
+    {
+      "id": "header-size-limit",
+      "what": "a header without legs is not too short for the header",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 378,
+      "change": [
+        {
+          "line": 378,
+          "from": "payload.length < HEADER",
+          "to": "payload.length <= HEADER"
+        }
+      ],
+      "note": "only other tests fail: [{\"test\":\"DecoderTest.testFuzz_anyBytes\",\"reason\":\"different answer: 0x97da9c1c != 0xa56213c200000000000000000000000000000000000000000000000000000000000000c7\"}]",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "not verified"
+    },
+    {
+      "id": "source",
+      "what": "known loan source",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 393,
+      "change": [
+        {
+          "line": 393,
+          "from": "if (source != SOURCE_MORPHO && source != SOURCE_V4) revert UnknownSource(source);",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "loan-token",
+      "what": "the loan token is not zero",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 394,
+      "change": [
+        {
+          "line": 394,
+          "from": "if (token == address(0)) revert ZeroToken();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "revert reason: 0x51ded21e != 0xad1991f5",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with RouteNotClosed"
+    },
+    {
+      "id": "loan-zero",
+      "what": "the loan is not zero",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 395,
+      "change": [
+        {
+          "line": 395,
+          "from": "if (amount == 0) revert ZeroAmount();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "loan-size",
+      "what": "the loan fits into int128",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 396,
+      "change": [
+        {
+          "line": 396,
+          "from": "if (amount > MAX_AMOUNT) revert AmountTooLarge();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "loan-size-limit",
+      "what": "the largest int128 is allowed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 396,
+      "change": [
+        {
+          "line": 396,
+          "from": "amount > MAX_AMOUNT",
+          "to": "amount >= MAX_AMOUNT"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "one accepts, the other does not: false != true",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "legs-two",
+      "what": "two legs at least",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 397,
+      "change": [
+        {
+          "line": 397,
+          "from": "if (count < 2) revert TooFewLegs();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "revert reason: 0xfad7e68e != 0x17784304",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with PayloadTooLong"
+    },
+    {
+      "id": "legs-two-limit",
+      "what": "one leg is too few",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 397,
+      "change": [
+        {
+          "line": 397,
+          "from": "count < 2",
+          "to": "count < 1"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_header",
+      "failure": "revert reason: 0xfad7e68e != 0x17784304",
+      "intendedTest": "DecoderTest.test_header",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with PayloadTooLong"
+    },
+    {
+      "id": "leg-missing",
+      "what": "every leg that is announced is there",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 402,
+      "change": [
+        {
+          "line": 402,
+          "from": "if (at >= legs.length) revert PayloadTooShort();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "revert reason: 0x2ed767e60000000000000000000000000000000000000000000000000000000000000000 != 0x97da9c1c",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with UnknownLeg"
+    },
+    {
+      "id": "leg-missing-limit",
+      "what": "a leg does not start at the end",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 402,
+      "change": [
+        {
+          "line": 402,
+          "from": "at >= legs.length",
+          "to": "at > legs.length"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "revert reason: 0x2ed767e60000000000000000000000000000000000000000000000000000000000000000 != 0x97da9c1c",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with UnknownLeg"
+    },
+    {
+      "id": "leg-kind-zero",
+      "what": "leg type zero",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 404,
+      "change": [
+        {
+          "line": 404,
+          "from": "kind == 0 ||",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_legs",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-kind-high",
+      "what": "leg types above four",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 404,
+      "change": [
+        {
+          "line": 404,
+          "from": "|| kind > LEG_V4",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_legs",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-size",
+      "what": "every leg is complete",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 405,
+      "change": [
+        {
+          "line": 405,
+          "from": "if (next > legs.length) revert PayloadTooShort();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "revert reason: 0xad1991f5 != 0x97da9c1c",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "still reverts, with ZeroToken"
+    },
+    {
+      "id": "leg-size-limit",
+      "what": "the last leg may end at the end",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 405,
+      "change": [
+        {
+          "line": 405,
+          "from": "next > legs.length",
+          "to": "next >= legs.length"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "one accepts, the other does not: false != true",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "leg-token",
+      "what": "the output token is not zero",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 406,
+      "change": [
+        {
+          "line": 406,
+          "from": "if (tokenOut == address(0)) revert ZeroToken();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_legs",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-same",
+      "what": "a leg changes the token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 407,
+      "change": [
+        {
+          "line": 407,
+          "from": "if (tokenOut == tokenIn) revert SameToken();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_legs",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-v4-fee",
+      "what": "no dynamic fee in V4",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 409,
+      "change": [
+        {
+          "line": 409,
+          "from": "if (fee > MAX_V4_FEE) revert BadFee();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-v4-fee-limit",
+      "what": "the highest V4 fee is allowed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 409,
+      "change": [
+        {
+          "line": 409,
+          "from": "fee > MAX_V4_FEE",
+          "to": "fee >= MAX_V4_FEE"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "one accepts, the other does not: false != true",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "leg-spacing-zero",
+      "what": "the tick spacing is not zero",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 410,
+      "change": [
+        {
+          "line": 410,
+          "from": "spacing == 0 ||",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-spacing-high",
+      "what": "the tick spacing is not too high",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 410,
+      "change": [
+        {
+          "line": 410,
+          "from": "|| spacing > MAX_TICK_SPACING",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-spacing-limit",
+      "what": "the highest tick spacing is allowed",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 410,
+      "change": [
+        {
+          "line": 410,
+          "from": "spacing > MAX_TICK_SPACING",
+          "to": "spacing >= MAX_TICK_SPACING"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "one accepts, the other does not: false != true",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "a good trade fails, or a slot is left"
+    },
+    {
+      "id": "leg-pool",
+      "what": "the pool is not zero",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 412,
+      "change": [
+        {
+          "line": 412,
+          "from": "if (pool == address(0)) revert ZeroPool();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_legs",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-v2-fee",
+      "what": "the fee of a pair is below 100%",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 413,
+      "change": [
+        {
+          "line": 413,
+          "from": "if (fee >= 10_000) revert BadFee();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "leg-v2-fee-limit",
+      "what": "a fee of 100% is too much",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 413,
+      "change": [
+        {
+          "line": 413,
+          "from": "fee >= 10_000",
+          "to": "fee > 10_000"
+        }
+      ],
+      "caughtBy": "DecoderTest.test_fees",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_fees",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "legs-end",
+      "what": "nothing behind the last leg",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 417,
+      "change": [
+        {
+          "line": 417,
+          "from": "if (at != legs.length) revert PayloadTooLong();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_length",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_length",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    },
+    {
+      "id": "route-closed",
+      "what": "the route ends in the loan token",
+      "file": "src/engine/FlashEngine.sol",
+      "line": 418,
+      "change": [
+        {
+          "line": 418,
+          "from": "if (tokenIn != token) revert RouteNotClosed();",
+          "to": ""
+        }
+      ],
+      "caughtBy": "DecoderTest.test_legs",
+      "failure": "must be rejected",
+      "intendedTest": "DecoderTest.test_legs",
+      "commit": "c45f834ca2c157360d200d7dc16690a8c6aec8b5",
+      "group": "killed",
+      "withoutTheCheck": "goes through"
+    }
+  ]
+}

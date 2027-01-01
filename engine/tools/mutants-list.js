@@ -6,6 +6,10 @@ const T = (id, what, edits, test, because = REASON, more = {}) => ({ id, what, e
 const CLEAR = '        expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;\n';
 const late = (stage) => [CLEAR, `        if (stage != ${stage}) (expected, expectedToken, expectedAmount) = (0, 0, 0);\n`];
 const lateData = (stage) => ['        expectedData = 0;\n', `        if (stage != ${stage}) expectedData = 0;\n`];
+const SENDER = 'if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);';
+const RECEIVER = 'if (_balance(token, to) != before + amount) revert InexactTransfer(token);';
+const SETTLE = ['if (IPoolManager(manager).settle() != amount) revert InexactTransfer(token);', 'IPoolManager(manager).settle();'];
+const PROFIT = 'if (end < start + minProfit) revert Unprofitable(end, start + minProfit);';
 const NOW = ' (expected, expectedToken, expectedAmount, expectedData) = (0, 0, 0, 0);';
 
 /// The same check, but blind on one side: only too little, or only too much, is still noticed.
@@ -21,10 +25,10 @@ export const mutants = [
   ...sides('v3-arrived', 'output of a V3 pool', '_balance(tokenOut, address(this))', 'before + out', 'function _v3Leg', 'AttacksTest.test_inexactArrivals'),
   ...sides('v2-arrived', 'output of a pair', '_balance(tokenOut, address(this))', 'before + out', 'function _v2Leg', 'AttacksTest.test_inexactArrivals'),
   ...sides('v4-input', 'amount that V4 takes', 'input', '-int256(amountIn)', 'function _v4Swap', 'OneWrongThingTest.test_wrongAmount'),
-  ...sides('settle-paid', 'payment that PoolManager saw', 'IPoolManager(manager).settle()', 'amount', 'function _settle', 'AttacksTest.test_failedPayments'),
+  ...sides('settle-paid', 'payment that PoolManager saw', 'IPoolManager(manager).settle()', 'amount', 'function _settle', 'OneWrongThingTest.test_onlySettleCanSee'),
   ...sides('take-arrived', 'tokens from PoolManager', '_balance(token, address(this))', 'before + amount', 'function _take', 'AttacksTest.test_inexactArrivals'),
-  ...sides('pay-receiver', 'tokens at the receiver', '_balance(token, to)', 'before + amount', 'function _pay(', 'AttacksTest.test_failedPayments'),
-  ...sides('pay-sender', 'tokens left in the engine', '_balance(token, address(this)) + amount', 'before', 'function _send', 'AttacksTest.test_failedPayments'),
+  ...sides('pay-receiver', 'tokens at the receiver', '_balance(token, to)', 'before + amount', 'function _pay(', 'OneWrongThingTest.test_onlyTheReceiverSideCanSee'),
+  ...sides('pay-sender', 'tokens left in the engine', '_balance(token, address(this)) + amount', 'before', 'function _send', 'OneWrongThingTest.test_onlyTheSenderSideCanSee'),
   // ------------------------------------------------------------ constructor and entry
   T('setup-morpho', 'Morpho needs code', [['morpho_.code.length == 0 || ', '']], 'FlashEngineTest.test_setupNeedsContracts'),
   T('setup-manager', 'PoolManager needs code', [[' || manager_.code.length == 0', '']], 'FlashEngineTest.test_setupNeedsContracts'),
@@ -33,16 +37,16 @@ export const mutants = [
   T('lock-set', 'the lock is taken', gone('        lock = 1;\n'), 'AttacksTest.test_ownerCannotReenter'),
   T('lock-clear', 'the lock is released', gone('        lock = 0;\n'), 'AtomicityTest.test_twoGoodTradesInOneTransaction', /after the first/),
   T('deadline', 'deadline', gone('if (block.timestamp > deadline) revert Expired();'), 'FlashEngineTest.test_deadline'),
-  T('deadline-limit', 'the deadline itself is still in time', [['block.timestamp > deadline', 'block.timestamp >= deadline']], 'FlashEngineTest.test_deadline', /Expired/),
+  T('deadline-limit', 'the deadline itself is still in time', [['block.timestamp > deadline', 'block.timestamp >= deadline']], 'FlashEngineTest.test_deadline', /must go through: 0x203d82d8/),
   T('start-clear', 'the start balance is cleared', gone('        startBalance = 0;\n'), 'AtomicityTest.test_theWindowSeesSlotsInUse', /after the first/),
   T('profit', 'minimum profit', gone('if (end < start + minProfit) revert Unprofitable(end, start + minProfit);'), 'FlashEngineTest.test_minProfitIsExact'),
-  T('profit-limit', 'exactly the minimum is enough', [['end < start + minProfit', 'end <= start + minProfit']], 'FlashEngineTest.test_minProfitIsExact', /Unprofitable/),
+  T('profit-limit', 'exactly the minimum is enough', [['end < start + minProfit', 'end <= start + minProfit']], 'FlashEngineTest.test_minProfitIsExact', /must go through: 0x4482de3e/),
   T('profit-old-balance', 'an old balance is not a profit', [['if (end < start + minProfit)', 'if (end < minProfit)']], 'AttacksTest.test_oldBalanceCannotHideALoss'),
   T('allowance', 'no allowance stays with Morpho', gone('if (IERC20(token).allowance(address(this), morpho) != 0) revert AllowanceLeft();'), 'AttacksTest.test_allowanceThatIsNotUsedUpReverts'),
   T('called-morpho', 'the Morpho callback did come', gone('            _requireConsumed();\n', 'IMorpho(morpho).flashLoan('), 'AttacksTest.test_missingCallbackReverts'),
-  T('called-v4-loan', 'the unlock callback of a loan did come', gone('            _requireConsumed();\n', '_expect(STAGE_V4_LOAN'), 'AttacksTest.test_missingCallbackReverts'),
+  T('called-v4-loan', 'the unlock callback of a loan did come', gone('            _requireConsumed();\n', '_expect(STAGE_V4_LOAN'), 'OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan'),
   T('called-v3', 'the swap callback did come', gone('        _requireConsumed();\n', 'IV3Pool(pool).swap('), 'AttacksTest.test_missingCallbackReverts'),
-  T('called-v4-leg', 'the unlock callback of a leg did come', gone('        _requireConsumed();\n', '_expect(STAGE_V4_LEG'), 'AttacksTest.test_missingCallbackReverts'),
+  T('called-v4-leg', 'the unlock callback of a leg did come', gone('        _requireConsumed();\n', '_expect(STAGE_V4_LEG'), 'OneWrongThingTest.test_v4LegWithoutCallback'),
   T('called-any', 'the check of all four itself', gone('if (expected != 0) revert CallbackMissing();'), 'AttacksTest.test_missingCallbackReverts'),
 
   // ------------------------------------------------------------ callbacks
@@ -60,7 +64,7 @@ export const mutants = [
   T('pool-output-limit', 'zero is no output, in the callback', [['output >= 0', 'output > 0', 'function _payPool']], 'OneWrongThingTest.test_wrongOutputSign'),
 
   // ------------------------------------------------------------ one expectation at a time
-  T('clear-expected', 'the expectation is cleared', gone('        expected = 0;\n'), 'FlashEngineTest.test_everySourceAndLegType', /CallbackMissing/),
+  T('clear-expected', 'the expectation is cleared', gone('        expected = 0;\n'), 'FlashEngineTest.test_everySourceAndLegType', /must go through: 0xe2481207/),
   T('clear-token', 'the expected token is cleared', gone('        expectedToken = 0;\n'), 'AtomicityTest.test_twoGoodTradesInOneTransaction', /after the first/),
   T('clear-amount', 'the expected amount is cleared', gone('        expectedAmount = 0;\n'), 'AtomicityTest.test_twoGoodTradesInOneTransaction', /after the first/),
   T('clear-data', 'the data hash is cleared', gone('        expectedData = 0;\n'), 'AtomicityTest.test_twoGoodTradesInOneTransaction', /after the first/),
@@ -86,10 +90,10 @@ export const mutants = [
   T('v4-output-limit', 'zero is no output, in V4', [['output <= 0', 'output < 0']], 'OneWrongThingTest.test_wrongOutputSign'),
 
   // ------------------------------------------------------------ tokens
-  T('settle-paid', 'PoolManager saw the payment arrive', [['if (IPoolManager(manager).settle() != amount) revert InexactTransfer(token);', 'IPoolManager(manager).settle();']], 'AttacksTest.test_failedPayments'),
+  T('settle-paid', 'PoolManager saw the payment arrive', [['if (IPoolManager(manager).settle() != amount) revert InexactTransfer(token);', 'IPoolManager(manager).settle();']], 'OneWrongThingTest.test_onlySettleCanSee'),
   T('take-arrived', 'what PoolManager sent arrived', gone('if (_balance(token, address(this)) != before + amount) revert InexactTransfer(token);'), 'AttacksTest.test_inexactArrivals'),
-  T('pay-receiver', 'the receiver has the payment', gone('if (_balance(token, to) != before + amount) revert InexactTransfer(token);'), 'AttacksTest.test_failedPayments'),
-  T('pay-sender', 'the engine paid no more and no less', gone('if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);'), 'AttacksTest.test_failedPayments'),
+  T('pay-receiver', 'the receiver has the payment', gone('if (_balance(token, to) != before + amount) revert InexactTransfer(token);'), 'OneWrongThingTest.test_onlyTheReceiverSideCanSee'),
+  T('pay-sender', 'the engine paid no more and no less', gone('if (_balance(token, address(this)) + amount != before) revert InexactTransfer(token);'), 'OneWrongThingTest.test_onlyTheSenderSideCanSee'),
   T('balance-failed', 'a failed balance read stops the trade', gone('if (!ok) revert TokenCallFailed(token);', 'function _balance'), 'OneWrongThingTest.test_oddAnswersToBalanceOf'),
   T('balance-call', 'a balance read that reverts is no balance', [['ok := staticcall(gas(), token, 0x1c, 0x24, 0x00, 0x20)', 'pop(staticcall(gas(), token, 0x1c, 0x24, 0x00, 0x20)) ok := 1']], 'OneWrongThingTest.test_oddAnswersToBalanceOf'),
   T('balance-size', 'a balance has 32 bytes', gone('ok := and(ok, gt(returndatasize(), 0x1f))'), 'OneWrongThingTest.test_oddAnswersToBalanceOf'),
@@ -97,7 +101,16 @@ export const mutants = [
   T('token-call', 'a transfer that reverts has failed', [['ok := call(gas(), token, 0, p, 0x44, 0x00, 0x20)', 'pop(call(gas(), token, 0, p, 0x44, 0x00, 0x20)) ok := 1']], 'OneWrongThingTest.test_oddAnswersToTransferAndApprove'),
   T('token-size', 'an answer that is not empty has 32 bytes', [['and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))', 'eq(mload(0x00), 1)']], 'OneWrongThingTest.test_oddAnswersToTransferAndApprove'),
   T('token-true', 'an answer must be true', [['and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))', 'gt(returndatasize(), 0x1f)']], 'AttacksTest.test_failedPayments'),
-  T('token-empty', 'no answer is fine', [['or(iszero(returndatasize()), and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1)))', 'and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))']], 'FlashEngineTest.test_tokenThatReturnsNothing', /TokenCallFailed/),
+  T('token-empty', 'no answer is fine', [['or(iszero(returndatasize()), and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1)))', 'and(gt(returndatasize(), 0x1f), eq(mload(0x00), 1))']], 'FlashEngineTest.test_tokenThatReturnsNothing', /must go through: 0xfecb69b4/),
+
+  // ------------------------------------------------------------ two checks at once, which could cover for each other
+  T('pair-pay-sender-receiver', 'sender and receiver side of a payment to a pool', [[SENDER, ''], [RECEIVER, '']], 'AttacksTest.test_failedPayments'),
+  T('pair-settle-sender', 'sender side and settle for a payment to PoolManager', [[SENDER, ''], SETTLE], 'OneWrongThingTest.test_onlySettleCanSee'),
+  T('pair-sender-settle', 'the same two, with a fault that only the sender side shows', [[SENDER, ''], SETTLE], 'OneWrongThingTest.test_onlyTheSenderSideCanSee'),
+  T('pair-called-morpho-profit', 'the Morpho callback did come, and the profit', [['            _requireConsumed();\n', '', 'IMorpho(morpho).flashLoan('], [PROFIT, '']], 'AttacksTest.test_missingCallbackReverts'),
+  T('pair-called-v4-loan-profit', 'the callback of a V4 loan did come, and the profit', [['            _requireConsumed();\n', '', '_expect(STAGE_V4_LOAN'], [PROFIT, '']], 'OneWrongThingTest.test_onlyTheCallbackCheckCanSee_v4Loan'),
+  T('pair-called-v3-arrived', 'the swap callback did come, and the output of a V3 pool', [['        _requireConsumed();\n', '', 'IV3Pool(pool).swap('], ['if (_balance(tokenOut, address(this)) != before + out) revert InexactTransfer(tokenOut);', '', 'function _v3Leg']], 'AttacksTest.test_missingCallbackReverts'),
+  T('pair-called-v4-leg-profit', 'the callback of a V4 leg did come, and the profit', [['        _requireConsumed();\n', '', '_expect(STAGE_V4_LEG'], [PROFIT, '']], 'OneWrongThingTest.test_v4LegWithoutCallback'),
 
   // ------------------------------------------------------------ decoder
   T('header-size', 'the header is complete', gone('if (payload.length < HEADER) revert PayloadTooShort();'), 'DecoderTest.test_length'),

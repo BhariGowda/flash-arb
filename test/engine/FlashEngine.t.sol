@@ -21,7 +21,7 @@ contract FlashEngineTest is EngineBase {
                         uint256 out = buy == 3 ? _v2Out(LOAN, 1e27, 2e27) : LOAN * 2;
                         out = sell == 3 ? _v2Out(out, 2e27, 1.02e27) : out * 51 / 100;
                         uint256[36] memory s = _state();
-                        uint256 profit = _run(_route(source, buy, sell));
+                        uint256 profit = _works(_route(source, buy, sell));
                         assertEq(profit, out - LOAN, "profit");
                         uint256[36] memory e = _state();
                         assertEq(e[0] + e[1], 0, "the engine keeps nothing");
@@ -64,7 +64,7 @@ contract FlashEngineTest is EngineBase {
         for (uint8 source = 1; source <= 2; ++source) {
             bytes memory p = _payload(source, address(a), LOAN, PROFIT + 1, _buy(1), _sell(2));
             _fails(p, abi.encodeWithSelector(FlashEngine.Unprofitable.selector, PROFIT, PROFIT + 1));
-            assertEq(_run(_payload(source, address(a), LOAN, PROFIT, _buy(1), _sell(2))), PROFIT);
+            assertEq(_works(_payload(source, address(a), LOAN, PROFIT, _buy(1), _sell(2))), PROFIT);
         }
     }
 
@@ -74,7 +74,7 @@ contract FlashEngineTest is EngineBase {
         vm.warp(block.timestamp + 1);
         _fails(p, _err(FlashEngine.Expired.selector));
         vm.warp(block.timestamp - 1);
-        assertEq(_run(p), PROFIT);
+        assertEq(_works(p), PROFIT);
     }
 
     function test_setupNeedsContracts() public {
@@ -92,7 +92,7 @@ contract FlashEngineTest is EngineBase {
         b.setMode(MockToken.Mode.NoReturn, address(0), address(0));
         a.setApprove(MockToken.Mode.NoReturn, false);
         for (uint8 source = 1; source <= 2; ++source) {
-            for (uint256 kind = 1; kind <= 4; ++kind) assertGt(_run(_route(source, kind, kind)), 0);
+            for (uint256 kind = 1; kind <= 4; ++kind) assertGt(_works(_route(source, kind, kind)), 0);
         }
     }
 

@@ -208,6 +208,10 @@ contract DecoderTest is Test, Payloads {
             }
             _rejects(q, FlashEngine.PayloadTooShort.selector);
         }
+        // 59 bytes are a whole header, so its fields are looked at before the legs are missed
+        bytes memory header = _payload(3, T, 5, 0, "", "");
+        assertEq(header.length, 59);
+        _rejects(header, abi.encodeWithSelector(FlashEngine.UnknownSource.selector, 3));
         _rejects(bytes.concat(p, hex"00"), FlashEngine.PayloadTooLong.selector);
         _rejects(bytes.concat(p, _v3(P, T)), FlashEngine.PayloadTooLong.selector);
     }

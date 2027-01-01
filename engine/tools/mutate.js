@@ -1,12 +1,14 @@
 // Takes one safety check out of src/engine/FlashEngine.sol at a time and looks whether a test notices.
 //
 //   node engine/tools/mutate.js                 # the full run, writes engine/mutants.json
+//   node engine/tools/mutate.js --merge id...   # the same for these, and puts them into the file
 //   node engine/tools/mutate.js --quick [id]    # only the intended tests, no suite before each mutant, writes nothing
 //
 // Works in clean clones of HEAD outside the repository, without an RPC URL. In a full run the original must pass its
 // whole RPC-free suite in the same clone before each mutant. Then the intended test runs. If it fails in the expected
 // way the mutant is killed. If not, the whole suite runs: all passed means surviving, anything else is not verified.
 import { execFile, execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -17,10 +19,12 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE = 'src/engine/FlashEngine.sol';
 const WORKERS = Number(process.env.WORKERS || 4);
 const quick = process.argv.includes('--quick');
+const merge = process.argv.includes('--merge');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const git = (...a) => execFileSync('git', ['-C', REPO, ...a], { encoding: 'utf8' }).trim();
 
 if (git('status', '--porcelain', '--', 'src', 'test', 'engine/tools')) throw new Error('commit src, test and engine/tools first, the clones are made from HEAD');
+const commit = git('rev-parse', 'HEAD');
 const original = readFileSync(join(REPO, FILE), 'utf8');
 const lineOf = (at) => original.slice(0, at).split('\n').length;
 
@@ -62,6 +66,17 @@ function forge(dir, args) {
   });
 }
 
+// What happens without the check, from the way the intended test failed.
+const { toFunctionSelector } = createRequire(new URL('../../scanner/package.json', import.meta.url))('viem');
+const ERRORS = Object.fromEntries([...[...original.matchAll(/^    error (\w+)\((.*?)\);/gm)].map(([, n, a]) => `${n}(${a.split(',').map((x) => x.trim().split(' ')[0]).join(',')})`), 'CurrencyNotSettled()', 'PoolNotInitialized()', 'Error(string)'].map((e) => [toFunctionSelector(e), e.split('(')[0]]));
+export function without(reason) {
+  const other = /revert reason: 0x([0-9a-f]*) != /.exec(reason);
+  if (other) return `still reverts, with ${other[1] ? (ERRORS[`0x${other[1].slice(0, 8)}`] ?? 'another error') : 'no reason'}`;
+  if (/must revert|did not revert|must fail|must be rejected/.test(reason)) return 'goes through';
+  if (/broke the trade/.test(reason)) return 'the attack gets through and breaks the trade';
+  return 'a good trade fails, or a slot is left';
+}
+
 const short = (s) => (s.length > 200 ? `${s.slice(0, 200)}...` : s);
 async function check(dir, m, baseline) {
   const write = (t) => writeFileSync(join(dir, FILE), t);
@@ -77,7 +92,7 @@ async function check(dir, m, baseline) {
   if (one.error) return { group: 'not verified', note: one.error };
   if (one.passed + one.failed.length !== 1) return { group: 'not verified', note: 'the intended test does not exist' };
   const [f] = one.failed;
-  if (f && m.because.test(f.reason)) return { group: 'killed', caughtBy: m.test, failure: short(f.reason), ...(/revert reason/.test(f.reason) && { later: 'the trade or the attack still fails, but with another error from a later check' }) };
+  if (f && m.because.test(f.reason)) return { group: 'killed', caughtBy: m.test, failure: short(f.reason), withoutTheCheck: without(f.reason) };
   if (f) return { group: 'not verified', note: `the intended test fails in another way: ${short(f.reason)}` };
   if (quick) return { group: 'not killed by the intended test' };
   const all = await forge(dir, []);
@@ -102,10 +117,17 @@ await Promise.all(Array.from({ length: Math.min(WORKERS, queue.length) }, async 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }));
 
-const list = ready.filter((m) => results.has(m.id)).map((m) => ({ id: m.id, what: m.what, file: FILE, line: m.places[0].line, change: m.places.map(({ line, from, to }) => ({ line, from, to })), intendedTest: m.test, ...results.get(m.id) }));
-const counts = {};
-for (const x of list) counts[x.group] = (counts[x.group] ?? 0) + 1;
-console.log(counts);
-if (!quick && !only.length) {
-  writeFileSync(join(REPO, 'engine/mutants.json'), `${JSON.stringify({ commit: git('rev-parse', 'HEAD'), rerun: 'node engine/tools/mutate.js', suiteBeforeEachMutant: { runs: baseline.length, fewestTestsPassed: Math.min(...baseline) }, counts, mutants: list }, null, 2)}\n`);
+const list = ready.filter((m) => results.has(m.id)).map((m) => ({ id: m.id, what: m.what, file: FILE, line: m.places[0].line, change: m.places.map(({ line, from, to }) => ({ line, from, to })), intendedTest: m.test, commit, ...results.get(m.id) }));
+const count = (l) => l.reduce((c, x) => ({ ...c, [x.group]: (c[x.group] ?? 0) + 1 }), { killed: 0, surviving: 0, equivalent: 0, 'not verified': 0 });
+if (!quick && (merge || !only.length)) {
+  const out = join(REPO, 'engine/mutants.json');
+  const old = merge ? JSON.parse(readFileSync(out, 'utf8')) : { mutants: [] };
+  const fresh = new Map(list.map((x) => [x.id, x]));
+  const kept = new Map(old.mutants.map((x) => [x.id, x]));
+  const all = ready.map((m) => fresh.get(m.id) ?? kept.get(m.id)).filter(Boolean);
+  const missing = ready.filter((m) => !all.some((x) => x.id === m.id)).map((m) => m.id);
+  const suites = [...(old.suiteRuns ?? []), { commit, runsOfTheWholeSuite: baseline.length, fewestTestsPassed: Math.min(...baseline) }];
+  writeFileSync(out, `${JSON.stringify({ rerun: 'node engine/tools/mutate.js', suiteRuns: suites, counts: count(all), ...(missing.length && { missing }), mutants: all }, null, 2)}\n`);
+  console.log('in the file:', count(all), missing.length ? `missing: ${missing}` : 'none missing');
 }
+console.log(count(list));
