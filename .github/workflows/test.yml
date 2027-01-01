@@ -29,3 +29,5 @@ jobs:
         run: |
           npm ci
           npm test
+      - name: Engine tool tests
+        run: node --test 'engine/test/*.test.js'

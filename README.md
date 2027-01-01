@@ -26,6 +26,7 @@ Stock tokens were the only group with a pass rule for arbitrage. The liquidation
 - **[The watcher](scanner/README.md#watch-mode)**: follows swap logs on Base and Robinhood Chain and measures how long gaps live and what they still pay.
 - **[The liquidation study code](scanner/README.md#liquidation-study)**: reads past Morpho Blue liquidations and works out when each became possible, what the winner paid and what they kept.
 - **[The flash loan contract](src/FlashArb.sol)**: borrows from Morpho Blue, swaps in a cycle and repays. [Read the warning first](#the-contract).
+- **[FlashEngine](engine/README.md)**: unaudited research code, never deployed. A flash loan executor for Morpho Blue and Uniswap V4 with every check left in. It uses 14.9% less gas than FlashArb on the same trade, which missed our target of 20%, and it does not change the NO-GO results.
 
 ## What we learned
 
@@ -84,7 +85,7 @@ npm test
 npm run check-data   # adds up the open data and compares it with the reports
 ```
 
-The fork test is skipped unless `ETH_RPC_URL` is set. It creates its own price gap, so it does not show a real opportunity.
+The fork test of `FlashArb` is skipped unless `ETH_RPC_URL` is set. It creates its own price gap, so it does not show a real opportunity. The fork tests of FlashEngine are skipped unless `BASE_RPC_URL` is set.
 
 ## Reproduce
 
