@@ -31,3 +31,5 @@ jobs:
           npm test
       - name: Engine tool tests
         run: node --test 'engine/test/*.test.js'
+      - name: Unwind study tests
+        run: node --test 'test/unwind/*.test.js'

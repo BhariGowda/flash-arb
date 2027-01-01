@@ -70,6 +70,7 @@ flowchart LR
 - [Arbitrage on Base and Robinhood Chain](docs/arbitrage-study.md)
 - [Liquidations on Base and Robinhood Chain](docs/liquidation-study.md)
 - [Liquidations on Ethereum](docs/eth-liquidation-study.md)
+- [Selling hard-to-sell collateral](engine/unwind/STUDY.md): 125 liquidations that stood open, one would have paid, $1.19, NO-GO.
 
 ## Install and test
 

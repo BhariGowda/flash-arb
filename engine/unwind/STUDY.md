@@ -83,7 +83,7 @@ YieldNest ETH MAX vault, an ERC-4626 vault on WETH. It holds staked and restaked
 
 On to the loan token: WETH to msETH through Curve 0xa4c567c662349BeC3D0fB94C4e7f85bA95E208e4, which is deep, or the concentrated pool 0xf4eCde659EA8A84f10955d26E2910ABDfF484e81.
 
-At the end of the block before each of the 51 event blocks: the vault would have paid out at most 1.0e-10 WETH, the Curve pool held 11.6 to 13.9 WETH against 288.1 to 290.6 ynETHx, and the vault rate was 1.0996 to 1.1032 WETH. The way from WETH to msETH was not the problem: 1 WETH gave 1.1135 to 1.1986 msETH and 50 WETH gave 1.0999 to 1.1738 msETH each. The market counts 1 msETH as 1 ETH.
+At the end of the block before each of the 51 event blocks: the vault would have paid out almost nothing, the Curve pool held 11.6 to 13.9 WETH against 288.1 to 290.6 ynETHx, and the vault rate was 1.0996 to 1.1032 WETH. The way from WETH to msETH was not the problem: 1 WETH gave 1.1135 to 1.1986 msETH and 50 WETH gave 1.0999 to 1.1738 msETH each. The market counts 1 msETH as 1 ETH.
 
 ### ROY-ST-apyUSD
 Senior tranche of Royco on apyUSD. Redeeming it gives apyUSD. The USDC market uses one feed for the value of the tranche.
@@ -246,7 +246,7 @@ Events of one position are merged if, at the block before the first of them, the
 
 2 merged events would have been profitable alone, with $7.17 and $0.09. They add $0, because a larger event carries the result of their group and that one was not profitable. The variant without merging below counts them.
 
-4 sets of events of different positions were at most 10 blocks apart and used the same exit. They ran one after another on one evolving state, in time order, and each has its own result after the ones before it. 1 of their trades would have been sent. No event became UNKNOWN because our own sales had used up an exit: correct.
+4 sets of events of different positions were at most 10 blocks apart and used the same exit. They ran one after another on one evolving state, in time order, and each has its own result after the ones before it. 1 of their trades would have been sent. No event became UNKNOWN because our own sales had used up an exit.
 
 ## Numbers that do not decide
 
@@ -296,7 +296,7 @@ At the end of block 26,756,623, 2027-01-01 09:50 UTC:
 | stUSDS/USDC | $13,148,913.70 | $9,520,688.85 | $3,628,224.85 | 0 with $0.00 debt | 1 with $594,045.76 debt | 3 with $4,124,057.65 debt | 1.0747 USDC | 1.1217 at 1,000, 1.1217 at 10,000, 1.1213 at 100,000 |
 | stUSDS/USDS | $1,516,334.94 | $1,165,295.73 | $351,039.21 | 0 with $0.00 debt | 1 with $25.51 debt | 8 with $1,045,381.92 debt | 1.0747 USDS | 1.1217 at 1,000, 1.1217 at 10,000, 1.1213 at 100,000 |
 
-"One token repays" is what the liquidation of one token costs, and "sells for" is what each token brings at that amount, in the loan token: the best split between the pools for stUSDS, Curve for ynETHx and the one pool for ROY. msETH is counted at $1,411.07, the price at the last event. The stUSDS vault would pay out 20,438,954.14 USDS at this block, and its Curve pool held 857,996 USDS. The ynETHx vault would pay out 0.0e+0 WETH, and its Curve pool held 13.1 WETH.
+"One token repays" is what the liquidation of one token costs, and "sells for" is what each token brings at that amount, in the loan token: the best split between the pools for stUSDS, Curve for ynETHx and the one pool for ROY. msETH is counted at $1,411.07, the price at the last event. The stUSDS vault would pay out 20,438,954.14 USDS at this block, and its Curve pool held 857,996 USDS. The ynETHx vault would pay out 0 WETH, and its Curve pool held 13.1 WETH.
 
 **stUSDS can be sold again at this block** for more than the repayment. That is not a reason to change the verdict. At the blocks of the events the vault paid out nothing and the pools paid too little. With an open way out a liquidation is an ordinary one that others can quote too, and the two earlier studies cover those. This study did not test whether we would win any of them.
 
@@ -357,7 +357,7 @@ The input has 43,592 events. The sum matches.
 - **Builder payments.** They were calculated again from the saved list of every ETH transfer of the block, internal ones included, and from the token transfers of the transaction, and compared with the published number. 0 of 125 events have an unknown payment. A zero means that it was measured as zero.
 - **Prices.** USDC, USDT and USDS count as $1. msETH has the price that the Ethereum study used for the event, which is its market price and not the one of ETH. ETH has the daily price of that study.
 - **Selling.** For stUSDS, every pool was asked at every replayed block what it pays for each sixteenth of the amount, and the amount was split to get the most. For ynETHx seven routes were tried at every block, and for ROY the one pool. The best result of all routes counts.
-- Files: `inputs.js`, `ceiling.js`, `exits.js`, `winners.js`, `replay.js`, `results.js`, `checks.js`, `now.js`, `study.js` in `engine/unwind/`, and the contract `test/unwind/Unwind.sol`. Tests: `node --test test/unwind/*.test.js`. CI does not run them, because its file was not to be changed.
+- Files: `inputs.js`, `ceiling.js`, `exits.js`, `winners.js`, `replay.js`, `results.js`, `checks.js`, `now.js`, `study.js` in `engine/unwind/`, and the contract `test/unwind/Unwind.sol`. Tests: `node --test test/unwind/*.test.js`. CI runs them too.
 
 ## Limits
 
