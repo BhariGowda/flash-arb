@@ -1,0 +1,33 @@
+{
+ "robinhood": {
+  "chainId": 4663,
+  "endpoint": "robinhood.official",
+  "blocks": [
+   {
+    "number": 102744124,
+    "hash": "0x080f68346a4430b6f9104775f99b4027f26919ac4bd5fdcb1ccda084b54f8c69",
+    "time": "2026-10-31T18:00:00Z"
+   },
+   {
+    "number": 149950498,
+    "hash": "0xea90edab82b24fad760e923113596b4601d4bf78c294e3339d35decf9d032010",
+    "time": "2026-12-30T17:59:59Z"
+   }
+  ],
+  "chunks": 473,
+  "holes": [],
+  "events": 156028,
+  "poolIds": 156028,
+  "twice": 0,
+  "reasons": {
+   "hooks": 81496,
+   "noOlder": 44101,
+   "candidate": 25583,
+   "quote": 4130,
+   "noRoute": 573,
+   "noLiquidity": 145
+  },
+  "candidatesWithLiquidityInTheSameTransaction": 23829,
+  "sha256OfAllRows": "9684fd90ff6c02e973c9415a21dc4086c641dd20bf8df601f47992bbc59ed406"
+ }
+}

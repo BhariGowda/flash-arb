@@ -7,7 +7,7 @@ import { events } from './pool-events.js';
 import { older } from './older.js';
 import { asPool, Index, joined } from './pools.js';
 import { asset } from './rules.js';
-import { roundTrips } from './screen.js';
+import { change } from './screen.js';
 
 const LINKS = new URL('links.json', import.meta.url);
 export const linksOf = (chain) => (existsSync(LINKS) ? JSON.parse(readFileSync(LINKS, 'utf8'))[chain] ?? [] : []);
@@ -36,6 +36,8 @@ export function candidates(chain, { extra = chain === 'robinhood' ? older() : []
   const reasons = new Map(), pools = [];
   const count = { noOlder: 0, noRoute: 0 };
   const wanted = new Map(); // tokens that are no quote asset -> how many new pools have an older pool against it
+  const ways = new Map(); // whether the links change one token into another, asked once for each pair
+  const hasRoute = (y, quote) => { const k = `${y}|${quote}`; if (!ways.has(k)) ways.set(k, Boolean(change(y, quote, links, c) && change(quote, y, links, c))); return ways.get(k); };
   for (const r of joined(chain, c, changes)) {
     if (r.reason) { reasons.set(r.id, r.reason); continue; }
     if (r.first.b + 2 * c.wait > c.last) { reasons.set(r.id, 'late'); continue; }
@@ -44,7 +46,7 @@ export function candidates(chain, { extra = chain === 'robinhood' ? older() : []
     if (quotes.has(asset(r.c0, c)) && quotes.has(asset(r.c1, c))) olds = olds.filter((p) => quotes.has(asset(p.c0, c)) && quotes.has(asset(p.c1, c)));
     if (!olds.length) { reasons.set(r.id, 'noOlder'); count.noOlder++; continue; }
     if (forLinks) { for (const y of new Set(olds.map((p) => asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c)))) if (!quotes.has(y)) wanted.set(y, (wanted.get(y) ?? 0) + 1); continue; }
-    const withRoute = olds.filter((p) => roundTrips(r, p, links, c));
+    const withRoute = olds.filter((p) => hasRoute(asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c), asset(r.quote, c)));
     if (!withRoute.length) { reasons.set(r.id, 'noRoute'); count.noRoute++; continue; }
     const d = deposit(r, c);
     pools.push({ ...r, older: withRoute, olderAll: olds.length, deposit: d, size: Math.max(d.quoteUsd, d.otherUsd) });

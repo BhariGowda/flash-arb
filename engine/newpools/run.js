@@ -17,7 +17,9 @@ export const pointBlock = (pool, c, point) => pool.first.b + { 0: 0, L: c.wait, 
 
 /// The older pools for one call: those that had liquidity when last seen and those not seen yet, newest last. left is how many had to stay out.
 export function choose(olds, seen, max = MAX_OLDER) {
-  const score = (p) => (seen.has(p.pool) ? seen.get(p.pool) : p.name === 'uni-v4' && p.hooks === undefined ? 1 : p.first ? 2 : 1.5);
+  // Not seen yet: pools outside of V4 first, then V4 pools with the usual fees and no hooks, then the rest.
+  const usual = new Set(['100/1', '500/10', '3000/60', '10000/200']);
+  const score = (p) => (seen.has(p.pool) ? seen.get(p.pool) : p.kind !== 0 ? 3 : /^0x0+$/.test(p.hooks) ? (usual.has(`${p.fee}/${p.spacing}`) ? 2 : 1) : 1.5);
   const alive = olds.filter((p) => score(p) > 0);
   const list = alive.map((p, i) => ({ p, i, s: score(p) })).sort((x, y) => y.s - x.s || y.i - x.i);
   return { list: list.slice(0, max).map((x) => x.p), left: Math.max(0, alive.length - max), dead: olds.length - alive.length };

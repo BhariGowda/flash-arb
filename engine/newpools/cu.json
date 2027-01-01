@@ -34,5 +34,17 @@
   "what": "liquidity and swaps of new pools on Robinhood Chain",
   "start": 52440,
   "end": 84926
+ },
+ {
+  "stage": "1",
+  "what": "pools for changing tokens on Robinhood Chain",
+  "start": 107606,
+  "end": 113510
+ },
+ {
+  "stage": "0",
+  "what": "block hashes of Robinhood Chain",
+  "start": 130970,
+  "end": 135150
  }
 ]
