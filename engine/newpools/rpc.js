@@ -34,7 +34,7 @@ async function send(method, params, endpoint) {
     let j;
     try { j = await (await fetch(`http://127.0.0.2:${PORT}/${endpoint}`, { method: 'POST', body: JSON.stringify({ id: 1, method, params }) })).json(); } catch (e) { j = { error: { message: hide(e.message) } }; }
     if (!j.error) return j.result;
-    if (n < 40 && /fetch failed|terminated|socket|JSON input/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
+    if (n < 160 && /fetch failed|terminated|socket|JSON input/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
     if (n < 2 && /JSON input|HTTP (429|5\d\d)|per second/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 2000 * 2 ** n)); continue; }
     if (n < 8 && RATE.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, Math.min(60_000, 5000 * 2 ** n))); continue; } // a free node wants a longer pause
     if (n < 6 && RANGE.test(j.error.message ?? '')) continue; // one address with many nodes behind it, and only some of them refuse this range
@@ -50,9 +50,9 @@ export function ask(method, params, endpoint, { keep = KEEP.has(method) } = {}) 
     return v;
   });
 }
-/// The counter of the meter. Waits up to a minute when the meter is being restarted.
+/// The counter of the meter. Waits up to four minutes when the meter is being restarted, because more.sh takes over only after 80 seconds.
 export async function cu() {
-  for (let n = 0; ; n++) try { return (await (await fetch(`http://127.0.0.2:${PORT}/`)).json()).total; } catch (e) { if (n >= 40) throw new RpcError(e); await new Promise((r) => setTimeout(r, 1500)); }
+  for (let n = 0; ; n++) try { return (await (await fetch(`http://127.0.0.2:${PORT}/`)).json()).total; } catch (e) { if (n >= 160) throw new RpcError(e); await new Promise((r) => setTimeout(r, 1500)); }
 }
 
 const SPENT = new URL('cu.json', import.meta.url);

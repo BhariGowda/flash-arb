@@ -83,6 +83,40 @@ there, or when a hook refused it only for us. It covers the older pools and the 
 change the amounts of a swap can pay any price. For such a pool, for pairs that quote themselves, and whenever a price could not be read, the first bound stays.
 Nothing is guessed. The bound is also calculated for every pool that pays, and must not be below its simulated profit before gas.
 
+13. The limit on what the pools hold. **It was decided on 2027-01-02, after the preliminary result on Robinhood Chain (INCONCLUSIVE, $40.79) and after the first
+   result of the tighter bound were known.** The reason: the tighter bound still counts an older pool with $0.50 as endless, and it has no answer when a hook
+   may change the amounts of a swap. The gate did not change. The verdicts with all three bounds are shown next to each other. After this no bound and no rule
+   changes any more, whatever the verdict is.
+
+### The limit on what the pools hold, and its proof
+
+`N` is the quote money in the new pool at the block. `H` is the sum of what the older pools hold that take its token: for a V4 pool the tokens in its positions,
+added up exactly from its ticks, for every other pool its whole balance. An older pool against a third token counts with that token, valued at what it costs to
+buy $5 of it. When a V4 pool has a hook that is called in a swap, everything that the hook has of this token is added, in its own balance and as a credit at the
+pool manager. What our own earlier trades paid into an older pool within 24 hours is added too. The fees that nobody collected yet are not in the positions, and
+a swap cannot pay them.
+
+Claim: up to three round trips in one transaction win at most `N + H` together, before or after gas. When no older pool takes the token for a higher price than
+another one gives it for, they win at most the larger of `N` and `H`.
+
+1. We start with nothing and end with quote money. So the win is the sum of what each pool paid out more than it took in, over all trips together. Money that
+   we paid into a pool and got back later cancels out. This is why the limits are not counted once for each trip.
+2. No pool can pay out more than it took in plus what it held. This gives `N` for the new pool and, together, `H` for the older ones. An older pool that only
+   gives the token for money takes money in, so it adds nothing to the win and is not in `H`.
+3. The pools that change a third token into the quote asset win nothing for us when each token is valued at their own price before the trade, because
+   their price moves against us and their fee is not negative. So the third token that an older pool paid is worth at most that price, and the cost of buying
+   $5 is never under it. Steps 1 to 3 give `N + H`. They need no price of the older pools, so they also hold for a pool whose hook changes the amounts.
+4. Now let no older pool take the token for more than another one gives it for. All tokens that we sell were bought before. When the new pool gave out as many
+   tokens as it took, or more, it was not paid to do so: its price only moves with its own swaps, so it took at least as much money as it paid. Then the win is
+   at most `H`. Otherwise the new pool took more tokens than it gave. The older pools together gave at least that many, and what they paid for tokens is not more
+   than what the others took for the same number. So the older pools together paid nothing, and the win is at most `N`.
+5. When no older pool takes the token, or none gives it, only one kind of trip exists, and only its limit counts.
+
+Limits of the proof. A hook could also take money from a place that is not its own balance, for example from another contract. That cannot be read from the
+pool and is not in the limit. Step 4 needs the same as the tighter bound, pools whose price depends only on their own swaps, and is only used when all prices
+are known. When an amount cannot be read, the bound from before stays. The limit is also calculated for every pool that pays, and must not be below its
+simulated profit before gas.
+
 ### The 14 pools of the trial without a usable older pool
 
 All 14 were looked at one by one. In 13 of them every older pool was an empty V4 pool: all liquidity had been taken out before, and a swap of any size in

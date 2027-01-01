@@ -48,8 +48,9 @@ const unreadable = (p) => p.kind === 3 || (p.kind === 0 && (BigInt(p.hooks) & RE
 const ratio = (p, raw) => { if (p.kind >= 2) { const [a, b] = [Number(raw >> 128n), Number(raw & (2n ** 128n - 1n))]; return a > 0 ? b / a : null; } const s = Number(raw) / 2 ** 96; return s > 0 ? s * s : null; };
 /// The best older prices at a block, in raw quote tokens for one raw other token. An older pool counts in a direction when a real swap of $5 went through
 /// there, or when it is in `refusing`, which holds `pool|0` and `pool|1` for the directions in which its hook refused only us. why: a price that is not known.
+/// payers: the older pools that take the other token, with the token they pay and what one raw token of it is worth at most. unpaid: one whose token has no price.
 export async function prices(c, endpoint, pool, older, links, block, { before = [], refusing = new Set() } = {}) {
-  const out = { high: null, low: null, beforeProfit: [], dollar: null, why: null };
+  const out = { high: null, low: null, beforeProfit: [], dollar: null, why: null, payers: [], unpaid: null };
   let left = links, todo = older, quit = false;
   while (todo.length && !quit) {
     const near = linksAt(left, block, c), dead = new Set();
@@ -58,7 +59,7 @@ export async function prices(c, endpoint, pool, older, links, block, { before = 
       const some = rest.slice(0, size), q = question(pool, some, near, c, { before, rounds: 0n });
       let t = null;
       try { [t] = await at(c, endpoint, block, [{ on: 'Scout', fn: 'scout', args: [q.ask] }]); } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; }
-      if (!t) { if (some.length === 1) { out.why ??= 'an older pool could not be looked at'; rest = rest.slice(1); } else size = Math.max(1, Math.min(size, some.length) >> 2); continue; }
+      if (!t) { if (some.length === 1) { out.why ??= 'an older pool could not be looked at'; out.unpaid ??= out.why; rest = rest.slice(1); } else size = Math.max(1, Math.min(size, some.length) >> 2); continue; }
       out.beforeProfit = t.beforeProfit.map(String);
       out.dollar = Number(t.five) / 5;
       const n = Number(t.looked), five = Number(t.five);
@@ -67,11 +68,15 @@ export async function prices(c, endpoint, pool, older, links, block, { before = 
         const { flags, price } = t.seen[i], zero = sameToken(p.c0, pool.other, c); // whether the other token is its first token
         const sells = Boolean(flags & 2n) || refusing.has(`${p.pool}|${zero ? 0 : 1}`), buys = Boolean(flags & 1n) || refusing.has(`${p.pool}|${zero ? 1 : 0}`);
         if (!sells && !buys) return;
-        if (unreadable(p)) { out.why ??= `the price of ${p.pool} cannot be read`; return; }
-        const r = ratio(p, price), y = p.y, direct = sameToken(otherOf(p, pool.other, c), pool.quote, c);
+        const y = p.y, direct = sameToken(otherOf(p, pool.other, c), pool.quote, c);
         // What the token on its other side is worth: at least what $5 of it bring, at most what it costs to buy them.
         const most = direct ? 1 : five / Number(t.fives[y]), least = direct ? 1 : Number(t.backs[y]) / Number(t.fives[y]);
-        if (r === null || !(most > 0) || !Number.isFinite(most) || !(least > 0)) { if (!dead.has(asset(otherOf(p, pool.other, c), c)) || sells && refusing.size || buys && refusing.size) out.why ??= `the price of ${p.pool} cannot be read`; return; }
+        const known = most > 0 && Number.isFinite(most), again = dead.has(asset(otherOf(p, pool.other, c), c)) && !refusing.size; // again: other pools that change its token are tried next
+        if (sells && known) out.payers.push({ pool: p.pool, token: otherOf(p, pool.other, c), worth: most });
+        if (sells && !known && !again) out.unpaid ??= `what the other token of ${p.pool} is worth is not known`;
+        if (unreadable(p)) { out.why ??= `the price of ${p.pool} cannot be read`; return; }
+        const r = ratio(p, price);
+        if (r === null || !known || !(least > 0)) { if (!again) out.why ??= `the price of ${p.pool} cannot be read`; return; }
         const each = zero ? r : 1 / r;
         if (sells) out.high = Math.max(out.high ?? 0, each * most);
         if (buys) out.low = Math.min(out.low ?? Infinity, each * least);
