@@ -95,7 +95,7 @@ Each mutant changes one thing in the engine, or two or three that could cover fo
 | all | 171 | 20 |
 
 - **Only the changes in the [list](tools/mutants-list.js) were tried.** Another mistake could still go unnoticed. The large run uses mocks. The fork column is a short list, at least one for each callback, against the real Morpho, PoolManager and pools.
-- **The return value of `settle`** is caught in the mock run only with a PoolManager that lets open deltas pass. The real one does not: without the check it reverts too, with `CurrencyNotSettled` (`test_shortPaymentToPoolManager`). So the check is a second line of defence. It costs 18 gas.
+- **The return value of `settle`** is caught in the mock run only with a PoolManager that lets open deltas pass. The real one does not: without the check it reverts too, with `CurrencyNotSettled` (`settle-paid` in the fork run). So the check is a second line of defence. It costs 18 gas.
 - The mocks ignored price limits until the limits got mutants. They now refuse or stop early like real pools.
 
 Details: [mutants.json](mutants.json).
@@ -127,7 +127,7 @@ Gap C, block 77715380, 71.2009 USDC from Morpho, PancakeSwap V3 and a Uniswap V2
 | total, after refunds | -20% | -14.9% (MISSED) | -15.1% (MISSED) |
 | calldata | -65% | -67.5% (met) | -87.3% (met) |
 
-**Four of five targets are missed against both.** Only calldata met its target, and that saves almost nothing in dollars here. Dropping checks would not have been enough for the rest: without any group of checks in the table below, the total would be 304,107 (-21.6% against `FlashArb`, just past its target) and the overhead 131,636 (-38.9%, still missed). No check was removed.
+**Two of the three targets are missed against both, before and after refunds: overhead and total.** Only calldata met its target, and that saves almost nothing in dollars here. Dropping checks would not have been enough for the rest: without any group of checks in the table below, the total would be 304,107 (-21.6% against `FlashArb`, just past its target) and the overhead 131,636 (-38.9%, still missed). No check was removed.
 
 ### Morpho loan against V4 loan
 
