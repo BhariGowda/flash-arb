@@ -1,0 +1,26 @@
+[
+ {
+  "stage": "0",
+  "what": "Initialize events on Robinhood Chain",
+  "start": 1680,
+  "end": 8700
+ },
+ {
+  "stage": "0",
+  "what": "Initialize events on Base",
+  "start": 8700,
+  "end": 8760
+ },
+ {
+  "stage": "0",
+  "what": "pools and liquidity on Base",
+  "start": 25320,
+  "end": 25440
+ },
+ {
+  "stage": "0",
+  "what": "liquidity and swaps of new pools on Robinhood Chain",
+  "start": 23340,
+  "end": 43320
+ }
+]
