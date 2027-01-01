@@ -1,0 +1,147 @@
+{
+ "gate": {
+  "usdAMonth": 300,
+  "waitBlocks": {
+   "Ethereum": 1,
+   "Base": 3,
+   "Robinhood Chain": 5
+  }
+ },
+ "newDays": 30,
+ "groups": {
+  "New Morpho Blue markets": {
+   "verdict": "NO-GO",
+   "why": [
+    "the ceiling is at or under $300 a month",
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 0,
+   "removed": null,
+   "removedUsd": 0,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "simulated": false,
+   "ceilingMonthUsd": 0.10042368421052632,
+   "ceilingNovemberUsd": 0.190805,
+   "ceilingDecemberUsd": 0,
+   "notDeciding": {
+    "without the best market": 0.0008921052631578947,
+    "L plus 1": 0.10042368421052632,
+    "7 days": 0.09953157894736843,
+    "with the crash": 0.12959199999999998
+   },
+   "reconciliation": {
+    "count": {
+     "not a vault of Euler": {},
+     "left out by the price rule": {},
+     "self-liquidation": {},
+     "crash period": {
+      "Base": 25243,
+      "Robinhood Chain": 14,
+      "Ethereum": 1241
+     },
+     "older than 30 days": {
+      "Base": 16371,
+      "Robinhood Chain": 126,
+      "Ethereum": 585
+     },
+     "delay unknown": {},
+     "delay under L": {
+      "Base": 4,
+      "Robinhood Chain": 2,
+      "Ethereum": 3
+     },
+     "merged": {},
+     "under the ceiling": {
+      "Ethereum": 3
+     },
+     "NOT CHECKED": {},
+     "UNKNOWN": {},
+     "not profitable": {},
+     "profitable": {}
+    },
+    "total": 43592
+   }
+  },
+  "New Euler V2 vaults": {
+   "verdict": "NO-GO",
+   "why": [
+    "the ceiling is at or under $300 a month",
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 0,
+   "removed": null,
+   "removedUsd": 0,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "simulated": false,
+   "ceilingMonthUsd": 0,
+   "ceilingNovemberUsd": 0,
+   "ceilingDecemberUsd": 0,
+   "notDeciding": {
+    "without the best market": 0,
+    "L plus 1": 0,
+    "7 days": 0,
+    "with the crash": 0
+   },
+   "reconciliation": {
+    "count": {
+     "not a vault of Euler": {
+      "Ethereum": 8
+     },
+     "left out by the price rule": {
+      "Ethereum": 6,
+      "Base": 3
+     },
+     "self-liquidation": {},
+     "crash period": {
+      "Ethereum": 10,
+      "Base": 85
+     },
+     "older than 30 days": {
+      "Ethereum": 65,
+      "Base": 85
+     },
+     "delay unknown": {},
+     "delay under L": {},
+     "merged": {},
+     "under the ceiling": {},
+     "NOT CHECKED": {},
+     "UNKNOWN": {},
+     "not profitable": {},
+     "profitable": {}
+    },
+    "total": 262
+   }
+  }
+ },
+ "cu": {
+  "total": 499968,
+  "stage0": 343590,
+  "stage1": 0,
+  "stage2": 156378,
+  "stage3": 0
+ }
+}

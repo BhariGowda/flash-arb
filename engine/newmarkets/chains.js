@@ -25,9 +25,9 @@ export function plan(chain, { deployed }) {
   ];
 }
 
-/// Base before 30 days before the window. It takes 3,807 requests, and the limit of this study did not reach for all of them. So the newest part is read
-/// without a gap, far enough back that every market of up to 90 days at any liquidation is in it, and after that chunks in a random order, which
-/// fits to check a second source against. What was not read is NOT CHECKED and is listed as such.
+/// Base before 30 days before the window. It takes 3,807 requests, and the limit of this study did not reach for all of them. The plan was the newest
+/// part without a gap and then chunks in a random order, to check a second source against. The budget ended before the plan did, so the newest part has
+/// two gaps as well: 51,447,148 to 51,457,147 and 51,517,148 to 52,039,999. What was not read is NOT CHECKED and is listed in census.json.
 export const OLD_BASE = { last: 52_039_999, newest: 264, random: 1600, seed: 20_270_101 };
 export function oldBaseParts(from) {
   const all = chunks(from, OLD_BASE.last, 10_000);

@@ -3,7 +3,7 @@
 //   node --max-old-space-size=6000 engine/newmarkets/results.js      # writes engine/newmarkets/results.json
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { idOf, loadMain, loadRaw } from '../unwind/inputs.js';
-import { ageDays, ageTable, ceiling, classify, CLASSES, DAY, isNew, NEW_DAYS, reconcile, verdict, weekOf, winners } from './calc.js';
+import { ageDays, ageGroup, AGES, ageTable, ceiling, classify, CLASSES, DAY, isNew, NEW_DAYS, reconcile, verdict, weekOf, winners } from './calc.js';
 import { CHAINS, WINDOW } from './chains.js';
 import { loadMarkets } from './markets-file.js';
 
@@ -44,10 +44,10 @@ export function group(all, chains, operatorOf) {
   return { verdict: verdict(open, events), all: scope(events), chains: Object.fromEntries(chains.map((c) => [CHAINS[c].name, scope(events.filter((e) => e.chain === CHAINS[c].name))])), reconciliation: r, newEvents: all.filter((e) => isNew(e.age) && !e.excluded).map((e) => ({ id: e.id, chain: e.chain, time: e.time, symbol: e.symbol, age: +e.age.toFixed(2), repaidUsd: e.repaidUsd, bonusUsd: e.bonusUsd, delay: e.delay, calm: e.calm, class: classify(e, open) })) };
 }
 
-/// Creations per week, with what happened to them while they were new.
-function weeks(created, borrowed, liquidated) {
+/// Creations per week, with what happened to them while they were new. Without a source for the borrows their number is null, which means NOT CHECKED.
+export function weeks(created, borrowed, liquidated) {
   const out = {};
-  for (const m of created) { const w = (out[weekOf(m.ts)] ??= { created: 0, borrowedOver10k: 0, liquidated: 0 }); w.created++; if (borrowed?.(m)) w.borrowedOver10k++; if (liquidated(m)) w.liquidated++; }
+  for (const m of created) { const w = (out[weekOf(m.ts)] ??= { created: 0, borrowedOver10k: borrowed ? 0 : null, liquidated: 0 }); w.created++; if (borrowed?.(m)) w.borrowedOver10k++; if (liquidated(m)) w.liquidated++; }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
 
@@ -56,11 +56,13 @@ if (process.argv[1]?.endsWith('results.js')) {
   const operators = here('operators.json');
   const published = new Map(Object.entries(operators).flatMap(([c, o]) => o.groups.flatMap((g) => g.map((a) => [`${CHAINS[c].name}|${a}`, `${CHAINS[c].name}|${g[0]}`]))));
   const rows = morphoRows();
-  const on = new Map(rows.map((e) => [e.liquidator, null]));
   // The grouping is per chain, so the address is looked up with its chain.
   const withChain = rows.map((e) => ({ ...e, liquidator: `${e.chain}|${e.liquidator}` }));
-  on.clear();
   out.morpho = group(withChain, ['ethereum', 'base', 'robinhood'], (a) => published.get(a) ?? null);
+  // Where the creation was not read from a log, the age rests on the time that the Morpho API gives.
+  const fromApi = new Set(loadMarkets().filter((m) => m.source !== 'log').map((m) => `${m.chain}|${m.market_id}`));
+  const apiOnly = rows.filter((e) => fromApi.has(`${e.chain}|${e.market.toLowerCase()}`));
+  out.morpho.ageFromApiOnly = { events: apiOnly.length, byAge: Object.fromEntries(AGES.map((a) => [a, apiOnly.filter((e) => ageGroup(e.age) === a).length])) };
   const borrows = here('borrows.json'), leftOut = here('leftout.json');
   const fresh = new Set([...rows.filter((e) => isNew(e.age)).map((e) => `${e.chain}|${e.market.toLowerCase()}`)]);
   const freshOut = new Set(Object.entries(leftOut).flatMap(([c, l]) => l.new.map((m) => `${CHAINS[c].name}|${m.market.toLowerCase()}`)));
