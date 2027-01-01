@@ -195,4 +195,4 @@ node engine/tools/benchmark.js --check       # measures again and compares with 
 node engine/tools/mutate.js --fork
 ```
 
-State of the work and what is not verified: [HANDOFF.md](HANDOFF.md).
+State of the work and what is not verified: [STATUS.md](STATUS.md).
