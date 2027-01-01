@@ -75,11 +75,16 @@ contract OneWrongThingTest is EngineBase {
         }
     }
 
-    /// The trade fails with `reason` and nobody has more or less than before.
+    /// The trade fails with `reason` and nobody has more or less than before. Then everybody behaves again, so the
+    /// fault of this case cannot be what stops the next one.
     function _wrong(uint256 way, bytes memory reason) internal {
         uint256[36] memory s = _state();
         _fails(_wayRoute(way), reason);
         _assertState(s);
+        v3.behave();
+        cake.behave();
+        morpho.behave();
+        manager.behave();
     }
 
     // ------------------------------------------------------------ right stage, right content, wrong caller
@@ -169,12 +174,10 @@ contract OneWrongThingTest is EngineBase {
             bytes memory noB = _err(FlashEngine.InexactTransfer.selector, address(b));
             morpho.setToken(address(b));
             _wrong(2, noA);
-            morpho.setToken(address(0));
             manager.setToken(address(b));
             _wrong(3, noA);
             manager.setToken(address(a));
             _wrong(4, noB);
-            manager.setToken(address(0));
             v3.setChecks(false);
             cake.setChecks(false);
             v3.setOutToken(address(a));
@@ -243,8 +246,6 @@ contract OneWrongThingTest is EngineBase {
                 else manager.setUnlock(1, sent);
                 _wrong(way, _err(FlashEngine.WrongData.selector));
             }
-            morpho.set(1, 0, "", false, false);
-            manager.setUnlock(1, "");
         }
         v3.setData(hex"00");
         cake.setData(hex"00");

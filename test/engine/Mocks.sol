@@ -210,6 +210,11 @@ contract MockV3Pool is Rates {
         selector = pancake ? ICallbacks.pancakeV3SwapCallback.selector : ICallbacks.uniswapV3SwapCallback.selector;
     }
 
+    /// Everything right again, but for the check of the payment.
+    function behave() external {
+        (overrides, badOutToken, badData) = (false, address(0), "");
+    }
+
     function setChecks(bool on) external {
         checksPayment = on;
     }
@@ -355,6 +360,10 @@ contract MockMorpho {
         }
     }
 
+    function behave() external {
+        (callbacks, badAssets, badData, badShortLoan, noPull, badToken) = (1, 0, "", false, false, address(0));
+    }
+
     function setToken(address token) external {
         badToken = token;
     }
@@ -432,6 +441,10 @@ contract MockManager is Rates {
                 revert(add(ret, 32), mload(ret))
             }
         }
+    }
+
+    function behave() external {
+        (callbacks, badData, overrides, badToken) = (1, "", false, address(0));
     }
 
     function setToken(address token) external {
