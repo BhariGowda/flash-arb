@@ -38,18 +38,21 @@ export function candidates(chain, { extra = chain === 'robinhood' ? older() : []
   const wanted = new Map(); // tokens that are no quote asset -> how many new pools have an older pool against it
   const ways = new Map(); // whether the links change one token into another, asked once for each pair
   const hasRoute = (y, quote) => { const k = `${y}|${quote}`; if (!ways.has(k)) ways.set(k, Boolean(change(y, quote, links, c) && change(quote, y, links, c))); return ways.get(k); };
+  const otherOf = (p, r) => asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c);
+  // When both sides are quote assets, every pool of ETH would be an older pool of the other token. Only those of the same pair count then.
+  const both = (p) => quotes.has(asset(p.c0, c)) && quotes.has(asset(p.c1, c));
+  const olderOf = (r) => { const l = index.older(r.other, r.first.b, r.id); return both(r) ? l.filter(both) : l; };
   for (const r of joined(chain, c, changes)) {
     if (r.reason) { reasons.set(r.id, r.reason); continue; }
     if (r.first.b + 2 * c.wait > c.last) { reasons.set(r.id, 'late'); continue; }
-    let olds = index.older(r.other, r.first.b, r.id);
-    // When both sides are quote assets, every pool of ETH would be an older pool of the other token. Only those of the same pair count then.
-    if (quotes.has(asset(r.c0, c)) && quotes.has(asset(r.c1, c))) olds = olds.filter((p) => quotes.has(asset(p.c0, c)) && quotes.has(asset(p.c1, c)));
+    const olds = olderOf(r);
     if (!olds.length) { reasons.set(r.id, 'noOlder'); count.noOlder++; continue; }
     if (forLinks) { for (const y of new Set(olds.map((p) => asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c)))) if (!quotes.has(y)) wanted.set(y, (wanted.get(y) ?? 0) + 1); continue; }
-    const withRoute = olds.filter((p) => hasRoute(asset(asset(p.c0, c) === asset(r.other, c) ? p.c1 : p.c0, c), asset(r.quote, c)));
-    if (!withRoute.length) { reasons.set(r.id, 'noRoute'); count.noRoute++; continue; }
+    if (!olds.some((p) => hasRoute(otherOf(p, r), asset(r.quote, c)))) { reasons.set(r.id, 'noRoute'); count.noRoute++; continue; }
     const d = deposit(r, c);
-    pools.push({ ...r, kind: 0, pool: r.id, older: withRoute, olderAll: olds.length, deposit: d, size: Math.max(d.quoteUsd, d.otherUsd) });
+    // The lists of older pools are long and mostly the same, so they are made again when they are needed.
+    const get = () => olderOf(r).filter((p) => hasRoute(otherOf(p, r), asset(r.quote, c)));
+    pools.push({ ...r, kind: 0, pool: r.id, get older() { return get(); }, olderAll: olds.length, deposit: d, size: Math.max(d.quoteUsd, d.otherUsd) });
   }
   if (forLinks) return { index, quotes, wanted: [...wanted].sort((x, y) => y[1] - x[1]).map(([t]) => t) };
   pools.sort((x, y) => y.size - x.size || x.first.b - y.first.b || (x.id < y.id ? -1 : 1));

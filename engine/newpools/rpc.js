@@ -1,4 +1,5 @@
-// How this study asks a node: through the meter of this study (engine/newpools/meter.js), one request at a time.
+// How this study asks a node: through the meter of this study (engine/newpools/meter.js). The meter keeps the pace: up to 5 requests at once to the
+// configured nodes, one at a time to the free ones.
 // The meter keeps calls at a named block. Logs, receipts and transactions are kept here, next to its counter and outside the repository.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -15,9 +16,6 @@ const hide = (s) => String(s).replace(/(https?|wss?):\/\/[^ "]+/g, '<rpc>');
 export const hex = (n) => `0x${BigInt(n).toString(16)}`;
 export class RpcError extends Error { constructor(e) { super(hide(e?.message ?? e)); this.data = e?.data; this.code = e?.code; } }
 
-let line = Promise.resolve(); // one request at a time, also when a caller forgets to wait
-let last = 0;
-const GAP = Number(process.env.RPC_GAP || 60);
 const files = new Map();
 const keptFile = (method) => join(DIR, `kept-${method}.jsonl`);
 function load(method) {
@@ -31,9 +29,6 @@ function load(method) {
 
 async function send(method, params, endpoint) {
   for (let n = 0; ; n++) {
-    const rest = last + GAP - Date.now();
-    if (rest > 0) await new Promise((r) => setTimeout(r, rest));
-    last = Date.now();
     let j;
     try { j = await (await fetch(`http://127.0.0.2:${PORT}/${endpoint}`, { method: 'POST', body: JSON.stringify({ id: 1, method, params }) })).json(); } catch (e) { j = { error: { message: hide(e.message) } }; }
     if (!j.error) return j.result;
@@ -46,9 +41,7 @@ async function send(method, params, endpoint) {
 export function ask(method, params, endpoint, { keep = KEEP.has(method) } = {}) {
   const q = JSON.stringify([endpoint, method, params]);
   if (keep && load(method).has(q)) return Promise.resolve(load(method).get(q));
-  const job = line.then(() => send(method, params, endpoint));
-  line = job.catch(() => {});
-  return job.then((v) => {
+  return send(method, params, endpoint).then((v) => {
     if (keep && v != null) { load(method).set(q, v); appendFileSync(keptFile(method), `${JSON.stringify({ q, v })}\n`); }
     return v;
   });

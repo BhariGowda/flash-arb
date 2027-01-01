@@ -52,5 +52,29 @@
   "what": "round trips on Robinhood Chain at F + L",
   "start": 136230,
   "end": 139350
+ },
+ {
+  "stage": "1",
+  "what": "pools for changing tokens on Robinhood Chain",
+  "start": 192614,
+  "end": 203250
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 204210,
+  "end": 208984
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 215344,
+  "end": 243378
+ },
+ {
+  "stage": "0",
+  "what": "Initialize events on Base",
+  "start": 147064,
+  "end": 246798
  }
 ]

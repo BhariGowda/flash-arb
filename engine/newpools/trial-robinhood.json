@@ -1,0 +1,27 @@
+{
+ "chain": "robinhood",
+ "seed": 1,
+ "candidates": 25621,
+ "trial": 200,
+ "classes": {
+  "NOT PROFITABLE": 189,
+  "PROFITABLE": 2,
+  "NO OLDER ROUTE": 9
+ },
+ "calls": 378,
+ "cuForOnePool": 49.14,
+ "moreThan40Older": 28,
+ "expectedCalls": 44720,
+ "expectedCu": 1162720,
+ "boundsUnder5": {
+  "pools": 131,
+  "sum": 138.9800947223277,
+  "all": {
+   "pools": 16782,
+   "sum": 17804.04503440379,
+   "perMonth": 9056.36007178722,
+   "november": 8455.011418390477,
+   "december": 8750.061853820234
+  }
+ }
+}

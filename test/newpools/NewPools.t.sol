@@ -2,7 +2,7 @@
 pragma solidity 0.8.28;
 
 import {Test} from "forge-std/Test.sol";
-import {Driver, Found, IPoolManager, IWETH, Job, Leg, Looker, Outcome, PoolKey, Runner, State, SwapParams} from "./NewPools.sol";
+import {Driver, Ask, Found, IPoolManager, IWETH, Job, Leg, Looker, Maker, Outcome, Packed, PoolKey, Runner, Scout, SwapParams, Told} from "./NewPools.sol";
 
 // Local tests of the throwaway contracts with small stand-ins for the pools. No network.
 
@@ -11,9 +11,12 @@ contract Token {
     bool public closed; // a token that nobody can send
     uint256 public cut; // parts of ten thousand that every transfer loses
     function set(bool closed_, uint256 cut_) external { (closed, cut) = (closed_, cut_); }
+    mapping(address => bool) internal free;
+    bool internal trapped;
+    function trap(address a, address b) external { (trapped, free[a], free[b]) = (true, true, true); } // only these two can send it
     function mint(address to, uint256 a) external { balanceOf[to] += a; }
     function transfer(address to, uint256 a) external returns (bool) {
-        require(!closed, "closed");
+        require(!closed && (!trapped || free[msg.sender]), "closed");
         balanceOf[msg.sender] -= a;
         balanceOf[to] += a - a * cut / 10_000;
         return true;
@@ -32,7 +35,17 @@ contract Manager {
     uint256 internal had;
 
     receive() external payable {}
-    function add(PoolKey memory k, uint256 a, uint256 b) external { pools[keccak256(abi.encode(k))] = Pool(a, b); }
+    mapping(bytes32 => bytes32) internal poolAt; // the storage slot of the real manager -> pool
+    function add(PoolKey memory k, uint256 a, uint256 b) external {
+        bytes32 id = keccak256(abi.encode(k));
+        pools[id] = Pool(a, b);
+        poolAt[keccak256(abi.encode(id, uint256(6)))] = id;
+    }
+    function extsload(bytes32 slot) external view returns (bytes32) {
+        Pool memory p = pools[poolAt[slot]];
+        return p.r0 == 0 ? bytes32(0) : bytes32(_root(p.r1 * 1e18 / p.r0) * 2 ** 96 / 1e9);
+    }
+    function _root(uint256 v) internal pure returns (uint256 r) { r = v; uint256 n = (v + 1) / 2; while (n < r) { r = n; n = (v / n + n) / 2; } }
     function unlock(bytes calldata d) external returns (bytes memory r) {
         r = ICallback(msg.sender).unlockCallback(d);
         require(open == 0, "CurrencyNotSettled");
@@ -110,7 +123,7 @@ contract NewPoolsTest is Test {
         q.mint(address(pair), 1e9);
         x.mint(address(pair), 1e9);
         pair.sync();
-        d = new Driver(IPoolManager(address(m)), IWETH(address(1)));
+        d = new Driver(IPoolManager(address(m)), IWETH(address(1)), new Maker());
     }
 
     function _leg(PoolKey memory k, bool z) internal pure returns (Leg memory) { return Leg(0, address(0), k, z); }
@@ -122,7 +135,7 @@ contract NewPoolsTest is Test {
 
     /// The profit is exactly what two swaps with their fees leave after the loan is paid back, and the contract holds nothing else.
     function test_repaysAndKeepsOnlyTheProfit() public {
-        Runner r = new Runner(IPoolManager(address(m)), IWETH(address(1)));
+        Runner r = new Runner(IPoolManager(address(m)), IWETH(address(1)), address(this));
         uint256 back = _out(_out(1e8, 1e9, 2e9, 3000), 1e9, 1e9, 500);
         uint256 had = q.balanceOf(address(m));
         (uint256 used, uint256 profit,) = r.run(_buyNew(), 1e8);
@@ -137,7 +150,7 @@ contract NewPoolsTest is Test {
     /// The loan is taken out and paid back in tokens when the first swap is outside of the manager.
     function test_loanIsRepaidWhenTheFirstSwapIsInAPair() public {
         m.add(fresh, 2e9, 1e9); // now the new pool is the expensive one
-        Runner r = new Runner(IPoolManager(address(m)), IWETH(address(1)));
+        Runner r = new Runner(IPoolManager(address(m)), IWETH(address(1)), address(this));
         uint256 had = q.balanceOf(address(m));
         (, uint256 profit,) = r.run(_pairFirst(), 1e8);
         assertEq(profit, _out(_out(1e8, 1e9, 1e9, 3000), 1e9, 2e9, 3000) - 1e8);
@@ -148,7 +161,7 @@ contract NewPoolsTest is Test {
 
     function test_aLossIsNeverCommitted() public {
         m.add(fresh, 1e9, 1e9);
-        Runner r = new Runner(IPoolManager(address(m)), IWETH(address(1)));
+        Runner r = new Runner(IPoolManager(address(m)), IWETH(address(1)), address(this));
         vm.expectRevert();
         r.run(_buyNew(), 1e8);
         assertEq(d.search(_job(_buyNew(), 3)).found.length, 0);
@@ -190,5 +203,70 @@ contract NewPoolsTest is Test {
         setUp();
         x.set(false, 9_000); // it keeps 90% of every transfer
         assertEq(d.search(_job(_viaPair(), 1)).found.length, 0);
+    }
+
+    // ---- everything in one call ----
+
+    function _word(uint256 kind, uint256 fee, uint256 spacing, address at) internal pure returns (Packed) { return Packed.wrap(kind << 232 | fee << 184 | spacing << 160 | uint160(at)); }
+    function _ask(Packed[] memory olds) internal view returns (Ask memory a) {
+        (a.pool, a.five, a.min, a.rounds, a.olds) = (_leg(fresh, true), 5000, 1000, 3, olds);
+        (a.xs, a.ys) = (new address[](1), new address[](1));
+        (a.xs[0], a.ys[0]) = (address(x), address(q));
+        (a.there, a.back) = (new Leg[][](1), new Leg[][](1));
+    }
+    function _scout(Ask memory a) internal returns (Told memory) { return new Scout(IPoolManager(address(m)), IWETH(address(1)), new Maker()).scout(a); }
+
+    /// The one call finds the same round trip as the search alone, and tells which older pool it used.
+    function test_scoutFindsTheSameRoundTrip() public {
+        Packed[] memory olds = new Packed[](3);
+        olds[0] = _word(0, 777, 7, address(0)); // was never created
+        olds[1] = _word(0, 500, 10, address(0));
+        olds[2] = _word(2, 3000, 0, address(pair));
+        Ask memory a = _ask(olds);
+        a.rounds = 1;
+        uint256 s = vm.snapshotState();
+        Outcome memory alone = d.search(_job(_buyNew(), 1));
+        vm.revertToState(s);
+        Told memory t = _scout(a);
+        assertEq(t.looked, 3);
+        assertEq(t.seen[0].flags, 0);
+        assertEq(t.seen[1].flags, 15);
+        assertEq(t.seen[2].flags, 15);
+        assertEq(t.found.length, 1);
+        assertEq(t.found[0].route, 2); // older pool 1, buy new and sell old
+        assertEq(t.found[0].profit, alone.found[0].profit);
+        assertGt(t.bought, 0);
+        assertGt(t.soldBack, 0);
+    }
+
+    /// With more rounds it goes on with the second older pool, and the sum is more than the best single one.
+    function test_scoutUsesSeveralOlderPools() public {
+        Packed[] memory olds = new Packed[](2);
+        (olds[0], olds[1]) = (_word(0, 500, 10, address(0)), _word(2, 3000, 0, address(pair)));
+        Told memory t = _scout(_ask(olds));
+        assertGt(t.found.length, 1);
+        assertTrue(t.found[0].route != t.found[1].route);
+    }
+
+    /// An older pool that holds nothing passes in no direction.
+    function test_scoutSeesAnEmptyOlderPool() public {
+        Pair empty = new Pair(q, x);
+        Packed[] memory olds = new Packed[](1);
+        olds[0] = _word(2, 3000, 0, address(empty));
+        Told memory t = _scout(_ask(olds));
+        assertEq(t.seen[0].flags, 0);
+        assertEq(t.found.length, 0);
+    }
+
+    /// A token that leaves the manager and then refuses to move can be bought but not sold.
+    function test_scoutSeesATokenThatCannotBeSold() public {
+        Packed[] memory olds = new Packed[](1);
+        olds[0] = _word(2, 3000, 0, address(pair));
+        x.trap(address(m), address(pair));
+        Told memory t = _scout(_ask(olds));
+        assertGt(t.bought, 0);
+        assertEq(t.soldBack, 0);
+        assertEq(t.found.length, 0);
+        assertEq(t.seen[0].flags & 12, 0);
     }
 }

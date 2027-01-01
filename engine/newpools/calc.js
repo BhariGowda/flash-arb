@@ -50,7 +50,7 @@ export function three(events) {
 }
 
 export const OPEN = ['UNKNOWN', 'NOT CHECKED']; // classes that leave a question open
-export const CLASSES = ['PROFITABLE', 'NOT PROFITABLE', 'DROPPED', ...OPEN];
+export const CLASSES = ['PROFITABLE', 'NOT PROFITABLE', 'DROPPED', 'NO OLDER ROUTE', 'NOT SELLABLE', ...OPEN];
 /// What a pool counts with in the gate.
 export const counted = (p) => (p.cls === 'PROFITABLE' ? p.net : 0);
 

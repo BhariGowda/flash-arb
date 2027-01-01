@@ -11,7 +11,6 @@ export const REASONS = {
   late: 'block F + 2L lies after the end of the window',
   noOlder: 'the other token had no older pool at the block of the first liquidity',
   noRoute: 'every older pool is against a token that no known pool changes into the quote asset',
-  notUsable: 'the other token had older pools, but a swap of about a dollar went through in none of them',
 };
 /// ETH and WETH are the same asset here. Everything else is itself.
 export const asset = (token, c) => (token === ZERO ? c.weth : token);

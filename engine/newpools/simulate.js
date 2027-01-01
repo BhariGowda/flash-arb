@@ -1,8 +1,9 @@
 // Runs test/newpools/NewPools.sol on the real state at the end of a block, in one eth_call.
 // The call goes to Multicall3, which first lets the public CREATE2 factory create the throwaway contracts and then calls them. So nothing has to be
 // replaced in the state: no code, no balance, no storage, no time. Nothing is signed or sent.
-import { readFileSync } from 'node:fs';
-import { ask, hex, viem } from './rpc.js';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ask, DIR, hex, viem } from './rpc.js';
 
 const MULTICALL = '0xcA11bde05977b3631167028862bE2a173976CA11';
 const FACTORY = '0x4e59b44847b379578588920cA78FbF26c0B4956C'; // the deterministic deployment proxy
@@ -10,26 +11,31 @@ const SALT = `0x${'00'.repeat(32)}`;
 const mcAbi = viem.parseAbi(['function aggregate3((address target,bool allowFailure,bytes callData)[]) payable returns ((bool success,bytes returnData)[])']);
 export const LOWEST = -(2n ** 255n);
 
+export const codeHashes = (c) => Object.fromEntries(['Maker', 'Scout', 'Looker'].map((n) => [n, artifact(n, c).hash]));
 const built = new Map();
 /// A contract with its constructor arguments, and where the factory puts it.
 function artifact(name, c) {
   const k = `${name}|${c.id}`;
   if (!built.has(k)) {
     const a = JSON.parse(readFileSync(new URL(`../../out/NewPools.sol/${name}.json`, import.meta.url), 'utf8'));
-    const code = viem.encodeDeployData({ abi: a.abi, bytecode: a.bytecode.object, args: [c.manager, c.weth] });
-    built.set(k, { abi: a.abi, code, address: viem.getContractAddress({ opcode: 'CREATE2', from: FACTORY, salt: SALT, bytecode: code }) });
+    const code = viem.encodeDeployData({ abi: a.abi, bytecode: a.bytecode.object, args: name === 'Maker' ? [] : [c.manager, c.weth, artifact('Maker', c).address] });
+    const hash = viem.keccak256(code).slice(2), file = join(DIR, 'code', hash);
+    if (!existsSync(file)) { mkdirSync(join(DIR, 'code'), { recursive: true }); writeFileSync(file, code.slice(2)); }
+    built.set(k, { abi: a.abi, code, hash, address: viem.getContractAddress({ opcode: 'CREATE2', from: FACTORY, salt: SALT, bytecode: code }) });
   }
   return built.get(k);
 }
 /// Functions of the throwaway contracts and of any other contract, at the end of one block, in one call.
-/// calls: { on: 'Driver' | 'Looker', fn, args } or { to, abi, args }. null for one that failed.
+/// calls: { on: 'Scout' | 'Looker', fn, args } or { to, abi, args }. null for one that failed.
 export async function at(c, endpoint, block, calls, gas = 500_000_000) {
-  const names = [...new Set(calls.map((x) => x.on).filter(Boolean))];
+  const names = ['Maker', ...new Set(calls.map((x) => x.on).filter(Boolean))];
   const list = [
     ...names.map((n) => ({ target: FACTORY, allowFailure: false, callData: viem.concatHex([SALT, artifact(n, c).code]) })),
     ...calls.map((x) => (x.on ? { target: artifact(x.on, c).address, allowFailure: true, callData: viem.encodeFunctionData({ abi: artifact(x.on, c).abi, functionName: x.fn, args: x.args }) } : { target: x.to, allowFailure: true, callData: viem.encodeFunctionData({ abi: x.abi, args: x.args ?? [] }) })),
   ];
-  const data = await ask('eth_call', [{ to: MULTICALL, gas: hex(gas), data: viem.encodeFunctionData({ abi: mcAbi, args: [list] }) }, hex(block)], endpoint);
+  let call = viem.encodeFunctionData({ abi: mcAbi, args: [list] });
+  for (const n of names) { const a = artifact(n, c); call = call.replace(a.code.slice(2), `@${a.hash}@`); } // the meter puts the code in
+  const data = await ask('eth_call', [{ to: MULTICALL, gas: hex(gas), data: call }, hex(block)], endpoint);
   return viem.decodeFunctionResult({ abi: mcAbi, data }).slice(names.length).map((r, i) => {
     if (!r.success || r.returnData === '0x') return null;
     return viem.decodeFunctionResult(calls[i].on ? { abi: artifact(calls[i].on, c).abi, functionName: calls[i].fn, data: r.returnData } : { abi: calls[i].abi, data: r.returnData });
