@@ -87,7 +87,7 @@ export function summary(chain, c, { pool, older, links, block, trips, routes, st
   const [h0, h1] = Number.isFinite(s) ? holdings(pool.changes.filter((e) => e.b <= block), s) : [null, null];
   const [quote, other] = pool.zeroIsQuote ? [h0, h1] : [h1, h0];
   const perOther = (p, x) => { const q = sqrtOfState(p, x), y = usd.get(asset(otherSide(p, pool.other, c), c)); if (!(q > 0) || y === undefined) return null; return same(p.c0, pool.other, c) ? q * q * y : y / (q * q); };
-  const olds = older.map((p, i) => { const x = states[1 + i]; return { pool: p.pool, ok: usable(x), liquid: p.kind >= 2 ? x.reserve0 > 0n : x.liquidity > 0n, route: Boolean(trips[i]), price: usable(x) ? perOther(p, x) : null, ...(x.error !== '0x00000000' && { error: x.error }) }; });
+  const olds = older.map((p, i) => { const x = states[1 + i]; return { pool: p.pool, ok: usable(x), liquid: p.kind >= 2 ? x.reserve0 > 0n : x.liquidity > 0n, route: Boolean(trips[i]), price: usable(x) ? perOther(p, x) : null, ...(p.kind >= 2 && { heldUsd: Number(same(p.c0, pool.other, c) ? x.reserve1 : x.reserve0) * (usd.get(asset(otherSide(p, pool.other, c), c)) ?? NaN) }), ...(x.error !== '0x00000000' && { error: x.error }) }; });
   const prices = olds.filter((o) => o.ok && o.route && o.price !== null).map((o) => o.price);
   const best = prices.length ? Math.max(...prices) : null;
   const ownPrice = perOther(pool, own);
