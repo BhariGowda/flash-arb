@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/BhariGowda/flash-lab/actions/workflows/test.yml/badge.svg)](https://github.com/BhariGowda/flash-lab/actions/workflows/test.yml)
 
-Research on whether a newcomer can earn money with flash loans on Base, Robinhood Chain or Ethereum, by arbitrage between two pools or by Morpho Blue liquidations.
+Research on whether a newcomer can earn money with flash loans on Base, Robinhood Chain or Ethereum, by arbitrage between two pools or by liquidations on Morpho Blue and Euler V2.
 
 **The answer was no.** In three runs we saw 21,666 price gaps worth $73.95 on paper. When our quote was ready, the same trades still paid $0.08. The scanner only reads, and no transaction was sent.
 
@@ -15,10 +15,12 @@ Research on whether a newcomer can earn money with flash loans on Base, Robinhoo
 | Liquidations | Base | NO-GO | Top 25% of newcomers starts at $18.73 a month, unsold collateral included ($6.91 to $16.70 realized), needs $300 |
 | Liquidations | Robinhood Chain | NO-GO | $0.00 a month winnable without the largest event, needs more than $300 |
 | Liquidations | Ethereum | NO-GO | Top 25% of newcomers starts at $0.00 a month, realized cash only, needs $300 |
+| Liquidations, hard-to-sell collateral | Ethereum | NO-GO | 1 of 125 would have paid, $1.19 |
+| Liquidations, new markets | Morpho on three chains, Euler V2 on two | NO-GO | Bonus of at most $0.10 a month on Morpho and none on Euler, before costs. Needs $300 |
 
 NO-GO means the result missed our bar of $300 a month. $14.30 is that bar for one trading session, $300 spread over 21 trading days.
 
-Stock tokens were the only group with a pass rule for arbitrage. The liquidation numbers for Base and Ethereum are for the calm period, [without the crash of December 3 to 5](#the-crash-on-base). The one for Robinhood Chain covers all 60 days.
+Stock tokens were the only group with a pass rule for arbitrage. The liquidation numbers are for the calm period, [without the crash of December 3 to 5](#the-crash-on-base). Only the one in the row for Robinhood Chain alone covers all 60 days.
 
 ## What you can use here
 
@@ -71,6 +73,7 @@ flowchart LR
 - [Liquidations on Base and Robinhood Chain](docs/liquidation-study.md)
 - [Liquidations on Ethereum](docs/eth-liquidation-study.md)
 - [Selling hard-to-sell collateral](engine/unwind/STUDY.md): 125 liquidations that stood open, one would have paid, $1.19, NO-GO.
+- [Liquidations in new markets](engine/newmarkets/STUDY.md)
 
 ## Install and test
 

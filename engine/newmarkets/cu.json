@@ -1,0 +1,69 @@
+[
+ {
+  "stage": "0",
+  "what": "deployment blocks",
+  "start": 9490,
+  "end": 12070
+ },
+ {
+  "stage": "0",
+  "what": "creations on Robinhood Chain",
+  "start": 12302,
+  "end": 14558
+ },
+ {
+  "stage": "0",
+  "what": "creations on Ethereum",
+  "start": 12302,
+  "end": 18870
+ },
+ {
+  "stage": "0",
+  "what": "creations on Base, scan 2",
+  "start": 12302,
+  "end": 20310
+ },
+ {
+  "stage": "0",
+  "what": "creations on Base, scan 1",
+  "start": 12302,
+  "end": 113490
+ },
+ {
+  "stage": "0",
+  "what": "creations on Base, scan 1",
+  "start": 113490,
+  "end": 206730
+ },
+ {
+  "stage": "2",
+  "what": "Euler on Ethereum",
+  "start": 209310,
+  "end": 257592
+ },
+ {
+  "stage": "2",
+  "what": "Euler on Base",
+  "start": 256932,
+  "end": 276934
+ },
+ {
+  "stage": "2",
+  "what": "Euler on Base",
+  "start": 276934,
+  "end": 355756
+ },
+ {
+  "stage": "2",
+  "what": "price rule for Euler",
+  "start": 355756,
+  "end": 365688
+ },
+ {
+  "stage": "0",
+  "what": "creations on Base, scan 0",
+  "start": 366108,
+  "end": 499968,
+  "note": "The program wrote 453768 when one chunk failed, while its other requests went on until the limit of 500000 was reached. Set by hand to the last counter."
+ }
+]

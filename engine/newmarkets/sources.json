@@ -1,0 +1,24 @@
+{
+ "readOn": "2027-01-01",
+ "addresses": { "repository": "https://github.com/euler-xyz/euler-interfaces", "commit": "5f9bacae91f395efeb77ef448b6d21226ef85ad0" },
+ "verifiedSource": {
+  "service": "https://sourcify.dev",
+  "contracts": [
+   { "chain": "Ethereum", "what": "vault factory", "address": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e", "match": "exact_match" },
+   { "chain": "Base", "what": "vault factory", "address": "0x7F321498A801A191a93C840750ed637149dDf8D0", "match": "exact_match" },
+   { "chain": "Ethereum", "what": "vault implementation", "address": "0x8Ff1C814719096b61aBf00Bb46EAd0c9A529Dd7D", "match": "exact_match" },
+   { "chain": "Base", "what": "vault implementation", "address": "0x30a9A9654804F1e5b3291a86E83EdeD7cF281618", "match": "exact_match" }
+  ],
+  "implementationFilesTheSameOnBothChains": "52 of 52"
+ },
+ "liquidation": {
+  "file": "lib/euler-vault-kit/src/EVault/modules/Liquidation.sol",
+  "lines": {
+   "139": "uint256 discountFactor = collateralAdjustedValue * 1e18 / liqCache.liabilityValue;",
+   "144": "minDiscountFactor = 1e18 - uint256(1e18) * vaultStorage.maxLiquidationDiscount.toUint16() / CONFIG_SCALE;",
+   "146": "if (discountFactor < minDiscountFactor) discountFactor = minDiscountFactor;",
+   "167": "uint256 maxYieldValue = maxRepayValue * 1e18 / discountFactor;",
+   "243": "return block.timestamp < getLastAccountStatusCheckTimestamp(account) + vaultStorage.liquidationCoolOffTime;"
+  }
+ }
+}

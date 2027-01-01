@@ -1,0 +1,67 @@
+{
+ "source": "Routescan, module=logs, chain 1",
+ "checks": {
+  "CreateMarket": {
+   "from": 18883124,
+   "to": 26744763,
+   "node": 1959,
+   "explorer": 1958,
+   "explorerBroken": 6,
+   "explorerTwice": 0,
+   "same": 1952,
+   "onlyNode": [
+    {
+     "block": 20823820,
+     "tx": "0x22e44831d58f993b72ddaac65e629f606818dfcd08b36cd67b40d064caa602ef"
+    },
+    {
+     "block": 20823820,
+     "tx": "0xd652242008bbfbcd7d4f3b78a9d03d4d64936a5345c554d6064706dbe2c82e62"
+    },
+    {
+     "block": 20829838,
+     "tx": "0x4a3ee8632670dd2824bbb9ddbb9f6dd4a8770dddf77f1d4d8b54b436969d4482"
+    },
+    {
+     "block": 20834265,
+     "tx": "0x4d9292bf39ef3df932bc3ad5e7d4a8a7174cfc2670180298bb920ef3cb043605"
+    },
+    {
+     "block": 20837588,
+     "tx": "0x7cd59a01d29686515620347abb721d0a41a7fc3927e542c5445b07b1d7bbce49"
+    },
+    {
+     "block": 20841431,
+     "tx": "0xd97ee2212ee7ec0de74b7fbad0cc58c41a9f90d39a6718622f9985f9f6e47e22"
+    },
+    {
+     "block": 24678828,
+     "tx": "0x78e5445d52ea1f8bf8efd2f8e5b67fab7cd4a911e69dea9f0840c5ccec918bc3"
+    }
+   ],
+   "onlyExplorer": []
+  },
+  "ProxyCreated of the Euler factory": {
+   "from": 20529225,
+   "to": 26744763,
+   "node": 929,
+   "explorer": 929,
+   "explorerBroken": 0,
+   "explorerTwice": 0,
+   "same": 929,
+   "onlyNode": [],
+   "onlyExplorer": []
+  },
+  "Liquidate of Euler, any contract": {
+   "from": 26314395,
+   "to": 26744763,
+   "node": 89,
+   "explorer": 89,
+   "explorerBroken": 0,
+   "explorerTwice": 0,
+   "same": 89,
+   "onlyNode": [],
+   "onlyExplorer": []
+  }
+ }
+}
