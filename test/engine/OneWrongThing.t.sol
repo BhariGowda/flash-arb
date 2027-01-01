@@ -248,8 +248,8 @@ contract OneWrongThingTest is EngineBase {
             }
         }
         v3.setData(hex"00");
-        cake.setData(hex"00");
         _wrong(0, _err(FlashEngine.WrongData.selector));
+        cake.setData(hex"00");
         _wrong(1, _err(FlashEngine.WrongData.selector));
     }
 
