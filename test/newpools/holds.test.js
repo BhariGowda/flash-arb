@@ -1,7 +1,7 @@
 // node --test test/newpools/holds.test.js
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { verdict } from '../../engine/newpools/report.js';
+import { verdict, withoutHooks } from '../../engine/newpools/report.js';
 import { paidIn, second, third } from '../../engine/newpools/bounds.js';
 import { cap, inside, money, readable, rootAt } from '../../engine/newpools/holds.js';
 import { held } from '../../engine/newpools/calc.js';
@@ -76,4 +76,8 @@ test('a hook that changes the amounts of a swap can pay from anywhere, so the li
   const m = await money({ weth: '0xw' }, 'x', [{ p: pool(0x88), token: '0xt', worth: 1 }], 1); // decided without a call
   assert.equal(m.sum, null);
   assert.match(m.why, /changes the amounts/);
+});
+test('pools with a hook that changes the amounts can be counted as zero, and the others keep their bound', () => {
+  const b = { a: { usd: null, holds: { usd: null, why: 'the hook of 0x1 changes the amounts, so what it can pay cannot be read' } }, b: { usd: 9, holds: { usd: 7, why: null } } };
+  assert.deepEqual(withoutHooks(b), { a: { usd: 0 }, b: b.b });
 });

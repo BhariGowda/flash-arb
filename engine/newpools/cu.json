@@ -232,5 +232,89 @@
   "what": "hooks that refuse a swap on Robinhood Chain",
   "start": 2337778,
   "end": 2347512
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Robinhood Chain",
+  "start": 2508080,
+  "end": 2523260
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 2475756,
+  "end": 2591936
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + 0",
+  "start": 1575304,
+  "end": 2614476
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 2613164,
+  "end": 2619806
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, swaps",
+  "start": 2347590,
+  "end": 2757466
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 2337752,
+  "end": 2838712
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, pools",
+  "start": 2838842,
+  "end": 3019848
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 3024252,
+  "end": 3037060
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 2337726,
+  "end": 3275192
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 3298596,
+  "end": 3418114
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 3446634,
+  "end": 3556034
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 3037172,
+  "end": 3585918
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Robinhood Chain",
+  "start": 3587786,
+  "end": 3596230
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 3587786,
+  "end": 3620446
  }
 ]

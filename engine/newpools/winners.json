@@ -8,19 +8,19 @@
    "same transaction": 7
   },
   "profitable": {
-   "later": 67,
+   "later": 72,
    "up to F + L": 23,
-   "none seen": 12,
+   "none seen": 14,
    "same block": 6,
    "same transaction": 1
   },
-  "read": 97,
-  "alsoTradedAnOlderPool": 80,
+  "read": 102,
+  "alsoTradedAnOlderPool": 85,
   "paidAboveTheBaseFee": 7,
   "tipWei": "52066113711088",
   "senders": 72,
   "callers": {
-   "0x3e20e4b668772acb0245e15e8393ca29cdcbf831": 14,
+   "0x3e20e4b668772acb0245e15e8393ca29cdcbf831": 19,
    "0x32ea82c2b03cb072afd67af9041822c9caa922a8": 6,
    "0x8876789976decbfcbbbe364623c63652db8c0904": 5,
    "0xe8852602f84e04e284286d8db01a41edd0ccefb0": 5,
@@ -208,6 +208,20 @@
     "caller": "0x9e90b6b4131087358cf3b032b524b73117c54534",
     "buysOther": false,
     "quoteRaw": "4687007",
+    "older": true,
+    "tipWei": "0"
+   },
+   {
+    "pool": "0x0cbc0e9698c7930f7f5a11e2188f5ff04cfb9d360e94fe633a0c2c162b33619a",
+    "net": 0.5852630459064464,
+    "when": "later",
+    "blocks": 1364572,
+    "seconds": 141943,
+    "tx": "0x6bdb087bdd29e3f40c9f63005db25f8f61deccae52af6f5c77190a6402a946df",
+    "from": "0x36af22df5fd3cc170a80fbd7d4f33ecfb74b211d",
+    "caller": "0x3e20e4b668772acb0245e15e8393ca29cdcbf831",
+    "buysOther": false,
+    "quoteRaw": "1565417",
     "older": true,
     "tipWei": "0"
    },
@@ -828,6 +842,20 @@
     "tipWei": "0"
    },
    {
+    "pool": "0xa2beb1b45d35d931bf5c9e0d3224d373b3f9a438cb47e649ea09d83dd1983c84",
+    "net": 0.03197214774118137,
+    "when": "later",
+    "blocks": 31698,
+    "seconds": 3450,
+    "tx": "0xc943cce8258397ff46f864e36545f9cde155197e5e8897972d0ad47752d07b2b",
+    "from": "0x36af22df5fd3cc170a80fbd7d4f33ecfb74b211d",
+    "caller": "0x3e20e4b668772acb0245e15e8393ca29cdcbf831",
+    "buysOther": false,
+    "quoteRaw": "719222",
+    "older": true,
+    "tipWei": "0"
+   },
+   {
     "pool": "0x4ad84481b5c1f2d1ee68bacfd7ad7723d373c5e57b59b801080473085884c81c",
     "net": 0.029667811576827866,
     "when": "later",
@@ -1248,6 +1276,20 @@
     "tipWei": "0"
    },
    {
+    "pool": "0x5fa00e45e6baba60060a0aed1a87b0c127e864727514c7c5e3eab9327ae742e0",
+    "net": 0.0028466962020649023,
+    "when": "later",
+    "blocks": 20794,
+    "seconds": 2112,
+    "tx": "0x8d384a6416bd9e747e58e9d4082a30a18b750016dc90d0c47edf3f9964b73cbe",
+    "from": "0x36af22df5fd3cc170a80fbd7d4f33ecfb74b211d",
+    "caller": "0x3e20e4b668772acb0245e15e8393ca29cdcbf831",
+    "buysOther": false,
+    "quoteRaw": "592501",
+    "older": true,
+    "tipWei": "0"
+   },
+   {
     "pool": "0x49a02de134345a994e7fbbc30fd5a1ec6de12da3f07523232ea8ec1b9dcd3035",
     "net": 0.0024553948161154648,
     "when": "up to F + L",
@@ -1258,6 +1300,20 @@
     "caller": "0x4fa3a2881c58743f9b71c66e6e988700f356fb47",
     "buysOther": false,
     "quoteRaw": "1003193793",
+    "older": true,
+    "tipWei": "0"
+   },
+   {
+    "pool": "0x6213c3ea36c61ec0597be63be94df5d0ca2844b6f85604c25ef60c29634c7467",
+    "net": 0.0023920191452768413,
+    "when": "later",
+    "blocks": 21086,
+    "seconds": 2142,
+    "tx": "0x8d384a6416bd9e747e58e9d4082a30a18b750016dc90d0c47edf3f9964b73cbe",
+    "from": "0x36af22df5fd3cc170a80fbd7d4f33ecfb74b211d",
+    "caller": "0x3e20e4b668772acb0245e15e8393ca29cdcbf831",
+    "buysOther": false,
+    "quoteRaw": "592198",
     "older": true,
     "tipWei": "0"
    },
@@ -1286,6 +1342,20 @@
     "caller": "0x3e20e4b668772acb0245e15e8393ca29cdcbf831",
     "buysOther": false,
     "quoteRaw": "930493",
+    "older": true,
+    "tipWei": "0"
+   },
+   {
+    "pool": "0x777f2ef4d549144c28746b1958b0574f5eb1ca7232e12c0c86aa51d5df779e72",
+    "net": 0.0022428273158044687,
+    "when": "later",
+    "blocks": 20777,
+    "seconds": 2110,
+    "tx": "0x8d384a6416bd9e747e58e9d4082a30a18b750016dc90d0c47edf3f9964b73cbe",
+    "from": "0x36af22df5fd3cc170a80fbd7d4f33ecfb74b211d",
+    "caller": "0x3e20e4b668772acb0245e15e8393ca29cdcbf831",
+    "buysOther": false,
+    "quoteRaw": "592211",
     "older": true,
     "tipWei": "0"
    },
