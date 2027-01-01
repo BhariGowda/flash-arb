@@ -5,8 +5,9 @@ import { gate } from '../../engine/newpools/calc.js';
 import { bestPrefix, classify, gasOf, TX_BYTES } from '../../engine/newpools/classify.js';
 import { depth, impossible } from '../../engine/newpools/links.js';
 import { hit } from '../../engine/newpools/base-older.js';
+import { viem } from '../../engine/newpools/rpc.js';
 import { expected, small } from '../../engine/newpools/trial.js';
-import { linksAt, pack, paying, together } from '../../engine/newpools/screen.js';
+import { linksAt, pack, paying, summary, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
 
 const c = CHAINS.robinhood;
@@ -104,4 +105,17 @@ test('a word of the finder becomes a pool with its tokens in order', () => {
   const [x, y] = ['0x00000000000000000000000000000000000000ff', '0x0000000000000000000000000000000000000001'];
   const p = hit(0n << 208n | 0n << 192n | 1n << 176n | 1n << 160n | 0xabn, [x], [y], [{}, { name: 'n', kind: 1, by: 'spacing', values: [1, 50] }]);
   assert.deepEqual(p, { kind: 1, name: 'n', c0: y, c1: x, spacing: 50, pool: '0x00000000000000000000000000000000000000ab', block: 0, log: 0 });
+});
+test('a token that can be bought but not sold ends as NOT SELLABLE, from the answer of the contract to the class', () => {
+  const f = JSON.parse(readFileSync(new URL('cannot-be-sold.json', import.meta.url), 'utf8')); // written by test_scoutSeesATokenThatCannotBeSold
+  assert.equal(viem.keccak256(f.told), f.keccak256);
+  const abi = JSON.parse(readFileSync(new URL('../../out/NewPools.sol/Scout.json', import.meta.url), 'utf8')).abi;
+  const t = viem.decodeFunctionResult({ abi, functionName: 'scout', data: f.told });
+  const usdg = '0x5fc5360d0400a0fd4f2af552add042d716f1d168', x = '0xffffffffffffffffffffffffffffffffffffffff';
+  const pool = { c0: usdg, c1: x, quote: usdg, other: x, zeroIsQuote: true, changes: [{ b: 1, lo: -60, up: 12000, d: '1000000000000' }] };
+  const q = { used: [{ kind: 2, pool: '0x01', c0: usdg, c1: x, fee: 3000, y: 0 }], ys: [usdg], ask: { there: [[]], back: [[]] } };
+  const r = { looked: 0, notLooked: 0, ...summary('robinhood', c, pool, q, t, gas, 1) };
+  assert.deepEqual([r.bought, r.soldBack, r.wentThrough], [true, false, 0]);
+  assert.equal(classify('robinhood', r).cls, 'NOT SELLABLE');
+  for (const more of [{ passBuy: 0, passSell: 0 }, { bound: 1 }, { bound: null }]) assert.equal(classify('robinhood', { ...r, ...more }).cls, 'NOT SELLABLE'); // never NO OLDER ROUTE or DROPPED
 });

@@ -43,3 +43,10 @@ The V4 pool of ETH and `0x4fc59c42` was listed with a depth of $1,495,708,737,72
 this pool sits at the edge of a narrow range that is filled with a token that costs nothing, so its liquidity is huge. It really pays $0.80 of ETH when the
 price moves by one percent. The same formula gave $2,874,050 for another pool that pays $28,475. The depth is now measured with real swaps: what has to go in
 and what comes out when the price moves by one percent, and the smaller one counts.
+
+### Checks of the simulation before the large run counts
+
+Three real round trips between a new V4 pool and an older pool were run again on the state at the end of the block before. For a profit of $120.64 the
+simulation finds $217.77, and its first trade has the same route and size. For $3.90 it finds $3.91. For the third one, $7.58, it finds nothing, because
+the gap was opened by another transaction earlier in the same block. All three are from one new pool, so they do not prove other kinds of routes. A token
+that can be bought but not sold gets the class NOT SELLABLE in a test that goes from the contract to the class. The numbers are in `control.json`.

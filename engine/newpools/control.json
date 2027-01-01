@@ -1,0 +1,140 @@
+{
+ "reverts": {
+  "pools": 189,
+  "swap": 54,
+  "roundTrip": 0,
+  "allSwapsOfOneDirection": 0,
+  "notRead": 0,
+  "errors": {
+   "0x7c9c6e8f": 32,
+   "0x90bfb865": 42,
+   "0x684fdc84": 1,
+   "0x1e048e1d": 2,
+   "0xffffffff": 5
+  },
+  "soldBackFailed": 1,
+  "soldBackFailedButATripWentThrough": 1
+ },
+ "positive": {
+  "looked": 30,
+  "found": 6,
+  "cu": 2816,
+  "all": [
+   {
+    "tx": "0x4615bf288a3b4540b8c10a452fe67c81fde98113f9d7009e265fa9890d05a367",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "block": 108407356,
+    "profit": 120.63527298421634
+   },
+   {
+    "tx": "0xa787ce44c78f46f01677e7f168dcf532b5a57d8fb0f406199e4679e6b3f22140",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "block": 108407365,
+    "profit": 7.5801959137233395
+   },
+   {
+    "tx": "0x7c9e1044eb0cf6fa2922dc220b84ee1ca43bdce7736510240a50a79bf6a405b9",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "block": 108407367,
+    "profit": 3.896841481809699
+   },
+   {
+    "tx": "0x3e9830ef4d1ca3e0d19dbeb22c61c0820fefc20e38c6232c62dd717e8c566e6c",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "block": 108407362,
+    "profit": 1.7026503962239965
+   },
+   {
+    "tx": "0x8592e6933636bbbf240de4dbda0f68f025ab97e0fc50a67848dfd2418c46b73a",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "block": 108407366,
+    "profit": 1.014544853060769
+   },
+   {
+    "tx": "0x5fe473743e335b7ca9906cc2e538c6ef3ff669edbee9f9a15aef6da662b78436",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "block": 108407360,
+    "profit": 0.7471182157653383
+   }
+  ],
+  "chosen": [
+   {
+    "tx": "0x4615bf288a3b4540b8c10a452fe67c81fde98113f9d7009e265fa9890d05a367",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "other": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+    "first": 108407355,
+    "block": 108407356,
+    "index": 5,
+    "swaps": 3,
+    "profit": 120.63527298421634,
+    "gas": 0.029382015783656866,
+    "sameBlockBefore": 2,
+    "ours": 217.77114605557185,
+    "class": "PROFITABLE",
+    "looked": 112,
+    "notLooked": 0,
+    "trades": [
+     [
+      "buyOld",
+      "0x6707aeac7d0e519b083219d27bb427364363183a",
+      19120.61,
+      153.38
+     ],
+     [
+      "buyOld",
+      "0x1e8ba156af0343a50f8d6397c9799e61a3187b36223a154819ddcb4f872e38b4",
+      5214.26,
+      53.01
+     ],
+     [
+      "buyOld",
+      "0x007a13fa152f6dc383cad20a8eaab4e1e2538b606936eae2a424f8aa47d6db31",
+      3618.5,
+      11.44
+     ]
+    ]
+   },
+   {
+    "tx": "0xa787ce44c78f46f01677e7f168dcf532b5a57d8fb0f406199e4679e6b3f22140",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "other": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+    "first": 108407355,
+    "block": 108407365,
+    "index": 73,
+    "swaps": 3,
+    "profit": 7.5801959137233395,
+    "gas": 0.031306604969845345,
+    "sameBlockBefore": 1,
+    "ours": 0,
+    "class": "NOT PROFITABLE",
+    "looked": 112,
+    "notLooked": 0,
+    "trades": []
+   },
+   {
+    "tx": "0x7c9e1044eb0cf6fa2922dc220b84ee1ca43bdce7736510240a50a79bf6a405b9",
+    "pool": "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd",
+    "other": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+    "first": 108407355,
+    "block": 108407367,
+    "index": 18,
+    "swaps": 3,
+    "profit": 3.896841481809699,
+    "gas": 0.03748968281990624,
+    "sameBlockBefore": 0,
+    "ours": 3.906113304740936,
+    "class": "PROFITABLE",
+    "looked": 112,
+    "notLooked": 0,
+    "trades": [
+     [
+      "buyOld",
+      "0x6707aeac7d0e519b083219d27bb427364363183a",
+      2553.72,
+      3.93
+     ]
+    ]
+   }
+  ]
+ }
+}

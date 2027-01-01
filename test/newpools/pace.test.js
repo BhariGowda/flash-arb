@@ -1,3 +1,8 @@
+import { spawn } from 'node:child_process';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { lock } from '../../engine/newpools/rpc.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Pace, REFUSED } from '../../engine/newpools/pace.js';
@@ -22,4 +27,14 @@ test('a request that throws gives its place back', async () => {
   const p = new Pace({ width: 1, perSecond: 300 });
   await assert.rejects(p.run(1, async () => { throw new Error('x'); }));
   assert.equal(await p.run(1, async () => ({ value: 7 })), 7);
+});
+test('only one copy of a program runs, and what a stopped one left behind is no lock', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'newpools-'));
+  const open = lock('round trips', dir);
+  assert.equal(readFileSync(join(dir, 'lock-round-trips'), 'utf8'), String(process.pid));
+  open();
+  writeFileSync(join(dir, 'lock-round-trips'), '999999999');
+  lock('round trips', dir)();
+  const other = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 20000)', 'newpools']);
+  try { writeFileSync(join(dir, 'lock-round-trips'), String(other.pid)); assert.throws(() => lock('round trips', dir), /already running/); } finally { other.kill(); }
 });

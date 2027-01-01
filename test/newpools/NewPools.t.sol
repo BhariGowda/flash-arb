@@ -101,6 +101,7 @@ contract Pair {
 }
 
 contract NewPoolsTest is Test {
+    bytes32 internal constant HASH = 0x4fc8cabdce06fbce89498040ea231212723318974eb8a682f381a45c0948d11d;
     Manager internal m;
     Token internal q;
     Token internal x;
@@ -268,5 +269,7 @@ contract NewPoolsTest is Test {
         assertEq(t.soldBack, 0);
         assertEq(t.found.length, 0);
         assertEq(t.seen[0].flags & 12, 0);
+        emit log_bytes(abi.encode(t)); // the same bytes are in cannot-be-sold.json, where a Node test takes them to the class
+        assertEq(keccak256(abi.encode(t)), HASH);
     }
 }

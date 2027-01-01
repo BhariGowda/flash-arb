@@ -88,5 +88,29 @@
   "what": "older pools on Base, factories",
   "start": 302006,
   "end": 320358
+ },
+ {
+  "stage": "check",
+  "what": "control reverts",
+  "start": 416168,
+  "end": 475648
+ },
+ {
+  "stage": "check",
+  "what": "control find",
+  "start": 452894,
+  "end": 480460
+ },
+ {
+  "stage": "check",
+  "what": "control find",
+  "start": 482596,
+  "end": 486720
+ },
+ {
+  "stage": "check",
+  "what": "control find",
+  "start": 490354,
+  "end": 497190
  }
 ]

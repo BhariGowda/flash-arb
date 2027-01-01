@@ -1,7 +1,7 @@
 // How this study asks a node: through the meter of this study (engine/newpools/meter.js). The meter keeps the pace: up to 5 requests at once to the
 // configured nodes, one at a time to the free ones.
 // The meter keeps calls at a named block. Logs, receipts and transactions are kept here, next to its counter and outside the repository.
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -32,7 +32,7 @@ async function send(method, params, endpoint) {
     let j;
     try { j = await (await fetch(`http://127.0.0.2:${PORT}/${endpoint}`, { method: 'POST', body: JSON.stringify({ id: 1, method, params }) })).json(); } catch (e) { j = { error: { message: hide(e.message) } }; }
     if (!j.error) return j.result;
-    if (n < 20 && /fetch failed/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
+    if (n < 20 && /fetch failed|terminated|socket|JSON input/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
     if (n < 2 && /JSON input|HTTP (429|5\d\d)|per second/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 2000 * 2 ** n)); continue; }
     throw new RpcError(j.error);
   }
@@ -51,6 +51,24 @@ export const cu = async () => (await (await fetch(`http://127.0.0.2:${PORT}/`)).
 const SPENT = new URL('cu.json', import.meta.url);
 /// Runs fn and writes down the counter before and after it. Answers that were kept cost nothing, so a rerun adds no line.
 export async function spent(stage, what, fn) {
+  const open = lock(what);
+  try { return await count(stage, what, fn); } finally { open(); }
+}
+/// One copy of each program. The file holds the process ID, so what a stopped program left behind is no lock.
+export function lock(what, dir = DIR) {
+  const file = join(dir, `lock-${what.replace(/[^a-z0-9]+/gi, '-')}`);
+  const alive = (pid) => { try { return readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes('newpools'); } catch { return false; } };
+  for (let n = 0; ; n++) {
+    try { writeFileSync(file, String(process.pid), { flag: 'wx' }); break; } catch (e) {
+      if (e.code !== 'EEXIST' || n > 3) throw e;
+      const pid = Number(readFileSync(file, 'utf8'));
+      if (pid !== process.pid && alive(pid)) throw new Error(`"${what}" is already running as process ${pid}`);
+      unlinkSync(file);
+    }
+  }
+  return () => unlinkSync(file);
+}
+async function count(stage, what, fn) {
   const start = await cu();
   try { return await fn(); } finally {
     const end = await cu();
