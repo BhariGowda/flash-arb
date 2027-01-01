@@ -16,7 +16,7 @@ engine/newpools/all.sh stop       # stops only what this script started
 
 - Logs and data are in `~/.cache/flash-lab-newpools`: `logs/steps.log` for the steps, `logs/<step>.log` for each one, `scout/` for the saved pools.
 - A step that is finished leaves `logs/<step>.done`. Delete that file to let a step run again. Saved pools and parts are not asked again.
-- The computer does not go to sleep while it runs. Closing the lid can still suspend it, depending on the settings. After that `start` goes on.
+- The computer does not go to sleep while it runs, also not with a closed lid. After a shutdown `start` goes on.
 - The meter stops at 7,800,000 compute units. The last 200,000 are for the final checks: `FINAL=1 node engine/newpools/meter.js`, with all.sh stopped.
 - Do not change `test/newpools/NewPools.sol` while the runs are not finished. Saved lines are only valid for the contract that made them (`code`).
 

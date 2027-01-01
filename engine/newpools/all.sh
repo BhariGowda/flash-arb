@@ -58,7 +58,7 @@ case "${1:-}" in
     wait $T $L; mark "everything is finished or stopped"; kill $M; kill -- -$$ ;;
   start)
     if ! flock -n "$DIR/all.lock" true; then echo "already running"; exit 0; fi
-    setsid nohup systemd-inhibit --what=sleep:idle --who=flash-lab --why="new pool study" --mode=block setsid --wait "$PWD/engine/newpools/all.sh" run < /dev/null 2>&1 | say start &
+    setsid nohup systemd-inhibit --what=sleep:idle:handle-lid-switch --who=flash-lab --why="new pool study" --mode=block setsid --wait "$PWD/engine/newpools/all.sh" run < /dev/null 2>&1 | say start &
     sleep 2; flock -n "$DIR/all.lock" true && echo "did not start, see $LOG/start.log" || echo "started" ;;
   stop)
     if flock -n "$DIR/all.lock" true; then echo "not running"; else kill -- "-$(cat "$DIR/all.pid")" && echo "stopped"; fi ;;
