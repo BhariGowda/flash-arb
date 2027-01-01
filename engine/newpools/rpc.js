@@ -32,7 +32,7 @@ async function send(method, params, endpoint) {
     let j;
     try { j = await (await fetch(`http://127.0.0.2:${PORT}/${endpoint}`, { method: 'POST', body: JSON.stringify({ id: 1, method, params }) })).json(); } catch (e) { j = { error: { message: hide(e.message) } }; }
     if (!j.error) return j.result;
-    if (n < 20 && /fetch failed|terminated|socket|JSON input/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
+    if (n < 40 && /fetch failed|terminated|socket|JSON input/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 1500)); continue; } // the meter is being restarted
     if (n < 2 && /JSON input|HTTP (429|5\d\d)|per second/i.test(j.error.message ?? '')) { await new Promise((r) => setTimeout(r, 2000 * 2 ** n)); continue; }
     throw new RpcError(j.error);
   }
@@ -46,7 +46,10 @@ export function ask(method, params, endpoint, { keep = KEEP.has(method) } = {}) 
     return v;
   });
 }
-export const cu = async () => (await (await fetch(`http://127.0.0.2:${PORT}/`)).json()).total;
+/// The counter of the meter. Waits up to a minute when the meter is being restarted.
+export async function cu() {
+  for (let n = 0; ; n++) try { return (await (await fetch(`http://127.0.0.2:${PORT}/`)).json()).total; } catch (e) { if (n >= 40) throw new RpcError(e); await new Promise((r) => setTimeout(r, 1500)); }
+}
 
 const SPENT = new URL('cu.json', import.meta.url);
 /// Runs fn and writes down the counter before and after it. Answers that were kept cost nothing, so a rerun adds no line.

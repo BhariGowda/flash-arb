@@ -18,6 +18,7 @@ engine/newpools/all.sh stop       # stops only what this script started
 - A step that is finished leaves `logs/<step>.done`. Delete that file to let a step run again. Saved pools and parts are not asked again.
 - The computer does not go to sleep while it runs, also not with a closed lid. After a shutdown `start` goes on.
 - The meter stops at 7,800,000 compute units. The last 200,000 are for the final checks: `FINAL=1 node engine/newpools/meter.js`, with all.sh stopped.
+- The meter puts its kept answers into `old-answers/` at 300 MB and restarts. The programs wait for it. This and a full stop and start were tested.
 - Do not change `test/newpools/NewPools.sol` while the runs are not finished. Saved lines are only valid for the contract that made them (`code`).
 
 Steps, in two rows at the same time: Robinhood Chain at F + L, then at F and at F + 2L (only bounds of $5 or more). Next to it the liquidity of the new

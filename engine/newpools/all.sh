@@ -9,7 +9,7 @@
 set -u
 cd "$(dirname "$0")/../.."
 DIR="${METER_DIR:-$HOME/.cache/flash-lab-newpools}"; LOG="$DIR/logs"; mkdir -p "$LOG"
-STOP_AT=7800000; BIG=1500000000
+STOP_AT=7800000; BIG=300000000 # bytes. Node cannot read a file of more than 512 MB as one text, and the meter does that when it starts
 say() { sed -u -E 's#(https?|wss?)://[^ "]+#<rpc>#g' >> "$LOG/$1.log"; }
 mark() { echo "$(date -u +%FT%TZ) $*" | say steps; }
 # A step that is finished leaves a file. One that fails is tried again three times.
