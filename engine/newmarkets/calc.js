@@ -1,5 +1,5 @@
 // The sums of the study. Nothing here reads a file or the network.
-import { DAYS, GATE, perMonth } from '../unwind/gate.js';
+import { DAYS, GATE, perMonth, verdict as gateVerdict } from '../unwind/gate.js';
 import { merge } from '../unwind/merge.js';
 
 export const DAY = 86_400;
@@ -57,18 +57,46 @@ export function early(e) {
 }
 
 /// The ceiling, a filter and never profit: bonus of the calm events of new markets with a delay of at least L, merged like in the gate, without the
-/// largest one. heldBefore(event) is the collateral of the position at the end of the block before the event. limitDays 7 gives the row that is only shown.
-export function ceiling(events, heldBefore = () => 0n, { limitDays = NEW_DAYS, extra = 0, month = (e) => e.time.slice(0, 7) } = {}) {
-  const open = events.filter((e) => e.calm && isNew(e.age, limitDays) && e.delay !== null && e.delay >= e.wait + extra);
-  const canonical = new Set(merge(open, heldBefore).map((g) => g.canonical));
-  const own = open.filter((e) => canonical.has(e.id)).sort((a, b) => (b.bonusUsd ?? 0) - (a.bonusUsd ?? 0) || (a.id < b.id ? -1 : 1));
+/// largest one. heldBefore(event) is the collateral of the position at the end of the block before the event.
+/// Only shown: limitDays 7, extra blocks on top of L, crash true for all 60 days, withoutBest true to leave out the market with the most bonus.
+export function ceiling(events, { heldBefore = () => 0n, limitDays = NEW_DAYS, extra = 0, crash = false, withoutBest = false } = {}) {
+  const open = events.filter((e) => (crash || e.calm) && isNew(e.age, limitDays) && e.delay !== null && e.delay >= e.wait + extra);
+  const groups = merge(open, heldBefore);
+  const canonical = new Set(groups.map((g) => g.canonical));
+  let own = open.filter((e) => canonical.has(e.id));
+  let best = null;
+  if (withoutBest) {
+    const by = new Map();
+    for (const e of own) by.set(e.market, (by.get(e.market) ?? 0) + (e.bonusUsd ?? 0));
+    best = [...by].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? null;
+    own = own.filter((e) => e.market !== best);
+  }
+  own.sort((a, b) => (b.bonusUsd ?? 0) - (a.bonusUsd ?? 0) || (a.id < b.id ? -1 : 1));
   const rest = own.slice(1);
   const of = (l) => sum(l.map((e) => e.bonusUsd ?? 0));
-  const usd = perMonth(of(rest), DAYS.calm);
-  return {
-    events: open.length, merged: open.length - own.length, unknownBonus: own.filter((e) => e.bonusUsd === null).length, bonusUsd: of(own), removed: own[0]?.id ?? null, removedUsd: own[0]?.bonusUsd ?? 0,
-    monthUsd: usd, novemberUsd: of(rest.filter((e) => month(e) === '2026-11')), decemberUsd: of(rest.filter((e) => month(e) === '2026-12')), left: usd > GATE.usdAMonth || own.some((e) => e.bonusUsd === null),
-  };
+  const month = (m) => of(rest.filter((e) => e.time.slice(0, 7) === m));
+  const monthUsd = perMonth(of(rest), crash ? DAYS.all : DAYS.calm);
+  const unknownBonus = own.filter((e) => e.bonusUsd === null).length;
+  return { events: open.length, ids: open.map((e) => e.id), mergedInto: Object.fromEntries(groups.flatMap((g) => g.members.filter((id) => id !== g.canonical).map((id) => [id, g.canonical]))), unknownBonus, leftOutMarket: best, bonusUsd: of(own), removed: own[0]?.id ?? null, removedUsd: own[0]?.bonusUsd ?? 0, monthUsd, novemberUsd: month('2026-11'), decemberUsd: month('2026-12'), left: monthUsd > GATE.usdAMonth || unknownBonus > 0 };
+}
+
+export const CLASSES = ['not a vault of Euler', 'left out by the price rule', 'self-liquidation', 'crash period', 'older than 30 days', 'delay unknown', 'delay under L', 'merged', 'under the ceiling', 'NOT CHECKED', 'UNKNOWN', 'not profitable', 'profitable'];
+/// The class of one event. c is the ceiling of its group, simulated(id) what Stage 3 found, if it ran.
+export function classify(e, c, simulated = () => null) {
+  if (e.excluded) return 'left out by the price rule';
+  if (e.self) return 'self-liquidation';
+  const first = early(e);
+  if (first) return first;
+  if (e.id in c.mergedInto) return 'merged';
+  if (!c.left) return 'under the ceiling';
+  return simulated(e.id)?.class ?? 'NOT CHECKED';
+}
+/// The verdict of a group: its ceiling, and then the gate of the unwind study with the classes of its calm events in new markets.
+export function verdict(c, events, simulated = () => null) {
+  const asked = events.filter((e) => !early(e) && !e.excluded && !e.self).map((e) => ({ id: e.id, time: e.time, class: classify(e, c, simulated), netUsd: simulated(e.id)?.netUsd ?? 0 }));
+  // The gate knows this class under the name it has in the unwind study. Both add nothing.
+  const v = gateVerdict(asked.map((e) => ({ ...e, class: e.class === 'under the ceiling' ? 'collateral dropped in Stage 1' : e.class })));
+  return { ...v, verdict: c.left ? v.verdict : 'NO-GO', why: [...(c.left ? [] : [`the ceiling is at or under $${GATE.usdAMonth} a month`]), ...v.why], simulated: c.left };
 }
 
 /// Every event in exactly one class. classOf gives the class of each event. Throws when the sum does not match.
