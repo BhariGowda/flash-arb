@@ -46,7 +46,9 @@ function save(chain, part, got) {
   renameSync(`${f}.part`, f);
 }
 
+const STEP = { 'base.thirdweb': 1000 }; // the most blocks that a node takes in one request
 export async function readChunk(c, part, endpoint = c.scan.endpoint) {
+  if (part[1] - part[0] >= (STEP[endpoint] ?? Infinity)) { const out = []; for (const p of chunks(part[0], part[1], STEP[endpoint])) out.push(...await readChunk(c, p, endpoint)); return out; }
   try {
     const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [INITIALIZE], fromBlock: hex(part[0]), toBlock: hex(part[1]) }], endpoint, { keep: false });
     if (!Array.isArray(logs)) throw new Error(`blocks ${part}: no list of logs`);

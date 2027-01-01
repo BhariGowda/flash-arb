@@ -1,7 +1,7 @@
 # Handoff notes of the new pool study
 
 Branch `feat/new-pool-study`, started from master at `0a2b534`. Nothing was pushed. The task is in `~/Downloads/prompt-a-new-pools.md`, the amendments are
-in STUDY.md. There is no verdict yet.
+in STUDY.md. The verdict is in STUDY.md under Results, preliminary until both chains are finished.
 
 ## The long runs
 
@@ -50,15 +50,25 @@ pools on Base, the older V4 pools on Base, the first swaps on Robinhood Chain an
 
    The third one shows a limit: gaps that open and close inside one block are not seen at the end of a block. No mistake was found, so the run goes on.
 
+## Since 2027-01-02
+
+- 25,624 saved pools for 25,621 candidates: three pools had two lines, because their search had failed and they were asked again after a restart. The later line
+  counts (`latest` in run.js). None was missing and none was too many. The gate refuses a pool that is there twice.
+- All 30 unfinished searches and the 28 pools without an answer on Robinhood Chain are closed, see amendments 10 and 11 in STUDY.md.
+- `robinhood-L` was run again for about 1,590 pools where the pool that changes a token did not work at that block. Other ones for the same token are tried now.
+- Hooks: `refused.js robinhood`, then `refused.js robinhood swaps`, then `refused.js robinhood pools` writes hooks-robinhood.json. results.js reads it.
+- The tighter bound: `bounds.js robinhood` after results.js. The proof and when it was added are in STUDY.md.
+- Order for a chain: run.js, refused.js (three times), results.js, bounds.js, report.js. report.js needs no network.
+- The free node for the lists of Base refused them from 2027-01-01 18:17 UTC on, and all.sh gave up the older V4 pools at part 1,432 of 2,800. They are read from
+  base.thirdweb now, 1,000 blocks in one request, outside of all.sh: `node engine/newpools/base-older.js v4`. The first swaps use base.pocket. The
+  configured node takes only 10 blocks in one request for logs. Some nodes behind base.pocket have no old blocks, so 20 random parts have to be compared.
+
 ## Still open
 
-- Base: links (`links.js base`, after the lists), `reconcile.js base`, a trial, then `run.js base L`. The code for the factories was only tested on the
-  answer of one call. For every Base pool that pays, check that the older pool had code at block F - 1.
-- `reconcile.js robinhood` again, because the number of candidates changed with the new links (25,583 to 25,621).
-- `results.js` for both chains. It applies the rule on shared pools and was not run on real results yet.
-- `report.js` has the totals, the verdict and the sensitivities. The writing of verdict.json and of the report is still missing, and so are the first
-  traders and payments to builders.
-- Pools with a swap that ran out of gas: read the limit for one transaction on both chains and say whether such a swap could be sent at all.
+- Base: the older V4 pools, the comparison of 20 parts, `links.js base`, `reconcile.js base`, a trial, then `run.js base L`, `0` and `2L`, and the steps above.
+  results.js checks for every Base pool that pays that the older pool had code at block F - 1.
+- F and F + 2L on Robinhood Chain (all.sh), then `results.js robinhood 0` and `results.js robinhood 2L`.
+- First traders and payments to builders are not in the report yet.
 
 ## Limits to write into the report
 

@@ -1,5 +1,6 @@
 {
  "verdict": "INCONCLUSIVE",
+ "verdictWithTheTighterBound": null,
  "complete": false,
  "now": {
   "events": 108,

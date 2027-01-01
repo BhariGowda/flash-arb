@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { aggregate, sensitivity, verdict } from '../../engine/newpools/report.js';
 import { oldLeg, takes } from '../../engine/newpools/results.js';
+import { second } from '../../engine/newpools/bounds.js';
 import { firstOf, waitingList } from '../../engine/newpools/swaps.js';
 
 const nov = Date.parse('2026-11-10T00:00:00Z') / 1000, dec = Date.parse('2026-12-10T00:00:00Z') / 1000, crash = Date.parse('2026-12-04T00:00:00Z') / 1000;
@@ -42,4 +43,13 @@ test('a trade takes the paid token out of the older pool when it sells there, an
   assert.deepEqual(takes({ way: 'buyOld', inUsd: 10, usd: 2 }), { side: 'other', amount: 10 });
   assert.equal(oldLeg({ way: 'buyNew', old: 'v3', legs }).target, 'v3');
   assert.equal(oldLeg({ way: 'buyNew', old: '0xid', legs: [{ kind: 0 }, { kind: 0, n: 1 }, { kind: 1, target: 'link' }] }).n, 1);
+});
+test('the tighter bound only replaces the bound of an open pool, and never makes it larger', () => {
+  const open = (id, ts, bound) => ({ id, chain: 'base', ts, calm: true, cls: 'UNKNOWN', net: 0, bound });
+  const pools = [open('a', nov, 1e9), open('b', nov, 1e9), open('c', dec, 1e9), open('d', dec, null)];
+  assert.equal(verdict([{ chain: 'base', pools }]).gate.verdict, 'INCONCLUSIVE');
+  const bounds = { a: { usd: 2 }, b: { usd: 3 }, c: { usd: 4 }, d: { usd: 1 } };
+  assert.equal(verdict([{ chain: 'base', pools }], { bounds }).gate.verdict, 'NO-GO');
+  assert.equal(verdict([{ chain: 'base', pools }], { bounds: { ...bounds, a: { usd: null }, b: { usd: null }, c: { usd: null } } }).gate.verdict, 'INCONCLUSIVE');
+  assert.deepEqual([second({ bound: 5 }, { usd: 9 }), second({ bound: 5 }, undefined), second({ bound: null }, { usd: null })], [5, 5, null]);
 });

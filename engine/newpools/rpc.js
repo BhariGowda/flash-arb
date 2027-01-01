@@ -12,7 +12,7 @@ export const DIR = process.env.METER_DIR || join(homedir(), '.cache', 'flash-lab
 mkdirSync(DIR, { recursive: true });
 const KEEP = new Set(['eth_getTransactionByHash', 'eth_getTransactionReceipt', 'eth_getLogs']);
 export const RATE = /rate limit|too many requests/i;
-export const RANGE = /block range exceeds|block range too large|allowed number of requested blocks/i;
+export const RANGE = /block range exceeds|block range too large|pruned history/i;
 const hide = (s) => String(s).replace(/(https?|wss?):\/\/[^ "]+/g, '<rpc>');
 
 export const hex = (n) => `0x${BigInt(n).toString(16)}`;

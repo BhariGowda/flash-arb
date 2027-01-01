@@ -50,6 +50,39 @@ These two were added on 2027-01-02, after the run on Robinhood Chain. They close
    each of them with all the gas of the call and with every pool that changes the token. When all of them lose, the class is NO OLDER ROUTE. 28 pools on
    Robinhood Chain were closed like this. A transaction there may use at most 32,000,000 gas, read from the chain.
 
+12. The tighter bound. **It was added on 2027-01-02, after the preliminary result on Robinhood Chain was known** (INCONCLUSIVE, $40.79 in total). The gate did
+   not change. Both verdicts are shown next to each other under Results: with the first bound and with the tighter one. The reason: the first bound values every
+   token in a new pool at the best older price. Many new pools hold an endless amount of a worthless token, and the best older price of such a token is often the
+   price of an older pool that holds a few cents. That gave bounds of up to 10 to the power of 19 dollars.
+
+### The tighter bound and its proof
+
+Take the new pool alone, with its real liquidity at the block and its own fee. Trade it against an endless pool that always takes the other token at the price
+`high` and always gives it at the price `low`, without a fee and without gas. `high` is the highest price of the older pools that can take the token, `low` the
+lowest price of those that can give it. When our own earlier trades changed an older pool, its price is read twice, in the real state and after those trades,
+and the better one for us counts in each direction. The bound is the most that up to three such trades can win, one after another. Three is the number of
+round trips that the study allows in one transaction. When `high` is not over `low`, only one direction can win, and the bound is the win of one trade.
+
+Claim: up to three real round trips between the new pool and the older pools never pay more than this, before or after gas.
+
+1. One swap in an older pool moves its price against us, and its fee is never negative. So selling n tokens there brings at most n times its price before the
+   swap, and buying n tokens costs at least n times that price. The endless pool is at least as good.
+2. This also holds after our own swaps in the same transaction. The price of a pool depends only on the tokens that went in and out of it. Selling tokens into
+   an older pool and buying them back there goes over the same prices twice and pays two fees, so it never wins. What is left are the tokens that went in or
+   came out in total, and for those step 1 holds with the price at the start.
+3. Leaving out tokens that were sold to an older pool and bought back means that the new pool moves less far up and less far down. It pays its fee for each
+   direction, so leaving out such a piece never makes the result worse. What remains is again a row of at most three trades that change direction.
+4. In the new pool every step of the price wins something against the endless pool as long as its price with its fee is better than the endless price, and
+   loses afterwards. So a trade that stops exactly there is the best one in its direction, and a row of trades that goes each time to that point is the best row.
+   The program tries the two rows, the one that starts with buying and the one that starts with selling.
+5. When the older pool is against a third token, that token is valued for a sale at what it costs to buy $5 of it, and for a purchase at what $5 of it bring. The
+   real price lies between the two, so both choices are in our favor. The pools that change this token are pools like in step 1.
+
+Limits of the proof. It needs pools whose price depends only on their own swaps. An older pool counts in a direction only when a real swap of $5 went through
+there, or when a hook refused it only for us. It covers the older pools and the ways of the study, not ways that the study does not know. A hook that may
+change the amounts of a swap can pay any price. For such a pool, for pairs that quote themselves, and whenever a price could not be read, the first bound stays.
+Nothing is guessed. The bound is also calculated for every pool that pays, and must not be below its simulated profit before gas.
+
 ### The 14 pools of the trial without a usable older pool
 
 All 14 were looked at one by one. In 13 of them every older pool was an empty V4 pool: all liquidity had been taken out before, and a swap of any size in

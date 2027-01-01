@@ -68,7 +68,7 @@ async function factories() {
   const n = {}; for (const p of all) n[p.name] = (n[p.name] ?? 0) + 1;
   console.log(`${list.length} tokens, ${all.length} pools`, JSON.stringify(n));
 }
-async function v4(endpoint = c.scan.logs) {
+async function v4(endpoint = c.scan.older) {
   mkdirSync(V4, { recursive: true });
   const want = new Set([...Object.values(YS), ...tokens()]), all = chunks(V4_FIRST, c.first - 1, 10_000);
   let n = 0;

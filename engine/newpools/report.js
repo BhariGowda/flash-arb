@@ -8,6 +8,7 @@ import { gunzipSync } from 'node:zlib';
 import { CLASSES, counted, earlyStop, gate, isCalm, MIN_BOUND, OPEN, perMonth, three } from './calc.js';
 import { CHAINS } from './chains.js';
 import { REASONS } from './rules.js';
+import { second } from './bounds.js';
 
 const here = (f) => new URL(f, import.meta.url);
 const json = (f) => (existsSync(here(f)) ? JSON.parse(readFileSync(here(f), 'utf8')) : null);
@@ -29,8 +30,8 @@ export function aggregate(pools) {
   };
 }
 /// The verdict from the saved pools of both chains. With `alone` the rule on shared liquidity is left out.
-export function verdict(chains, { alone = false } = {}) {
-  const pools = chains.flatMap((c) => c.pools).map((p) => (alone && p.alone ? { ...p, ...p.alone } : p));
+export function verdict(chains, { alone = false, bounds = null } = {}) {
+  const pools = chains.flatMap((c) => c.pools).map((p) => (alone && p.alone ? { ...p, ...p.alone } : p)).map((p) => (bounds?.[p.id] ? { ...p, bound: second(p, bounds[p.id]) } : p));
   return { gate: gate(pools), both: aggregate(pools), chains: Object.fromEntries(chains.map((c) => [c.chain, aggregate(pools.filter((p) => p.chain === c.chain))])) };
 }
 /// Net profit of the calm pools, without the largest, when gas costs `times` as much or a part of the profit goes to somebody else.
@@ -49,8 +50,8 @@ export function best(chains, points, n = 20) {
 function write() {
   const have = ['robinhood', 'base'].filter((c) => existsSync(here(`results-${c}.json.gz`))), chains = have.map((c) => gz(`results-${c}.json.gz`));
   const points = Object.fromEntries(have.flatMap((c) => ['0', '2L'].map((k) => [`${c}-${k}`, gz(`results-${c}-${k}.json.gz`)]).filter(([, b]) => b).map(([k, b]) => [k, new Map(b.pools.map((p) => [p.id, p]))])));
-  const census = json('census.json'), v = verdict(chains), w = verdict(chains, { alone: true }), all = chains.flatMap((c) => c.pools), done = have.length === 2;
-  const say = done ? v.gate.verdict : `${v.gate.verdict}, preliminary: only ${have.map((c) => NAMES[c]).join(' and ')}`;
+  const census = json('census.json'), v = verdict(chains), w = verdict(chains, { alone: true }), B = Object.fromEntries(have.map((c) => [c, json(`bounds-${c}.json`)]).filter(([, b]) => b)), tighter = Object.keys(B).length ? Object.assign({}, ...Object.values(B).map((b) => b.pools)) : null, u = tighter ? verdict(chains, { bounds: tighter }) : null, all = chains.flatMap((c) => c.pools), done = have.length === 2;
+  const word = (x) => (done ? x : `${x}, preliminary: only ${have.map((c) => NAMES[c]).join(' and ')}`), say = word(v.gate.verdict);
   const open = all.filter((p) => p.calm && OPEN.includes(p.cls) && (p.bound === null || p.bound >= MIN_BOUND));
   const inputs = Object.fromEntries(have.map((c) => [`results-${c}.json.gz`, createHash('sha256').update(gunzipSync(readFileSync(here(`results-${c}.json.gz`)))).digest('hex')]));
   const parts = [['both', v.both], ...have.map((c) => [c, v.chains[c]])], alone = [['both', w.both], ...have.map((c) => [c, w.chains[c]])];
@@ -61,6 +62,9 @@ function write() {
     MARK, '', `Written by \`node engine/newpools/report.js\` from the saved results. No number below is typed by hand.`, '',
     `**Verdict: ${say}.** In the calm period, without the largest event: ${usd(v.gate.now.a)} a month, ${usd(v.gate.now.b)} in November, ${usd(v.gate.now.c)} in December. The bar is $300 for each of the three.`, '',
     `${open.length} calm pools are open with a bound of $5 or more, or without one (${open.filter((p) => p.bound === null).length} without). If every open and dropped pool had earned its full bound, the three numbers would be ${usd(v.gate.best.a)}, ${usd(v.gate.best.b)} and ${usd(v.gate.best.c)}. That is no profit, only what cannot be ruled out.`, '',
+    ...(u ? ['### The verdict with both bounds', '', 'The tighter bound was added after the preliminary result was known. The gate, the classes and the profits are the same in both rows.', '',
+      table(['Bound of the open pools', 'Verdict', 'open pools at $5 or more, or without a bound', 'a month if all open pools paid their bound', 'November', 'December'], [['the first one', word(v.gate.verdict), int(v.gate.open.length), usd(v.gate.best.a), usd(v.gate.best.b), usd(v.gate.best.c)], ['the tighter one', word(u.gate.verdict), int(u.gate.open.length), usd(u.gate.best.a), usd(u.gate.best.b), usd(u.gate.best.c)]]), '',
+      ...Object.entries(B).map(([c, b]) => `${NAMES[c]}: ${int(b.unknown)} unknown pools, ${int(b.tighter)} of them with a tighter bound, the others keep the first one. Test on the ${int(b.testOnPoolsThatPay.pools)} pools that pay: ${b.testOnPoolsThatPay.below.length} have a tighter bound under their profit before gas, for ${b.testOnPoolsThatPay.notRead} a price cannot be read, and the smallest bound is ${b.testOnPoolsThatPay.smallestRatio?.toFixed(3)} times the profit.`), ''] : []),
     'All profits are an upper limit. They come from the state at the end of a block, without anybody who bids against us.', '',
     '### All events of the window', '',
     table(['Chain', 'Initialize events', 'pool IDs', 'twice', 'holes', 'eligible', ...Object.keys(REASONS).map((k) => REASONS[k])], Object.entries(census).map(([c, x]) => [NAMES[c], int(x.events), int(x.poolIds), x.twice, x.holes.length, int(x.reasons.candidate ?? 0), ...Object.keys(REASONS).map((k) => int(x.reasons[k] ?? 0))])), '',
@@ -81,7 +85,7 @@ function write() {
   ].join('\n');
   const FILE = here('STUDY.md'), old = readFileSync(FILE, 'utf8'), cut = old.indexOf(`\n${MARK}\n`);
   writeFileSync(FILE, `${(cut < 0 ? old : old.slice(0, cut + 1)).trimEnd()}\n\n${text}`);
-  writeFileSync(here('verdict.json'), `${JSON.stringify({ verdict: v.gate.verdict, complete: done, now: v.gate.now, ifAllOpenPoolsPaidTheirBound: Object.fromEntries(Object.entries(v.gate.best).map(([k, x]) => [k, Number.isFinite(x) ? x : 'no limit'])), openPools: open.length, earlyStop: earlyStop(all), both: v.both, chains: v.chains, withoutTheSharedRule: { verdict: w.gate.verdict, both: w.both }, inputs }, null, 1)}\n`);
-  console.log(`${say}\n${JSON.stringify(v.gate.now)}\nopen ${open.length}, without a bound ${v.gate.unbounded.length}`);
+  writeFileSync(here('verdict.json'), `${JSON.stringify({ verdict: v.gate.verdict, verdictWithTheTighterBound: u?.gate.verdict ?? null, complete: done, now: v.gate.now, ifAllOpenPoolsPaidTheirBound: Object.fromEntries(Object.entries(v.gate.best).map(([k, x]) => [k, Number.isFinite(x) ? x : 'no limit'])), openPools: open.length, earlyStop: earlyStop(all), both: v.both, chains: v.chains, withoutTheSharedRule: { verdict: w.gate.verdict, both: w.both }, inputs }, null, 1)}\n`);
+  console.log(`${say}, with the tighter bound ${u?.gate.verdict}\n${JSON.stringify(v.gate.now)}\nopen ${open.length}, without a bound ${v.gate.unbounded.length}`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) write();
