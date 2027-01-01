@@ -1,0 +1,2189 @@
+{
+ "morpho": {
+  "verdict": {
+   "verdict": "NO-GO",
+   "why": [
+    "the ceiling is at or under $300 a month",
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 0,
+   "removed": null,
+   "removedUsd": 0,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "simulated": false
+  },
+  "all": {
+   "byAge": {
+    "0 to 7 days": {
+     "events": 8,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 304.613694,
+     "bonusUsd": 30.834708000000003,
+     "sameBlock": 5,
+     "open": 3,
+     "known": 8,
+     "medianDelay": 0,
+     "tooSmall": true
+    },
+    "8 to 30 days": {
+     "events": 7,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 7308.157916,
+     "bonusUsd": 579.2395819999999,
+     "sameBlock": 6,
+     "open": 1,
+     "known": 7,
+     "medianDelay": 0,
+     "tooSmall": true
+    },
+    "31 to 90 days": {
+     "events": 430,
+     "unknownDelay": 0,
+     "noValue": 4,
+     "repaidUsd": 1101299.101343,
+     "bonusUsd": 134111.20961999998,
+     "sameBlock": 378,
+     "open": 25,
+     "known": 430,
+     "medianDelay": 0,
+     "tooSmall": false
+    },
+    "older": {
+     "events": 43147,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 660254465.8520254,
+     "bonusUsd": 32036133.621062785,
+     "sameBlock": 21073,
+     "open": 18671,
+     "known": 43147,
+     "medianDelay": 1,
+     "tooSmall": false
+    }
+   },
+   "byAgeCalm": {
+    "0 to 7 days": {
+     "events": 6,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 288.601103,
+     "bonusUsd": 28.804943,
+     "sameBlock": 4,
+     "open": 2,
+     "known": 6,
+     "medianDelay": 0,
+     "tooSmall": true
+    },
+    "8 to 30 days": {
+     "events": 6,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 4334.014003,
+     "bonusUsd": 529.342912,
+     "sameBlock": 5,
+     "open": 1,
+     "known": 6,
+     "medianDelay": 0,
+     "tooSmall": true
+    },
+    "31 to 90 days": {
+     "events": 390,
+     "unknownDelay": 0,
+     "noValue": 4,
+     "repaidUsd": 1027518.5285660002,
+     "bonusUsd": 124772.24566999999,
+     "sameBlock": 345,
+     "open": 22,
+     "known": 390,
+     "medianDelay": 0,
+     "tooSmall": false
+    },
+    "older": {
+     "events": 16692,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 240243206.69360864,
+     "bonusUsd": 11752460.745059026,
+     "sameBlock": 13041,
+     "open": 2206,
+     "known": 16692,
+     "medianDelay": 0,
+     "tooSmall": false
+    }
+   },
+   "winnersNew": {
+    "operators": 14,
+    "unknown": 0,
+    "topByEvents": 0.26666666666666666,
+    "topByValue": 0.9444819565449961,
+    "alsoInOld": 13,
+    "list": [
+     {
+      "operator": "Ethereum|0x3f84998bf3ad576d1c1406a4f50e208352a78f2a",
+      "events": 2,
+      "seizedUsd": 84.20662000000002
+     },
+     {
+      "operator": "Base|0x139a46da68e88a43922d67eacffd71bc381be45a",
+      "events": 1,
+      "seizedUsd": 5.370032
+     },
+     {
+      "operator": "Base|0x1da8f0817311f4e4c8a9d3fd756c8757d566e5fd",
+      "events": 1,
+      "seizedUsd": 4526.426561
+     },
+     {
+      "operator": "Base|0x2fb8f03532ccbf9b54d063b89339d94e38ea09c9",
+      "events": 1,
+      "seizedUsd": 1.488552
+     },
+     {
+      "operator": "Base|0xc3cb86364dee6c6e4c30f48ac35e0b9900260b11",
+      "events": 1,
+      "seizedUsd": 215.86244
+     },
+     {
+      "operator": "Ethereum|0x00acd5005200e7009beb000000e35e1e002b5565",
+      "events": 1,
+      "seizedUsd": 11.461212
+     },
+     {
+      "operator": "Ethereum|0x0e519d9bf22d3a25d9da312684a7995f879949f5",
+      "events": 1,
+      "seizedUsd": 17.434543
+     },
+     {
+      "operator": "Ethereum|0x1dcf300625f68b55c763e456860506f7ad4d18a1",
+      "events": 1,
+      "seizedUsd": 11.989708
+     },
+     {
+      "operator": "Ethereum|0x314de46d95bad8fde31e8c09026bf2d00bbf1b3f",
+      "events": 1,
+      "seizedUsd": 0.6078129999999999
+     },
+     {
+      "operator": "Ethereum|0x77cd9cb8b3fbf5be5d0688e787ade0e2807eb63e",
+      "events": 1,
+      "seizedUsd": 3024.040583
+     },
+     {
+      "operator": "Ethereum|0x871b243dd3a0f1e1c48921c0c619d9e01594919f",
+      "events": 1,
+      "seizedUsd": 0.01507
+     },
+     {
+      "operator": "Ethereum|0xe07da57c961925e8eb59f6adea52ab9da2e5ef44",
+      "events": 1,
+      "seizedUsd": 118.284317
+     },
+     {
+      "operator": "Robinhood Chain|0x0cc2694008f3a9034138d195a0588fe6b028e835",
+      "events": 1,
+      "seizedUsd": 1.2799749999999999
+     },
+     {
+      "operator": "Robinhood Chain|0x7961e142750f3b44bf8b844d433c387b8cbb316f",
+      "events": 1,
+      "seizedUsd": 204.378474
+     }
+    ]
+   },
+   "winnersAll": {
+    "operators": 623,
+    "unknown": 0,
+    "topByEvents": 0.27227472930812996,
+    "topByValue": 0.5552929688450149,
+    "alsoInOld": 0
+   },
+   "ceiling": {
+    "events": 3,
+    "ids": [
+     "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+     "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+     "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+    ],
+    "mergedInto": {},
+    "unknownBonus": 0,
+    "leftOutMarket": null,
+    "bonusUsd": 1.38284,
+    "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+    "removedUsd": 1.192035,
+    "monthUsd": 0.10042368421052632,
+    "novemberUsd": 0.190805,
+    "decemberUsd": 0,
+    "left": false
+   },
+   "notDeciding": {
+    "without the best market": {
+     "events": 3,
+     "ids": [
+      "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+      "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+      "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+     ],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": "0x4c958cf6158f5209d40da1eaf68957527b3b8ec08cfeaee3a20366dcd8734103",
+     "bonusUsd": 0.190805,
+     "removed": "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+     "removedUsd": 0.18911,
+     "monthUsd": 0.0008921052631578947,
+     "novemberUsd": 0.001695,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "L plus 1": {
+     "events": 3,
+     "ids": [
+      "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+      "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+      "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+     ],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 1.38284,
+     "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+     "removedUsd": 1.192035,
+     "monthUsd": 0.10042368421052632,
+     "novemberUsd": 0.190805,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "7 days": {
+     "events": 2,
+     "ids": [
+      "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+      "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+     ],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 1.381145,
+     "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+     "removedUsd": 1.192035,
+     "monthUsd": 0.09953157894736843,
+     "novemberUsd": 0.18911,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "with the crash": {
+     "events": 4,
+     "ids": [
+      "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+      "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+      "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+      "Ethereum:0x098a67d3e1f09f081b5a31f8eb5448bfd016ec1a2671e71ca6f22021caadaba2:367"
+     ],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 1.451219,
+     "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+     "removedUsd": 1.192035,
+     "monthUsd": 0.12959199999999998,
+     "novemberUsd": 0.190805,
+     "decemberUsd": 0.068379,
+     "left": false
+    }
+   }
+  },
+  "chains": {
+   "Ethereum": {
+    "byAge": {
+     "0 to 7 days": {
+      "events": 6,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 121.893782,
+      "bonusUsd": 3.806114,
+      "sameBlock": 3,
+      "open": 3,
+      "known": 6,
+      "medianDelay": 2.5,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 3,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 3087.473664,
+      "bonusUsd": 54.866306,
+      "sameBlock": 2,
+      "open": 1,
+      "known": 3,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 12,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 36790.24620600001,
+      "bonusUsd": 1582.09868,
+      "sameBlock": 5,
+      "open": 7,
+      "known": 12,
+      "medianDelay": 15.5,
+      "tooSmall": true
+     },
+     "older": {
+      "events": 1811,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 83170227.78515305,
+      "bonusUsd": 4449084.257467004,
+      "sameBlock": 523,
+      "open": 1288,
+      "known": 1811,
+      "medianDelay": 41,
+      "tooSmall": false
+     }
+    },
+    "byAgeCalm": {
+     "0 to 7 days": {
+      "events": 4,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 105.881191,
+      "bonusUsd": 1.776349,
+      "sameBlock": 2,
+      "open": 2,
+      "known": 4,
+      "medianDelay": 9,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 2,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 113.329751,
+      "bonusUsd": 4.9696359999999995,
+      "sameBlock": 1,
+      "open": 1,
+      "known": 2,
+      "medianDelay": 1854.5,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 10,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 34861.71019800001,
+      "bonusUsd": 1341.21008,
+      "sameBlock": 5,
+      "open": 5,
+      "known": 10,
+      "medianDelay": 130.5,
+      "tooSmall": true
+     },
+     "older": {
+      "events": 575,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 20425830.154786,
+      "bonusUsd": 875808.7652019989,
+      "sameBlock": 247,
+      "open": 328,
+      "known": 575,
+      "medianDelay": 3,
+      "tooSmall": false
+     }
+    },
+    "winnersNew": {
+     "operators": 8,
+     "unknown": 0,
+     "topByEvents": 0.4444444444444444,
+     "topByValue": 0.9872987026774538,
+     "alsoInOld": 7,
+     "list": [
+      {
+       "operator": "Ethereum|0x3f84998bf3ad576d1c1406a4f50e208352a78f2a",
+       "events": 2,
+       "seizedUsd": 84.20662000000002
+      },
+      {
+       "operator": "Ethereum|0x00acd5005200e7009beb000000e35e1e002b5565",
+       "events": 1,
+       "seizedUsd": 11.461212
+      },
+      {
+       "operator": "Ethereum|0x0e519d9bf22d3a25d9da312684a7995f879949f5",
+       "events": 1,
+       "seizedUsd": 17.434543
+      },
+      {
+       "operator": "Ethereum|0x1dcf300625f68b55c763e456860506f7ad4d18a1",
+       "events": 1,
+       "seizedUsd": 11.989708
+      },
+      {
+       "operator": "Ethereum|0x314de46d95bad8fde31e8c09026bf2d00bbf1b3f",
+       "events": 1,
+       "seizedUsd": 0.6078129999999999
+      },
+      {
+       "operator": "Ethereum|0x77cd9cb8b3fbf5be5d0688e787ade0e2807eb63e",
+       "events": 1,
+       "seizedUsd": 3024.040583
+      },
+      {
+       "operator": "Ethereum|0x871b243dd3a0f1e1c48921c0c619d9e01594919f",
+       "events": 1,
+       "seizedUsd": 0.01507
+      },
+      {
+       "operator": "Ethereum|0xe07da57c961925e8eb59f6adea52ab9da2e5ef44",
+       "events": 1,
+       "seizedUsd": 118.284317
+      }
+     ]
+    },
+    "winnersAll": {
+     "operators": 186,
+     "unknown": 0,
+     "topByEvents": 0.24126637554585154,
+     "topByValue": 0.409144838984488,
+     "alsoInOld": 0
+    },
+    "ceiling": {
+     "events": 3,
+     "ids": [
+      "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+      "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+      "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+     ],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 1.38284,
+     "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+     "removedUsd": 1.192035,
+     "monthUsd": 0.10042368421052632,
+     "novemberUsd": 0.190805,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "notDeciding": {
+     "without the best market": {
+      "events": 3,
+      "ids": [
+       "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+       "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+       "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+      ],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": "0x4c958cf6158f5209d40da1eaf68957527b3b8ec08cfeaee3a20366dcd8734103",
+      "bonusUsd": 0.190805,
+      "removed": "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+      "removedUsd": 0.18911,
+      "monthUsd": 0.0008921052631578947,
+      "novemberUsd": 0.001695,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "L plus 1": {
+      "events": 3,
+      "ids": [
+       "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+       "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+       "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+      ],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 1.38284,
+      "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+      "removedUsd": 1.192035,
+      "monthUsd": 0.10042368421052632,
+      "novemberUsd": 0.190805,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "7 days": {
+      "events": 2,
+      "ids": [
+       "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+       "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366"
+      ],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 1.381145,
+      "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+      "removedUsd": 1.192035,
+      "monthUsd": 0.09953157894736843,
+      "novemberUsd": 0.18911,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "with the crash": {
+      "events": 4,
+      "ids": [
+       "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+       "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+       "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+       "Ethereum:0x098a67d3e1f09f081b5a31f8eb5448bfd016ec1a2671e71ca6f22021caadaba2:367"
+      ],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 1.451219,
+      "removed": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+      "removedUsd": 1.192035,
+      "monthUsd": 0.12959199999999998,
+      "novemberUsd": 0.190805,
+      "decemberUsd": 0.068379,
+      "left": false
+     }
+    }
+   },
+   "Base": {
+    "byAge": {
+     "0 to 7 days": {
+      "events": 1,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 4.9995,
+      "bonusUsd": 0.370532,
+      "sameBlock": 1,
+      "open": 0,
+      "known": 1,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 3,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 4219.492595,
+      "bonusUsd": 524.284958,
+      "sameBlock": 3,
+      "open": 0,
+      "known": 3,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 347,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 624569.2746349998,
+      "bonusUsd": 77358.99160100002,
+      "sameBlock": 332,
+      "open": 6,
+      "known": 347,
+      "medianDelay": 0,
+      "tooSmall": false
+     },
+     "older": {
+      "events": 41267,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 577012496.6484259,
+      "bonusUsd": 27580379.745095808,
+      "sameBlock": 20510,
+      "open": 17367,
+      "known": 41267,
+      "medianDelay": 1,
+      "tooSmall": false
+     }
+    },
+    "byAgeCalm": {
+     "0 to 7 days": {
+      "events": 1,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 4.9995,
+      "bonusUsd": 0.370532,
+      "sameBlock": 1,
+      "open": 0,
+      "known": 1,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 3,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 4219.492595,
+      "bonusUsd": 524.284958,
+      "sameBlock": 3,
+      "open": 0,
+      "known": 3,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 310,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 552718.411973,
+      "bonusUsd": 68261.06508100001,
+      "sameBlock": 299,
+      "open": 5,
+      "known": 310,
+      "medianDelay": 0,
+      "tooSmall": false
+     },
+     "older": {
+      "events": 16061,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 219772225.59782222,
+      "bonusUsd": 10871257.622380042,
+      "sameBlock": 12761,
+      "open": 1864,
+      "known": 16061,
+      "medianDelay": 0,
+      "tooSmall": false
+     }
+    },
+    "winnersNew": {
+     "operators": 4,
+     "unknown": 0,
+     "topByEvents": 0.75,
+     "topByValue": 0.999686564383743,
+     "alsoInOld": 4,
+     "list": [
+      {
+       "operator": "Base|0x139a46da68e88a43922d67eacffd71bc381be45a",
+       "events": 1,
+       "seizedUsd": 5.370032
+      },
+      {
+       "operator": "Base|0x1da8f0817311f4e4c8a9d3fd756c8757d566e5fd",
+       "events": 1,
+       "seizedUsd": 4526.426561
+      },
+      {
+       "operator": "Base|0x2fb8f03532ccbf9b54d063b89339d94e38ea09c9",
+       "events": 1,
+       "seizedUsd": 1.488552
+      },
+      {
+       "operator": "Base|0xc3cb86364dee6c6e4c30f48ac35e0b9900260b11",
+       "events": 1,
+       "seizedUsd": 215.86244
+      }
+     ]
+    },
+    "winnersAll": {
+     "operators": 396,
+     "unknown": 0,
+     "topByEvents": 0.28518910086981597,
+     "topByValue": 0.636238174322711,
+     "alsoInOld": 0
+    },
+    "ceiling": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "notDeciding": {
+     "without the best market": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "L plus 1": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "7 days": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "with the crash": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     }
+    }
+   },
+   "Robinhood Chain": {
+    "byAge": {
+     "0 to 7 days": {
+      "events": 1,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 177.720412,
+      "bonusUsd": 26.658062,
+      "sameBlock": 1,
+      "open": 0,
+      "known": 1,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 1,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 1.191657,
+      "bonusUsd": 0.088318,
+      "sameBlock": 1,
+      "open": 0,
+      "known": 1,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 71,
+      "unknownDelay": 0,
+      "noValue": 4,
+      "repaidUsd": 439939.580502,
+      "bonusUsd": 55170.119339000004,
+      "sameBlock": 41,
+      "open": 12,
+      "known": 71,
+      "medianDelay": 0,
+      "tooSmall": false
+     },
+     "older": {
+      "events": 69,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 71741.41844800001,
+      "bonusUsd": 6669.618500000001,
+      "sameBlock": 40,
+      "open": 16,
+      "known": 69,
+      "medianDelay": 0,
+      "tooSmall": false
+     }
+    },
+    "byAgeCalm": {
+     "0 to 7 days": {
+      "events": 1,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 177.720412,
+      "bonusUsd": 26.658062,
+      "sameBlock": 1,
+      "open": 0,
+      "known": 1,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 1,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 1.191657,
+      "bonusUsd": 0.088318,
+      "sameBlock": 1,
+      "open": 0,
+      "known": 1,
+      "medianDelay": 0,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 70,
+      "unknownDelay": 0,
+      "noValue": 4,
+      "repaidUsd": 439938.406395,
+      "bonusUsd": 55169.970509000006,
+      "sameBlock": 41,
+      "open": 12,
+      "known": 70,
+      "medianDelay": 0,
+      "tooSmall": false
+     },
+     "older": {
+      "events": 56,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 45150.94100000002,
+      "bonusUsd": 5394.357477000001,
+      "sameBlock": 33,
+      "open": 14,
+      "known": 56,
+      "medianDelay": 0,
+      "tooSmall": false
+     }
+    },
+    "winnersNew": {
+     "operators": 2,
+     "unknown": 0,
+     "topByEvents": 1,
+     "topByValue": 1,
+     "alsoInOld": 2,
+     "list": [
+      {
+       "operator": "Robinhood Chain|0x0cc2694008f3a9034138d195a0588fe6b028e835",
+       "events": 1,
+       "seizedUsd": 1.2799749999999999
+      },
+      {
+       "operator": "Robinhood Chain|0x7961e142750f3b44bf8b844d433c387b8cbb316f",
+       "events": 1,
+       "seizedUsd": 204.378474
+      }
+     ]
+    },
+    "winnersAll": {
+     "operators": 41,
+     "unknown": 0,
+     "topByEvents": 0.22535211267605634,
+     "topByValue": 0.8922637415063348,
+     "alsoInOld": 0
+    },
+    "ceiling": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "notDeciding": {
+     "without the best market": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "L plus 1": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "7 days": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "with the crash": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     }
+    }
+   }
+  },
+  "reconciliation": {
+   "count": {
+    "not a vault of Euler": {},
+    "left out by the price rule": {},
+    "self-liquidation": {},
+    "crash period": {
+     "Base": 25243,
+     "Robinhood Chain": 14,
+     "Ethereum": 1241
+    },
+    "older than 30 days": {
+     "Base": 16371,
+     "Robinhood Chain": 126,
+     "Ethereum": 585
+    },
+    "delay unknown": {},
+    "delay under L": {
+     "Base": 4,
+     "Robinhood Chain": 2,
+     "Ethereum": 3
+    },
+    "merged": {},
+    "under the ceiling": {
+     "Ethereum": 3
+    },
+    "NOT CHECKED": {},
+    "UNKNOWN": {},
+    "not profitable": {},
+    "profitable": {}
+   },
+   "total": 43592
+  },
+  "newEvents": [
+   {
+    "id": "Base:0x9fe0b65230372df0d89eac856769f7a8270294a4e901195899674e8ed026e0bc:61",
+    "chain": "Base",
+    "time": "2026-11-20T00:38:52Z",
+    "symbol": "PAXG/USDC",
+    "age": 23.49,
+    "repaidUsd": 200.967932,
+    "bonusUsd": 14.894508,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Base:0xbc23d711df797d2a93929fbe0124523785ef9ebcf9e607e7f5ae055bf9af9d8a:38",
+    "chain": "Base",
+    "time": "2026-11-20T15:41:58Z",
+    "symbol": "VVV/USDC",
+    "age": 24.07,
+    "repaidUsd": 4017.203573,
+    "bonusUsd": 509.222988,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Base:0x54d15adb667b2aa0a5eb41537e588703c56fc6eb2e0f6a1299dcec137d7f56d5:105",
+    "chain": "Base",
+    "time": "2026-11-21T03:44:39Z",
+    "symbol": "AERO/USDC",
+    "age": 24.59,
+    "repaidUsd": 1.32109,
+    "bonusUsd": 0.167462,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Base:0x9e6857847b21eb57875f48a9094e74ebb46498039a60dafd164e39602aa6336b:2",
+    "chain": "Base",
+    "time": "2026-12-23T14:25:45Z",
+    "symbol": "WETH/USDC",
+    "age": 0,
+    "repaidUsd": 4.9995,
+    "bonusUsd": 0.370532,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Robinhood Chain:0x682e887efa4d04a99f5dd36c1d9362d9cb0ada2ac42ba43ed77114c65e775653:2",
+    "chain": "Robinhood Chain",
+    "time": "2026-11-20T23:48:10Z",
+    "symbol": "TIBBIR/USDG",
+    "age": 1.16,
+    "repaidUsd": 177.720412,
+    "bonusUsd": 26.658062,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Robinhood Chain:0x120d125b0d8296243a04f31e21dc1411d65bdc903266e129bd8aa34a2ff5de99:3",
+    "chain": "Robinhood Chain",
+    "time": "2026-12-11T08:26:58Z",
+    "symbol": "QQQ/USDG",
+    "age": 21.57,
+    "repaidUsd": 1.191657,
+    "bonusUsd": 0.088318,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Ethereum:0x690069340fdf7e9c1252f5336493fc3b5e903e1d5949dccbd8a0ac766dbf3632:572",
+    "chain": "Ethereum",
+    "time": "2026-11-14T10:07:23Z",
+    "symbol": "ENA/USDC",
+    "age": 26.59,
+    "repaidUsd": 0.013375,
+    "bonusUsd": 0.001695,
+    "delay": 3709,
+    "calm": true,
+    "class": "under the ceiling"
+   },
+   {
+    "id": "Ethereum:0x94e57e67f8ac4c3fe65bc8505ff5af1174acc09a30171a5fdfdf6aebfc4601aa:60",
+    "chain": "Ethereum",
+    "time": "2026-11-19T17:19:11Z",
+    "symbol": "sUSDat/USDT",
+    "age": 24.13,
+    "repaidUsd": 113.316376,
+    "bonusUsd": 4.967941,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Ethereum:0xaf9b3b6e70d8e84e67481dcb711d818f047dac4528e8d31beac02b315efd267c:517",
+    "chain": "Ethereum",
+    "time": "2026-11-25T17:51:11Z",
+    "symbol": "XAUt/USDT",
+    "age": 0,
+    "repaidUsd": 11.272102,
+    "bonusUsd": 0.18911,
+    "delay": 18,
+    "calm": true,
+    "class": "under the ceiling"
+   },
+   {
+    "id": "Ethereum:0xea26dc305e2ec9f176db48446b6eb9434c436075a21b0ba638c2aec1f9086b8c:601",
+    "chain": "Ethereum",
+    "time": "2026-11-25T18:45:11Z",
+    "symbol": "XAUt/USDT",
+    "age": 0.04,
+    "repaidUsd": 11.764682,
+    "bonusUsd": 0.197374,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Ethereum:0x7962d38e10e4006e495a7b7b4e8fb5970ebdc685b5a61719a46a3c0f80368f42:140",
+    "chain": "Ethereum",
+    "time": "2026-11-25T18:50:23Z",
+    "symbol": "XAUt/USDT",
+    "age": 0.05,
+    "repaidUsd": 11.791878,
+    "bonusUsd": 0.19783,
+    "delay": 0,
+    "calm": true,
+    "class": "delay under L"
+   },
+   {
+    "id": "Ethereum:0x7e0fec2626cdc6cf1bdeba62733cb982aa6bc74faa2c2639e897caaadc6df6c9:366",
+    "chain": "Ethereum",
+    "time": "2026-11-27T13:01:11Z",
+    "symbol": "PT-trUSD-25FEB2027/USDC",
+    "age": 4.19,
+    "repaidUsd": 71.052529,
+    "bonusUsd": 1.192035,
+    "delay": 303,
+    "calm": true,
+    "class": "under the ceiling"
+   },
+   {
+    "id": "Ethereum:0xc29c84aa0c7d9bf15894b3321d434698c7bf27e0a874e7910deac0c77716eea9:14",
+    "chain": "Ethereum",
+    "time": "2026-12-04T02:14:11Z",
+    "symbol": "MSTRon/USDC",
+    "age": 6.71,
+    "repaidUsd": 15.473157,
+    "bonusUsd": 1.961386,
+    "delay": 0,
+    "calm": false,
+    "class": "crash period"
+   },
+   {
+    "id": "Ethereum:0x098a67d3e1f09f081b5a31f8eb5448bfd016ec1a2671e71ca6f22021caadaba2:367",
+    "chain": "Ethereum",
+    "time": "2026-12-04T06:51:11Z",
+    "symbol": "MSTRon/USDC",
+    "age": 6.9,
+    "repaidUsd": 0.539434,
+    "bonusUsd": 0.068379,
+    "delay": 5,
+    "calm": false,
+    "class": "crash period"
+   },
+   {
+    "id": "Ethereum:0xe47c0fe8a57140a498f116231ef01c05b9c7eb68240b4f16b7df1f2842bef2e4:5",
+    "chain": "Ethereum",
+    "time": "2026-12-05T04:04:11Z",
+    "symbol": "PT-trUSD-25FEB2027/USDC",
+    "age": 11.81,
+    "repaidUsd": 2974.143913,
+    "bonusUsd": 49.89667,
+    "delay": 0,
+    "calm": false,
+    "class": "crash period"
+   }
+  ],
+  "created": {
+   "Ethereum": {
+    "weeks": {
+     "2026-09-28": {
+      "created": 3,
+      "borrowedOver10k": 2,
+      "liquidated": 0
+     },
+     "2026-10-05": {
+      "created": 9,
+      "borrowedOver10k": 5,
+      "liquidated": 0
+     },
+     "2026-10-12": {
+      "created": 18,
+      "borrowedOver10k": 4,
+      "liquidated": 1
+     },
+     "2026-10-19": {
+      "created": 20,
+      "borrowedOver10k": 8,
+      "liquidated": 0
+     },
+     "2026-10-26": {
+      "created": 5,
+      "borrowedOver10k": 3,
+      "liquidated": 1
+     },
+     "2026-11-02": {
+      "created": 3,
+      "borrowedOver10k": 1,
+      "liquidated": 0
+     },
+     "2026-11-09": {
+      "created": 28,
+      "borrowedOver10k": 3,
+      "liquidated": 1
+     },
+     "2026-11-16": {
+      "created": 12,
+      "borrowedOver10k": 5,
+      "liquidated": 1
+     },
+     "2026-11-23": {
+      "created": 7,
+      "borrowedOver10k": 3,
+      "liquidated": 3
+     },
+     "2026-11-30": {
+      "created": 9,
+      "borrowedOver10k": 4,
+      "liquidated": 0
+     },
+     "2026-12-07": {
+      "created": 18,
+      "borrowedOver10k": 4,
+      "liquidated": 1
+     },
+     "2026-12-14": {
+      "created": 12,
+      "borrowedOver10k": 5,
+      "liquidated": 1
+     },
+     "2026-12-21": {
+      "created": 10,
+      "borrowedOver10k": 0,
+      "liquidated": 3
+     },
+     "2026-12-28": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 1
+     }
+    },
+    "liquidatedStayingIn": 5,
+    "liquidatedLeftOut": 8,
+    "borrowsWithoutPrice": 2
+   },
+   "Base": {
+    "weeks": {
+     "2026-10-05": {
+      "created": 23,
+      "borrowedOver10k": 2,
+      "liquidated": 0
+     },
+     "2026-10-12": {
+      "created": 25,
+      "borrowedOver10k": 11,
+      "liquidated": 0
+     },
+     "2026-10-19": {
+      "created": 13,
+      "borrowedOver10k": 1,
+      "liquidated": 0
+     },
+     "2026-10-26": {
+      "created": 14,
+      "borrowedOver10k": 3,
+      "liquidated": 4
+     },
+     "2026-11-02": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 2
+     },
+     "2026-11-09": {
+      "created": 22,
+      "borrowedOver10k": 0,
+      "liquidated": 12
+     },
+     "2026-11-16": {
+      "created": 37,
+      "borrowedOver10k": 0,
+      "liquidated": 8
+     },
+     "2026-11-23": {
+      "created": 21,
+      "borrowedOver10k": 0,
+      "liquidated": 6
+     },
+     "2026-11-30": {
+      "created": 28,
+      "borrowedOver10k": 2,
+      "liquidated": 1
+     },
+     "2026-12-07": {
+      "created": 13,
+      "borrowedOver10k": 1,
+      "liquidated": 1
+     },
+     "2026-12-14": {
+      "created": 11,
+      "borrowedOver10k": 2,
+      "liquidated": 2
+     },
+     "2026-12-21": {
+      "created": 15,
+      "borrowedOver10k": 0,
+      "liquidated": 6
+     },
+     "2026-12-28": {
+      "created": 11,
+      "borrowedOver10k": 0,
+      "liquidated": 9
+     }
+    },
+    "liquidatedStayingIn": 4,
+    "liquidatedLeftOut": 47,
+    "borrowsWithoutPrice": 14
+   },
+   "Robinhood Chain": {
+    "weeks": {
+     "2026-09-28": {
+      "created": 2,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-05": {
+      "created": 130,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-12": {
+      "created": 29,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-19": {
+      "created": 50,
+      "borrowedOver10k": 1,
+      "liquidated": 0
+     },
+     "2026-10-26": {
+      "created": 17,
+      "borrowedOver10k": 0,
+      "liquidated": 1
+     },
+     "2026-11-02": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-09": {
+      "created": 5,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-16": {
+      "created": 360,
+      "borrowedOver10k": 1,
+      "liquidated": 6
+     },
+     "2026-11-23": {
+      "created": 6,
+      "borrowedOver10k": 0,
+      "liquidated": 4
+     },
+     "2026-11-30": {
+      "created": 1,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-07": {
+      "created": 8,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-14": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-21": {
+      "created": 17,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     }
+    },
+    "liquidatedStayingIn": 2,
+    "liquidatedLeftOut": 9,
+    "borrowsWithoutPrice": 7
+   }
+  }
+ },
+ "euler": {
+  "verdict": {
+   "verdict": "NO-GO",
+   "why": [
+    "the ceiling is at or under $300 a month",
+    "a is not over $300",
+    "b is not over $300",
+    "c is not over $300"
+   ],
+   "profitable": 0,
+   "removed": null,
+   "removedUsd": 0,
+   "removedMinute": null,
+   "a": 0,
+   "b": 0,
+   "c": 0,
+   "over": {
+    "a": false,
+    "b": false,
+    "c": false
+   },
+   "unknown": 0,
+   "notChecked": 0,
+   "simulated": false
+  },
+  "all": {
+   "byAge": {
+    "0 to 7 days": {
+     "events": 0,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 0,
+     "bonusUsd": 0,
+     "sameBlock": 0,
+     "open": 0,
+     "known": 0,
+     "medianDelay": null,
+     "tooSmall": true
+    },
+    "8 to 30 days": {
+     "events": 0,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 0,
+     "bonusUsd": 0,
+     "sameBlock": 0,
+     "open": 0,
+     "known": 0,
+     "medianDelay": null,
+     "tooSmall": true
+    },
+    "31 to 90 days": {
+     "events": 0,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 0,
+     "bonusUsd": 0,
+     "sameBlock": 0,
+     "open": 0,
+     "known": 0,
+     "medianDelay": null,
+     "tooSmall": true
+    },
+    "older": {
+     "events": 245,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 3607208.163041419,
+     "bonusUsd": 515651.1952997312,
+     "sameBlock": 12,
+     "open": 223,
+     "known": 245,
+     "medianDelay": 3853,
+     "tooSmall": false
+    }
+   },
+   "byAgeCalm": {
+    "0 to 7 days": {
+     "events": 0,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 0,
+     "bonusUsd": 0,
+     "sameBlock": 0,
+     "open": 0,
+     "known": 0,
+     "medianDelay": null,
+     "tooSmall": true
+    },
+    "8 to 30 days": {
+     "events": 0,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 0,
+     "bonusUsd": 0,
+     "sameBlock": 0,
+     "open": 0,
+     "known": 0,
+     "medianDelay": null,
+     "tooSmall": true
+    },
+    "31 to 90 days": {
+     "events": 0,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 0,
+     "bonusUsd": 0,
+     "sameBlock": 0,
+     "open": 0,
+     "known": 0,
+     "medianDelay": null,
+     "tooSmall": true
+    },
+    "older": {
+     "events": 150,
+     "unknownDelay": 0,
+     "noValue": 0,
+     "repaidUsd": 3496931.637792422,
+     "bonusUsd": 515040.84191790613,
+     "sameBlock": 12,
+     "open": 132,
+     "known": 150,
+     "medianDelay": 82453.5,
+     "tooSmall": false
+    }
+   },
+   "winnersNew": {
+    "operators": 0,
+    "unknown": 0,
+    "topByEvents": null,
+    "topByValue": null,
+    "alsoInOld": 0,
+    "list": []
+   },
+   "winnersAll": {
+    "operators": 47,
+    "unknown": 0,
+    "topByEvents": 0.363265306122449,
+    "topByValue": 0.9068813273562415,
+    "alsoInOld": 0
+   },
+   "ceiling": {
+    "events": 0,
+    "ids": [],
+    "mergedInto": {},
+    "unknownBonus": 0,
+    "leftOutMarket": null,
+    "bonusUsd": 0,
+    "removed": null,
+    "removedUsd": 0,
+    "monthUsd": 0,
+    "novemberUsd": 0,
+    "decemberUsd": 0,
+    "left": false
+   },
+   "notDeciding": {
+    "without the best market": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "L plus 1": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "7 days": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "with the crash": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    }
+   }
+  },
+  "chains": {
+   "Ethereum": {
+    "byAge": {
+     "0 to 7 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "older": {
+      "events": 75,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 3371868.0487475214,
+      "bonusUsd": 514264.3293161505,
+      "sameBlock": 6,
+      "open": 69,
+      "known": 75,
+      "medianDelay": 254504,
+      "tooSmall": false
+     }
+    },
+    "byAgeCalm": {
+     "0 to 7 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "older": {
+      "events": 65,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 3363105.544760569,
+      "bonusUsd": 514236.57510226354,
+      "sameBlock": 6,
+      "open": 59,
+      "known": 65,
+      "medianDelay": 284215,
+      "tooSmall": false
+     }
+    },
+    "winnersNew": {
+     "operators": 0,
+     "unknown": 0,
+     "topByEvents": null,
+     "topByValue": null,
+     "alsoInOld": 0,
+     "list": []
+    },
+    "winnersAll": {
+     "operators": 15,
+     "unknown": 0,
+     "topByEvents": 0.5733333333333334,
+     "topByValue": 0.9621247563518439,
+     "alsoInOld": 0
+    },
+    "ceiling": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "notDeciding": {
+     "without the best market": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "L plus 1": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "7 days": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "with the crash": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     }
+    }
+   },
+   "Base": {
+    "byAge": {
+     "0 to 7 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "older": {
+      "events": 170,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 235340.11429389473,
+      "bonusUsd": 1386.8659835806775,
+      "sameBlock": 6,
+      "open": 154,
+      "known": 170,
+      "medianDelay": 400,
+      "tooSmall": false
+     }
+    },
+    "byAgeCalm": {
+     "0 to 7 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "8 to 30 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "31 to 90 days": {
+      "events": 0,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 0,
+      "bonusUsd": 0,
+      "sameBlock": 0,
+      "open": 0,
+      "known": 0,
+      "medianDelay": null,
+      "tooSmall": true
+     },
+     "older": {
+      "events": 85,
+      "unknownDelay": 0,
+      "noValue": 0,
+      "repaidUsd": 133826.09303185192,
+      "bonusUsd": 804.2668156425312,
+      "sameBlock": 6,
+      "open": 73,
+      "known": 85,
+      "medianDelay": 601,
+      "tooSmall": false
+     }
+    },
+    "winnersNew": {
+     "operators": 0,
+     "unknown": 0,
+     "topByEvents": null,
+     "topByValue": null,
+     "alsoInOld": 0,
+     "list": []
+    },
+    "winnersAll": {
+     "operators": 32,
+     "unknown": 0,
+     "topByEvents": 0.4647058823529412,
+     "topByValue": 0.5920717456652917,
+     "alsoInOld": 0
+    },
+    "ceiling": {
+     "events": 0,
+     "ids": [],
+     "mergedInto": {},
+     "unknownBonus": 0,
+     "leftOutMarket": null,
+     "bonusUsd": 0,
+     "removed": null,
+     "removedUsd": 0,
+     "monthUsd": 0,
+     "novemberUsd": 0,
+     "decemberUsd": 0,
+     "left": false
+    },
+    "notDeciding": {
+     "without the best market": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "L plus 1": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "7 days": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     },
+     "with the crash": {
+      "events": 0,
+      "ids": [],
+      "mergedInto": {},
+      "unknownBonus": 0,
+      "leftOutMarket": null,
+      "bonusUsd": 0,
+      "removed": null,
+      "removedUsd": 0,
+      "monthUsd": 0,
+      "novemberUsd": 0,
+      "decemberUsd": 0,
+      "left": false
+     }
+    }
+   }
+  },
+  "reconciliation": {
+   "count": {
+    "not a vault of Euler": {
+     "Ethereum": 8
+    },
+    "left out by the price rule": {
+     "Ethereum": 6,
+     "Base": 3
+    },
+    "self-liquidation": {},
+    "crash period": {
+     "Ethereum": 10,
+     "Base": 85
+    },
+    "older than 30 days": {
+     "Ethereum": 65,
+     "Base": 85
+    },
+    "delay unknown": {},
+    "delay under L": {},
+    "merged": {},
+    "under the ceiling": {},
+    "NOT CHECKED": {},
+    "UNKNOWN": {},
+    "not profitable": {},
+    "profitable": {}
+   },
+   "total": 262
+  },
+  "newEvents": [],
+  "created": {
+   "Ethereum": {
+    "weeks": {
+     "2026-10-05": {
+      "created": 1,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-12": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-19": {
+      "created": 4,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-26": {
+      "created": 4,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-09": {
+      "created": 4,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-16": {
+      "created": 5,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-30": {
+      "created": 5,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-07": {
+      "created": 5,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-14": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-21": {
+      "created": 2,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-28": {
+      "created": 4,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     }
+    }
+   },
+   "Base": {
+    "weeks": {
+     "2026-10-05": {
+      "created": 6,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-12": {
+      "created": 12,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-19": {
+      "created": 2,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-10-26": {
+      "created": 4,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-02": {
+      "created": 1,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-16": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-11-23": {
+      "created": 3,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     },
+     "2026-12-07": {
+      "created": 25,
+      "borrowedOver10k": 0,
+      "liquidated": 0
+     }
+    }
+   }
+  },
+  "newCollateral": {
+   "events": 6,
+   "ceiling": {
+    "events": 4,
+    "ids": [
+     "Base:0x5311ff95a71824d8d17da4b13c0356d097f62f401e4e4b2fe5b403d1235f686f:13",
+     "Base:0x63b7a3c149227cf31f0d688e2bc004b9ab26423f5df76c5018696b72e75aeb11:159",
+     "Base:0x1d550edc49c18b8cab189e03a0ecb5dd1589da17ee0069c7333a3d85a5b69758:11",
+     "Base:0xbf27ef0bf365633b2610490cb59d2ad3278fb083245f92460ff2d969bcd105fa:14"
+    ],
+    "mergedInto": {},
+    "unknownBonus": 0,
+    "leftOutMarket": null,
+    "bonusUsd": 182.2742994787876,
+    "removed": "Base:0xbf27ef0bf365633b2610490cb59d2ad3278fb083245f92460ff2d969bcd105fa:14",
+    "removedUsd": 100.24456259271743,
+    "monthUsd": 43.17354572951062,
+    "novemberUsd": 82.02973688607018,
+    "decemberUsd": 0,
+    "left": false
+   }
+  },
+  "leftOut": {
+   "Ethereum": {
+    "events": 6,
+    "new": 0,
+    "why": [
+     "loan token not verified by our rule"
+    ],
+    "symbols": [
+     "eYU-1"
+    ],
+    "repaidByOracleUsd": 134530.35078400126,
+    "bonusByOracleUsd": 12873.13983099873,
+    "withoutValue": 0
+   },
+   "Base": {
+    "events": 3,
+    "new": 0,
+    "why": [
+     "loan token not verified by our rule"
+    ],
+    "symbols": [
+     "eUSR-2",
+     "eVVV-3",
+     "eAERO-6"
+    ],
+    "repaidByOracleUsd": 2008.8365233206423,
+    "bonusByOracleUsd": 5.923445458202691,
+    "withoutValue": 0
+   }
+  }
+ }
+}
