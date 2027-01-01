@@ -226,5 +226,11 @@
   "what": "tighter bounds on Robinhood Chain",
   "start": 2195582,
   "end": 2275672
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain",
+  "start": 2337778,
+  "end": 2347512
  }
 ]
