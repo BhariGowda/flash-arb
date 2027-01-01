@@ -3,26 +3,73 @@
  "verdictWithTheTighterBound": "INCONCLUSIVE",
  "verdictWithTheLimitOnWhatThePoolsHold": "INCONCLUSIVE",
  "ifAllOpenPoolsPaidTheThirdBound": {
-  "events": 2136,
+  "events": 1747,
   "all": "no limit",
   "largest": "no limit",
-  "rest": "no limit",
-  "a": "no limit",
-  "b": "no limit",
-  "c": "no limit"
+  "rest": 376910721555697900,
+  "a": 198374063976683140,
+  "b": 1277886609063.3467,
+  "c": 376909443669090300
  },
  "complete": false,
+ "eachChain": [
+  {
+   "chain": "robinhood",
+   "bound": "the first one",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 117,
+    "all": 42.7151201337617,
+    "largest": 16.198445949037566,
+    "rest": 26.516674184724128,
+    "a": 13.95614430774954,
+    "b": 16.943837065340077,
+    "c": 9.572837119384042
+   },
+   "open": 759
+  },
+  {
+   "chain": "robinhood",
+   "bound": "the tighter one, an endless older pool",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 117,
+    "all": 42.7151201337617,
+    "largest": 16.198445949037566,
+    "rest": 26.516674184724128,
+    "a": 13.95614430774954,
+    "b": 16.943837065340077,
+    "c": 9.572837119384042
+   },
+   "open": 712
+  },
+  {
+   "chain": "robinhood",
+   "bound": "also the limit on what the pools hold",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 117,
+    "all": 42.7151201337617,
+    "largest": 16.198445949037566,
+    "rest": 26.516674184724128,
+    "a": 13.95614430774954,
+    "b": 16.943837065340077,
+    "c": 9.572837119384042
+   },
+   "open": 709
+  }
+ ],
  "now": {
-  "events": 115,
-  "all": 42.518799861180796,
+  "events": 117,
+  "all": 42.7151201337617,
   "largest": 16.198445949037566,
-  "rest": 26.32035391214322,
-  "a": 13.85281784849643,
-  "b": 16.747516792759168,
+  "rest": 26.516674184724128,
+  "a": 13.95614430774954,
+  "b": 16.943837065340077,
   "c": 9.572837119384042
  },
  "ifAllOpenPoolsPaidTheirBound": {
-  "events": 2978,
+  "events": 2134,
   "all": "no limit",
   "largest": "no limit",
   "rest": "no limit",
@@ -30,7 +77,7 @@
   "b": "no limit",
   "c": "no limit"
  },
- "openPools": 1018,
+ "openPools": 759,
  "earlyStop": {
   "stop": false,
   "perMonth": 27113983212709057000,
@@ -41,32 +88,32 @@
  "both": {
   "pools": 25621,
   "classes": {
-   "PROFITABLE": 116,
-   "NOT PROFITABLE": 21592,
+   "PROFITABLE": 118,
+   "NOT PROFITABLE": 22481,
    "DROPPED": 0,
-   "NO OLDER ROUTE": 797,
+   "NO OLDER ROUTE": 801,
    "NOT SELLABLE": 17,
-   "UNKNOWN": 3099,
+   "UNKNOWN": 2204,
    "NOT CHECKED": 0
   },
-  "events": 116,
-  "net": 42.529245188967295,
+  "events": 118,
+  "net": 42.7255654615482,
   "largest": 16.198445949037566,
-  "rest": 26.330799239929718,
-  "november": 32.945962741796755,
+  "rest": 26.527119512510627,
+  "november": 33.14228301437767,
   "december": 9.58328244717054,
   "calm": {
-   "events": 115,
-   "net": 42.518799861180796,
+   "events": 117,
+   "net": 42.7151201337617,
    "largest": 16.198445949037566,
-   "rest": 26.32035391214322,
-   "perMonth": 13.85281784849643,
-   "november": 16.747516792759168,
+   "rest": 26.516674184724128,
+   "perMonth": 13.95614430774954,
+   "november": 16.943837065340077,
    "december": 9.572837119384042
   },
-  "open": 3099,
-  "openWithoutBound": 20,
-  "openBounds": 102415407485299130000,
+  "open": 2204,
+  "openWithoutBound": 14,
+  "openBounds": 102415407485293870000,
   "dropped": 0,
   "droppedBounds": 0
  },
@@ -74,32 +121,32 @@
   "robinhood": {
    "pools": 25621,
    "classes": {
-    "PROFITABLE": 116,
-    "NOT PROFITABLE": 21592,
+    "PROFITABLE": 118,
+    "NOT PROFITABLE": 22481,
     "DROPPED": 0,
-    "NO OLDER ROUTE": 797,
+    "NO OLDER ROUTE": 801,
     "NOT SELLABLE": 17,
-    "UNKNOWN": 3099,
+    "UNKNOWN": 2204,
     "NOT CHECKED": 0
    },
-   "events": 116,
-   "net": 42.529245188967295,
+   "events": 118,
+   "net": 42.7255654615482,
    "largest": 16.198445949037566,
-   "rest": 26.330799239929718,
-   "november": 32.945962741796755,
+   "rest": 26.527119512510627,
+   "november": 33.14228301437767,
    "december": 9.58328244717054,
    "calm": {
-    "events": 115,
-    "net": 42.518799861180796,
+    "events": 117,
+    "net": 42.7151201337617,
     "largest": 16.198445949037566,
-    "rest": 26.32035391214322,
-    "perMonth": 13.85281784849643,
-    "november": 16.747516792759168,
+    "rest": 26.516674184724128,
+    "perMonth": 13.95614430774954,
+    "november": 16.943837065340077,
     "december": 9.572837119384042
    },
-   "open": 3099,
-   "openWithoutBound": 20,
-   "openBounds": 102415407485299130000,
+   "open": 2204,
+   "openWithoutBound": 14,
+   "openBounds": 102415407485293870000,
    "dropped": 0,
    "droppedBounds": 0
   }
@@ -109,37 +156,37 @@
   "both": {
    "pools": 25621,
    "classes": {
-    "PROFITABLE": 127,
-    "NOT PROFITABLE": 21591,
+    "PROFITABLE": 129,
+    "NOT PROFITABLE": 22480,
     "DROPPED": 0,
-    "NO OLDER ROUTE": 797,
+    "NO OLDER ROUTE": 801,
     "NOT SELLABLE": 17,
-    "UNKNOWN": 3089,
+    "UNKNOWN": 2194,
     "NOT CHECKED": 0
    },
-   "events": 127,
-   "net": 45.1889651426153,
+   "events": 129,
+   "net": 45.38528541519621,
    "largest": 16.198445949037566,
-   "rest": 28.99051919357774,
-   "november": 35.53566975794826,
+   "rest": 29.18683946615865,
+   "november": 35.731990030529175,
    "december": 9.653295384667047,
    "calm": {
-    "events": 126,
-    "net": 45.1785198148288,
+    "events": 128,
+    "net": 45.37484008740971,
     "largest": 16.198445949037566,
-    "rest": 28.98007386579124,
-    "perMonth": 15.2526704556796,
-    "november": 19.337223808910686,
+    "rest": 29.17639413837215,
+    "perMonth": 15.355996914932708,
+    "november": 19.533544081491595,
     "december": 9.64285005688055
    },
-   "open": 3089,
-   "openWithoutBound": 20,
-   "openBounds": 376911947038069950,
+   "open": 2194,
+   "openWithoutBound": 14,
+   "openBounds": 376911947032481150,
    "dropped": 0,
    "droppedBounds": 0
   }
  },
  "inputs": {
-  "results-robinhood.json.gz": "7bb2767f2ade0253f27b4b731f52c960757b17719a858a1fefbf0567148173df"
+  "results-robinhood.json.gz": "cc8e96fe8abe3a66421906bf2eae5624fa6cc2342a9f8ef67334054946e3e499"
  }
 }

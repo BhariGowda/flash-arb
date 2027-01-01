@@ -51,20 +51,12 @@ Its steps are in `logs/more.log`, each run has `logs/<step>.log`, and a finished
 `robinhood-0` and `robinhood-2L`, the states F and F + 2L, still belong to all.sh. To continue one step by hand, stop the script and run the command that the script
 names for it. Every program goes on from what is saved.
 
-## Decision on the bound, the last one (2027-01-02, not built yet)
+## Rules that are closed
 
-The user decided this after the preliminary result (INCONCLUSIVE, $40.79) and after the first tighter bound were known. It comes on top of the tighter bound:
-
-- A round trip that sells in the older pools can never bring more than the quote money that those pools hold.
-- A round trip that sells in the new pool can never bring more than the quote money that the new pool holds.
-- Where a hook can pay from its own balance, what the hook holds is added.
-- When one of these amounts cannot be read, the first bound stays. Nothing is guessed.
-- **After this no bound and no rule changes any more, whatever the verdict is.**
-- The study says that this was added after the preliminary result, and shows all verdicts next to each other: with the first bound, with the tighter one (an
-  endless older pool), and with the limit on what the pools hold. The gate does not change.
-
-To think about when building it: the bound covers up to three round trips, so the proof has to say how the limits add up over them. Money of an older pool against a
-third token has to be valued like in tight.js. The test on the pools that pay stays: never below their simulated profit before gas.
+- The limit on what the pools hold is built: `holds.js`, `tight.js`, `bounds.js`, `test/newpools/Holds.sol`, its proof in STUDY.md, amendment 13. A hook that changes the amounts of a
+  swap counts as not readable, so the bound from before stays. The user confirmed this stricter reading on 2027-01-02.
+- **No rule and no bound changes any more, whatever the verdict is.**
+- The pools that a hook left open on Robinhood Chain were measured once (amendment 14, `passing.js`, `passing-robinhood.json`). That was the one attempt. What is UNKNOWN stays UNKNOWN.
 
 ## Done
 
@@ -108,20 +100,24 @@ third token has to be valued like in tight.js. The test on the pools that pay st
 - First result of the tighter bound: none of the 122 pools that pay alone has a bound under its profit, and the smallest is 1.001 times the profit. But only 22 could
   be tested, because an older pool of the other 100 has a price that cannot be read, mostly because its hook may change the amounts of a swap. Of the 13
   UNKNOWN pools 6 have a tighter bound, still up to 8e19 dollars, because an older pool with $0.50 counts as endless. That is the reason for the decision above.
-- `results-robinhood.json.gz`, `bounds-robinhood.json`, `verdict.json` and Results in STUDY.md are from before the second look and the hook check.
+- Robinhood Chain at F + L is final: second look, hook check, the tries of `passing.js`, classes, bounds and all verdicts. `results.js` reads `hooks-robinhood.json` and
+  `passing-robinhood.json`, and gives the same classes without the second one except that all 3,089 pools stay open.
+- `winners.js` reads who traded first, `real.js` the real round trips between F and F + 2L. Both are information only.
+- **Open question for the user:** the simulations were sent from the zero address. Pool `0x02147916` pays $0.51 that way and loses with an ordinary sender. The other 111 PROFITABLE pools from before
+  the tries were not repeated with an ordinary sender, because the user limited the last step to UNKNOWN pools. It would cost about 3,000 CU. Do not do it, and do not change a class
+  for it, without an answer. The Base runs have the same sender.
 
 ## Still open, in this order
 
-1. Build the decision on the bound in tight.js and bounds.js, with its proof in STUDY.md, its tests and a third verdict in report.js.
-2. When `more-refused-pools` is finished: `results.js robinhood`, `bounds.js robinhood`, `report.js`. Then the numbers for reverted $5 swaps (emptied, hook, other) from
-   hooks-robinhood.json go into the study, and `~/Downloads/newpools-report.md` is written again. Its first version is from before the tighter bound.
-3. When robinhood-0 and robinhood-2L are finished: `results.js robinhood 0` and `results.js robinhood 2L`.
-4. Base, when both lists are finished and the comparison shows 20 of 20: `links.js base`, `reconcile.js base`, a trial of 200 pools (`run.js base L 7800000 200 1`, then
+1. When robinhood-2L is finished: `results.js robinhood 2L`, then `report.js`.
+2. Base, when both lists are finished and the comparison shows 20 of 20: `links.js base`, `reconcile.js base`, a trial of 200 pools (`run.js base L 7800000 200 1`, then
    `trial.js base 200 1`), the compute units that are left against the expected ones, then `run.js base L` for all in the background, then `0` and `2L`.
    After that `refused.js base` (three times), `results.js base`, `bounds.js base`. results.js checks that the older pool of every pool that pays had code at
    block F - 1. Parts that differ in the comparison are deleted and read again.
-5. For Base: the limit for the gas of one transaction. Amendment 11 uses it, and it was only read on Robinhood Chain (32,000,000).
-6. First traders and payments to builders are not in the report yet.
+3. For Base: the limit for the gas of one transaction. Amendment 11 uses it, and it was only read on Robinhood Chain (32,000,000).
+4. For Base also `winners.js base`. `passing.js` and `real.js` know only the routers, the lending pools and the older list of Robinhood Chain.
+5. When all.sh ends: check that more.sh makes progress, that only one meter runs, and that the count goes on from the old total. This was never tested.
+6. `~/Downloads/newpools-report.md` again after each step.
 7. The final verdict, and the final checks of the prompt with `FINAL=1 node engine/newpools/meter.js`, with both scripts stopped.
 
 ## Limits to write into the report

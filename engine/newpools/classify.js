@@ -2,7 +2,7 @@
 import { MIN_BOUND, net } from './calc.js';
 
 export const TX_BYTES = 900; // a transaction with up to three round trips, without compression
-const TX_GAS = 21_000 + 16 * TX_BYTES; // what it costs before the first opcode
+export const TX_GAS = 21_000 + 16 * TX_BYTES; // what it costs before the first opcode
 /// Gas price in wei and the fee for the data in wei, from what the chain's own contracts said at that block. baseFee is only needed on Base.
 export function gasOf(chain, gas, baseFee) {
   if (chain === 'robinhood') return gas ? { price: Number(gas[5]), data: Number(gas[0]) + TX_BYTES * Number(gas[1]) } : null;

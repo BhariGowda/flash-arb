@@ -316,5 +316,53 @@
   "what": "shared liquidity and gas on Robinhood Chain",
   "start": 3587786,
   "end": 3620446
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 3798016,
+  "end": 3804906
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 3845088,
+  "end": 3849862
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + 2L",
+  "start": 2614666,
+  "end": 3953558
+ },
+ {
+  "stage": "check",
+  "what": "whether anybody can pass the hooks on Robinhood Chain",
+  "start": 3765460,
+  "end": 3974226
+ },
+ {
+  "stage": "check",
+  "what": "whether anybody can pass the hooks on Robinhood Chain",
+  "start": 3975046,
+  "end": 3982720
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 3984540,
+  "end": 4005688
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 3586204,
+  "end": 4014468
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 4013148,
+  "end": 4018052
  }
 ]

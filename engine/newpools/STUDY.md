@@ -88,6 +88,10 @@ Nothing is guessed. The bound is also calculated for every pool that pays, and m
    may change the amounts of a swap. The gate did not change. The verdicts with all three bounds are shown next to each other. After this no bound and no rule
    changes any more, whatever the verdict is.
 
+14. Who can pass the hooks that refuse us. **It was decided on 2027-01-02, after the verdict with all three bounds was known (INCONCLUSIVE on Robinhood Chain).** It changes no
+    rule and no bound. It only measures pools that were UNKNOWN because a hook refused our contract: one attempt for each, at most 500,000 CU, and the result stays as it is. The
+    section below says what was tried and what the answers mean.
+
 ### The limit on what the pools hold, and its proof
 
 `N` is the quote money in the new pool at the block. `H` is the sum of what the older pools hold that take its token: for a V4 pool the tokens in its positions,
@@ -144,13 +148,43 @@ simulation finds $217.77, and its first trade has the same route and size. For $
 the gap was opened by another transaction earlier in the same block. All three are from one new pool, so they do not prove other kinds of routes. A token
 that can be bought but not sold gets the class NOT SELLABLE in a test that goes from the contract to the class. The numbers are in `control.json`.
 
+### Can anybody pass the hooks that refuse us?
+
+On Robinhood Chain 3,089 pools were open because the hook of an older pool refused our contract while real traders swapped there. There are 651 such hooks, and 390 of them are
+needed to cover 90 percent of the pools. But most are copies. By their code there are only 44 kinds, and 7 kinds cover 90 percent.
+
+| Kind, by its error | pools | hooks | why it refuses, and how that was found |
+| --- | ---: | ---: | --- |
+| the payment of a fee fails | 675 | 40 | The hook sends a part of every sale to the wallet of the creator (verified source). That wallet has code that only takes money when the sender of the transaction is on its list. 35 wallets were asked, with an ordinary sender and with the sender of the real trade. 34 of them refuse the first and accept the second. |
+| `Blacklisted()` | 555 | 290 | The hook has a fixed list of public routers in its code, and our contract is not one of them. Anybody can use these routers. |
+| `error1` | 555 | 89 | The hook wants a signature of its owner. A real sale with one changed word in the signature fails, and the contract that makes these sales answers "caller is not an operator" to others. |
+| `SellNotAllowed(address)` | 532 | 183 | The hook only lets its own routers sell. They answer "caller is not in whitelist" to anybody else, and work for the real sender. |
+| `SliceOutOfBounds()` | 394 | 1 | The hook wants a quote that its owner signed for this sender, pool and amount (verified source). |
+| a wrong type of return value | 86 | 1 | The hook of a launchpad that tries the swap itself first (verified source). It failed for the swap of $5 alone. |
+| `OutOfRange(int24,int24)` | 85 | 2 | No swap may move the price out of the range of the launch (verified source). Our swap of $5 had no price limit and ran out of the range. Smaller ones mostly pass. |
+
+A pool can be in more than one kind. The others are small, most with one hook and under 35 pools.
+
+**What was tried.** `passing.js` makes each refused swap again at the same block, now as a part of a whole round trip, from an ordinary address without a history: straight in the
+pool, through each of the two public Universal Routers with empty hook data, and with a price limit inside the range when the hook has one. The money is a flash loan from a V3
+pool, with its fee, because a router needs the pool manager for itself. The sizes are $0.10 and $3, and more when one of them pays. A round trip that loses at the smallest
+size loses at every size, because a larger one only gets a worse price. The contract is `test/newpools/Passing.sol`. On four of five pools that were known to pay it gave the saved profit
+to within a few cents, straight and through both routers. The fifth is explained below.
+
+**What the answers mean.** The swap passes and the round trip pays: the pool gets its net profit after gas. It passes and no round trip pays: NOT PROFITABLE. The new pool sells nothing
+in this direction: the trade does not exist, and the class from the other older pools stays. Only allowed addresses can pass, or it stays unclear: UNKNOWN, with the same bound as before.
+
+**A warning about the sender.** All earlier simulations were sent from the zero address. The fifth pool, `0x02147916`, pays $0.51 that way and loses with an ordinary
+sender, at every size that was tried. So at least one hook treats the zero address in another way. The classes from before are not changed here, because this step only
+measures pools that were UNKNOWN. So the profit on Robinhood Chain can be too high for pools with a hook.
+
 ## Results
 
 Written by `node engine/newpools/report.js` from the saved results. No number below is typed by hand.
 
-**Verdict: INCONCLUSIVE, preliminary: only Robinhood Chain.** In the calm period, without the largest event: $13.85 a month, $16.75 in November, $9.57 in December. The bar is $300 for each of the three.
+**Verdict: INCONCLUSIVE, preliminary: only Robinhood Chain.** In the calm period, without the largest event: $13.96 a month, $16.94 in November, $9.57 in December. The bar is $300 for each of the three.
 
-1018 calm pools are open with a bound of $5 or more, or without one (20 without). If every open and dropped pool had earned its full bound, the three numbers would be no limit, no limit and no limit. That is no profit, only what cannot be ruled out.
+759 calm pools are open with a bound of $5 or more, or without one (14 without). If every open and dropped pool had earned its full bound, the three numbers would be no limit, no limit and no limit. That is no profit, only what cannot be ruled out.
 
 ### The verdict with all three bounds
 
@@ -158,13 +192,25 @@ The second and the third bound were added after the preliminary result was known
 
 | Bound of the open pools | Verdict | open pools at $5 or more, or without a bound | a month if all open pools paid their bound | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| the first one | INCONCLUSIVE, preliminary: only Robinhood Chain | 1,018 | no limit | no limit | no limit |
-| the tighter one, an endless older pool | INCONCLUSIVE, preliminary: only Robinhood Chain | 963 | no limit | no limit | no limit |
-| also the limit on what the pools hold | INCONCLUSIVE, preliminary: only Robinhood Chain | 960 | no limit | no limit | no limit |
+| the first one | INCONCLUSIVE, preliminary: only Robinhood Chain | 759 | no limit | no limit | no limit |
+| the tighter one, an endless older pool | INCONCLUSIVE, preliminary: only Robinhood Chain | 712 | $53,902,845,399,846,700,000.00 | $102,038,496,816,039,400,000.00 | $376,909,443,669,395,650.00 |
+| also the limit on what the pools hold | INCONCLUSIVE, preliminary: only Robinhood Chain | 709 | $198,374,063,976,683,140.00 | $1,277,886,609,063.35 | $376,909,443,669,090,300.00 |
 
-A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $735,106.84 a month, $1,328,178.74 in November and $68,524.25 in December.
+A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $543,870.74 a month, $1,030,561.69 in November and $2,792.71 in December.
 
-Robinhood Chain: 3,099 unknown pools, 1,700 of them with a tighter bound, the others keep the first one. Test on the 127 pools that pay: 0 have a tighter bound under their profit before gas, for 105 a price cannot be read, and the smallest bound is 1.001 times the profit. The limit on what the pools hold could be read for 1,805 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 55 it cannot be read, and the smallest limit is 1.201 times the profit.
+Robinhood Chain: 2,204 unknown pools, 1,109 of them with a tighter bound, the others keep the first one. Test on the 129 pools that pay: 0 have a tighter bound under their profit before gas, for 105 a price cannot be read, and the smallest bound is 1.001 times the profit. The limit on what the pools hold could be read for 1,127 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 55 it cannot be read, and the smallest limit is 1.201 times the profit.
+
+### The verdict of each chain
+
+The same gate, for the pools of one chain alone. Only the gate over both chains decides. The others are information.
+
+| Chain | Bound of the open pools | Verdict | a month | November | December | open pools at $5 or more, or without a bound | a month if all open pools paid their bound |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Robinhood Chain | the first one | INCONCLUSIVE | $13.96 | $16.94 | $9.57 | 759 | no limit |
+| Robinhood Chain | the tighter one, an endless older pool | INCONCLUSIVE | $13.96 | $16.94 | $9.57 | 712 | $53,902,845,399,846,700,000.00 |
+| Robinhood Chain | also the limit on what the pools hold | INCONCLUSIVE | $13.96 | $16.94 | $9.57 | 709 | $198,374,063,976,683,140.00 |
+
+Base is not measured yet, so there is no verdict for Base and none for both chains together.
 
 All profits are an upper limit. They come from the state at the end of a block, without anybody who bids against us.
 
@@ -178,12 +224,12 @@ All profits are an upper limit. They come from the state at the end of a block, 
 
 | Class | Both chains | Robinhood Chain |
 | --- | ---: | ---: |
-| PROFITABLE | 116 | 116 |
-| NOT PROFITABLE | 21,592 | 21,592 |
+| PROFITABLE | 118 | 118 |
+| NOT PROFITABLE | 22,481 | 22,481 |
 | DROPPED | 0 | 0 |
-| NO OLDER ROUTE | 797 | 797 |
+| NO OLDER ROUTE | 801 | 801 |
 | NOT SELLABLE | 17 | 17 |
-| UNKNOWN | 3,099 | 3,099 |
+| UNKNOWN | 2,204 | 2,204 |
 | NOT CHECKED | 0 | 0 |
 | all | 25,621 | 25,621 |
 
@@ -191,17 +237,17 @@ All profits are an upper limit. They come from the state at the end of a block, 
 
 |  | events | net | largest | without the largest | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Both chains | 116 | $42.53 | $16.20 | $26.33 | $32.95 | $9.58 |
-| Robinhood Chain | 116 | $42.53 | $16.20 | $26.33 | $32.95 | $9.58 |
-| Both chains, without the rule on shared pools | 127 | $45.19 | $16.20 | $28.99 | $35.54 | $9.65 |
-| Robinhood Chain, without the rule on shared pools | 127 | $45.19 | $16.20 | $28.99 | $35.54 | $9.65 |
+| Both chains | 118 | $42.73 | $16.20 | $26.53 | $33.14 | $9.58 |
+| Robinhood Chain | 118 | $42.73 | $16.20 | $26.53 | $33.14 | $9.58 |
+| Both chains, without the rule on shared pools | 129 | $45.39 | $16.20 | $29.19 | $35.73 | $9.65 |
+| Robinhood Chain, without the rule on shared pools | 129 | $45.39 | $16.20 | $29.19 | $35.73 | $9.65 |
 
 The calm period, without December 3, 4 and 5. November and December are here without the largest event, and not scaled.
 
 |  | events | net | largest | without the largest | a month | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Both chains | 115 | $42.52 | $16.20 | $26.32 | $13.85 | $16.75 | $9.57 |
-| Robinhood Chain | 115 | $42.52 | $16.20 | $26.32 | $13.85 | $16.75 | $9.57 |
+| Both chains | 117 | $42.72 | $16.20 | $26.52 | $13.96 | $16.94 | $9.57 |
+| Robinhood Chain | 117 | $42.72 | $16.20 | $26.52 | $13.96 | $16.94 | $9.57 |
 
 ### The 20 pools with the most profit
 
@@ -240,12 +286,12 @@ Only pools with a bound of $5 or more at F + L, or without one, are simulated th
 
 |  | a month | November | December |
 | --- | ---: | ---: | ---: |
-| as measured | $13.85 | $16.75 | $9.57 |
-| gas costs twice as much | $11.69 | $14.67 | $7.53 |
-| gas costs ten times as much | $6.78 | $9.09 | $3.79 |
-| the loan costs 0.05 percent | $13.71 | $16.54 | $9.52 |
-| half of the profit goes to somebody else | $6.93 | $8.37 | $4.79 |
-| 90 percent of the profit goes to somebody else | $1.39 | $1.67 | $0.96 |
+| as measured | $13.96 | $16.94 | $9.57 |
+| gas costs twice as much | $11.78 | $14.85 | $7.53 |
+| gas costs ten times as much | $6.78 | $9.10 | $3.79 |
+| the loan costs 0.05 percent | $13.82 | $16.73 | $9.52 |
+| half of the profit goes to somebody else | $6.98 | $8.47 | $4.79 |
+| 90 percent of the profit goes to somebody else | $1.40 | $1.69 | $0.96 |
 
 ### Who traded first
 
@@ -264,11 +310,57 @@ Robinhood Chain: of 102 pools that pay, the transaction of the first swap was re
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | 13,227 | 2,782 | 896 | 3,089 | 13,265 | 5,422 | 1,060 | 7,668 |
 
+### Can anybody pass the hooks on Robinhood Chain?
+
+One attempt for 3,089 pools that were open because of such a hook, with 82,108 CU. Every refused swap was made again as part of a whole round trip, from an ordinary address, straight and through the two public routers. What each answer means is in the amendment above.
+
+| Answer for the pool | class now | pools |
+| --- | ---: | ---: |
+| only allowed addresses pass | UNKNOWN | 2,010 |
+| every refused swap has an answer | NOT PROFITABLE | 889 |
+| not clear who can pass | UNKNOWN | 184 |
+| every refused swap has an answer | NO OLDER ROUTE | 4 |
+| every refused swap has an answer | PROFITABLE | 2 |
+
+| Answer for the swap | first error | last error or the way through | swaps | new pools | hooks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| only allowed addresses pass | `0x90bfb865` | an empty error of the wallet that gets a fee | 784 | 665 | 44 |
+| only allowed addresses pass | `0x08c379a0` | error1 | 553 | 553 | 89 |
+| passes, no round trip pays | `0x09550c77` | router 1 | 544 | 544 | 290 |
+| only allowed addresses pass | `0x6570f956` | 0x6570f956 | 527 | 527 | 183 |
+| the new pool sells nothing in this direction | `0x3b99b53d` | straight | 353 | 353 | 1 |
+| only allowed addresses pass | `0x3b99b53d` | 0x3b99b53d | 338 | 305 | 1 |
+| passes, no round trip pays | `0x08c379a0` | straight | 86 | 86 | 2 |
+| passes, no round trip pays | `0xcb7c20e6` | straight | 82 | 82 | 2 |
+| not clear who can pass | `0xd5686784` | 0xd5686784 | 37 | 36 | 2 |
+| the new pool sells nothing in this direction | `0xd5686784` | straight | 34 | 34 | 2 |
+| not clear who can pass | `0x1f770849` | 0x1f770849 | 47 | 34 | 2 |
+| the new pool sells nothing in this direction | `0x90bfb865` | straight | 36 | 31 | 22 |
+| passes, no round trip pays | `0xe488230d` | straight | 28 | 28 | 1 |
+| the new pool sells nothing in this direction | `0x1f770849` | straight | 17 | 17 | 1 |
+| not clear who can pass | `0xe0d53084` | 0xe0d53084 | 12 | 12 | 1 |
+| not clear who can pass | `0x55995fce` | 0x55995fce | 18 | 11 | 1 |
+| not clear who can pass | `0x6cb6fbf0` | 0x6cb6fbf0 | 27 | 11 | 6 |
+| not clear who can pass | `0x90bfb865` | 0x6838b4aa | 13 | 10 | 1 |
+| the new pool sells nothing in this direction | `0x08c379a0` | straight | 8 | 8 | 5 |
+| the new pool sells nothing in this direction | `0x7c9c6e8f` | straight | 8 | 8 | 2 |
+| not clear who can pass | `0xd887771b` | 0xd887771b | 11 | 8 | 1 |
+| not clear who can pass | `0xd964f528` | 0xd964f528 | 8 | 8 | 3 |
+| not clear who can pass | `0x08c379a0` | off | 11 | 7 | 1 |
+| not clear who can pass | `0x5c427cd9` | 0x5c427cd9 | 7 | 7 | 1 |
+| not clear who can pass | `long` | malo | 11 | 7 | 1 |
+| the new pool sells nothing in this direction | `0x6cb6fbf0` | straight | 22 | 6 | 3 |
+| not clear who can pass | `0x486aa307` | 0x486aa307 | 10 | 5 | 1 |
+| not clear who can pass | `0x` | an empty error | 5 | 5 | 1 |
+
+Groups of fewer than 5 pools are only in the file.
+
 ### Open and dropped pools by cause
 
 | Chain | Class | Cause | pools | calm | bound of $5 or more | without a bound |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | UNKNOWN | the hook of an older pool refuses our contract, and real traders swapped there within a day | 3,089 | 2,854 | 1,063 | 20 |
+| Robinhood Chain | UNKNOWN | only allowed addresses can pass the hook of an older pool | 2,010 | 1,829 | 678 | 9 |
+| Robinhood Chain | UNKNOWN | the hook of an older pool refuses us, and it is not clear who can pass | 184 | 179 | 127 | 5 |
 | Robinhood Chain | UNKNOWN | our own trades used up an older pool within 24 hours | 9 | 9 | 9 | 0 |
 | Robinhood Chain | UNKNOWN | what an older pool of two of our trades held could not be read | 1 | 1 | 1 | 0 |
 

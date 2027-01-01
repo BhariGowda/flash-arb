@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { aggregate, sensitivity, verdict } from '../../engine/newpools/report.js';
+import { aggregate, byChain, sensitivity, verdict } from '../../engine/newpools/report.js';
 import { oldLeg, takes } from '../../engine/newpools/results.js';
 import { second } from '../../engine/newpools/bounds.js';
 import { firstOf, waitingList } from '../../engine/newpools/swaps.js';
@@ -52,4 +52,11 @@ test('the tighter bound only replaces the bound of an open pool, and never makes
   assert.equal(verdict([{ chain: 'base', pools }], { bounds }).gate.verdict, 'NO-GO');
   assert.equal(verdict([{ chain: 'base', pools }], { bounds: { ...bounds, a: { usd: null }, b: { usd: null }, c: { usd: null } } }).gate.verdict, 'INCONCLUSIVE');
   assert.deepEqual([second({ bound: 5 }, { usd: 9 }), second({ bound: 5 }, undefined), second({ bound: null }, { usd: null })], [5, 5, null]);
+});
+test('each chain has its own gate, and the one over both chains stays the same', () => {
+  const win2 = (id, chain, ts, net) => ({ ...win(id, ts, net), chain }), list = (c, l) => ({ chain: c, pools: l }), many = ['a', 'b', 'c'].flatMap((x) => [win2(x, 'base', nov, 900), win2(`${x}d`, 'base', dec, 900)]);
+  const chains = [list('robinhood', [win2('z', 'robinhood', nov, 1)]), list('base', many)], got = byChain(chains, [['first', {}]]);
+  assert.deepEqual(got.map((x) => [x.chain, x.verdict]), [['robinhood', 'NO-GO'], ['base', 'GO'], ['both', 'GO']]);
+  assert.deepEqual(got[2].now, verdict(chains).gate.now);
+  assert.deepEqual(byChain(chains.slice(0, 1), [['first', {}]]).map((x) => x.chain), ['robinhood']);
 });

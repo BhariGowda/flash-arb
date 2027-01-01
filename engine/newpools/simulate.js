@@ -17,7 +17,7 @@ const built = new Map();
 function artifact(name, c) {
   const k = `${name}|${c.id}`;
   if (!built.has(k)) {
-    const a = JSON.parse(readFileSync(new URL(`../../out/${['Finder', 'Reverts', 'Refused', 'Holds'].includes(name) ? name : 'NewPools'}.sol/${name}.json`, import.meta.url), 'utf8'));
+    const a = JSON.parse(readFileSync(new URL(`../../out/${['Finder', 'Reverts', 'Refused', 'Holds', 'Passing'].includes(name) ? name : 'NewPools'}.sol/${name}.json`, import.meta.url), 'utf8'));
     const code = viem.encodeDeployData({ abi: a.abi, bytecode: a.bytecode.object, args: ['Maker', 'Finder', 'Holds'].includes(name) ? [] : [c.manager, c.weth, artifact('Maker', c).address] });
     const hash = viem.keccak256(code).slice(2), file = join(DIR, 'code', hash);
     if (!existsSync(file)) { mkdirSync(join(DIR, 'code'), { recursive: true }); writeFileSync(file, code.slice(2)); }
@@ -27,7 +27,8 @@ function artifact(name, c) {
 }
 /// Functions of the throwaway contracts and of any other contract, at the end of one block, in one call.
 /// calls: { on: 'Scout' | 'Looker', fn, args } or { to, abi, args }. null for one that failed.
-export async function at(c, endpoint, block, calls, gas = 500_000_000) {
+/// from: the address that sends the transaction. Without it that is the zero address, and a few hooks refuse that one.
+export async function at(c, endpoint, block, calls, gas = 500_000_000, from = undefined) {
   const names = ['Maker', ...new Set(calls.map((x) => x.on).filter(Boolean))];
   const list = [
     ...names.map((n) => ({ target: FACTORY, allowFailure: false, callData: viem.concatHex([SALT, artifact(n, c).code]) })),
@@ -35,7 +36,7 @@ export async function at(c, endpoint, block, calls, gas = 500_000_000) {
   ];
   let call = viem.encodeFunctionData({ abi: mcAbi, args: [list] });
   for (const n of names) { const a = artifact(n, c); call = call.replace(a.code.slice(2), `@${a.hash}@`); } // the meter puts the code in
-  const data = await ask('eth_call', [{ to: MULTICALL, gas: hex(gas), data: call }, hex(block)], endpoint);
+  const data = await ask('eth_call', [{ ...(from && { from }), to: MULTICALL, gas: hex(gas), data: call }, hex(block)], endpoint);
   return viem.decodeFunctionResult({ abi: mcAbi, data }).slice(names.length).map((r, i) => {
     if (!r.success || r.returnData === '0x') return null;
     return viem.decodeFunctionResult(calls[i].on ? { abi: artifact(calls[i].on, c).abi, functionName: calls[i].fn, data: r.returnData } : { abi: calls[i].abi, data: r.returnData });

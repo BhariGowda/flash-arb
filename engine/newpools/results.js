@@ -9,7 +9,8 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { candidates } from './candidates.js';
 import { groups, isCalm, month, usedUp } from './calc.js';
 import { CHAINS } from './chains.js';
-import { classify } from './classify.js';
+import { classify, gasOf, TX_GAS } from './classify.js';
+import { settle } from './passing.js';
 import { ask, DIR, hex, spent } from './rpc.js';
 import { results } from './run.js';
 import { screen } from './screen.js';
@@ -100,11 +101,14 @@ async function main(chain, point = 'L') {
   const over = usedUp(trades);
   // A hook that refuses us while real traders swap in the same older pool: what that older pool would have paid is not known.
   const H = new URL(`hooks-${chain}.json`, import.meta.url), hooks = point === 'L' && existsSync(H) ? JSON.parse(readFileSync(H, 'utf8')).pools : {};
+  // The same swaps tried again the way that anybody could make them: passing.js. Without that file all of these pools stay open.
+  const T = new URL(`passing-${chain}.json`, import.meta.url), tried = point === 'L' && existsSync(T) ? JSON.parse(readFileSync(T, 'utf8')).pools : {};
+  const gasFor = (r) => { const g = gasOf(chain, r.gas, fees.get(r.block)); return g && { ...g, base: TX_GAS }; };
   const pick = (k) => Object.fromEntries(FIELDS.filter((f) => k[f] !== undefined).map((f) => [f, k[f]]));
   const out = rows.map(({ p, r, k, shared }) => {
-    const now = over.has(p.id) ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: unread.has(p.id) ? 'what an older pool of two of our trades held could not be read' : 'our own trades used up an older pool within 24 hours' } : hooks[p.id] && (shared ?? k).cls !== 'PROFITABLE' ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: 'the hook of an older pool refuses our contract, and real traders swapped there within a day' } : shared ?? k;
+    const now = over.has(p.id) ? { cls: 'UNKNOWN', net: 0, bound: k.bound, why: unread.has(p.id) ? 'what an older pool of two of our trades held could not be read' : 'our own trades used up an older pool within 24 hours' } : hooks[p.id] && (shared ?? k).cls !== 'PROFITABLE' ? tried[p.id] ? settle(shared ?? k, tried[p.id], r, gasFor(r)) : { cls: 'UNKNOWN', net: 0, bound: k.bound, why: 'the hook of an older pool refuses our contract, and real traders swapped there within a day' } : shared ?? k;
     const m = shared && paid.find((x) => x.id === p.id);
-    return { id: p.id, chain, ts: p.first.t, calm: isCalm(p.first.t), month: month(p.first.t), block: p.first.b, tx: p.first.x, fee: p.fee, spacing: p.spacing, quote: p.quote, other: p.other, depositUsd: p.deposit.quoteUsd, depositOtherUsd: p.deposit.otherUsd, older: r?.olderAll ?? null, passed: r ? (r.passBuy ?? 0) + (r.passSell ?? 0) > 0 : null, ownPrice: r?.ownPrice ?? null, olderPrice: r?.bestOlderPrice ?? null, calls: r?.calls ?? 0, outOfGas: r?.outOfGas ?? 0, sellError: r?.sellError, ...pick(now), ...(shared && { alone: pick(k), trades: taken(m.now, shared).map((t) => ({ old: t.old, way: t.way, inUsd: t.inUsd, usd: t.usd })) }) };
+    return { id: p.id, chain, ts: p.first.t, calm: isCalm(p.first.t), month: month(p.first.t), block: p.first.b, tx: p.first.x, fee: p.fee, spacing: p.spacing, quote: p.quote, other: p.other, depositUsd: p.deposit.quoteUsd, depositOtherUsd: p.deposit.otherUsd, older: r?.olderAll ?? null, passed: r ? (r.passBuy ?? 0) + (r.passSell ?? 0) > 0 : null, ownPrice: r?.ownPrice ?? null, olderPrice: r?.bestOlderPrice ?? null, calls: r?.calls ?? 0, outOfGas: r?.outOfGas ?? 0, sellError: r?.sellError, ...pick(now), ...(shared && { alone: pick(k), trades: taken(m.now, shared).map((t) => ({ old: t.old, way: t.way, inUsd: t.inUsd, usd: t.usd })) }), ...(now.trades && { trades: now.trades }) };
   });
   const body = { chain, point, notCandidates: count, groups: all.filter((g) => g.length > 1).length, inGroups: all.filter((g) => g.length > 1).reduce((s, g) => s + g.length, 0), sha256OfCalls: createHash('sha256').update(JSON.stringify([...by.values()].sort((x, y) => (x.id < y.id ? -1 : 1)))).digest('hex'), pools: out };
   writeFileSync(new URL(`results-${chain}${point === 'L' ? '' : `-${point}`}.json.gz`, import.meta.url), gzipSync(JSON.stringify(body), { level: 9 }));
