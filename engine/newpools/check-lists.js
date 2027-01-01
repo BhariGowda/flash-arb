@@ -1,0 +1,52 @@
+// Reads 20 random parts of each long list of Base again from another free node and compares them.
+//
+//   node --max-old-space-size=3000 engine/newpools/check-lists.js older      # the V4 pools from before the window
+//   node --max-old-space-size=3000 engine/newpools/check-lists.js swaps      # the first swaps of the new pools
+//
+// Writes into check-lists.json. Parts that differ are named, and their files have to be deleted and read again.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { chunks, readChunk } from './census.js';
+import { CHAINS } from './chains.js';
+import { events, get, SWAP } from './pool-events.js';
+import { DIR, spent } from './rpc.js';
+import { sample } from './run.js';
+import { firstOf, waitingList } from './swaps.js';
+
+const c = CHAINS.base, SEED = 20270102, N = 20, OUT = new URL('check-lists.json', import.meta.url);
+const lines = (f) => gunzipSync(readFileSync(f)).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+/// What two lists of keys have in common.
+export const compare = (a, b) => { const [x, y] = [new Set(a), new Set(b)]; return { first: x.size, second: y.size, onlyFirst: [...x].filter((k) => !y.has(k)).length, onlySecond: [...y].filter((k) => !x.has(k)).length }; };
+async function older(second) {
+  const dir = join(DIR, 'older', 'base-v4'), out = [];
+  for (const f of sample(readdirSync(dir).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y)), N, SEED)) {
+    const part = f.match(/\d+/g).slice(0, 2).map(Number), [{ all }, ...kept] = lines(join(dir, f)), got = new Map((await readChunk(c, part, second)).map((r) => [r.id, r]));
+    // The file holds only the pools of tokens that matter and the number of all of them. So the numbers must agree, and every kept pool must be there.
+    const missing = kept.filter((r) => got.get(r.pool)?.hooks !== r.hooks).length;
+    out.push({ part, first: all, second: got.size, same: all === got.size && !missing });
+  }
+  return out;
+}
+async function swaps(second) {
+  const dir = join(DIR, 'swaps', 'base'), all = chunks(c.first, c.last, c.scan.size), born = all.map(() => []), seen = new Set(), file = (p) => join(dir, `${p[0]}-${p[1]}.jsonl.gz`);
+  for (const e of events('base')) if (BigInt(e.d) > 0n && !seen.has(e.p)) { seen.add(e.p); born[Math.floor((e.b - c.first) / c.scan.size)].push(e.p); }
+  const asked = [];
+  let waiting = [];
+  for (const [i, p] of all.entries()) { waiting = waitingList(waiting, born[i]); asked.push(waiting); const first = firstOf(lines(file(p))); waiting = waiting.filter((id) => !first.has(id)); }
+  const out = [];
+  for (const i of sample([...all.keys()], N, SEED)) {
+    const got = [];
+    for (const p of chunks(all[i][0], all[i][1], 1000)) for (let k = 0; k < asked[i].length; k += 990) { const some = asked[i].slice(k, k + 990); got.push(...await get({ ...c, scan: { ...c.scan, logs: second } }, p, [SWAP], some, new Set(some))); }
+    const key = (e) => `${e.p}|${e.b}|${e.l}`, r = compare(lines(file(all[i])).map(key), [...firstOf(got).values()].map(key));
+    out.push({ part: all[i], ...r, same: !r.onlyFirst && !r.onlySecond });
+  }
+  return out;
+}
+const what = process.argv[2], second = process.argv[3] ?? { older: 'base.pocket', swaps: 'base.thirdweb' }[what];
+if (what === 'older' || what === 'swaps') await spent('0', `comparison of ${what} on Base with a second node`, async () => {
+  const parts = await { older, swaps }[what](second), old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+  old[what] = { second, seed: SEED, parts: parts.length, events: parts.reduce((s, p) => s + p.first, 0), same: parts.filter((p) => p.same).length, ranges: parts };
+  writeFileSync(OUT, `${JSON.stringify(old, null, 1)}\n`);
+  console.log(what, JSON.stringify({ ...old[what], ranges: parts.filter((p) => !p.same) }));
+});
