@@ -176,6 +176,8 @@ contract AttacksTest is EngineBase {
         _fails(_route(MORPHO_LOAN, 1, 2), _err(FlashEngine.InexactTransfer.selector, address(b)));
         v3.setAmounts(x, -2 * x, -int256(2 ** 127));
         _fails(_route(MORPHO_LOAN, 1, 2), _err(FlashEngine.AmountTooLarge.selector));
+        v3.setAmounts(x, -2 * x, -int256(2 ** 127 - 1)); // the largest that is allowed, so the next check finds it
+        _fails(_route(MORPHO_LOAN, 1, 2), _err(FlashEngine.InexactTransfer.selector, address(b)));
         v3.setAmounts(x, -2 * x, type(int256).min);
         _fails(_route(MORPHO_LOAN, 1, 2), _err(FlashEngine.AmountTooLarge.selector));
     }

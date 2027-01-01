@@ -53,7 +53,7 @@ contract OneWrongThingTest is EngineBase {
         uint256[36] memory clean = _state();
         vm.revertToState(snap);
         _inject(way, target, data);
-        _run(_wayRoute(way));
+        _survives(_wayRoute(way));
         assertEq(attacker.calls(), 1, "the attack did not run once");
         assertFalse(attacker.ok(), "the attack must fail");
         assertEq(attacker.ret(), abi.encodeWithSelector(reason), "attack revert reason");
@@ -122,21 +122,25 @@ contract OneWrongThingTest is EngineBase {
             uint256[36] memory clean = _state();
             vm.revertToState(snap);
             a.setHook(attacker, lender, _relayed(lender, again), address(engine), address(buyPair));
-            _run(_route(source, 3, 2));
+            _survives(_route(source, 3, 2));
             assertEq(attacker.calls(), 1, "the attack did not run once");
             assertEq(attacker.ret(), _err(FlashEngine.WrongStage.selector), "attack revert reason");
             _assertState(clean);
             vm.revertToState(snap);
         }
-        // and for a V4 leg, whose payment goes to PoolManager
-        _run(_wayRoute(4));
-        uint256[36] memory clean4 = _state();
-        vm.revertToState(snap);
-        a.setHook(attacker, address(manager), _relayed(address(manager), _rightCall(4, 3)), address(engine), address(manager));
-        _run(_wayRoute(4));
-        assertEq(attacker.calls(), 1, "the attack did not run once");
-        assertEq(attacker.ret(), _err(FlashEngine.WrongStage.selector), "attack revert reason");
-        _assertState(clean4);
+        // and for the payments to a V3 pool, a Pancake pool and to PoolManager for a V4 leg
+        for (uint256 way; way < 5; way += way == 1 ? 3 : 1) {
+            address caller = _rightCaller(way);
+            _run(_wayRoute(way));
+            uint256[36] memory clean = _state();
+            vm.revertToState(snap);
+            a.setHook(attacker, caller, _relayed(caller, _rightCall(way, way == 4 ? 3 : way)), address(engine), caller);
+            _survives(_wayRoute(way));
+            assertEq(attacker.calls(), 1, "the attack did not run once");
+            assertEq(attacker.ret(), _err(FlashEngine.WrongStage.selector), "attack revert reason");
+            _assertState(clean);
+            vm.revertToState(snap);
+        }
     }
 
     // ------------------------------------------------------------ right caller, wrong token

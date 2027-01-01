@@ -1,7 +1,7 @@
 // One mutant per safety check. `test` is the test that is there for the check, `because` how it must fail.
 // An edit is [from, to] or [from, to, after], see mutate.js.
 const gone = (line, after) => [[line, '', after]];
-const REASON = /revert reason|must revert|did not revert|must fail/;
+const REASON = /revert reason|must revert|did not revert|must fail|must be rejected|broke the trade/;
 const T = (id, what, edits, test, because = REASON, more = {}) => ({ id, what, edits, test, because, ...more });
 const CLEAR = '        expected = 0;\n        expectedToken = 0;\n        expectedAmount = 0;\n';
 const late = (stage) => [CLEAR, `        if (stage != ${stage}) (expected, expectedToken, expectedAmount) = (0, 0, 0);\n`];
@@ -49,7 +49,7 @@ export const mutants = [
   T('clear-amount', 'the expected amount is cleared', gone('        expectedAmount = 0;\n'), 'AtomicityTest.test_twoGoodTradesInOneTransaction', /after the first/),
   T('clear-data', 'the data hash is cleared', gone('        expectedData = 0;\n'), 'AtomicityTest.test_twoGoodTradesInOneTransaction', /after the first/),
   T('clear-expected-and-called-any', 'the expectation is cleared, with the check that would notice also removed', [['        expected = 0;\n', ''], ['if (expected != 0) revert CallbackMissing();', '']], 'AttacksTest.test_lateCallbacks'),
-  T('order-v3', 'cleared before the payment to a V3 pool, not after', [late('STAGE_V3_PAY'), ['_pay(token, msg.sender, amount);', `_pay(token, msg.sender, amount);${NOW}`]], 'AttacksTest.test_lateCallbacks'),
+  T('order-v3', 'cleared before the payment to a V3 pool, not after', [late('STAGE_V3_PAY'), ['_pay(token, msg.sender, amount);', `_pay(token, msg.sender, amount);${NOW}`]], 'OneWrongThingTest.test_secondCallInsideTheFirst'),
   T('order-pancake', 'cleared before the payment to a Pancake pool, not after', [late('STAGE_PANCAKE_PAY'), ['_pay(token, msg.sender, amount);', `_pay(token, msg.sender, amount);${NOW}`]], 'OneWrongThingTest.test_secondCallInsideTheFirst'),
   T('order-morpho', 'cleared before the trade of a Morpho loan, not after', [late('STAGE_MORPHO_LOAN'), lateData('STAGE_MORPHO_LOAN'), ['_callToken(token, IERC20.approve.selector, morpho, amount);', `_callToken(token, IERC20.approve.selector, morpho, amount);${NOW}`]], 'OneWrongThingTest.test_secondCallInsideTheFirst'),
   T('order-v4-loan', 'cleared before the trade of a V4 loan, not after', [late('STAGE_V4_LOAN'), lateData('STAGE_V4_LOAN'), ['else _settle(token, amount);', `else _settle(token, amount);${NOW}`]], 'OneWrongThingTest.test_secondCallInsideTheFirst'),

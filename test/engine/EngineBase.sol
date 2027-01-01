@@ -126,6 +126,12 @@ abstract contract EngineBase is Test, Payloads {
         return _execute(address(engine), payload);
     }
 
+    /// The trade must go through although somebody attacks it. A raw revert would not say that this is the point.
+    function _survives(bytes memory payload) internal {
+        (bool ok,) = address(engine).call(bytes.concat(FlashEngine.execute.selector, payload));
+        assertTrue(ok, "the attack broke the trade");
+    }
+
     /// The execution must revert with exactly this data.
     function _fails(bytes memory payload, bytes memory reason) internal {
         (bool ok, bytes memory ret) = address(engine).call(bytes.concat(FlashEngine.execute.selector, payload));
@@ -148,7 +154,7 @@ abstract contract EngineBase is Test, Payloads {
         uint256[36] memory clean = _state();
         vm.revertToState(snap);
         attack();
-        _run(payload);
+        _survives(payload);
         _assertState(clean);
     }
 
