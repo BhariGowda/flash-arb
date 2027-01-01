@@ -17,8 +17,8 @@ const built = new Map();
 function artifact(name, c) {
   const k = `${name}|${c.id}`;
   if (!built.has(k)) {
-    const a = JSON.parse(readFileSync(new URL(`../../out/NewPools.sol/${name}.json`, import.meta.url), 'utf8'));
-    const code = viem.encodeDeployData({ abi: a.abi, bytecode: a.bytecode.object, args: name === 'Maker' ? [] : [c.manager, c.weth, artifact('Maker', c).address] });
+    const a = JSON.parse(readFileSync(new URL(`../../out/${name === 'Finder' ? 'Finder' : 'NewPools'}.sol/${name}.json`, import.meta.url), 'utf8'));
+    const code = viem.encodeDeployData({ abi: a.abi, bytecode: a.bytecode.object, args: name === 'Maker' || name === 'Finder' ? [] : [c.manager, c.weth, artifact('Maker', c).address] });
     const hash = viem.keccak256(code).slice(2), file = join(DIR, 'code', hash);
     if (!existsSync(file)) { mkdirSync(join(DIR, 'code'), { recursive: true }); writeFileSync(file, code.slice(2)); }
     built.set(k, { abi: a.abi, code, hash, address: viem.getContractAddress({ opcode: 'CREATE2', from: FACTORY, salt: SALT, bytecode: code }) });

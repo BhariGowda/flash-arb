@@ -4,6 +4,7 @@ import { rows } from './census.js';
 import { CHAINS } from './chains.js';
 import { holdings, sqrtOf } from './calc.js';
 import { events } from './pool-events.js';
+import { olderBase } from './base-older.js';
 import { older } from './older.js';
 import { asPool, Index, joined } from './pools.js';
 import { asset } from './rules.js';
@@ -27,7 +28,7 @@ export function deposit(r, c) {
   return { quote, other, quoteUsd: quote * usd, otherUsd: other * price * usd };
 }
 /// { pools, links, reasons: pool ID -> reason }. extra: pools that are not in the events of the window.
-export function candidates(chain, { extra = chain === 'robinhood' ? older() : [], changes = changesByPool(chain), forLinks = false } = {}) {
+export function candidates(chain, { extra = chain === 'robinhood' ? older() : olderBase(), changes = changesByPool(chain), forLinks = false } = {}) {
   const c = CHAINS[chain], links = linksOf(chain);
   const index = new Index(c);
   for (const p of extra) index.add(p);

@@ -111,6 +111,12 @@ export function together(parts) {
   return { ...best, looked: sum('looked'), passBuy: sum('passBuy'), passSell: sum('passSell'), wentThrough: sum('wentThrough'), outOfGas: sum('outOfGas'), noLink: sum('noLink'), bestOlderPrice: top.bestOlderPrice, priceFrom: top.priceFrom, bound: bounds.length ? Math.max(...bounds) : null, bought: sold.bought, soldBack: sold.soldBack, sellError: sold.sellError, failed: parts.some((p) => p.failed) };
 }
 
+/// The six older pools whose small round trips paid most, the same ones that the contract picks.
+export function paying(used, seen) {
+  const best = (x) => Math.max(Number(x.buyNew), Number(x.buyOld));
+  return used.map((p, i) => ({ p, b: seen[i] ? best(seen[i]) : 0 })).filter((x) => x.b > 0).sort((x, y) => y.b - x.b).slice(0, 6).map((x) => x.p);
+}
+
 /// pool: { ..., quote, other, changes }, older: list of pools, links: pools for changing tokens. before: { legs, amountIn } of trades that come first.
 export async function screen(chain, c, endpoint, pool, older, links, block, options = {}) {
   const near = linksAt(links, block, c), parts = [];
@@ -125,7 +131,13 @@ export async function screen(chain, c, endpoint, pool, older, links, block, opti
       notLooked += some.length; rest = rest.slice(some.length); continue;
     }
     const t = got[0], done = Number(t.looked);
-    parts.push(summary(chain, c, pool, q, t, got[1], block));
+    const part = summary(chain, c, pool, q, t, got[1], block);
+    if (part.failed) { // the older pools left too little gas for the search, so it runs again with only the ones that paid in the first look
+      const few = question(pool, paying(q.used, t.seen), near, c, options);
+      calls++;
+      try { const [again, g] = await at(c, endpoint, block, [{ on: 'Scout', fn: 'scout', args: [few.ask] }, gasCall(chain)]); if (again && !again.searchFailed) { const x = summary(chain, c, pool, few, again, g, block); Object.assign(part, { failed: false, trades: x.trades, grossUsd: x.grossUsd, gasUnits: x.gasUnits }); } } catch (e) { if (!(e instanceof RpcError) || /limit of \d+ CU/.test(e.message)) throw e; }
+    }
+    parts.push(part);
     left += q.left;
     rest = done === q.used.length ? rest.slice(some.length) : [...q.used.slice(done), ...rest.slice(some.length)];
   } while (rest.length);

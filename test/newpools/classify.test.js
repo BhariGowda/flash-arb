@@ -4,8 +4,9 @@ import test from 'node:test';
 import { gate } from '../../engine/newpools/calc.js';
 import { bestPrefix, classify, gasOf, TX_BYTES } from '../../engine/newpools/classify.js';
 import { depth, impossible } from '../../engine/newpools/links.js';
+import { hit } from '../../engine/newpools/base-older.js';
 import { expected, small } from '../../engine/newpools/trial.js';
-import { linksAt, pack, together } from '../../engine/newpools/screen.js';
+import { linksAt, pack, paying, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
 
 const c = CHAINS.robinhood;
@@ -94,4 +95,13 @@ test('the expected work counts few pools with long lists on their own, and small
   const ts = Date.parse('2026-11-10T00:00:00Z') / 1000;
   const s = small([{ ts, bound: 2 }, { ts, bound: 3 }, { ts, bound: 5 }, { ts, bound: null }], 10);
   assert.deepEqual([s.pools, s.sum, s.all.sum, s.all.november, s.all.december], [2, 5, 50, 50, 0]);
+});
+test('a search without enough gas runs again with the older pools that paid most', () => {
+  const s = (a, b) => ({ buyNew: a, buyOld: b });
+  assert.deepEqual(paying(['a', 'b', 'c', 'd'], [s(-5n, 0n), s(1n, 9n), s(20n, -1n)]), ['c', 'b']);
+});
+test('a word of the finder becomes a pool with its tokens in order', () => {
+  const [x, y] = ['0x00000000000000000000000000000000000000ff', '0x0000000000000000000000000000000000000001'];
+  const p = hit(0n << 208n | 0n << 192n | 1n << 176n | 1n << 160n | 0xabn, [x], [y], [{}, { name: 'n', kind: 1, by: 'spacing', values: [1, 50] }]);
+  assert.deepEqual(p, { kind: 1, name: 'n', c0: y, c1: x, spacing: 50, pool: '0x00000000000000000000000000000000000000ab', block: 0, log: 0 });
 });

@@ -76,5 +76,17 @@
   "what": "Initialize events on Base",
   "start": 147064,
   "end": 246798
+ },
+ {
+  "stage": "0",
+  "what": "second node on Base",
+  "start": 246798,
+  "end": 249532
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, factories",
+  "start": 302006,
+  "end": 320358
  }
 ]
