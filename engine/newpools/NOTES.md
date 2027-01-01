@@ -117,7 +117,7 @@ names for it. Every program goes on from what is saved.
    block F - 1. Parts that differ in the comparison are deleted and read again.
 3. For Base: the limit for the gas of one transaction. Amendment 11 uses it, and it was only read on Robinhood Chain (32,000,000).
 4. For Base also `winners.js base`. `passing.js` and `real.js` know only the routers, the lending pools and the older list of Robinhood Chain.
-5. When all.sh ends: check that more.sh makes progress, that only one meter runs, and that the count goes on from the old total. This was never tested.
+5. Done: all.sh ended on 2027-01-01 at 23:00:42 UTC, more.sh started the meter at 23:01:48. One meter runs, and the count went on from 4,150,082.
 6. `~/Downloads/newpools-report.md` again after each step.
 7. The final verdict, and the final checks of the prompt with `FINAL=1 node engine/newpools/meter.js`, with both scripts stopped.
 

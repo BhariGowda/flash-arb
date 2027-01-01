@@ -388,5 +388,23 @@
   "what": "real trades of a new and an older pool on Robinhood Chain",
   "start": 4129682,
   "end": 4131302
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4128842,
+  "end": 4144382
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Base",
+  "start": 1965444,
+  "end": 4150082
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4145882,
+  "end": 4150742
  }
 ]
