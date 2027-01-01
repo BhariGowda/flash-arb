@@ -79,9 +79,9 @@ State at the END of the block, nothing on the fork changed but the trade. Amount
 
 ## Mutation tests
 
-`node engine/tools/mutate.js` repeats the run (about 20 minutes, four clones at once, the whole suite before each mutant) and writes `engine/mutants.json`. `--merge id...` does the same for some of them and puts them into the file. `--quick` runs only the intended test and writes nothing. The list is in `engine/tools/mutants-list.js`, and the runner stops if a line with a `revert` has no mutant.
+`node engine/tools/mutate.js` repeats the run (about 24 minutes, four clones at once, the whole suite before each mutant) and writes `engine/mutants.json`. `--merge id...` does the same for some of them and puts them into the file. `--quick` runs only the intended test and writes nothing. The list is in `engine/tools/mutants-list.js`, and the runner stops if a line with a `revert` has no mutant.
 
-**119 mutants: 119 killed, 0 surviving, 0 equivalent, 0 not verified.** No result comes from a compile error, a timeout or another test than the intended one. The last run of each was made at one of three commits, named in the file: 91 at `c45f834`, 25 at `3d069a4`, 3 at `a642c73`. The engine is the same in all three, later commits only changed tests and the runner.
+**119 mutants: 119 killed, 0 surviving, 0 equivalent, 0 not verified.** No result comes from a compile error, a timeout or another test than the intended one. The last run of each was made at one of three commits, named in the file: 93 at `c45f834`, 23 at `3d069a4`, 3 at `a642c73`. The engine is the same in all three, later commits only changed tests and the runner.
 
 Killed means that the intended test noticed, not that the check is the only defence. The field `withoutTheCheck` says what happens in that test without the check:
 
