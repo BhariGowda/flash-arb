@@ -28,6 +28,15 @@ contract AttacksTest is EngineBase {
         assertEq(attacker.ret(), abi.encodeWithSelector(reason), "attack revert reason");
     }
 
+    /// Every attack starts from the same state. Otherwise an earlier attack that is still set up would run again and
+    /// write its result over the one that this is about.
+    function _attack(bytes memory payload, function() internal setUpAttack, bytes4 reason) internal {
+        uint256 snap = vm.snapshotState();
+        _sameAsCleanRun(payload, setUpAttack);
+        _attackerGot(reason);
+        vm.revertToState(snap);
+    }
+
     // ------------------------------------------------------------ strangers
 
     function test_strangerBeforeAndAfter() public {
@@ -49,8 +58,11 @@ contract AttacksTest is EngineBase {
 
     function test_strangerWhileAPoolCallbackIsExpected() public {
         for (uint256 i; i < 4; ++i) {
-            _sameAsCleanRun(_route(MORPHO_LOAN, 1, 2), i == 0 ? _hit0 : i == 1 ? _hit1 : i == 2 ? _hit2 : _hit3);
-            _attackerGot(i == 0 ? FlashEngine.WrongCaller.selector : FlashEngine.WrongStage.selector);
+            _attack(
+                _route(MORPHO_LOAN, 1, 2),
+                i == 0 ? _hit0 : i == 1 ? _hit1 : i == 2 ? _hit2 : _hit3,
+                i == 0 ? FlashEngine.WrongCaller.selector : FlashEngine.WrongStage.selector
+            );
         }
     }
 
@@ -60,19 +72,15 @@ contract AttacksTest is EngineBase {
     function _hit3() internal { v3.setCalls(attacker, none, address(engine), _callback(3)); }
 
     function test_strangerWhilePancakeCallbackIsExpected() public {
-        _sameAsCleanRun(_route(V4_LOAN, 2, 1), _hitCake);
-        _attackerGot(FlashEngine.WrongCaller.selector);
+        _attack(_route(V4_LOAN, 2, 1), _hitCake, FlashEngine.WrongCaller.selector);
     }
 
     function _hitCake() internal { cake.setCalls(attacker, none, address(engine), _callback(1)); }
 
     function test_strangerWhileTheLoanIsOnItsWay() public {
-        _sameAsCleanRun(_route(MORPHO_LOAN, 1, 2), _hitMorpho);
-        _attackerGot(FlashEngine.WrongCaller.selector);
-        _sameAsCleanRun(_route(V4_LOAN, 1, 2), _hitUnlock);
-        _attackerGot(FlashEngine.WrongCaller.selector);
-        _sameAsCleanRun(_route(MORPHO_LOAN, 1, 4), _hitUnlockLeg);
-        _attackerGot(FlashEngine.WrongCaller.selector);
+        _attack(_route(MORPHO_LOAN, 1, 2), _hitMorpho, FlashEngine.WrongCaller.selector);
+        _attack(_route(V4_LOAN, 1, 2), _hitUnlock, FlashEngine.WrongCaller.selector);
+        _attack(_route(MORPHO_LOAN, 1, 4), _hitUnlockLeg, FlashEngine.WrongCaller.selector);
     }
 
     function _hitMorpho() internal { a.setHook(attacker, address(engine), _callback(3), address(morpho), address(engine)); }
@@ -83,14 +91,10 @@ contract AttacksTest is EngineBase {
 
     /// After a callback is used up, the same call finds nothing, also from the right contract.
     function test_lateCallbacks() public {
-        _sameAsCleanRun(_route(MORPHO_LOAN, 1, 2), _late1);
-        _attackerGot(FlashEngine.WrongStage.selector);
-        _sameAsCleanRun(_route(MORPHO_LOAN, 1, 2), _late2);
-        _attackerGot(FlashEngine.WrongStage.selector);
-        _sameAsCleanRun(_route(V4_LOAN, 1, 2), _late3);
-        _attackerGot(FlashEngine.WrongStage.selector);
-        _sameAsCleanRun(_route(MORPHO_LOAN, 1, 2), _nested);
-        _attackerGot(FlashEngine.WrongStage.selector);
+        _attack(_route(MORPHO_LOAN, 1, 2), _late1, FlashEngine.WrongStage.selector);
+        _attack(_route(MORPHO_LOAN, 1, 2), _late2, FlashEngine.WrongStage.selector);
+        _attack(_route(V4_LOAN, 1, 2), _late3, FlashEngine.WrongStage.selector);
+        _attack(_route(MORPHO_LOAN, 1, 2), _nested, FlashEngine.WrongStage.selector);
     }
 
     function _relay(uint256 i) private view returns (bytes memory) {
@@ -235,12 +239,9 @@ contract AttacksTest is EngineBase {
     }
 
     function test_ownerCannotReenter() public {
-        _sameAsCleanRun(_route(MORPHO_LOAN, 1, 2), _reenterFromToken);
-        _attackerGot(FlashEngine.Reentered.selector);
-        _sameAsCleanRun(_route(V4_LOAN, 1, 2), _reenterFromPool);
-        _attackerGot(FlashEngine.Reentered.selector);
-        _sameAsCleanRun(_route(V4_LOAN, 1, 2), _reenterFromPayout);
-        _attackerGot(FlashEngine.Reentered.selector);
+        _attack(_route(MORPHO_LOAN, 1, 2), _reenterFromToken, FlashEngine.Reentered.selector);
+        _attack(_route(V4_LOAN, 1, 2), _reenterFromPool, FlashEngine.Reentered.selector);
+        _attack(_route(V4_LOAN, 1, 2), _reenterFromPayout, FlashEngine.Reentered.selector);
     }
 
     function _reenterFromToken() internal { a.setHook(attacker, address(this), abi.encodeCall(this.reenter, ()), address(0), address(v3)); }
