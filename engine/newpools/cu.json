@@ -940,5 +940,35 @@
   "what": "shared liquidity and gas on Base",
   "start": 7743330,
   "end": 7759724
+ },
+ {
+  "stage": "3",
+  "what": "the 20 best pools at F and F + 2L on Robinhood Chain",
+  "start": 7759904,
+  "end": 7763440
+ },
+ {
+  "stage": "3",
+  "what": "who made the largest round trips in block F on Robinhood Chain",
+  "start": 7763440,
+  "end": 7765980
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Robinhood Chain",
+  "start": 7766574,
+  "end": 7769736
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 7766574,
+  "end": 7770204
+ },
+ {
+  "stage": "3",
+  "what": "the 20 best pools at F and F + 2L on Base",
+  "start": 7763440,
+  "end": 7770556
  }
 ]

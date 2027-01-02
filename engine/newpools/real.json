@@ -232,7 +232,7 @@
     "gasUsd": 0.007362321457272323,
     "netUsd": 52.17256673196957,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -888,7 +888,7 @@
     "gasUsd": 0.012133491457091158,
     "netUsd": 4.621410836308632,
     "keepsOther": 1,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -4888,7 +4888,7 @@
     "gasUsd": 0.013149396777659859,
     "netUsd": 0.6878431731838562,
     "keepsOther": 1,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -5128,7 +5128,7 @@
     "gasUsd": 0.008693450265273234,
     "netUsd": 0.6722115497347267,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -7576,7 +7576,7 @@
     "gasUsd": 0.015569168305559412,
     "netUsd": 0.32264709859465485,
     "keepsOther": 1,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -10008,7 +10008,7 @@
     "gasUsd": 0.01196973223875996,
     "netUsd": 0.15460190910400598,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -11480,7 +11480,7 @@
     "gasUsd": 0.04800945779204242,
     "netUsd": 0.11584031716721581,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -13000,7 +13000,7 @@
     "gasUsd": 0.007044187561028455,
     "netUsd": 0.08448881243897155,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -13608,7 +13608,7 @@
     "gasUsd": 0.027385472849271127,
     "netUsd": 0.07511570038643267,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -22616,7 +22616,7 @@
     "gasUsd": 0.01882675209966285,
     "netUsd": 0.014814790303490102,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -24680,7 +24680,7 @@
     "gasUsd": 0.05841536920810544,
     "netUsd": 0.009637630791894565,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -25592,7 +25592,7 @@
     "gasUsd": 0.0032256868181659145,
     "netUsd": 0.007165313181834085,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -26360,7 +26360,7 @@
     "gasUsd": 0.006012446845856332,
     "netUsd": 0.005605686495681626,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -29304,7 +29304,7 @@
     "gasUsd": 0.005638881012967139,
     "netUsd": 0.0019111189870328615,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },
@@ -30584,7 +30584,7 @@
     "gasUsd": 0.04749425793396119,
     "netUsd": 0.0007907420660388104,
     "keepsOther": 0,
-    "cls": "PROFITABLE",
+    "cls": "NOT PROFITABLE",
     "calm": true,
     "counted": true
    },

@@ -80,9 +80,10 @@ case "${1:-}" in
     flock -n "$DIR/more.lock" true && echo "NOT RUNNING" || echo "running"
     tail -n 4 "$LOG/more.log" 2>/dev/null
     n() { ls "$DIR/$1" 2>/dev/null | grep -c 'gz$'; }
+    parts() { ls "$DIR/$1" 2>/dev/null | grep 'gz$' | cut -d- -f1,2 | sort -u | wc -l; } # a part that was read for two lists of pools counts once
     for s in more-robinhood-L more-refused more-refused-swaps more-refused-pools base-swaps base-v4 check-older check-swaps; do [ -e "$LOG/$s.done" ] && echo "$s: finished" || echo "$s: not finished"; done
     echo "Robinhood Chain, second look: $(tail -n 1 "$LOG/more-robinhood-L.log" 2>/dev/null)"
-    echo "real swaps of the pools that refuse us: $(n refused-swaps/robinhood) of 473 parts"
+    echo "real swaps of the pools that refuse us: $(parts refused-swaps/robinhood) of 473 parts"
     echo "older V4 pools on Base: $(n older/base-v4) of $PARTS parts"
     echo "first swaps on Base: $(n swaps/base) of 2398 parts"
     curl -s -m 20 http://127.0.0.2:8549/ | grep -oE '"(total|limit)":[0-9]+' | tr '\n' ' '; echo ;;

@@ -1,0 +1,289 @@
+{
+ "sender": "0x843acD8BC703dDD9510ff152775d82948ced997e",
+ "chains": {
+  "robinhood": {
+   "0xc43e88fb68ba8b424db4f5aece8f46078a88cefba5e12a5e658805906d09f1dd": {
+    "0": {
+     "block": 108407355,
+     "cls": "PROFITABLE",
+     "net": 217.77114605557185,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 108407365,
+     "cls": "PROFITABLE",
+     "net": 0.03114105638886721,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x83c59f2c13a349d63431b712e82631dc385165fdb2e9427bdd9b7f89e13dca45": {
+    "0": {
+     "block": 121091903,
+     "cls": "PROFITABLE",
+     "net": 4.996794839550919,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 121091913,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    }
+   },
+   "0xcb77939e7bfb4365dee5beaad4dbc71ffb7809781b9dcce1b61deb6fa6cbe7a5": {
+    "0": {
+     "block": 115042982,
+     "cls": "PROFITABLE",
+     "net": 2.9040530584938575,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 115042992,
+     "cls": "PROFITABLE",
+     "net": 2.9039879740648606,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x7c8843f677e6f4170eb47b4d719d9cffd6051ed452f114039f193329434525e7": {
+    "0": {
+     "block": 142867105,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    },
+    "2L": {
+     "block": 142867115,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    }
+   },
+   "0x00fe1f938e0aa2ab595058c411692d16a755bdafce9136e92325dd9388e4da3c": {
+    "0": {
+     "block": 131970031,
+     "cls": "PROFITABLE",
+     "net": 0.020251568415652718,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 131970041,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    }
+   },
+   "0x2469e7349b67805dc546c94fc7f639925d7993eb0736cda0079432b216817d0a": {
+    "0": {
+     "block": 107233507,
+     "cls": "PROFITABLE",
+     "net": 0.6753297622922471,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 107233517,
+     "cls": "PROFITABLE",
+     "net": 0.7089808584197016,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0xf6ab41dc8f61c8d5c7b610d9a82898e05527c378689d4af58b12c28b07362ceb": {
+    "0": {
+     "block": 103871386,
+     "cls": "PROFITABLE",
+     "net": 0.6755493433017113,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 103871396,
+     "cls": "PROFITABLE",
+     "net": 0.6755353723561542,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0xe0c762827a25b9307d8b575771a9e98e4103cec891377f7aa6ddd72ea43c89f6": {
+    "0": {
+     "block": 118377959,
+     "cls": "PROFITABLE",
+     "net": 0.3314439713954521,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 118377969,
+     "cls": "PROFITABLE",
+     "net": 0.33174549920987595,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x18cd9fe4c67c1a8e5ddc9c9ab85d59cbcfeff83b2ec275b86506cce1bbaa9ab4": {
+    "0": {
+     "block": 149373478,
+     "cls": "PROFITABLE",
+     "net": 0.3283979104748447,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 149373488,
+     "cls": "PROFITABLE",
+     "net": 0.32838171551477485,
+     "why": "the round trip pays after all costs"
+    }
+   }
+  },
+  "base": {
+   "0xbaa9879b0b6ae2c1c5820f602842066214fda3312dd71766d6d4393239398ba8": {
+    "0": {
+     "block": 65549064,
+     "cls": "PROFITABLE",
+     "net": 13.228505145954394,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 65549070,
+     "cls": "PROFITABLE",
+     "net": 13.926565109590957,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x601ee1591c6629f3a843d350528a143eeae5545a93cafbfcaedae276290e84c6": {
+    "0": {
+     "block": 73209176,
+     "cls": "PROFITABLE",
+     "net": 3.0901332236620944,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 73209182,
+     "cls": "PROFITABLE",
+     "net": 3.0901271165094344,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x3f2b99ead65713d355b42a6aa45b7303529f64378575514e06644d491af753b4": {
+    "0": {
+     "block": 65582215,
+     "cls": "PROFITABLE",
+     "net": 2.0966228192758027,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 65582221,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    }
+   },
+   "0x4e1fdb420c4333fff1efb66ab5c0cc8f50e9c14956412c8572a75eafbec38acd": {
+    "0": {
+     "block": 65692599,
+     "cls": "PROFITABLE",
+     "net": 6.523592896663176,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 65692605,
+     "cls": "PROFITABLE",
+     "net": 0.24376471924594761,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x1b7a010cd5bedd843ef8c124481c312a0cdee9f04a15c5763050f2cffdd523c7": {
+    "0": {
+     "block": 68137181,
+     "cls": "PROFITABLE",
+     "net": 0.659504445828669,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 68137187,
+     "cls": "PROFITABLE",
+     "net": 0.03138998914918806,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x3eb338f1808dcc82261f63d09724a95e28e5b00e3173f94353721b149d32087f": {
+    "0": {
+     "block": 59169078,
+     "cls": "PROFITABLE",
+     "net": 0.5158381241494131,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 59169084,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    }
+   },
+   "0xf1aabdc97f083cd4e4d5714c9e6418b5c7c34824dbce6e46bfacc45e7a8da7cb": {
+    "0": {
+     "block": 59170676,
+     "cls": "PROFITABLE",
+     "net": 2.2858251658184296,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 59170682,
+     "cls": "PROFITABLE",
+     "net": 22.025617124058297,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0x805b99797958eb6942e244f1b7e0f946b8f2a7d8699886d5a6e4a1c2ac4e59e5": {
+    "0": {
+     "block": 72957779,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    },
+    "2L": {
+     "block": 72957785,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "no round trip pays before gas"
+    }
+   },
+   "0x045985c061d0034f152215a5092400de19ba63bbb784dec20dbb4a2f9efc1724": {
+    "0": {
+     "block": 65693193,
+     "cls": "PROFITABLE",
+     "net": 4.828158286075341,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 65693199,
+     "cls": "PROFITABLE",
+     "net": 0.032115306560435423,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0xef73c80bd18f62f3c34a432a5c9be7cb34c522ced4f6ecb3d898535569339ee2": {
+    "0": {
+     "block": 69598259,
+     "cls": "PROFITABLE",
+     "net": 0.40185466446844437,
+     "why": "the round trip pays after all costs"
+    },
+    "2L": {
+     "block": 69598265,
+     "cls": "PROFITABLE",
+     "net": 0.40185466446844437,
+     "why": "the round trip pays after all costs"
+    }
+   },
+   "0xeeb9ad701a84a25a27c41a92d16b328b5b1a9f25754755b0c0cc82dcbb15d89d": {
+    "0": {
+     "block": 77219085,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "gas costs more than the round trip pays"
+    },
+    "2L": {
+     "block": 77219091,
+     "cls": "NOT PROFITABLE",
+     "net": 0,
+     "why": "gas costs more than the round trip pays"
+    }
+   }
+  }
+ }
+}

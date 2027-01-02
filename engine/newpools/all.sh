@@ -65,7 +65,7 @@ case "${1:-}" in
   status)
     flock -n "$DIR/all.lock" true && echo "NOT RUNNING" || echo "running"
     tail -n 3 "$LOG/steps.log" 2>/dev/null
-    for p in L 0 2L; do f="$DIR/scout/robinhood-$p.jsonl"; [ -f "$f" ] && echo "robinhood F + $p: $(wc -l < "$f") pools saved"; done
+    for p in L 0 2L; do f="$DIR/scout/robinhood-$p.jsonl"; [ -f "$f" ] && echo "robinhood F + $p: $(cut -c1-75 "$f" | sort -u | wc -l) pools saved"; done
     for d in "events/base 2398 liquidity of the new pools on Base" "older/base-v4 2800 older V4 pools on Base" "swaps/robinhood 473 first swaps on Robinhood Chain" "swaps/base 2398 first swaps on Base"; do set -- $d; n=$(ls "$DIR/$1" 2>/dev/null | grep -c 'gz$'); m=$2; shift 2; echo "$*: $n of $m parts"; done
     for f in "$LOG"/robinhood-L.log; do [ -f "$f" ] && tail -n 1 "$f"; done
     curl -s -m 5 http://127.0.0.2:8549/ | grep -oE '"(total|limit)":[0-9]+' | tr '\n' ' '; echo ;;

@@ -1,5 +1,29 @@
 # New V4 pools on Base and Robinhood Chain
 
+## Summary
+
+**Question.** Can a newcomer without money earn from price gaps between new Uniswap V4 pools and older pools, in one transaction?
+
+**Scope.** 53,875 of 571,159 pools made in 60 days. Pools with their own hook are not in it.
+
+**Result.** INCONCLUSIVE. Simulated profit in a calm month, without the largest event: $13.71. The bar is $300.
+
+**Why not NO-GO?** 887 pools stay open. Mostly a hook of an older pool refuses us, so nobody knows what they would pay.
+
+**What real traders earned on Robinhood Chain,** all of them together, in 60 days. Base was NOT CHECKED.
+
+| Block | Round trips | Profit |
+| --- | ---: | ---: |
+| F | 135 | $3,225.23 |
+| F + 1 to F + L | 1,731 | $818.23 |
+| after F + L, up to F + 2L | 114 | $71.38 |
+
+F is the block of the first liquidity. We simulate the end of block F + L, so most of this money is gone before our model starts.
+
+## Scope
+
+The window has 571,159 new pools. 441,734 of them have their own hook and were not studied: 81,496 on Robinhood Chain and 360,238 on Base. 75,550 more were left out for other reasons, which are in the table of all events under Results. 53,875 were studied. **The verdict is only for those.** It says nothing about new pools with a hook.
+
 The question: can a newcomer without money of its own earn something in one transaction from the price difference between a new Uniswap V4 pool and older
 pools? The window is 2026-10-31 18:00 to 2026-12-30 18:00 UTC. The numbers and the verdict are under Results, which a program writes from the saved results.
 
@@ -19,6 +43,7 @@ pools? The window is 2026-10-31 18:00 to 2026-12-30 18:00 UTC. The numbers and t
 
 These rules were decided on 2027-01-01, after a trial of 28 pools and before any result. The reason is the trial: half of its pools had no usable older
 pool, the old test for that was too weak, one call was spent for 40 older pools, and the budget did not reach for all candidates. The gate did not change.
+The numbers of the trials on Robinhood Chain in this part are from before the sender was corrected (amendment 15).
 
 1. Budget: 3,000,000 compute units in total instead of 500,000. 147,064 were used before. 200,000 are kept for the final checks.
    Second amendment, also before any result: 8,000,000 in total. The first 20 pools seemed to cost 98 compute units each, which would have been 2,500,000
@@ -41,7 +66,7 @@ pool, the old test for that was too weak, one call was spent for 40 older pools,
    $9,056 a month, which alone would prevent a NO-GO. Such a pool is only DROPPED when its simulation gives no answer. The calls are the same as before,
    because the call that reads the bound also runs the round trip.
 
-These two were added on 2027-01-02, after the run on Robinhood Chain. They close pools that had no answer. They cannot make a pool profitable or change the gate.
+These two were added on 2027-01-02, after the run on Robinhood Chain. They close pools that had no answer. The counts in them are from before the sender was corrected. They cannot make a pool profitable or change the gate.
 
 10. A search that had too little gas is repeated with each older pool alone. When that is still too much, every round trip is tried at 16 fixed sizes. What a
    round trip pays is concave in its size, so these sizes give a limit for all sizes. The pool is only closed when that limit is less than the gas that the
@@ -50,10 +75,10 @@ These two were added on 2027-01-02, after the run on Robinhood Chain. They close
    each of them with all the gas of the call and with every pool that changes the token. When all of them lose, the class is NO OLDER ROUTE. 28 pools on
    Robinhood Chain were closed like this. A transaction there may use at most 32,000,000 gas, read from the chain.
 
-12. The tighter bound. **It was added on 2027-01-02, after the preliminary result on Robinhood Chain was known** (INCONCLUSIVE, $40.79 in total). The gate did
+12. The tighter bound. **It was added on 2027-01-02, after the preliminary result on Robinhood Chain was known** (INCONCLUSIVE, $40.79 in total, from the zero address). The gate did
    not change. Both verdicts are shown next to each other under Results: with the first bound and with the tighter one. The reason: the first bound values every
    token in a new pool at the best older price. Many new pools hold an endless amount of a worthless token, and the best older price of such a token is often the
-   price of an older pool that holds a few cents. That gave bounds of up to 10 to the power of 19 dollars.
+   price of an older pool that holds a few cents. That gave bounds far over $1 million.
 
 ### The tighter bound and its proof
 
@@ -83,7 +108,7 @@ there, or when a hook refused it only for us. It covers the older pools and the 
 change the amounts of a swap can pay any price. For such a pool, for pairs that quote themselves, and whenever a price could not be read, the first bound stays.
 Nothing is guessed. The bound is also calculated for every pool that pays, and must not be below its simulated profit before gas.
 
-13. The limit on what the pools hold. **It was decided on 2027-01-02, after the preliminary result on Robinhood Chain (INCONCLUSIVE, $40.79) and after the first
+13. The limit on what the pools hold. **It was decided on 2027-01-02, after the preliminary result on Robinhood Chain (INCONCLUSIVE, $40.79, from the zero address) and after the first
    result of the tighter bound were known.** The reason: the tighter bound still counts an older pool with $0.50 as endless, and it has no answer when a hook
    may change the amounts of a swap. The gate did not change. The verdicts with all three bounds are shown next to each other. After this no bound and no rule
    changes any more, whatever the verdict is.
@@ -148,11 +173,12 @@ and what comes out when the price moves by one percent, and the smaller one coun
 Three real round trips between a new V4 pool and an older pool were run again on the state at the end of the block before. For a profit of $120.64 the
 simulation finds $217.77, and its first trade has the same route and size. For $3.90 it finds $3.91. For the third one, $7.58, it finds nothing, because
 the gap was opened by another transaction earlier in the same block. All three are from one new pool, so they do not prove other kinds of routes. A token
-that can be bought but not sold gets the class NOT SELLABLE in a test that goes from the contract to the class. The numbers are in `control.json`.
+that can be bought but not sold gets the class NOT SELLABLE in a test that goes from the contract to the class. The numbers are in `control.json`, and they are the same with
+the zero address and with the ordinary sender.
 
 ### Can anybody pass the hooks that refuse us?
 
-On Robinhood Chain 3,089 pools were open because the hook of an older pool refused our contract while real traders swapped there. There are 651 such hooks, and 390 of them are
+This part uses the list of hooks from before the sender was corrected. The corrected list has 3,069 pools. On Robinhood Chain 3,089 pools were open because the hook of an older pool refused our contract while real traders swapped there. There are 651 such hooks, and 390 of them are
 needed to cover 90 percent of the pools. But most are copies. By their code there are only 44 kinds, and 7 kinds cover 90 percent.
 
 | Kind, by its error | pools | hooks | why it refuses, and how that was found |
@@ -238,7 +264,8 @@ of these was UNKNOWN. The one attempt to pass the hooks was made with the list f
 | Calm pools open with a bound of $5 or more, or without one | 759 | 770 |
 | Verdict | INCONCLUSIVE | INCONCLUSIVE |
 
-The round trips at F and F + 2L on Robinhood Chain were not repeated and still have the zero address. They are information only and decide nothing in the gate. They can show too much profit.
+The round trips at F and F + 2L on Robinhood Chain were not repeated and still have the zero address. They are information only and decide nothing in the gate. They can show too much profit. Only the 20 pools with the most
+profit were simulated again there, and they are marked in their table.
 
 **The positive control** gives the same three answers with the ordinary sender: $217.77, $0.00 and $3.91.
 
@@ -269,14 +296,14 @@ pass the hooks on Base. Amendment 14 was for the pools of Robinhood Chain. Those
 **The same pool ID on two chains.** The ID is a hash of both tokens, the fee, the spacing and the hooks, without the chain. Four candidates have the same ID on both chains. They are
 different pools and count as such. All of them are NOT PROFITABLE.
 
-**What was not read on Base:** what real traders earned between F and F + 2L. That part exists only for Robinhood Chain.
+**Real round trips on Base were NOT CHECKED.** What real traders earned between F and F + 2L was only read on Robinhood Chain.
 
 ### Compute units and tests
 
-Limit 8,000,000, of which 200,000 were kept for the final checks. Used: 7,759,724, counted at the price of the paid provider also for the free nodes, so this is more than what was paid. What each
+Limit 8,000,000, of which 200,000 were kept for the final checks. Used: 7,770,556, counted at the price of the paid provider also for the free nodes, so this is more than what was paid. What each
 program used is in `cu.json`. Programs ran next to each other, so the lines overlap.
 
-Tests on 2027-01-02, all passed: 92 JavaScript tests of this study, 182 of the scanner, 79 of the engine and the two earlier studies, and 78 Foundry tests. 49 Foundry tests need a fork of a
+Tests on 2027-01-02, all passed: 96 JavaScript tests of this study, 182 of the scanner, 79 of the engine and the two earlier studies, and 78 Foundry tests. 49 Foundry tests need a fork of a
 chain and were skipped. They belong to earlier work and are skipped in the same way in CI.
 
 The classes and bounds of both chains at F + L, the verdict and the part below were made a second time from the saved simulations. Every file was identical. The simulations themselves were not run a
@@ -297,10 +324,10 @@ The second and the third bound were added after the preliminary result was known
 | Bound of the open pools | Verdict | open pools at $5 or more, or without a bound | a month if all open pools paid their bound | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | the first one | INCONCLUSIVE | 887 | no limit | no limit | no limit |
-| the tighter one, an endless older pool | INCONCLUSIVE | 820 | no limit | $102,038,496,816,039,560,000.00 | no limit |
-| also the limit on what the pools hold | INCONCLUSIVE | 817 | no limit | $1,277,886,813,790.57 | no limit |
+| the tighter one, an endless older pool | INCONCLUSIVE | 820 | no limit | over $1 million | no limit |
+| also the limit on what the pools hold | INCONCLUSIVE | 817 | no limit | over $1 million | no limit |
 
-A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $8,561,843.96 a month, $3,679,130.40 in November and $12,587,363.56 in December.
+A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with over $1 million a month, over $1 million in November and over $1 million in December.
 
 Robinhood Chain: 2,215 unknown pools, 1,109 of them with a tighter bound, the others keep the first one. Test on the 81 pools that pay: 0 have a tighter bound under their profit before gas, for 57 a price cannot be read, and the smallest bound is 1.001 times the profit. The limit on what the pools hold could be read for 1,138 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 40 it cannot be read, and the smallest limit is 1.201 times the profit.
 Base: 206 unknown pools, 44 of them with a tighter bound, the others keep the first one. Test on the 208 pools that pay: 0 have a tighter bound under their profit before gas, for 156 a price cannot be read, and the smallest bound is 1.059 times the profit. The limit on what the pools hold could be read for 60 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 129 it cannot be read, and the smallest limit is 1.059 times the profit.
@@ -312,11 +339,11 @@ The same gate, for the pools of one chain alone. Only the gate over both chains 
 | Chain | Bound of the open pools | Verdict | a month | November | December | open pools at $5 or more, or without a bound | a month if all open pools paid their bound |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | the first one | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 770 | no limit |
-| Robinhood Chain | the tighter one, an endless older pool | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 723 | $53,902,845,399,846,700,000.00 |
-| Robinhood Chain | also the limit on what the pools hold | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 720 | $198,374,063,976,691,650.00 |
+| Robinhood Chain | the tighter one, an endless older pool | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 723 | over $1 million |
+| Robinhood Chain | also the limit on what the pools hold | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 720 | over $1 million |
 | Base | the first one | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 117 | no limit |
-| Base | the tighter one, an endless older pool | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 97 | $32,266,396.77 |
-| Base | also the limit on what the pools hold | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 97 | $32,266,328.08 |
+| Base | the tighter one, an endless older pool | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 97 | over $1 million |
+| Base | also the limit on what the pools hold | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 97 | over $1 million |
 | Both chains | the first one | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 887 | no limit |
 | Both chains | the tighter one, an endless older pool | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 820 | no limit |
 | Both chains | also the limit on what the pools hold | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 817 | no limit |
@@ -364,39 +391,43 @@ The calm period, without December 3, 4 and 5. November and December are here wit
 
 ### The 20 pools with the most profit
 
+\* Simulated again on 2027-01-02 from the ordinary sender, each pool alone. $0.00 means that no round trip pays there.
+
 | Pool | Chain | First liquidity (UTC) | Transaction | F | F + L | F + 2L | goes in | older pool |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `0xc43e88fb` | Robinhood Chain | 2026-11-07 12:29 | `0x4affbfbd` | $217.77 | $16.20 | $0.03 | $5,534.86 | `0x6707aeac` `0x982af6ff` |
-| `0xbaa9879b` | Base | 2026-12-03 12:16 | `0x7273f0cd` | not simulated | $15.48 | not simulated | $2,226.28 | `0xd56da2b7` `0x2dbe0e26` `0xd92e0767` |
-| `0x83c59f2c` | Robinhood Chain | 2026-11-23 02:56 | `0xc819a316` | $5.00 | $3.99 | $0.00 | $4.13 | `0x8adceeee` |
-| `0x601ee159` | Base | 2026-12-21 05:50 | `0x40e90a0b` | not simulated | $3.09 | not simulated | $70.93 | `0x548debab` |
-| `0xcb77939e` | Robinhood Chain | 2026-11-15 14:58 | `0xcaac0bdb` | $2.90 | $2.90 | $2.90 | $2.62 | `0x2fcc657c` |
-| `0x3f2b99ea` | Base | 2026-12-03 14:06 | `0x72538121` | not simulated | $2.10 | not simulated | $47.86 | `0xa9b03430` |
-| `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | $0.00 | $1.73 | $0.00 | $3.78 | `0x090b3b17` `0x75c3014d` |
-| `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | $0.02 | $1.55 | $0.00 | $35.77 | `0xe2c12a73` |
-| `0x4e1fdb42` | Base | 2026-12-03 20:14 | `0xd3922d26` | not simulated | $1.51 | not simulated | $12.57 | `0xa0eb27da` |
-| `0x1b7a010c` | Base | 2026-12-09 12:03 | `0xc6dcff6a` | $0.66 | $1.10 | $0.03 | $609.06 | `0xc3cbfbaa` |
-| `0x3eb338f1` | Base | 2026-11-18 17:49 | `0x8e8dcc34` | not simulated | $0.68 | not simulated | $15.99 | `0xc61407f2` `0x71d931cd` `0x2d7e531e` |
-| `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | $0.68 | $0.68 | $0.71 | $166.53 | `0xbb07552a` |
-| `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | $0.68 | $0.67 | $0.68 | $5.41 | `0x6961fee6` |
-| `0xf1aabdc9` | Base | 2026-11-18 17:55 | `0x15f7fb92` | not simulated | $0.62 | not simulated | $20.01 | `0x3eb338f1` `0x2d7e531e` `0xb0a65b3a` |
-| `0x805b9979` | Base | 2026-12-20 15:52 | `0x6c4a06df` | $0.00 | $0.59 | $0.00 | $44.80 | `0xf65d8d39` |
-| `0x045985c0` | Base | 2026-12-03 20:16 | `0x56d0fee7` | $4.83 | $0.45 | $0.03 | $2.66 | `0x5ce3100f` |
-| `0xef73c80b` | Base | 2026-12-12 21:13 | `0x60e3a3dc` | not simulated | $0.40 | not simulated | $0.02 | `0x64a27fe5` |
-| `0xeeb9ad70` | Base | 2026-12-30 12:36 | `0xd05c28c2` | not simulated | $0.34 | not simulated | $236.50 | `0xeff37055` |
-| `0xe0c76282` | Robinhood Chain | 2026-11-19 17:02 | `0x84d9c41c` | $0.33 | $0.33 | $0.33 | $0.03 | `0xdaee2416` |
-| `0x18cd9fe4` | Robinhood Chain | 2026-12-29 22:25 | `0x9ea52c83` | $0.33 | $0.33 | $0.33 | $27.51 | `0xcd09d66a` |
+| `0xc43e88fb` | Robinhood Chain | 2026-11-07 12:29 | `0x4affbfbd` | $217.77 * | $16.20 | $0.03 * | $5,534.86 | `0x6707aeac` `0x982af6ff` |
+| `0xbaa9879b` | Base | 2026-12-03 12:16 | `0x7273f0cd` | $13.23 * | $15.48 | $13.93 * | $2,226.28 | `0xd56da2b7` `0x2dbe0e26` `0xd92e0767` |
+| `0x83c59f2c` | Robinhood Chain | 2026-11-23 02:56 | `0xc819a316` | $5.00 * | $3.99 | $0.00 * | $4.13 | `0x8adceeee` |
+| `0x601ee159` | Base | 2026-12-21 05:50 | `0x40e90a0b` | $3.09 * | $3.09 | $3.09 * | $70.93 | `0x548debab` |
+| `0xcb77939e` | Robinhood Chain | 2026-11-15 14:58 | `0xcaac0bdb` | $2.90 * | $2.90 | $2.90 * | $2.62 | `0x2fcc657c` |
+| `0x3f2b99ea` | Base | 2026-12-03 14:06 | `0x72538121` | $2.10 * | $2.10 | $0.00 * | $47.86 | `0xa9b03430` |
+| `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | $0.00 * | $1.73 | $0.00 * | $3.78 | `0x090b3b17` `0x75c3014d` |
+| `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | $0.02 * | $1.55 | $0.00 * | $35.77 | `0xe2c12a73` |
+| `0x4e1fdb42` | Base | 2026-12-03 20:14 | `0xd3922d26` | $6.52 * | $1.51 | $0.24 * | $12.57 | `0xa0eb27da` |
+| `0x1b7a010c` | Base | 2026-12-09 12:03 | `0xc6dcff6a` | $0.66 * | $1.10 | $0.03 * | $609.06 | `0xc3cbfbaa` |
+| `0x3eb338f1` | Base | 2026-11-18 17:49 | `0x8e8dcc34` | $0.52 * | $0.68 | $0.00 * | $15.99 | `0xc61407f2` `0x71d931cd` `0x2d7e531e` |
+| `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | $0.68 * | $0.68 | $0.71 * | $166.53 | `0xbb07552a` |
+| `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | $0.68 * | $0.67 | $0.68 * | $5.41 | `0x6961fee6` |
+| `0xf1aabdc9` | Base | 2026-11-18 17:55 | `0x15f7fb92` | $2.29 * | $0.62 | $22.03 * | $20.01 | `0x3eb338f1` `0x2d7e531e` `0xb0a65b3a` |
+| `0x805b9979` | Base | 2026-12-20 15:52 | `0x6c4a06df` | $0.00 * | $0.59 | $0.00 * | $44.80 | `0xf65d8d39` |
+| `0x045985c0` | Base | 2026-12-03 20:16 | `0x56d0fee7` | $4.83 * | $0.45 | $0.03 * | $2.66 | `0x5ce3100f` |
+| `0xef73c80b` | Base | 2026-12-12 21:13 | `0x60e3a3dc` | $0.40 * | $0.40 | $0.40 * | $0.02 | `0x64a27fe5` |
+| `0xeeb9ad70` | Base | 2026-12-30 12:36 | `0xd05c28c2` | $0.00 * | $0.34 | $0.00 * | $236.50 | `0xeff37055` |
+| `0xe0c76282` | Robinhood Chain | 2026-11-19 17:02 | `0x84d9c41c` | $0.33 * | $0.33 | $0.33 * | $0.03 | `0xdaee2416` |
+| `0x18cd9fe4` | Robinhood Chain | 2026-12-29 22:25 | `0x9ea52c83` | $0.33 * | $0.33 | $0.33 * | $27.51 | `0xcd09d66a` |
 
 ### At F and at F + 2L
 
 Only pools with a bound of $5 or more at F + L, or without one, are simulated there. Where the compute units were not enough for all of them, a random part was simulated, and the others are NOT CHECKED. The sums are only for the simulated ones. Nothing here counts in the gate.
 
-| Chain | State | simulated | not checked | events | net | largest | without the largest |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | F | 8988 | 18 | 584 | $666.25 | $217.77 | $448.48 |
-| Base | F | 4908 | 18253 | 102 | $190.20 | $142.21 | $47.99 |
-| Robinhood Chain | F + 2L | 8988 | 18 | 88 | $20.11 | $2.90 | $17.21 |
-| Base | F + 2L | 4908 | 18253 | 20 | $0.19 | $0.03 | $0.16 |
+On Robinhood Chain these runs were made before the sender was corrected. They were sent from the zero address and can show too much profit. Only the 20 pools in the table above were simulated again.
+
+| Chain | State | sent from | simulated | not checked | events | net | largest | without the largest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Robinhood Chain | F | the zero address (old) | 8988 | 18 | 584 | $666.25 | $217.77 | $448.48 |
+| Base | F | the ordinary sender | 4908 | 18253 | 102 | $190.20 | $142.21 | $47.99 |
+| Robinhood Chain | F + 2L | the zero address (old) | 8988 | 18 | 88 | $20.11 | $2.90 | $17.21 |
+| Base | F + 2L | the ordinary sender | 4908 | 18253 | 20 | $0.19 | $0.03 | $0.16 |
 
 ### Sensitivity, calm period without the largest event
 
@@ -416,12 +447,12 @@ Information only, it changes no class. When the first swap in a new pool came, c
 | Chain | Pools | same transaction | same block | up to F + L | later | none seen |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | all candidates | 7 | 154 | 1,614 | 9,774 | 14,072 |
-| Robinhood Chain | PROFITABLE | 1 | 6 | 23 | 72 | 14 |
+| Robinhood Chain | PROFITABLE | 1 | 2 | 19 | 44 | 5 |
 | Base | all candidates | 25 | 198 | 8,524 | 13,326 | 6,181 |
 | Base | PROFITABLE | 0 | 17 | 82 | 102 | 1 |
 
-Robinhood Chain: of 102 pools that pay, the transaction of the first swap was read. 85 of these transactions also traded an older pool of the same token, and 7 paid more than the base fee. They come from 72 senders. A payment to whoever makes the block inside a transaction is not visible here, so none is claimed.
-Base: of 199 pools that pay, the transaction of the first swap was read. 173 of these transactions also traded an older pool of the same token, and 198 paid more than the base fee. They come from 115 senders. A payment to whoever makes the block inside a transaction is not visible here, so none is claimed.
+Robinhood Chain: of 66 pools that pay, the transaction of the first swap was read. 52 of these transactions also traded an older pool of the same token, and 5 paid more than the base fee. They come from 47 senders. In 5 of the PROFITABLE pools no swap was seen. A payment to whoever makes the block inside a transaction is not visible here, so none is claimed.
+Base: of 199 pools that pay, the transaction of the first swap was read. 173 of these transactions also traded an older pool of the same token, and 198 paid more than the base fee. They come from 115 senders. In 1 of the PROFITABLE pools no swap was seen. A payment to whoever makes the block inside a transaction is not visible here, so none is claimed.
 
 ### Hooks that refuse a swap
 
@@ -432,7 +463,7 @@ Base: of 199 pools that pay, the transaction of the first swap was read. 173 of 
 
 ### Can anybody pass the hooks on Robinhood Chain?
 
-One attempt for 3,089 pools that were open because of such a hook, with 82,108 CU. Every refused swap was made again as part of a whole round trip, from an ordinary address, straight and through the two public routers. What each answer means is in the amendment above.
+One attempt for 3,089 pools that were open because of such a hook, with the list of pools from before the sender was corrected (an ordinary address sent the swaps of this attempt) and with 82,108 CU. Every refused swap was made again as part of a whole round trip, from an ordinary address, straight and through the two public routers. What each answer means is in the amendment above.
 
 | Answer for the pool | class now | pools |
 | --- | ---: | ---: |
@@ -483,6 +514,8 @@ Information only, it changes no class. Real transactions that traded a new pool 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | 1,867 | 2,649 | 1,980 | 1,505 | 1,349 | 1,946 | $4,114.84 | $1,302.04 | $2,148.55 | $1,463.27 |
 
+Real round trips on Base were NOT CHECKED.
+
 | Chain | Block of the trade | round trips | net profit | the ten largest of them |
 | --- | ---: | ---: | ---: | ---: |
 | Robinhood Chain | F | 135 | $3,225.23 | $2,902.76 |
@@ -492,6 +525,39 @@ Information only, it changes no class. Real transactions that traded a new pool 
 This is what all traders together earned, not what one newcomer would get. The trades in block F came in the same block as the first liquidity, a few places behind it. The study looks at the end of a block, so it sees what these trades left over.
 
 Robinhood Chain, all transactions by kind: round trip 1,980, one pool 536, unknown pool 81, not closed 44, same direction 8. The round trips went through 1,149 contracts.
+
+### The ten largest real round trips in block F on Robinhood Chain
+
+Is the trader linked to who made the pool or added its first liquidity? Looked at: the same sender, the same contract, and ETH or tokens that went directly from one side to the other in the whole history up to the end of the window. "Places behind" counts transactions after the one with the first liquidity in the same block.
+
+| Pool | Trade | net profit | places behind | trader | contract | first liquidity from | link |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0x957774b4` | `0x2470c94c` | $1,302.04 | 1 | `0xe2024fea` | `0x1c3841cc` | `0xd3c07ffc` | no link found |
+| `0x7b45c252` | `0xbc890c67` | $488.77 | 1 | `0xa5bba604` | `0x1c3841cc` | `0x652c7044` | no link found |
+| `0x581788eb` | `0x97a087b4` | $234.27 | 2 | `0x35d1dcc5` | `0x1c3841cc` | `0xe6d5df5e` | no link found |
+| `0x7bb4bc77` | `0xbcfe5d44` | $191.05 | 1 | `0x0bb50348` | `0x1c3841cc` | `0xd3c07ffc` | no link found |
+| `0x2e5ec07d` | `0xe422efd6` | $190.99 | 1 | `0x9a391e33` | `0x1c3841cc` | `0xd3c07ffc` | no link found |
+| `0x4f2de061` | `0x8d341650` | $139.70 | 14 | `0x78b937b1` | `0xc26b9ba7` | `0xf106f74f` | no link found |
+| `0x05ae61d5` | `0xb0aef8a0` | $126.73 | 1 | `0xf61c0cf6` | `0xdd6ef781` | `0x0a2d2a4f` | no link found |
+| `0xcb812cda` | `0x94ecd69b` | $105.30 | 1 | `0x1ee2cefd` | `0x1c3841cc` | `0xd3c07ffc` | no link found |
+| `0xf067553b` | `0xddfdaa65` | $67.50 | 1 | `0xa916e371` | `0x1c3841cc` | `0xc25ccea9` | no link found |
+| `0x59c6ad8c` | `0xb925d6d5` | $56.42 | 1 | `0xb4864f7f` | `0xed1c3dea` | `0x0a2d2a4f` | no link found |
+
+"No link found" only means that none of these three was seen. Money that went through another address or an exchange would not be seen. 7 of the ten trades went through the same contract, `0x1c3841cc`, which 26 senders used in all round trips. The first liquidity of the ten pools came from 6 addresses.
+
+### How many operators are behind the real round trips?
+
+From saved receipts only. There are 1,349 senders and 1,149 contracts. An address is not a person, so this counts groups of addresses and not people.
+
+| What belongs together | groups | round trips in the five largest |
+| --- | ---: | ---: |
+| nothing: every sender alone | 1,349 |  |
+| senders with the same receiver of the profit, and a sender that is a receiver | 770 | 501, 277, 220, 33, 22 |
+| also everybody who used the same contract | 626 | 501, 281, 220, 63, 33 |
+
+The receiver shows in 945 of 1,980 round trips, and these have only 71 different receivers. One of them got the profit of 483 round trips. In the other 1,035 no single receiver of at least half of the profit shows, for example because it was paid in ETH itself, which leaves no event. So the real number of operators can be lower. It can also be higher, because a contract or a receiver can serve many people. 67 contracts had more than one sender.
+
+Whether contracts have the same code is NOT CHECKED: the code of these contracts was not saved.
 
 ### Open and dropped pools by cause
 

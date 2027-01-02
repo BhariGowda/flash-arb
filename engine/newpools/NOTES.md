@@ -97,11 +97,13 @@ names for it. Every program goes on from what is saved.
   base.thirdweb now, 1,000 blocks in one request, outside of all.sh: `node engine/newpools/base-older.js v4`. The first swaps use base.pocket. The
   configured node takes only 10 blocks in one request for logs. Some nodes behind base.pocket have no old blocks, so 20 random parts have to be compared.
 
-- First result of the tighter bound: none of the 122 pools that pay alone has a bound under its profit, and the smallest is 1.001 times the profit. But only 22 could
+- First result of the tighter bound, from before the sender was corrected: none of the 122 pools that pay alone has a bound under its profit, and the smallest is 1.001 times the profit. But only 22 could
   be tested, because an older pool of the other 100 has a price that cannot be read, mostly because its hook may change the amounts of a swap. Of the 13
-  UNKNOWN pools 6 have a tighter bound, still up to 8e19 dollars, because an older pool with $0.50 counts as endless. That is the reason for the decision above.
+  UNKNOWN pools 6 have a tighter bound, still far over $1 million, because an older pool with $0.50 counts as endless. That is the reason for the decision above.
 - Robinhood Chain at F + L is final: second look, hook check, the tries of `passing.js`, classes, bounds and all verdicts. `results.js` reads `hooks-robinhood.json` and
   `passing-robinhood.json`, and gives the same classes without the second one except that all 3,089 pools stay open.
+- `best20.js` simulates the 20 best pools again at F and F + 2L from the ordinary sender. `who.js` looks for links between real traders and pool makers, and groups the traders. Both
+  are information only. The meter has to run for `best20.js` and `who.js launch`.
 - `winners.js` reads who traded first, `real.js` the real round trips between F and F + 2L. Both are information only.
   The real traders earned $4,114.84, most of it inside block F behind the launch, which the state at the end of a block does not show.
 - **The sender was wrong.** Until 2027-01-02 every simulation except `passing.js` was sent from the zero address. The user decided on 2027-01-02 to correct that: it is a mistake
