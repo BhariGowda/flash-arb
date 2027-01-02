@@ -1,0 +1,420 @@
+{
+ "older": {
+  "second": "base.pocket",
+  "seed": 20270102,
+  "parts": 20,
+  "events": 97922,
+  "same": 20,
+  "ranges": [
+   {
+    "part": [
+     36710000,
+     36719999
+    ],
+    "first": 7029,
+    "second": 7029,
+    "same": true
+   },
+   {
+    "part": [
+     26080000,
+     26089999
+    ],
+    "first": 33,
+    "second": 33,
+    "same": true
+   },
+   {
+    "part": [
+     45740000,
+     45749999
+    ],
+    "first": 1330,
+    "second": 1330,
+    "same": true
+   },
+   {
+    "part": [
+     26960000,
+     26969999
+    ],
+    "first": 10,
+    "second": 10,
+    "same": true
+   },
+   {
+    "part": [
+     31810000,
+     31819999
+    ],
+    "first": 935,
+    "second": 935,
+    "same": true
+   },
+   {
+    "part": [
+     43660000,
+     43669999
+    ],
+    "first": 9798,
+    "second": 9798,
+    "same": true
+   },
+   {
+    "part": [
+     39680000,
+     39689999
+    ],
+    "first": 14210,
+    "second": 14210,
+    "same": true
+   },
+   {
+    "part": [
+     28540000,
+     28549999
+    ],
+    "first": 26,
+    "second": 26,
+    "same": true
+   },
+   {
+    "part": [
+     32050000,
+     32059999
+    ],
+    "first": 2221,
+    "second": 2221,
+    "same": true
+   },
+   {
+    "part": [
+     42460000,
+     42469999
+    ],
+    "first": 17335,
+    "second": 17335,
+    "same": true
+   },
+   {
+    "part": [
+     35300000,
+     35309999
+    ],
+    "first": 5960,
+    "second": 5960,
+    "same": true
+   },
+   {
+    "part": [
+     38710000,
+     38719999
+    ],
+    "first": 8899,
+    "second": 8899,
+    "same": true
+   },
+   {
+    "part": [
+     39920000,
+     39929999
+    ],
+    "first": 16780,
+    "second": 16780,
+    "same": true
+   },
+   {
+    "part": [
+     25500000,
+     25509999
+    ],
+    "first": 0,
+    "second": 0,
+    "same": true
+   },
+   {
+    "part": [
+     52660000,
+     52669999
+    ],
+    "first": 786,
+    "second": 786,
+    "same": true
+   },
+   {
+    "part": [
+     38920000,
+     38929999
+    ],
+    "first": 5702,
+    "second": 5702,
+    "same": true
+   },
+   {
+    "part": [
+     46160000,
+     46169999
+    ],
+    "first": 4245,
+    "second": 4245,
+    "same": true
+   },
+   {
+    "part": [
+     25560000,
+     25569999
+    ],
+    "first": 1,
+    "second": 1,
+    "same": true
+   },
+   {
+    "part": [
+     46090000,
+     46099999
+    ],
+    "first": 2053,
+    "second": 2053,
+    "same": true
+   },
+   {
+    "part": [
+     49390000,
+     49399999
+    ],
+    "first": 569,
+    "second": 569,
+    "same": true
+   }
+  ]
+ },
+ "swaps": {
+  "second": "base.thirdweb",
+  "seed": 20270102,
+  "parts": 20,
+  "events": 581,
+  "same": 19,
+  "ranges": [
+   {
+    "part": [
+     63060127,
+     63070126
+    ],
+    "first": 7,
+    "second": 7,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     53970127,
+     53980126
+    ],
+    "first": 4,
+    "second": 4,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     70800127,
+     70810126
+    ],
+    "first": 29,
+    "second": 29,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     54720127,
+     54730126
+    ],
+    "first": 5,
+    "second": 5,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     58870127,
+     58880126
+    ],
+    "first": 7,
+    "second": 7,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     69020127,
+     69030126
+    ],
+    "first": 21,
+    "second": 21,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     65610127,
+     65620126
+    ],
+    "first": 7,
+    "second": 7,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     56070127,
+     56080126
+    ],
+    "first": 6,
+    "second": 6,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     59070127,
+     59080126
+    ],
+    "first": 5,
+    "second": 5,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     67990127,
+     68000126
+    ],
+    "first": 7,
+    "second": 7,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     61860127,
+     61870126
+    ],
+    "first": 1,
+    "second": 1,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     64770127,
+     64780126
+    ],
+    "first": 115,
+    "second": 115,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     65810127,
+     65820126
+    ],
+    "first": 8,
+    "second": 8,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     53470127,
+     53480126
+    ],
+    "first": 89,
+    "second": 89,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     76710127,
+     76720126
+    ],
+    "first": 0,
+    "second": 30,
+    "onlyFirst": 0,
+    "onlySecond": 30,
+    "same": false
+   },
+   {
+    "part": [
+     64950127,
+     64960126
+    ],
+    "first": 111,
+    "second": 111,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     71140127,
+     71150126
+    ],
+    "first": 31,
+    "second": 31,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     53520127,
+     53530126
+    ],
+    "first": 75,
+    "second": 75,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     71090127,
+     71100126
+    ],
+    "first": 21,
+    "second": 21,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     73900127,
+     73910126
+    ],
+    "first": 32,
+    "second": 32,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   }
+  ]
+ }
+}

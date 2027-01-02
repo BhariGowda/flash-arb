@@ -2,19 +2,22 @@
 //
 //   node --max-old-space-size=3000 engine/newpools/check-lists.js older      # the V4 pools from before the window
 //   node --max-old-space-size=3000 engine/newpools/check-lists.js swaps      # the first swaps of the new pools
+//   node --max-old-space-size=3000 engine/newpools/check-lists.js events     # the liquidity of the new pools
 //
-// Writes into check-lists.json. Parts that differ are named, and their files have to be deleted and read again.
+// After the name come, if wanted, the other node and the seed of the random parts. Writes into check-lists.json. Parts that differ are named, and their files have to be deleted and read again.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { chunks, readChunk } from './census.js';
+import { chunks, readChunk, rows } from './census.js';
 import { CHAINS } from './chains.js';
-import { events, get, SWAP } from './pool-events.js';
+import { events, get, MODIFY, SWAP } from './pool-events.js';
+import { asker } from './repair.js';
+import { staticReason } from './rules.js';
 import { DIR, spent } from './rpc.js';
 import { sample } from './run.js';
 import { firstOf, waitingList } from './swaps.js';
 
-const c = CHAINS.base, SEED = 20270102, N = 20, OUT = new URL('check-lists.json', import.meta.url);
+const c = CHAINS.base, SEED = Number(process.argv[4] ?? 20270102), N = 20, OUT = new URL('check-lists.json', import.meta.url);
 const lines = (f) => gunzipSync(readFileSync(f)).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 /// What two lists of keys have in common.
 export const compare = (a, b) => { const [x, y] = [new Set(a), new Set(b)]; return { first: x.size, second: y.size, onlyFirst: [...x].filter((k) => !y.has(k)).length, onlySecond: [...y].filter((k) => !x.has(k)).length }; };
@@ -43,9 +46,23 @@ async function swaps(second) {
   }
   return out;
 }
-const what = process.argv[2], second = process.argv[3] ?? { older: 'base.pocket', swaps: 'base.thirdweb' }[what];
-if (what === 'older' || what === 'swaps') await spent('0', `comparison of ${what} on Base with a second node`, async () => {
-  const parts = await { older, swaps }[what](second), old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+async function liquidity(second) {
+  const dir = join(DIR, 'events', 'base'), all = chunks(c.first, c.last, c.scan.size), born = all.map(() => []), out = [];
+  for (const r of rows('base')) if (!staticReason(r, c)) born[Math.floor((r.block - c.first) / c.scan.size)].push(r.id);
+  const a = asker('events', born), picked = new Set(sample([...all.keys()], N, SEED));
+  for (const [i, p] of all.entries()) {
+    const ids = a.ask(i), kept = lines(join(dir, `${p[0]}-${p[1]}.jsonl.gz`)), set = new Set(ids), got = [];
+    a.take(i, kept);
+    if (!picked.has(i)) continue;
+    for (const q of chunks(p[0], p[1], 1000)) for (let k = 0; k < ids.length; k += 990) { const some = ids.slice(k, k + 990); got.push(...await get({ ...c, scan: { ...c.scan, logs: second } }, q, [MODIFY], some, new Set(some))); }
+    const key = (e) => `${e.p}|${e.b}|${e.l}|${e.d}`, r = compare(kept.filter((e) => set.has(e.p)).map(key), got.map(key));
+    out.push({ part: p, ...r, same: !r.onlyFirst && !r.onlySecond });
+  }
+  return out;
+}
+const what = process.argv[2], second = process.argv[3] ?? { older: 'base.pocket', swaps: 'base.thirdweb', events: 'base.thirdweb' }[what];
+if (['older', 'swaps', 'events'].includes(what)) await spent('0', `comparison of ${what} on Base with a second node`, async () => {
+  const parts = await { older, swaps, events: liquidity }[what](second), old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
   old[what] = { second, seed: SEED, parts: parts.length, events: parts.reduce((s, p) => s + p.first, 0), same: parts.filter((p) => p.same).length, ranges: parts };
   writeFileSync(OUT, `${JSON.stringify(old, null, 1)}\n`);
   console.log(what, JSON.stringify({ ...old[what], ranges: parts.filter((p) => !p.same) }));

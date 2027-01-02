@@ -68,9 +68,15 @@ async function factories() {
   const n = {}; for (const p of all) n[p.name] = (n[p.name] ?? 0) + 1;
   console.log(`${list.length} tokens, ${all.length} pools`, JSON.stringify(n));
 }
+export const wanted = () => new Set([...Object.values(YS), ...tokens()]);
+/// The lines of a part. Only the pools of tokens that matter are kept, and for the linking tokens only pools without hooks. The first line tells how many there were.
+export function keep(got, want) {
+  const some = got.filter((r) => [r.c0, r.c1].some((t) => want.has(asset(t, c)) && asset(t, c) !== c.weth && !(t in c.quotes)));
+  return [{ all: got.length }, ...some.map((r) => ({ kind: 0, name: 'uni-v4', c0: r.c0, c1: r.c1, pool: r.id, fee: r.fee, spacing: r.spacing, hooks: r.hooks, block: r.block, log: r.log }))];
+}
 async function v4(endpoint = c.scan.older, back = false) {
   mkdirSync(V4, { recursive: true });
-  const want = new Set([...Object.values(YS), ...tokens()]), all = chunks(V4_FIRST, c.first - 1, 10_000);
+  const want = wanted(), all = chunks(V4_FIRST, c.first - 1, 10_000);
   let n = 0;
   const order = [...all.entries()];
   if (back) order.reverse(); // a second node can work from the other end at the same time
@@ -80,11 +86,10 @@ async function v4(endpoint = c.scan.older, back = false) {
     const got = await readChunk(c, part, endpoint);
     const bad = got.find((r) => r.bad);
     if (bad) throw new Error(`${bad.id}: ${bad.bad}`);
-    // Only the pools of tokens that matter are kept, and for the linking tokens only pools without hooks. The first line tells how many there were.
-    const keep = got.filter((r) => [r.c0, r.c1].some((t) => want.has(asset(t, c)) && asset(t, c) !== c.weth && !(t in c.quotes)));
-    writeFileSync(`${f}.part`, gzipSync([{ all: got.length }, ...keep.map((r) => ({ kind: 0, name: 'uni-v4', c0: r.c0, c1: r.c1, pool: r.id, fee: r.fee, spacing: r.spacing, hooks: r.hooks, block: r.block, log: r.log }))].map((r) => JSON.stringify(r)).join('\n')));
+    const list = keep(got, want);
+    writeFileSync(`${f}.part`, gzipSync(list.map((r) => JSON.stringify(r)).join('\n')));
     renameSync(`${f}.part`, f);
-    if (++n % 100 === 0) console.log(`base V4 before the window: ${i + 1} of ${all.length}, ${keep.length} of ${got.length} kept in the last one`);
+    if (++n % 100 === 0) console.log(`base V4 before the window: ${i + 1} of ${all.length}, ${list.length - 1} of ${got.length} kept in the last one`);
   }
   console.log('base V4 before the window: complete');
 }

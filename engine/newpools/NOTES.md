@@ -108,6 +108,12 @@ names for it. Every program goes on from what is saved.
   the tries were not repeated with an ordinary sender, because the user limited the last step to UNKNOWN pools. It would cost about 3,000 CU. Do not do it, and do not change a class
   for it, without an answer. The Base runs have the same sender.
 
+- **The lists of Base had holes.** The comparison of 2027-01-02 gave 20 of 20 parts for the older V4 pools and 19 of 20 for the first swaps: one part was empty where the other
+  node has 30. Some nodes behind base.pocket answer with an empty list and no error when they do not have the blocks. In the first swaps 192 of 2,398 parts are empty,
+  in the liquidity events 44 of 2,398 (this list had never been compared), in the older V4 pools 20 of 2,800. Some of them are really empty. No result used these lists yet.
+  Robinhood Chain and the Initialize events have no empty part. `repair.js events`, then `swaps`, and `older` read every empty stretch again; the lists from
+  before stay in folders that end in `-before`. Then `check-lists.js` for `older`, `swaps` and `events` with a new seed.
+
 ## Still open, in this order
 
 1. Robinhood Chain is finished at F, F + L and F + 2L. Only the question about the sender is open.
