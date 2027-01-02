@@ -1,0 +1,429 @@
+{
+ "groups": {
+  "roundTrips": 1980,
+  "senders": 1349,
+  "contracts": 1149,
+  "receiverSeen": 945,
+  "receivers": 71,
+  "receiverIsSender": 161,
+  "receiverIsContract": 242,
+  "groups": {
+   "receiver": {
+    "groups": 71,
+    "largest": [
+     483,
+     156,
+     29,
+     27,
+     22
+    ]
+   },
+   "senderAndReceiver": {
+    "groups": 770,
+    "largest": [
+     501,
+     277,
+     220,
+     33,
+     22
+    ]
+   },
+   "all": {
+    "groups": 626,
+    "largest": [
+     501,
+     281,
+     220,
+     63,
+     33
+    ]
+   }
+  },
+  "contractsWithSeveralSenders": 67,
+  "codesSaved": 0,
+  "largestContracts": [
+   {
+    "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+    "trips": 28,
+    "senders": 26,
+    "netUsd": 2603.202795034109
+   },
+   {
+    "contract": "0xc26b9ba7264d4b84121b23adc759a2579595494e",
+    "trips": 21,
+    "senders": 16,
+    "netUsd": 157.2330610525319
+   },
+   {
+    "contract": "0xdd6ef78181253076d8a5d36967cd05271be62c14",
+    "trips": 1,
+    "senders": 1,
+    "netUsd": 126.72917958628533
+   },
+   {
+    "contract": "0xc07d81c0bdc5885deb91fde7eb05cc5b016c53f4",
+    "trips": 1,
+    "senders": 1,
+    "netUsd": 120.63527298421634
+   },
+   {
+    "contract": "0x479326cf6d9ac8c6df6651b7c26641785f261348",
+    "trips": 14,
+    "senders": 14,
+    "netUsd": 78.39837245672337
+   }
+  ]
+ },
+ "launch": [
+  {
+   "pool": "0x957774b4735351d09983caf694d391409ff1108dd2239d028e7e39011def5655",
+   "tx": "0x2470c94cd50b702cac842455fa3060fd1af6af513ffc4ab426862840018c9f38",
+   "block": 117538416,
+   "netUsd": 1302.0361844260158,
+   "trader": "0xe2024fea476a6679886ca8d3e28a990619085f32",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0xf73a71f9981a85190e7979a16ecb4a58d2dd81c86b66ac334ded2fac1db3e6f7",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "block": 117538409
+   },
+   "liquidity": {
+    "tx": "0x492006af4149ab84bbc174148b83c4221ed093d8518ac4c5dccbe2a16e1ee1b5",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 18
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x7b45c252b5442581393c7916cb8159e98a50f3b5f95fc35c885d5d049613b196",
+   "tx": "0xbc890c67bb970534726d29062680023fbbeb3561284df26a00c3eacb987ec28f",
+   "block": 114236348,
+   "netUsd": 488.77082783383605,
+   "trader": "0xa5bba6046e816fcb7e0e337f60aa79aa1ccb3cd9",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0x780af5704c23e516ab16295e193c71b282a76f04ff3ee50e9ef5884d738bac1e",
+    "from": "0x652c7044fc27da2cec992c9df4cdc69af35d6df0",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "block": 114236348
+   },
+   "liquidity": {
+    "tx": "0x780af5704c23e516ab16295e193c71b282a76f04ff3ee50e9ef5884d738bac1e",
+    "from": "0x652c7044fc27da2cec992c9df4cdc69af35d6df0",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 25
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x581788eb6b11275e3ff5a0c724e42a5132102238cabaeef5b8ba5f2470293305",
+   "tx": "0x97a087b48e1d4e3a2a48dd6dfa8404643cf758e92cd47f061ddfadaf50dda96f",
+   "block": 118376120,
+   "netUsd": 234.2656250820861,
+   "trader": "0x35d1dcc58395534de4ac53dcd0b1fa18916162d8",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0x0f3d647cf08737f65d6635753723c00b4762af925a9975f9e7a1ebbe63bd9674",
+    "from": "0xe6d5df5e40a5e7e3a8a60973246fe26e38ba0f05",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "block": 118376120
+   },
+   "liquidity": {
+    "tx": "0x0f3d647cf08737f65d6635753723c00b4762af925a9975f9e7a1ebbe63bd9674",
+    "from": "0xe6d5df5e40a5e7e3a8a60973246fe26e38ba0f05",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 25
+   },
+   "placesBehind": 2,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x7bb4bc77ac1ae590ab025423edeac6764b83eb814c1282b1c5053ef6f95eb17e",
+   "tx": "0xbcfe5d448266772cf87c24b4e30ad9f8ece533b27a11bc8986c2282534c4aa7b",
+   "block": 117535552,
+   "netUsd": 191.0527982895702,
+   "trader": "0x0bb50348adc3a6b5c9c134657366cedd0b8b6d6f",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0x8a392f33588aa5381b66e7579618affd5a472362c66134b8a774f92d04b8c9ec",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "block": 117535545
+   },
+   "liquidity": {
+    "tx": "0xd4d7dce5713b8972e31f62a24905cae3a6a71228ade1b01d5b2a21ac9b092a07",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 11
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x2e5ec07dded27fc439d5ccbe0d51b7a5c452587dce51b0724ac0874743c2fc3a",
+   "tx": "0xe422efd666ba4fbb329b2417f4eb78aa16228a1a9ba251c995e04bf49c0ea53d",
+   "block": 117528655,
+   "netUsd": 190.98676364906015,
+   "trader": "0x9a391e330ddffbd56a3b7367b6011f5e9ad11d39",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0x4afaf34458be7ee9d43ba6374e0c5d50c3d91c6927aaaa9a7e8a97a46d91ce9b",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "block": 117528648
+   },
+   "liquidity": {
+    "tx": "0x82178ac8de7b1abda6b5e1fea302e231c40d00edc7e3a27013e396905af3a9ae",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 16
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x4f2de061feb0dc4dbdbcb5de49ab7db4711b12e8a9813295656f2905e5334ff2",
+   "tx": "0x8d341650c759663bff6781a100b84e8a64e6e4cd2cafd4e112aa386c6dca0d88",
+   "block": 111022986,
+   "netUsd": 139.7008073998312,
+   "trader": "0x78b937b19c253f101bb70e62e5a9246b0119c4bb",
+   "contract": "0xc26b9ba7264d4b84121b23adc759a2579595494e",
+   "receiver": null,
+   "sendersOfThatContract": 16,
+   "creation": {
+    "tx": "0x67d373c40890ec639e30fdf180e53a3b3dbed4a0ff8e4068ada9b42f4840b82a",
+    "from": "0xf106f74f1df47a9e7102db8e863ce9661910e8f8",
+    "to": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "block": 111022954
+   },
+   "liquidity": {
+    "tx": "0x5363c62f6583f01cbe18e119d39cf608a0d58092998ac2961e93856c61d99f43",
+    "from": "0xf106f74f1df47a9e7102db8e863ce9661910e8f8",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 3
+   },
+   "placesBehind": 14,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x05ae61d5e0796a5f439eaf7b2a3dfcbe121841b0442c2f8f9d6eef6ce057382a",
+   "tx": "0xb0aef8a04e1eeedd151863417c5110e84345caa49f01e84401d3c1e38beeef3f",
+   "block": 142619962,
+   "netUsd": 126.72917958628533,
+   "trader": "0xf61c0cf698db969558ab5a4ffc73c22c66233bb7",
+   "contract": "0xdd6ef78181253076d8a5d36967cd05271be62c14",
+   "receiver": null,
+   "sendersOfThatContract": 1,
+   "creation": {
+    "tx": "0xe347b7616851ed3d49bb247b3e4d00d07df258d1bce69427b3a384aa0c6270a0",
+    "from": "0x0a2d2a4f892a8675f8145b3c46ae1df96e030271",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "block": 142619962
+   },
+   "liquidity": {
+    "tx": "0xe347b7616851ed3d49bb247b3e4d00d07df258d1bce69427b3a384aa0c6270a0",
+    "from": "0x0a2d2a4f892a8675f8145b3c46ae1df96e030271",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 2
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0xcb812cdac1df2b525388a0c24db365df59707a40ee99ede40ab58c7e6f1b2d02",
+   "tx": "0x94ecd69b9a2641650b790f0d10f1d656a94ef2cc78ceae71bf2466ff0b4d85f2",
+   "block": 117549078,
+   "netUsd": 105.30090983597157,
+   "trader": "0x1ee2cefd5489251c5b59ff3b61ec524e796be45e",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0x9e16b97dae9c5b12218871fd98cf89162c3ed008dfed008a3b8540657f1ac4a4",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "block": 117549072
+   },
+   "liquidity": {
+    "tx": "0xfff42a2a518a77446cb9a10450eca2e8d1915e1d6ce9bd3f25f7dd295ce3db1f",
+    "from": "0xd3c07ffc1daf0d80e5a187482cae2b4454c578bb",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 16
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0xf067553b091232cd78e47d87df7cfb0f6b5588a768c9f86463179d58b2d69b86",
+   "tx": "0xddfdaa6556d089f2ccdeb668d5529757fca065e0e24fd5799a19cdbc5ff3afea",
+   "block": 119287148,
+   "netUsd": 67.4952635473298,
+   "trader": "0xa916e371081010239fbc66bc0be90fb40398f591",
+   "contract": "0x1c3841ccb18c92e9002aeecbd9db2c84fc97432f",
+   "receiver": null,
+   "sendersOfThatContract": 26,
+   "creation": {
+    "tx": "0x757d634ea695517fc4c3d507e8d0decaed40bf44e8f7ed6172c118713cf56d31",
+    "from": "0xc25ccea96ab911a91d8c69531d86cdf8a5f3ff40",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "block": 119287148
+   },
+   "liquidity": {
+    "tx": "0x757d634ea695517fc4c3d507e8d0decaed40bf44e8f7ed6172c118713cf56d31",
+    "from": "0xc25ccea96ab911a91d8c69531d86cdf8a5f3ff40",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 35
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  },
+  {
+   "pool": "0x59c6ad8ccc1d6de17c90ba438f74fc07e6f09d6f792dd434a9b1eedfedd767d8",
+   "tx": "0xb925d6d59afd249e5151654c1cde4658483eb123632edb17d8a01a54099924a9",
+   "block": 138192113,
+   "netUsd": 56.42475637093076,
+   "trader": "0xb4864f7f85eb2fdbd58b4293a2b9bd684fb13336",
+   "contract": "0xed1c3dea98faeb5ffd953ae255e53897bd068d94",
+   "receiver": null,
+   "sendersOfThatContract": 2,
+   "creation": {
+    "tx": "0xcd98ad5300f84f380aa42cdd179f08322fca43c8fcc423e9f961a9bcf37b7a88",
+    "from": "0x0a2d2a4f892a8675f8145b3c46ae1df96e030271",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "block": 138192113
+   },
+   "liquidity": {
+    "tx": "0xcd98ad5300f84f380aa42cdd179f08322fca43c8fcc423e9f961a9bcf37b7a88",
+    "from": "0x0a2d2a4f892a8675f8145b3c46ae1df96e030271",
+    "to": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "index": 30
+   },
+   "placesBehind": 1,
+   "sameTransaction": false,
+   "evidence": {
+    "same": false,
+    "own": false,
+    "shared": false,
+    "paid": false,
+    "other": false,
+    "failed": false
+   },
+   "transfers": 0,
+   "transfersShown": [],
+   "says": "no link found"
+  }
+ ]
+}

@@ -1,0 +1,4426 @@
+{
+ "sender": "0x843acD8BC703dDD9510ff152775d82948ced997e",
+ "seed": 20270102,
+ "groups": {
+  "PROFITABLE": {
+   "of": 118,
+   "cu": 16614,
+   "pools": 118,
+   "cls": 47,
+   "net": 48,
+   "below": 0,
+   "passed": 1,
+   "netBefore": 42.52924518896728,
+   "netAfter": 29.966435998506416,
+   "moves": {
+    "PROFITABLE -> NOT PROFITABLE": 47
+   },
+   "changed": [
+    {
+     "id": "0x0174439c4a48847eafe1f05e72c831f1eb42c813bd7dcbc94a5f6961b4fbbae6",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 1.7989803889114993,
+      "left": 1.7989803889114993,
+      "gross": 1.812967,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0xe3fa4c17a25c983f378138e2026bba7967a7efe4f4408780579a87e4ee3140a8"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x018e60f2b0f9a2cd3d090ffe4677697fe067ab1c256978b2ca0745a1a093065d",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.3374300678583645,
+      "left": 0.3374300678583645,
+      "gross": 0.450721,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x021479164f364fb133d92f5bb915337050f41247511d056fb3dbc2cf8b5eeb66",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.420945162186334,
+      "left": 0.420945162186334,
+      "gross": 0.506388,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.03139470391133315,
+      "gross": 0.031654999999999996,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      [
+       "0x91a7116d9d3f9942dee3284841063c1039b07816e5ce680f4a9f77aae08fb692",
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3",
+       "0x91a7116d9d3f9942dee3284841063c1039b07816e5ce680f4a9f77aae08fb692"
+      ]
+     ]
+    },
+    {
+     "id": "0x0529868df859c0490d3cf1fd1fda330eb0c67f4397032d97ebb29532a9b358f4",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.6004083933975237,
+      "left": 0.6004083933975237,
+      "gross": 0.704453,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0028035379850556708,
+      "gross": 0.066138,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x083630cc8e992035d41072e709216e5d77f42fbbd0587b6b1e81bd4e25874226",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.010521061900932376,
+      "left": 0.010521061900932376,
+      "gross": 0.06900298398229264,
+      "passed": 38
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 38
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x0b974aadce2406e78bf4c5869194853bcfa30973ab7d073733445606f9b8c390",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.23195025075458514,
+      "left": 0.23195025075458514,
+      "gross": 0.342604,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.008758690956053436,
+      "gross": 0.000001,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xaf5151eefa2f339ea92a26f25973812cdc58ded35f9c3392f03eaf8afaace676"
+      ]
+     ]
+    },
+    {
+     "id": "0x0cbc0e9698c7930f7f5a11e2188f5ff04cfb9d360e94fe633a0c2c162b33619a",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.5852630459064464,
+      "left": 0.5852630459064464,
+      "gross": 0.689627,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0009836710254355063,
+      "gross": 0.067773,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x1491b593993e1af4d49e0bd81537e329d3f8ce06964490fd3a63f754ec013dfa",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.03597872040608824,
+      "left": 0.03597872040608824,
+      "gross": 0.075459,
+      "passed": 30
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0022488490260111752,
+      "gross": 0.00323,
+      "passed": 30
+     },
+     "trades": [
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48"
+      ],
+      [
+       "0xc7525c56ca2516f48d3750dd8b83a5a1ede431627c56586a90592118907a301c",
+       "0x14f011cfa50ebf79fa2d185ac63ed8ebd651769c9fb1e6f9b37d38b8c000d1b8"
+      ]
+     ]
+    },
+    {
+     "id": "0x1cb3cbe836e9831527ed6e94bdd89d8fbba61e1a8d6801c9fa0c22e83087cc07",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.0505656036594844,
+      "left": 0.0505656036594844,
+      "gross": 0.11083663323294114,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x211d63d26f3c4b6d15ff1abf16a76f4576d5fb6054079bdb9402ee3239942c74",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.12972778613350713,
+      "left": 0.12972778613350713,
+      "gross": 0.164018,
+      "passed": 24
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 24
+     },
+     "trades": [
+      [
+       "0xf8b806181edad172e1bab8e05580d6165821c99d0dc419ea2d1ca4fc73629f18"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x2bd0a6204328dc3cbd4b634bfc1a96f5c7eacd57a7b434ce89fd4a3db461416d",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.458625739378967,
+      "left": 0.458625739378967,
+      "gross": 0.480738,
+      "passed": 66
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0060154758676617395,
+      "gross": 0.005305,
+      "passed": 66
+     },
+     "trades": [
+      [
+       "0x25ba1b929faef211ba6559478ac83c63859d6b2f1d8f7cac0dd2ab9249cd2e98",
+       "0x23ffb2f6126149f20d3cfe219dfc1ed4b9ea8aaeac8a75f9b9d8edfba65676f2",
+       "0xa7b26f2f7d0fdddbbe626845948f92eb006ff7df732ffc40d59d560453db8c2a"
+      ],
+      [
+       "0xa2176bf0e57558d7a3fec161d110a270e1ca45330824cdb3b7d1da40e5042528"
+      ]
+     ]
+    },
+    {
+     "id": "0x327c595f2209986178f6f8c07bc017b4511ea4702a94d8f953579a6e5d584d7b",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.15568496240872165,
+      "left": 0.15568496240872165,
+      "gross": 0.188967,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xf8b806181edad172e1bab8e05580d6165821c99d0dc419ea2d1ca4fc73629f18"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x34243ed4e9127c90de0d70b9546fc1012cd03e4101a1505940c1db200a058d0a",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.23900981855436693,
+      "left": 0.23900981855436693,
+      "gross": 0.347708,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.031138610155308714,
+      "gross": 0.0007509999999999999,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0x43f8363ee3081868c0f5d290cc86d0d6afcf8dbff57ecbf2c4bee3f34fe65b53",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.01333109973376468,
+      "left": 0.01333109973376468,
+      "gross": 0.07179839476661616,
+      "passed": 38
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 38
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x4c225dfae656b58ef5fe80d8e82e42ec353991b87e0a17e0f7e4914633bd36dd",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.034196045131883124,
+      "left": 0.034196045131883124,
+      "gross": 0.1003293694353774,
+      "passed": 53
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 53
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x543535ae952cf7a6d3c515110acc2a60574061006f48ae19477f9be26299a35a",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.585138892372212,
+      "left": 0.585138892372212,
+      "gross": 0.69829,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x552b9d3fefb706716ade2eca392d08072fde4420e45b27d0562f2d95740ae8d5",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.07675823603506127,
+      "left": 0.07675823603506127,
+      "gross": 0.197321,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x59afbe7449279a57488951473031ed0c2c03e119a0c891ec6f8ff181181471f0",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.09673197742865752,
+      "left": 0.09673197742865752,
+      "gross": 0.141179,
+      "passed": 33
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 33
+     },
+     "trades": [
+      [
+       "0xf8b806181edad172e1bab8e05580d6165821c99d0dc419ea2d1ca4fc73629f18"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x5bc37d95a56cbc165e8fa68f75b741f6f315ebd2e020aa6c5995628dd8de0035",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.40297086710310337,
+      "left": 0.40297086710310337,
+      "gross": 0.4505611559978657,
+      "passed": 38
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.01413448286678033,
+      "gross": 0.0028555713738180246,
+      "passed": 38
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xd8b750f564321ce68b4b3d8498616da96fad798d"
+      ],
+      [
+       "0xd8b750f564321ce68b4b3d8498616da96fad798d"
+      ]
+     ]
+    },
+    {
+     "id": "0x5d447b16782a3d42ad57d21b7457413b71b16e154dba33825a1bc01fe8791224",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.1010871698388904,
+      "left": 0.1010871698388904,
+      "gross": 0.15042114074419027,
+      "passed": 31
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06547364719110843,
+      "gross": 0.01819031271711751,
+      "passed": 31
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x5df17b97fff1bb2854a5ec68dcecfc98543844e9efa3562931d616c5a9e20d78",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.22809845182497523,
+      "left": 0.22809845182497523,
+      "gross": 0.347329,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.040366073105962325,
+      "gross": 0.000633,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0x60a19a4f8e5250a2b2b97b88fb87cce275f0078142d14a4d3858c85e3044a1cf",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.00001994987815599758,
+      "left": 0.00001994987815599758,
+      "gross": 0.09396299999999999,
+      "passed": 61
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.016103561807390563,
+      "gross": 0.000002,
+      "passed": 61
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x66fed4544183914f05a336a18e0be3b2eb16a15448f1b8a288b63950cd7946b2"
+      ]
+     ]
+    },
+    {
+     "id": "0x672612eb297393e06474ff4e2e5759d113f8285ee82e83682b7978fcf4f56a9a",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.47940006388762324,
+      "left": 0.47940006388762324,
+      "gross": 0.5105069999999999,
+      "passed": 66
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.002242803518311928,
+      "gross": 0.010832999999999999,
+      "passed": 66
+     },
+     "trades": [
+      [
+       "0x25ba1b929faef211ba6559478ac83c63859d6b2f1d8f7cac0dd2ab9249cd2e98",
+       "0x23ffb2f6126149f20d3cfe219dfc1ed4b9ea8aaeac8a75f9b9d8edfba65676f2",
+       "0x8cf7c105cbc77432b779f6e7c660cfd0c961058cbb96eadb17808c97059e36f0"
+      ],
+      [
+       "0x23ffb2f6126149f20d3cfe219dfc1ed4b9ea8aaeac8a75f9b9d8edfba65676f2",
+       "0x8cf7c105cbc77432b779f6e7c660cfd0c961058cbb96eadb17808c97059e36f0",
+       "0xa2176bf0e57558d7a3fec161d110a270e1ca45330824cdb3b7d1da40e5042528"
+      ]
+     ]
+    },
+    {
+     "id": "0x675366960205df5f5ef196ef60a791ab2e035a77669bf9267fe4cef8ab180bfa",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.21920764397050416,
+      "left": 0.21920764397050416,
+      "gross": 0.34612,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.030302664285352523,
+      "gross": 0.002093,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0x68d5199b31ae85df9d8bb8da2bf1c673e94591dc6b741abb52aec9e09813be1f",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.7451019539271434,
+      "left": 0.7451019539271434,
+      "gross": 0.812753,
+      "passed": 31
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.02278613925012605,
+      "gross": 0.040833,
+      "passed": 31
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x6ec4a787e9ab464cb0214befe4a079d8825cb635dc011cf951a7253de331204a",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.056942511567802154,
+      "left": 0.056942511567802154,
+      "gross": 0.13232,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x71facf59c561ff1d2ffb39da335e40a01ef4bce41c25c107402ba4f0fef4a2ff",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.10872394502084919,
+      "left": 0.10872394502084919,
+      "gross": 0.224185,
+      "passed": 26
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 26
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x72b7702627181721838c424f951a31b8211e849eddd74feb7d14537111225e01",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.35404054831285625,
+      "left": 0.35404054831285625,
+      "gross": 0.42435999999999996,
+      "passed": 31
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0232839988038748,
+      "gross": 0.040626999999999996,
+      "passed": 31
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x886c6588fcd0cbdacb065d90801f9fef46887535fade4b452cfbf077f7293aa1",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.3990415301043766,
+      "left": 0.3990415301043766,
+      "gross": 0.506655,
+      "passed": 55
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.03159103718111867,
+      "gross": 0.0015919999999999999,
+      "passed": 55
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0x895b0453d86a59aeb526c749d39a66db2b40831abadd025478b59ca7f9f33cab",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.4855525457918984,
+      "left": 0.4855525457918984,
+      "gross": 0.6005229999999999,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06404227540018663,
+      "gross": 0.006072,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x48316d7b9a5ebfd6bf72aaeea941bc0797995b8101fe8de3e126eb0916d95424"
+      ]
+     ]
+    },
+    {
+     "id": "0x89cb7174b10b5bc4e6af509c907fab2c343800f5bf201d7138b75637a64028b0",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.4697495814331446,
+      "left": 0.4697495814331446,
+      "gross": 0.49125599999999997,
+      "passed": 65
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.004504533014530469,
+      "gross": 0.006652,
+      "passed": 65
+     },
+     "trades": [
+      [
+       "0x25ba1b929faef211ba6559478ac83c63859d6b2f1d8f7cac0dd2ab9249cd2e98",
+       "0x23ffb2f6126149f20d3cfe219dfc1ed4b9ea8aaeac8a75f9b9d8edfba65676f2",
+       "0x8cf7c105cbc77432b779f6e7c660cfd0c961058cbb96eadb17808c97059e36f0"
+      ],
+      [
+       "0x23ffb2f6126149f20d3cfe219dfc1ed4b9ea8aaeac8a75f9b9d8edfba65676f2",
+       "0x8cf7c105cbc77432b779f6e7c660cfd0c961058cbb96eadb17808c97059e36f0",
+       "0xa2176bf0e57558d7a3fec161d110a270e1ca45330824cdb3b7d1da40e5042528"
+      ]
+     ]
+    },
+    {
+     "id": "0x8c275e67bc81bfb8a453df92f789c3c5af4183343911abb9e650e98dfcb60e33",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.39232393594581827,
+      "left": 0.39232393594581827,
+      "gross": 0.498276,
+      "passed": 53
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.017776434641487347,
+      "gross": 0.016404,
+      "passed": 53
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ],
+      [
+       "0x54cf94ecb84df3dc7d7d1ca058b40263229c300099e8f19baad07c1856ee2c80"
+      ]
+     ]
+    },
+    {
+     "id": "0x91061678909ca58d7df6aa29a25a20790a7127ebc539ad76722e48646c752ed3",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.025723994441126635,
+      "left": 0.025723994441126635,
+      "gross": 0.087597,
+      "passed": 26
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 26
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x9a5c6698d71fb527abe66fbb43f97f502e70aca4faa74c3568d28bbe240323a8",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.10354416351562733,
+      "left": 0.10354416351562733,
+      "gross": 0.112845,
+      "passed": 229
+     },
+     "after": {
+      "cls": "PROFITABLE",
+      "net": 0.20014459372929166,
+      "left": 0.20014459372929166,
+      "gross": 0.23256099999999996,
+      "passed": 229
+     },
+     "trades": [
+      [
+       "0xbb07552abb7932c26d4ee3e5451bc826abcc459cec42905224e2be1383226960"
+      ],
+      [
+       "0x3396a9f25f61a038406ef792d109e163c38ddc0ec2885a0d12727a61d44f46cc",
+       "0x7615926023bb149f36095645c2a81dc367d39750",
+       "0x3396a9f25f61a038406ef792d109e163c38ddc0ec2885a0d12727a61d44f46cc"
+      ]
+     ]
+    },
+    {
+     "id": "0xa1b473fd1dc32b0edb3349f63af0ab53436d615eab58f5b1cf57087d5e1f0ef2",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.2669406351486101,
+      "left": 0.2669406351486101,
+      "gross": 0.334698,
+      "passed": 31
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.02595484349108581,
+      "gross": 0.037843999999999996,
+      "passed": 31
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0xa2beb1b45d35d931bf5c9e0d3224d373b3f9a438cb47e649ea09d83dd1983c84",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.03197214774118137,
+      "left": 0.03197214774118137,
+      "gross": 0.09387,
+      "passed": 37
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 37
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xac5d972242bfef4deb9e4c2f44f585972800452ef5e58201ce7b667496a1c913",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.13788226107107415,
+      "left": 0.13788226107107415,
+      "gross": 0.252456,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.028235796081426914,
+      "gross": 0.0026709999999999998,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0xafed07180be7c0890f5fee7f7be8cc3f0d53cb241d9c678b40cde963c6759ffd",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.5095772022977297,
+      "left": 0.5095772022977297,
+      "gross": 0.613711,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.002654727234274068,
+      "gross": 0.065908,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0xaff70edd1483f3c2dadf0ad3464f2be35c4d7435894aa1d67a7fe4572b42fd09",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.025028358709924932,
+      "left": 0.025028358709924932,
+      "gross": 0.084884,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.006937846011524882,
+      "gross": 0.002764,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      [
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ]
+     ]
+    },
+    {
+     "id": "0xb3d89b2a0c33a5a686b22068e2f9e375c31b2e77a6a1abcbdfcf8dacb952ee3a",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.16041814244763783,
+      "left": 0.16041814244763783,
+      "gross": 0.32177,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xc877bc2237a67c4bbc974e3cfff5984eb57d42a65a5582ef6229d940d3af0941",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.025712078953189776,
+      "left": 0.025712078953189776,
+      "gross": 0.03471593221703792,
+      "passed": 135
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.08642461741932773,
+      "gross": 0.0000027434469921201394,
+      "passed": 135
+     },
+     "trades": [
+      [
+       "0x2a1d9de8bdc9abf918cd79281fcbad4c2f0941fd96895666a0f25535228a3cc5"
+      ],
+      [
+       "0x6c330014af1c9e8fd0c6b5e3407439af7bce820c53c72cff168c1b92d9f96ca2"
+      ]
+     ]
+    },
+    {
+     "id": "0xc90b3c1079212684f6945971a0f793087d348ba165acae65e85ca4d5dd3f6825",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.15863021396582433,
+      "left": 0.15863021396582433,
+      "gross": 0.32123999999999997,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xd2624050b026c7932a71bff0132cc3ae1b857fedbbdb368cce161b6a3d1eaf0b",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.0618058318953405,
+      "left": 0.0618058318953405,
+      "gross": 0.102328,
+      "passed": 33
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 33
+     },
+     "trades": [
+      [
+       "0xf8b806181edad172e1bab8e05580d6165821c99d0dc419ea2d1ca4fc73629f18"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xd8570138a8e02a0f5504f584ba87390e9f9b7a4c47a0092500c5c02eb03b4698",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.2038959573957207,
+      "left": 0.2038959573957207,
+      "gross": 0.30224799999999996,
+      "passed": 68
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.024769038263186355,
+      "gross": 0.0018679999999999999,
+      "passed": 68
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0xe312f142a6c13efbe453bd13429a1ccc6a81c39d0331e2c804d60defa84cb309",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.027961295927238748,
+      "left": 0.027961295927238748,
+      "gross": 0.084322,
+      "passed": 26
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 26
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xe324f8991e59f2c2575112801f7104e0e9022042b851a2c812e7089126d7dcdf",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.423220779684559,
+      "left": 0.423220779684559,
+      "gross": 0.532407,
+      "passed": 59
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.09561091851621278,
+      "gross": 0.00044699999999999997,
+      "passed": 59
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ]
+     ]
+    },
+    {
+     "id": "0xe7f0b1dcbf8451a8993bd5efb69303808b1ed3fe11072166f67841abaf03de81",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.02216051520830129,
+      "left": 0.02216051520830129,
+      "gross": 0.059161,
+      "passed": 40
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.08341455657486334,
+      "gross": 0.036163,
+      "passed": 40
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xd7cc047d1b9db5d7eb4210d21622d65e7fb92e3ca5c55397f0fb7bdbdb56bc99"
+      ],
+      [
+       "0xd7cc047d1b9db5d7eb4210d21622d65e7fb92e3ca5c55397f0fb7bdbdb56bc99",
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4"
+      ]
+     ]
+    },
+    {
+     "id": "0xf8765530031115a844b74a96df26585965f38ee7bdf7fed5b818088a80297dbb",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.062140088169507376,
+      "left": 0.062140088169507376,
+      "gross": 0.147909,
+      "passed": 147
+     },
+     "after": {
+      "cls": "PROFITABLE",
+      "net": 0.04846940691286098,
+      "left": 0.04846940691286098,
+      "gross": 0.103311,
+      "passed": 137
+     },
+     "trades": [
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883",
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0x9d30491d9a8baeb587b847ea20aa4013e8664d21e30c5bbd624b6c10d44daf32"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883",
+       "0x9d30491d9a8baeb587b847ea20aa4013e8664d21e30c5bbd624b6c10d44daf32",
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4"
+      ]
+     ]
+    },
+    {
+     "id": "0xffb89234640ca006ee49ba567b796f39ca61d81e9e542ed8f32d6cb3118d7fe7",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.2613015737648739,
+      "left": 0.2613015737648739,
+      "gross": 0.38275699999999996,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    }
+   ]
+  },
+  "NOT SELLABLE": {
+   "of": 17,
+   "cu": 494,
+   "pools": 17,
+   "cls": 0,
+   "net": 0,
+   "below": 0,
+   "passed": 0,
+   "netBefore": 0,
+   "netAfter": 0,
+   "moves": {},
+   "changed": []
+  },
+  "NOT PROFITABLE": {
+   "of": 21592,
+   "cu": 14118,
+   "pools": 300,
+   "cls": 0,
+   "net": 0,
+   "below": 3,
+   "passed": 1,
+   "netBefore": 0,
+   "netAfter": 0,
+   "moves": {},
+   "changed": [
+    {
+     "id": "0x356aa3d429f9006220b7c37a3c54011436b33b5e4a0e4b5d2559f7e17a39d127",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 217
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 215
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x59d3b1ba050193b64b1bd58b34ef75b118650c42b037e921ae6dd74d6eae5878",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.018012481539912382,
+      "gross": 0.058245,
+      "passed": 94
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.007275021870777701,
+      "gross": 0.002817,
+      "passed": 94
+     },
+     "trades": [
+      [
+       "0x639247ff9c6284c1bef67a76884bac0938ad2d2bb1062bc15503344cb2cead95",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd"
+      ],
+      [
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd"
+      ]
+     ]
+    },
+    {
+     "id": "0x14634271401052adcfbcfd433499af57641c1acd7d72b3a1ff7a63a103a26cb8",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07441790414435262,
+      "gross": 0.028148,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x343c5ffcb481057966ac7e72d3b1462d4fb5ba3c1b483e87b5b9b993ffe6fdc9",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05130860021534599,
+      "gross": 0.040698,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    }
+   ]
+  },
+  "NO OLDER ROUTE": {
+   "of": 797,
+   "cu": 4576,
+   "pools": 100,
+   "cls": 0,
+   "net": 0,
+   "below": 0,
+   "passed": 0,
+   "netBefore": 0,
+   "netAfter": 0,
+   "moves": {},
+   "changed": []
+  },
+  "HOOK REFUSES": {
+   "of": 3087,
+   "cu": 10530,
+   "pools": 200,
+   "cls": 0,
+   "net": 0,
+   "below": 1,
+   "passed": 1,
+   "netBefore": 0,
+   "netAfter": 0,
+   "moves": {},
+   "changed": [
+    {
+     "id": "0x0f10969f50b1f4d1377c911eacfadb7bb7401678e59ede046cd2d8f5ac8d06f1",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.003722826747968269,
+      "gross": 0.083271,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.020559376428569552,
+      "gross": 0.046564,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0xc49185c70e47675179696612331bc780577893cfd7d27927f037adb78e848e75",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 55
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 50
+     },
+     "trades": [
+      [],
+      []
+     ]
+    }
+   ]
+  },
+  "HOOK REFUSES, all": {
+   "of": 3087,
+   "cu": 152256,
+   "pools": 3087,
+   "cls": 0,
+   "net": 0,
+   "below": 12,
+   "passed": 30,
+   "netBefore": 0,
+   "netAfter": 0,
+   "moves": {},
+   "changed": [
+    {
+     "id": "0x02ba9adc51b6cf408847aa107dc09639586f86d234e002b348b93ba5719495f3",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 9
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 10
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x0331f46c7267c9046ac9786eed749cd74af7f3b72d4b13eed5ed590e02cbca2c",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x0f10969f50b1f4d1377c911eacfadb7bb7401678e59ede046cd2d8f5ac8d06f1",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.003722826747968269,
+      "gross": 0.083271,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.020559376428569552,
+      "gross": 0.046564,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x15216e61e1bb082b14cbb5046b0d23cfa020025cf63e8e5377b14f15f97e6bdc",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 12
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x1afbb3b9c58efe7f37bb8eba2962af4f9ba687d8f2df922a59d502d2644fe69a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.020695130153390945,
+      "gross": 0.071117,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.020517537823582288,
+      "gross": 0.046439999999999995,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x1ebef4c8953c2484def6d508fbea7081fc6837c1b25c90d893d0e5a7cc649335",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 14
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x26a4401e3566747e96bc64aed0ea5eb6d6b70192a13cc65562ee3d5060143a7f",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0325650597848965,
+      "gross": 0.024287305615432273,
+      "passed": 109
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.036483386651891665,
+      "gross": 0.0027708730182634095,
+      "passed": 109
+     },
+     "trades": [
+      [
+       "0x92f702ba7af4dec41ff22969d51a92d6e34f95b6b310e6595e417bc9654c67fc"
+      ],
+      [
+       "0x1e9fc778b49a6cf328d73c07bb59eebc0c848cc39f6f6685982de3c0109f1408",
+       "0x8f29448ae72d01f4975fb590dbc3015989a988739b32ca4f6686ee918e51cc0b"
+      ]
+     ]
+    },
+    {
+     "id": "0x2f76c0dfdf7d0853b910c21a5679b1d5889e2e623648ad0a92cf74599c37cfc3",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 24
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x3c61fab8e1304ba1c1351f88786e267321b030613705661b3836d849ec8a3c80",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x42057ef36954f20d5e25f3d482edcf87b8d5124f0809fdc8a04b83ba0897f786",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 9
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 10
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x4c1f83ac5a4ebc25b39424893a3e4a53ea50872bff7f42fea80a8c1b53a38552",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 14
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x4ff73bf4109c377fb2d404bbba4a898817cb49d0a353eec974c52288839472ec",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 20
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 21
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x6389a9c8cb9647e2681beff9c0050617c740c10521fe6abd194cbc42fe0d7ec2",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 14
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x69ac4459cff77d6086554b272d6d9b005939b3db543ded19157dc2f627c74dd8",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x702a7c8adbbe8bba08d0b8f8510db87f7bfc6295424d2f5b101b66e7f564ba9f",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 19
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 20
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x76dea557f692467935937bc2db16a138c89f80a86ddaa3ce1b49abdc2d9e2e76",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 18
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 19
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x7bdad8b887495f7091d8f9f429bc8973ff4135d87cd7ed2f4ad9e3fe46225415",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 10
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 11
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x800fad8bfc047f507944825bd05c5034e260b85a4da2021b2f0196bd9a8734ad",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.04886294504244775,
+      "gross": 0.012232999999999999,
+      "passed": 139
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.011508061424515988,
+      "gross": 0.0009699999999999999,
+      "passed": 139
+     },
+     "trades": [
+      [
+       "0x38a12252a014f29daf1fd81cb1fa6b9f69ad6f74ca089aea531925d1bf2b4b34"
+      ],
+      [
+       "0xbac80c3fdaacd34a9b3524c39353236db1cbb2d9"
+      ]
+     ]
+    },
+    {
+     "id": "0x84e246b2cf9d5ea7fac99a75357dffb469ceb81ccfaad17c74b883fe4ed7522a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.014794667199963779,
+      "gross": 0.07482287892231752,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05517421079574705,
+      "gross": 0.037453398886233794,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x8669588afe173d2d2e5c8ac84e32fbcf1b9e22994ba2eb1c2a73995283be28d0",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 14
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x874ee5ecadc3c63b5ad1f58b3e930ed45990772b6693252a708010a19743f93d",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 10
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 11
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x94950768757c5ccdc4ee235e35bf4ae9bf902bc5aebaebe424b8f9ae2f1dc69b",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 21
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x94cd9cb2ee91ab666370a66689c387d17cee91e781d8fa2a04dd80db2ff0ca05",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 151
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 150
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x94d43b7e96fc264b2af5522fb85b5524a28c72a0f30eab3b87b379244af9e45c",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 14
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x9837b6c28b2a92c16f20d02907e4e3f289214c7c2f7b2e11dd91ad9f90350321",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x9987a18b9d920b2e9f786538594edcc80986a2b10bf4a3c9a9076cb82b543fa0",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 17
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 18
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xa455283a022bf19dd096743b45082d23d6a15daa80d31fc1918c89197857ce28",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 7
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 8
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xa5aa3c616d0a3d4dfca790866d9967cf7f70e34b27bffc8ed099f1f588dfd696",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 5
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 6
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xad089d90e18bc27d233cb623fb48596eddbf5be3d6673b9612f679d02691edf7",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.026859062718069295,
+      "gross": 0.031129999999999998,
+      "passed": 37
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.22307386022082207,
+      "gross": 0.00992,
+      "passed": 37
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xd7cc047d1b9db5d7eb4210d21622d65e7fb92e3ca5c55397f0fb7bdbdb56bc99"
+      ]
+     ]
+    },
+    {
+     "id": "0xc49185c70e47675179696612331bc780577893cfd7d27927f037adb78e848e75",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 55
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 50
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xcb9f1db9d9474c47cf96d40b206ed8d71479af74eed4e39a594028ccee0bf2f0",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.04342098285189762,
+      "gross": 0.014454951131706372,
+      "passed": 109
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.012942363859970565,
+      "gross": 0.003468439974180101,
+      "passed": 109
+     },
+     "trades": [
+      [
+       "0x92f702ba7af4dec41ff22969d51a92d6e34f95b6b310e6595e417bc9654c67fc"
+      ],
+      [
+       "0x264cbfa89528e320516020c3c4444f1b6588c1f8"
+      ]
+     ]
+    },
+    {
+     "id": "0xcbb828df046451c81a8a985e1b6edb9b55bba88ff2d54486f662723788268c8a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xcbf74bade2304cb8ed937fea52a3a865576e5cc365f456ad7c7acabbfef3cc87",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 9
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 10
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xd46a97b4a3b2cab7ba18bff2ba30e4881e5a472e6975708b351e4bb75974e8a4",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0272720843159451,
+      "gross": 0.01686,
+      "passed": 37
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05210986586370241,
+      "gross": 0.00042899999999999997,
+      "passed": 37
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4"
+      ],
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ]
+     ]
+    },
+    {
+     "id": "0xe1a9a63c34e51f47eefb00e3422fa593112d856b87afe96ecfa3b08ff89c4886",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0027425885136767155,
+      "gross": 0.002861,
+      "passed": 17
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0027425885136767155,
+      "gross": 0.002861,
+      "passed": 18
+     },
+     "trades": [
+      [
+       "0x447074ff148fc43bb272c971910064133bdb741ead41f533d14492afcb3b1dc3"
+      ],
+      [
+       "0x447074ff148fc43bb272c971910064133bdb741ead41f533d14492afcb3b1dc3"
+      ]
+     ]
+    },
+    {
+     "id": "0xe8efb5a2d4ef711f3a4395ed02c103da02b2dc1d1a923c242481e6a108db00ef",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 20
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 21
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xec854060a7b8ad5768dd1024b98b0860b074475e20ab64a30547bc3e5c15c326",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 7
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 8
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xeef14395fa90a5463550725631f5c6b37a84390c5b7c05590936aa28e5b4d72a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.048593141783456126,
+      "gross": 0.013228,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07471460999120651,
+      "gross": 0.00217,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4",
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0xf96c2a02129f42dee74ffaa422d97dd36b452960310673f39365ca53b7706f3b",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 23
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 24
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xfc15a99309753e9e51213e9f59502d60ba76fa76408561f2c47699d974339f04",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.016066131757137697,
+      "gross": 0.07481944939094039,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05610477790004514,
+      "gross": 0.037445746942955056,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0xfc2fdc1b092d5084bc9f8f3276f236742684d9b2cdc1382010e4c2404dfdbe40",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0167483664469652,
+      "gross": 0.019953,
+      "passed": 44
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06661989107561121,
+      "gross": 0.003224,
+      "passed": 44
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4"
+      ],
+      [
+       "0x64ee980ddc9c7b914c8291a675c6ee5e564c126182aea578c692ade1a7dcae1d"
+      ]
+     ]
+    },
+    {
+     "id": "0xfcfc27959bb54eb668c0997064a1d3ef40d225d7535223d3d8cc2d7151bd5674",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05419741825191443,
+      "gross": 0.151315,
+      "passed": 387
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 387
+     },
+     "trades": [
+      [
+       "0x6e2f6195f492295c9c669a8140cfc4e68bc4df8ae1e87054c06e0229cf7ec848"
+      ],
+      []
+     ]
+    }
+   ]
+  },
+  "NOT PROFITABLE, all": {
+   "of": 21592,
+   "cu": 317382,
+   "pools": 21592,
+   "cls": 1,
+   "net": 1,
+   "below": 53,
+   "passed": 27,
+   "netBefore": 0.5946359473873591,
+   "netAfter": 0,
+   "moves": {
+    "PROFITABLE -> NOT PROFITABLE": 1
+   },
+   "changed": [
+    {
+     "id": "0x053f06e1eeb265d2c9bce33c9f1082b5d9d3df679d8d96aec1c0e3b592457102",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 49
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 47
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x093903ce3fdf32776558351154fae37d2b45bf25dd45538a9207713e4e7e7280",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 217
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 215
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x14634271401052adcfbcfd433499af57641c1acd7d72b3a1ff7a63a103a26cb8",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07441790414435262,
+      "gross": 0.028148,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x1e61b35bfc94bf482a83756f0d62db984cb69505566d4acffe1488a23534f1e3",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.034259948357520664,
+      "gross": 0.059344999999999995,
+      "passed": 24
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 24
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x1fa5b6bf8c3278267d0a3de63f57e97d5e4fed2bf4b4c8adc0937a8a5ec4a900",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.03284476314412969,
+      "gross": 0.02730768110625137,
+      "passed": 143
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.01562923612804665,
+      "gross": 0.0006965003130860608,
+      "passed": 143
+     },
+     "trades": [
+      [
+       "0xd988e99881597cf6cd2dcf57f93e5fedd173d6eae900fadfccea8be1a535b262"
+      ],
+      [
+       "0x212a23781035e9ae75f000e80f664ad1721e36f9"
+      ]
+     ]
+    },
+    {
+     "id": "0x201ab5a5ebd1f7876ba0136ff9805aa1047e84e6ee5a9103d8831019be979f8f",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009237041181659095,
+      "gross": 0.00001862478878664809,
+      "passed": 115
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009237041181659095,
+      "gross": 0.00001862478878664809,
+      "passed": 114
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1"
+      ]
+     ]
+    },
+    {
+     "id": "0x2045222892741d04e747f3041b76c6287c43559fca64fb97d7247fb4ca6ae827",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.057797415436299814,
+      "gross": 0.011524,
+      "passed": 37
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 37
+     },
+     "trades": [
+      [
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x21b92fbd46049a185802ca0ad652759c24278e239b70b4e95ebac2eb75f18e5b",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.008994161173122265,
+      "gross": 0.0000032609430106164824,
+      "passed": 114
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.008994161173122265,
+      "gross": 0.0000032609430106164824,
+      "passed": 113
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ]
+     ]
+    },
+    {
+     "id": "0x26822b059af9ccc84267803b407729a79f07d3beea4a4de7a0bcccab01487d37",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.084008688110559,
+      "gross": 0.016614,
+      "passed": 31
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.09440614638113005,
+      "gross": 0.00569,
+      "passed": 31
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0",
+       "0x91a7116d9d3f9942dee3284841063c1039b07816e5ce680f4a9f77aae08fb692"
+      ]
+     ]
+    },
+    {
+     "id": "0x2e67a51c1bbc4adb83dabaeb2ed7cb357465f1c06dd699c3d7c364e2f789b663",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07662324808835783,
+      "gross": 0.028510999999999998,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x343c5ffcb481057966ac7e72d3b1462d4fb5ba3c1b483e87b5b9b993ffe6fdc9",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05130860021534599,
+      "gross": 0.040698,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x356aa3d429f9006220b7c37a3c54011436b33b5e4a0e4b5d2559f7e17a39d127",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 217
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 215
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x3603d6c915fae5508dcddc90a1ad9430c259e10fac523ab3c0940206b86fe73e",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0092888777130655,
+      "gross": 0.000016963883178832652,
+      "passed": 115
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0092888777130655,
+      "gross": 0.000016963883178832652,
+      "passed": 114
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1"
+      ]
+     ]
+    },
+    {
+     "id": "0x3a35b1965179bdb5b0ee6bbbdd283a432cc33f1e9c1e17cad73a9612066f1fea",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.006387550255255128,
+      "gross": 0.019070601260244048,
+      "passed": 96
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 96
+     },
+     "trades": [
+      [
+       "0x91d8fcddd71789a0a262a38fbe16b823c71eab80eb66a7d99583be591f9c8e7a"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x3a79cab5d6342b60efaeb5b70fd99c081c4c9fae81c436f48af49006b518fc46",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.026514562055240044,
+      "gross": 0.023254,
+      "passed": 90
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.017643194152002984,
+      "gross": 0.002226,
+      "passed": 90
+     },
+     "trades": [
+      [
+       "0x857756868f484e4812f0fdad718c56cb799084f936c791c1c20676448cb1b5e3"
+      ],
+      [
+       "0xbd9f93dd0a2fcfaae2b276bb0c242cece76507a1"
+      ]
+     ]
+    },
+    {
+     "id": "0x3de363fa0c30f703fffafccb906c10573f099cbd26b385113055c1c9f2163165",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.010165438058911541,
+      "gross": 0.08931499999999999,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x3dec5c4ae6c1817d49842fb5bad8b0f418751d659e76665c37128fd88487fc52",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009421217423319283,
+      "gross": 0.007016,
+      "passed": 241
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009421217423319283,
+      "gross": 0.007016,
+      "passed": 239
+     },
+     "trades": [
+      [
+       "0xa16f10442004f5b6bbc036be3704e5bad452a344"
+      ],
+      [
+       "0xa16f10442004f5b6bbc036be3704e5bad452a344"
+      ]
+     ]
+    },
+    {
+     "id": "0x437b23a0cd07cae545d05c4e5071678b7fca5307ceab76351827fb9821173ccc",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05222375326759576,
+      "gross": 0.017554999999999998,
+      "passed": 33
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 33
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x46960d5dab6842262b7471522a5c8713e484fe601a1931dcacebfb8fbfd4e7a9",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.03739876930160122,
+      "gross": 0.018316,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x487311a857862ce91c9516d833adc0709d4d6b21d81a0a0ad0f628c36345d4b5",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.03980756061377293,
+      "gross": 0.013366999999999999,
+      "passed": 26
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 26
+     },
+     "trades": [
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x4d6583ebd210fb98359720a27163cbd17bb2140bef34a14f10e5de982ab8fcfd",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 54
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 53
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.09299688584804609,
+      "gross": 0.015279839982502411,
+      "passed": 164
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.021263425892400586,
+      "gross": 0.004688793120233589,
+      "passed": 164
+     },
+     "trades": [
+      [
+       "0x857756868f484e4812f0fdad718c56cb799084f936c791c1c20676448cb1b5e3"
+      ],
+      [
+       "0x16f0eb5e9acf27ddf5bac03870c281fb0c6784cb"
+      ]
+     ]
+    },
+    {
+     "id": "0x59d3b1ba050193b64b1bd58b34ef75b118650c42b037e921ae6dd74d6eae5878",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.018012481539912382,
+      "gross": 0.058245,
+      "passed": 94
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.007275021870777701,
+      "gross": 0.002817,
+      "passed": 94
+     },
+     "trades": [
+      [
+       "0x639247ff9c6284c1bef67a76884bac0938ad2d2bb1062bc15503344cb2cead95",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd"
+      ],
+      [
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd",
+       "0x48c5998b458a257683086ff2eff2db50abc309a62e3cebeb121bf1e3e91356dd"
+      ]
+     ]
+    },
+    {
+     "id": "0x59da5daff40e50475bac1086ce500b3b63898c0a534008034d11df0cdd576c9e",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07137210315053827,
+      "gross": 0.014825999999999999,
+      "passed": 25
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 25
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x5b7f321b0933ec9cd392d58892435ed7bc15de5b464b5f48649d223cdffe5cd6",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.02739172464566935,
+      "gross": 0.010856,
+      "passed": 45
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 45
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x5e38607df1f2fc1f303081502b80edc5a05772b9932ebfe6d8acf0bb38ba9ea6",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.030167376306118293,
+      "gross": 0.062493999999999994,
+      "passed": 24
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05948463529827398,
+      "gross": 0.0018599999999999999,
+      "passed": 24
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0x65a112046b0b104a1c94c75a8ae3180fe8b3827ed6c8d3116c86fe2ae2fb32bc",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07043560325241402,
+      "gross": 0.018491999999999998,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.09288002507704415,
+      "gross": 0.004941999999999999,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0x65e637074700f2928a835ebc88c0e5840f385f03736a73f1c5d0a720521364bb",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 138
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 137
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x6bc6ed9413e3a5529aa52cf36b00de886038f58d3a593f37ef516a03002cdb7b",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.017000792991643546,
+      "gross": 0.033927,
+      "passed": 17
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0063037315871332066,
+      "gross": 0.001065,
+      "passed": 17
+     },
+     "trades": [
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48",
+       "0xc67621f718a6da482a2122f025d1bb9f9fe7030ac0f6dfc1a784a104e219d067",
+       "0x20f1bc65853edb829db195c4efbf3b16063b4ee86c08f9f063a8eb66ea2eb445"
+      ],
+      [
+       "0xc67621f718a6da482a2122f025d1bb9f9fe7030ac0f6dfc1a784a104e219d067",
+       "0x20f1bc65853edb829db195c4efbf3b16063b4ee86c08f9f063a8eb66ea2eb445"
+      ]
+     ]
+    },
+    {
+     "id": "0x6cc30e0924a3ee211a951b9d98f014eec6f4beef44bf9970a6e4805e2ce81175",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.013689078676938993,
+      "gross": 7.602148956928592e-8,
+      "passed": 126
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.013689078676938993,
+      "gross": 7.602148956928592e-8,
+      "passed": 125
+     },
+     "trades": [
+      [
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ],
+      [
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ]
+     ]
+    },
+    {
+     "id": "0x6e83a7d318118be6386920439602af506efcd5e2b4ba93db68d2f9f51beb4d00",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 59
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 54
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x720838cca0579de5d33c7f899c2c39cc197f588a836618b22302cfc7ae47df44",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009633085067246888,
+      "gross": 0.00000853388223370984,
+      "passed": 115
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009633085067246888,
+      "gross": 0.00000853388223370984,
+      "passed": 114
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1"
+      ]
+     ]
+    },
+    {
+     "id": "0x72f45064757f126c6f93a17a3b95c16790b094587e576f7fc5c0d54870dbcccf",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.030875192493677935,
+      "gross": 0.024463,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.030699447606076284,
+      "gross": 0.002518,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0x48316d7b9a5ebfd6bf72aaeea941bc0797995b8101fe8de3e126eb0916d95424",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0x760d73f06f0fd854e2b68e66a98081e3b587daec0db69022f7babf9bce69445a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06107200210258071,
+      "gross": 0.023382,
+      "passed": 78
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 78
+     },
+     "trades": [
+      [
+       "0x38a12252a014f29daf1fd81cb1fa6b9f69ad6f74ca089aea531925d1bf2b4b34"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x7a7399f223c9db388abb3056e52c6bdff01788877c61530b67735095d78e290d",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.010323748439574065,
+      "gross": 0.089823,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.014510037898352153,
+      "gross": 0.002633,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ],
+      [
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ]
+     ]
+    },
+    {
+     "id": "0x87f5ff1e4e49159ea21b76bf52237c4eb8dee0ce417975bccb61d74354c82e49",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.04171626648400793,
+      "gross": 0.049803,
+      "passed": 24
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 24
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0x89193b5cbceba93a39707644a28ebc189ff4300c7af3764c38154d929c696c54",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.018979221322768094,
+      "gross": 0.070203,
+      "passed": 26
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.012980610884085465,
+      "gross": 0.002379,
+      "passed": 26
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ],
+      [
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ]
+     ]
+    },
+    {
+     "id": "0x89dda76aa87c932d8dd4ec11d4b0e8c4b066cd92ceeeedf0f7cb8ccf2a342fec",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.00930658689806197,
+      "gross": 0.0000010054898869341464,
+      "passed": 126
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.00930658689806197,
+      "gross": 0.0000010054898869341464,
+      "passed": 125
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ]
+     ]
+    },
+    {
+     "id": "0x8a0b39d130059e30e9d8cc5473b41551532bc428c0856edd49d66885be998cbe",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.01390245162941837,
+      "gross": 0.007429,
+      "passed": 48
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.01390245162941837,
+      "gross": 0.007429,
+      "passed": 47
+     },
+     "trades": [
+      [
+       "0x1e3e5e411886de65d2c761b3bc06545f4ff7ed67",
+       "0xdaee24161d102cc00a40ef67c2d932c50d1e99f6",
+       "0x6ed5c8e8c88563ad16568598027d40dd71dccfc672058410075e7400754f7734"
+      ],
+      [
+       "0x1e3e5e411886de65d2c761b3bc06545f4ff7ed67",
+       "0xdaee24161d102cc00a40ef67c2d932c50d1e99f6",
+       "0x6ed5c8e8c88563ad16568598027d40dd71dccfc672058410075e7400754f7734"
+      ]
+     ]
+    },
+    {
+     "id": "0x953a2a3f50a52f01177a68d856dd40690dbf378c2c9e9da0d24a98eec5f99010",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05331861579232291,
+      "gross": 0.034724,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06966250925996215,
+      "gross": 0.012499,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0x9c4c22a6f8d8a434d0dcc978129a678128724dede2d202ed281a1cdf6ca2c8ea",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 54
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 49
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x9d9a53ffd63b11bce946af76ab984d6a683ebd783bb2dc546b87155f50209d78",
+     "before": {
+      "cls": "PROFITABLE",
+      "net": 0.5946359473873591,
+      "left": 0.5946359473873591,
+      "gross": 0.6995399999999999,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0033813069615084568,
+      "gross": 0.066089,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0x7a14df92084158e95de3eecdf5a5da2a1def808ab1fd54a7f889fa84745ad52b"
+      ],
+      [
+       "0xcb72425918a03dcb04a0d8767ad105158c05e9c211d6c083d435f04a19c7d883"
+      ]
+     ]
+    },
+    {
+     "id": "0x9e87a7aa20e0812a0ca01789727eb39b7892a333f942a49569ecc257a21cda52",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 55
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 50
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0x9eb1e361f63ca8df94e662c365523458bcb8c01f7fe26c783e3f817f318a1b99",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05725136774811081,
+      "gross": 0.02989,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06869051697973692,
+      "gross": 0.012187,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0xa4424aaaf9ed114949f3d6d634c8dc3506493737c5a24bfbe672a1adf68ee5f5",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009285681089426488,
+      "gross": 0.00000813423430737269,
+      "passed": 115
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009285681089426488,
+      "gross": 0.00000813423430737269,
+      "passed": 114
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ]
+     ]
+    },
+    {
+     "id": "0xa842e5d0169aea8c61decdc236c5af1928475219cdaaaec13749f85ba40fc239",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.026954243353326968,
+      "gross": 0.064063,
+      "passed": 26
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 26
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xaab084d3466ebde9189b9615cba093efccf975e9d14723380a2006be746c29bf",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.041236335023251185,
+      "gross": 0.057187999999999996,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06686325731625847,
+      "gross": 0.015881,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0xaf1ba945ab72c9fc5cf191b0829c5985bc06cd525510d14a2980d6de6a68bd9a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.016814168875119634,
+      "gross": 0.023894,
+      "passed": 28
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 28
+     },
+     "trades": [
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xaf604b4d82b0bba1d316bbaa194403e65a68f7ef8f94589f2df4696d09c6aef5",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06953157389435058,
+      "gross": 0.014188,
+      "passed": 47
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.09804382298487863,
+      "gross": 0.000061,
+      "passed": 47
+     },
+     "trades": [
+      [
+       "0xa43d797966a59838148f0087967acef953b2670a11e86fe1aeae304b18415a6e",
+       "0xe96c99be1ffcc204714ebce32870ab12b8b362308fa50b9352c03b2486a5d448"
+      ],
+      [
+       "0xa22e33f5bd9e52a04652cf0c393ec1fb0c2c898e50fa474c3c05cc1924554ecc",
+       "0xe96c99be1ffcc204714ebce32870ab12b8b362308fa50b9352c03b2486a5d448"
+      ]
+     ]
+    },
+    {
+     "id": "0xb4eeaab8b97cea6053e9bded2c9b07dfdf1b1ab1a01c8d5e8563fb22d31ccd22",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.012505523852098521,
+      "gross": 0.08164099999999999,
+      "passed": 24
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 24
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xb586f598d8b62d70d596d73a908a8bc955fdb94e0e85056d5563f5cc895621a7",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.012965134881441367,
+      "gross": 0.033068,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xb7872fe22ef72efc1a63f1943ceefa6305ac96a6137edfa7f1224c4f51673677",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.02632794982765105,
+      "gross": 0.013727,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.040827362477473324,
+      "gross": 0.002546,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48",
+       "0xe168b2665885916f2ab38eec9165ee46bf5976585c9f0dc3d84413e7aa3a3e65",
+       "0x672011398e52d3573873984db8ebe0b35372ae76caf6e33d5fb21692dd4df46a"
+      ],
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48",
+       "0xe168b2665885916f2ab38eec9165ee46bf5976585c9f0dc3d84413e7aa3a3e65",
+       "0x672011398e52d3573873984db8ebe0b35372ae76caf6e33d5fb21692dd4df46a"
+      ]
+     ]
+    },
+    {
+     "id": "0xb7eba2c8dc3ea61accd24bb123f4985444434714f42072fb96df118904fd5c2d",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0606601037122213,
+      "gross": 0.022018,
+      "passed": 25
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.061758873681496455,
+      "gross": 0.0016439999999999998,
+      "passed": 25
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3"
+      ]
+     ]
+    },
+    {
+     "id": "0xb890f4014fecd5d149d31206ded8ab46f92f062962feb99aaf5d6164c5536d1f",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009107997310394892,
+      "gross": 0.000007180079601500567,
+      "passed": 114
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.009107997310394892,
+      "gross": 0.000007180079601500567,
+      "passed": 113
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ]
+     ]
+    },
+    {
+     "id": "0xb8a98c68a74375d492663c50c80a664d0d658a1da11b2cacc5698c155610eb98",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.04260397681038202,
+      "gross": 0.052926999999999995,
+      "passed": 22
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 22
+     },
+     "trades": [
+      [
+       "0xa22e33f5bd9e52a04652cf0c393ec1fb0c2c898e50fa474c3c05cc1924554ecc"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xb90bac5cef177965e4b17707c4818649ecb08ab24f329469f53d2a2fe0c721a3",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07179928366576457,
+      "gross": 0.017966,
+      "passed": 34
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07382488370364432,
+      "gross": 0.007552,
+      "passed": 34
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0xbaf3aa2e3a1551216f967c3cb40638fa472fa5915a68a7127b7084a227764a02",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.031323467331859076,
+      "gross": 0.023511,
+      "passed": 17
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.006335376763816279,
+      "gross": 0.001015,
+      "passed": 17
+     },
+     "trades": [
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48"
+      ],
+      [
+       "0xc67621f718a6da482a2122f025d1bb9f9fe7030ac0f6dfc1a784a104e219d067",
+       "0x20f1bc65853edb829db195c4efbf3b16063b4ee86c08f9f063a8eb66ea2eb445"
+      ]
+     ]
+    },
+    {
+     "id": "0xbbbf44473821a2a4ec64db7cf89ac3c65e5a355fab6d1fc203e0d9e214ba2fae",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.02171216530095039,
+      "gross": 0.017166999999999998,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.006577480356212504,
+      "gross": 0.003032,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0xad1a5800bd9c7a03f62ca2fc4b3bb7436ec3285cbccad57df09b1320e5090df3",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      [
+       "0xc7dcdc790bd6a107dbd9477ecfd8b8f09ee82b90"
+      ]
+     ]
+    },
+    {
+     "id": "0xbcb2b089e0142bedb9edc4504435d0db71a6af314dc4ba11488a2783d94b0bb1",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 227
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 225
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xc0d485e9a0ee45f414b393c03b058626b38afc413f6dbd7316e2c0b3a159e56a",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.08916827724434742,
+      "gross": 0.017894,
+      "passed": 25
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 25
+     },
+     "trades": [
+      [
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xc2f82b9fc6ba617c1c6d9b31883e4b2721ebc949a89efd81aa4f588ac62f0b06",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 56
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 51
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xc92569a8b23edb326aa993e9b0ff0a1870a7cbae02775d77962f066435863856",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.04118383290426689,
+      "gross": 0.02408257362205646,
+      "passed": 137
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.017693024198015127,
+      "gross": 0.0003760421340421727,
+      "passed": 137
+     },
+     "trades": [
+      [
+       "0xd988e99881597cf6cd2dcf57f93e5fedd173d6eae900fadfccea8be1a535b262"
+      ],
+      [
+       "0x27634f6c9c51cf49836fed12c2380bd58acccd71",
+       "0x0b9f66cd5e6fa8a8625724f2b4da857741008c651036e41b8dda2bb6ab4d15f2",
+       "0x3c2b3478357e9cbf58983fec5993fadad844db35200dae494e1745453c4dc49c"
+      ]
+     ]
+    },
+    {
+     "id": "0xcc03141d5a323ce0a397810fdea5cdc8b0f1b0ddf5a7c7cd0330c5164db1d760",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07820032628196319,
+      "gross": 0.027188999999999998,
+      "passed": 29
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 29
+     },
+     "trades": [
+      [
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xcc6a2ab798052654da915ff975d719d4e9a2459ca4f42ec86c38f09e62d89e0d",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.1156236907915555,
+      "gross": 0.101894,
+      "passed": 90
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.04424776117562362,
+      "gross": 0.035317,
+      "passed": 90
+     },
+     "trades": [
+      [
+       "0x857756868f484e4812f0fdad718c56cb799084f936c791c1c20676448cb1b5e3"
+      ],
+      [
+       "0xbd9f93dd0a2fcfaae2b276bb0c242cece76507a1",
+       "0x16f0eb5e9acf27ddf5bac03870c281fb0c6784cb",
+       "0x246894e398a3c1990eee2518bb3086d98c9f31efd65ef43653697c6413b2376d"
+      ]
+     ]
+    },
+    {
+     "id": "0xcd0b7ffdd5764f93fc65ae22104af3076f686182e3c68da29cb4890d08edb52b",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.07373792681811546,
+      "gross": 0.03322,
+      "passed": 25
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 25
+     },
+     "trades": [
+      [
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xce15fb1344e6e7946c68b1a950b45a4c25d2277be745747cc25ff3340fcedb8c",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 141
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 140
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xd0985861510942c86a7c9104d23b3acbc180e1fb16ad9583dfce4bf9ccb9263f",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.006786599282427447,
+      "gross": 0.02417267727582126,
+      "passed": 43
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 43
+     },
+     "trades": [
+      [
+       "0xe2d4da4e49130414b9d731308ba3a013458a0651365b6f0405a138eff0a0cdd4"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xd6c2786758f33447ceddd3bfa4ab65e131726ea78e655dd730e97c8a0b98dd59",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0002803106530475108,
+      "gross": 0.037165,
+      "passed": 27
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 27
+     },
+     "trades": [
+      [
+       "0x528be60d27a7ed2658c548988948269070cfdeafa192865f392d746fa6276f70"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xd83b9e6ac140c5baaf7a1e67fafadb383e75bd42cb243ac5d73d1965c8c88f47",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05347130555240529,
+      "gross": 0.039484,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06649888176305077,
+      "gross": 0.015215999999999999,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0xd94e098566b89d17de1829fe5d45f2064021e15a78a0d404e611bb1831ecd038",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.008800275139520572,
+      "gross": 0.000006923440199926542,
+      "passed": 113
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.008800275139520572,
+      "gross": 0.000006923440199926542,
+      "passed": 112
+     },
+     "trades": [
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ],
+      [
+       "0x2694ca719e5abb212d5e29f7bcd4e99b1ca60eaf1b3bc501bc3f8a10eabbb3c4",
+       "0xb7ef53d0545e8e4f00524a3bbdfd92e3f41a0c969551b37b752f03c71bfd05c1",
+       "0x5714d4d689badbc97e836221935c98e1cfbe148bf5e3fe01c037a3d4df06d7e0"
+      ]
+     ]
+    },
+    {
+     "id": "0xd97204b54778a03da6e6ea08fb7b496fbd1e8ff247596b8a0b45eb4fd165d05c",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.053547033673407386,
+      "gross": 0.016354,
+      "passed": 250
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.02294864508272801,
+      "gross": 0.005451999999999999,
+      "passed": 250
+     },
+     "trades": [
+      [
+       "0xd988e99881597cf6cd2dcf57f93e5fedd173d6eae900fadfccea8be1a535b262"
+      ],
+      [
+       "0xc5c6edb3504a76fbc58d3410d8b77f3349bdfa23aaf227c1941e8b77fd411d4f",
+       "0x3da877a831e826dae7be435440489a4d72a639776b025499b32a44d88f176071"
+      ]
+     ]
+    },
+    {
+     "id": "0xdcebbd56aebb03ee172962d455276c3d248cf3db911af00c1be4dd82c511bf25",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05412988434548676,
+      "gross": 0.038856999999999996,
+      "passed": 32
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06668923102977009,
+      "gross": 0.015108,
+      "passed": 32
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0x7795452a8de3fe1c6d45e26f7c54eee4c4225d8b217d6119dc9d8341fbbb4e80"
+      ],
+      [
+       "0x993a560ddc22f34205d38367edd39a56f61eb7746f06f5f24ab74e2f46794ae0"
+      ]
+     ]
+    },
+    {
+     "id": "0xde86072aa76fb14266e47e9175c7c56461d3fa000642db7c2586c695568d002e",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 47
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 46
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xe2ce8de171a577d84642dffe5da8ecb9c751eb239e4da34e39c3c8e89f07e0fe",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 220
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 218
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xe7d3ab3461bc973800913a8c065d7c903920624ca801c87d2eb41ac56877a501",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.043347346935634745,
+      "gross": 0.048729100216520285,
+      "passed": 46
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.007659556246529767,
+      "gross": 0.021777394579538326,
+      "passed": 46
+     },
+     "trades": [
+      [
+       "0x38a12252a014f29daf1fd81cb1fa6b9f69ad6f74ca089aea531925d1bf2b4b34",
+       "0xf9f3aeda5c3f4132c1c8340e84cd45e5b04e978fe964f77c5348534cc3138e27",
+       "0xfe5151c73ea6e0b29a74fccf939b6b3f7bf2542530d4e535131a2b2e5b9a5f5c"
+      ],
+      [
+       "0xf9f3aeda5c3f4132c1c8340e84cd45e5b04e978fe964f77c5348534cc3138e27",
+       "0xfe5151c73ea6e0b29a74fccf939b6b3f7bf2542530d4e535131a2b2e5b9a5f5c",
+       "0x7a876d69240e0af65460415e1023b98cef83ad25194a670586e51aacaad6afd7"
+      ]
+     ]
+    },
+    {
+     "id": "0xf468ad2a7f81b2460f69dd432f47e5019ace040730466e926b71421902e630ac",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.0160995324523191,
+      "gross": 0.0891148978581471,
+      "passed": 58
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.06961389332031992,
+      "gross": 0.002001946338609537,
+      "passed": 58
+     },
+     "trades": [
+      [
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945",
+       "0xfa978e173b5abbe9441a9f9d49c7bea71037c5b4f8a62412ab4db416b9082b74",
+       "0x48316d7b9a5ebfd6bf72aaeea941bc0797995b8101fe8de3e126eb0916d95424"
+      ],
+      [
+       "0x48316d7b9a5ebfd6bf72aaeea941bc0797995b8101fe8de3e126eb0916d95424",
+       "0xcc921f203af6ac444e9539dd73261694c366f6f69ab168dfefe148a462a99945"
+      ]
+     ]
+    },
+    {
+     "id": "0xf68dd0bb85883748792b2ea1f9202ae0ba11ce8f34b4d819b1c24cb31d724d85",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 48
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 47
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xf88d937c25323963610733a7219febab2681406676c0bf22c219c9eedeab4274",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.03354569670661932,
+      "gross": 0.013406999999999999,
+      "passed": 13
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 13
+     },
+     "trades": [
+      [
+       "0x3f1d88f152bcd92ea8b07dd3292ccfd6e1ca0577f96c87021ca0f73292719f48"
+      ],
+      []
+     ]
+    },
+    {
+     "id": "0xf8f1dbf53fe4b5d33869a8599e840e2f7f3e5fd8fb8505b366b892314eca1bb2",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 53
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 48
+     },
+     "trades": [
+      [],
+      []
+     ]
+    },
+    {
+     "id": "0xf955a6b3bedf1be99bb3005845a8feae8a854a75326a89330d1c72838c2448e1",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.05771762281501967,
+      "gross": 0.013168,
+      "passed": 17
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": -0.025531236787006896,
+      "gross": 0.000143,
+      "passed": 17
+     },
+     "trades": [
+      [
+       "0xea77e3f737fa4f891e676fdc2c2826570fa4b60660fe94690c8b9f56e4df85e1",
+       "0x8b2128502b8901ee367d545d5896251433f189c1c7efe97731e3c9f56b1405c3"
+      ],
+      [
+       "0x8b2128502b8901ee367d545d5896251433f189c1c7efe97731e3c9f56b1405c3"
+      ]
+     ]
+    },
+    {
+     "id": "0xfbc4870e2d20f04316728b37911eff177f8d1610c5516bceae2852d7e6ad024e",
+     "before": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 10
+     },
+     "after": {
+      "cls": "NOT PROFITABLE",
+      "net": 0,
+      "left": null,
+      "gross": 0,
+      "passed": 9
+     },
+     "trades": [
+      [],
+      []
+     ]
+    }
+   ]
+  }
+ }
+}

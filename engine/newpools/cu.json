@@ -1,0 +1,974 @@
+[
+ {
+  "stage": "0",
+  "what": "Initialize events on Robinhood Chain",
+  "start": 1680,
+  "end": 8700
+ },
+ {
+  "stage": "0",
+  "what": "Initialize events on Base",
+  "start": 8700,
+  "end": 8760
+ },
+ {
+  "stage": "0",
+  "what": "pools and liquidity on Base",
+  "start": 25320,
+  "end": 25440
+ },
+ {
+  "stage": "0",
+  "what": "liquidity and swaps of new pools on Robinhood Chain",
+  "start": 23340,
+  "end": 43320
+ },
+ {
+  "stage": "0",
+  "what": "second node on Robinhood Chain",
+  "start": 73946,
+  "end": 78806
+ },
+ {
+  "stage": "0",
+  "what": "liquidity and swaps of new pools on Robinhood Chain",
+  "start": 52440,
+  "end": 84926
+ },
+ {
+  "stage": "1",
+  "what": "pools for changing tokens on Robinhood Chain",
+  "start": 107606,
+  "end": 113510
+ },
+ {
+  "stage": "0",
+  "what": "block hashes of Robinhood Chain",
+  "start": 130970,
+  "end": 135150
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 136230,
+  "end": 139350
+ },
+ {
+  "stage": "1",
+  "what": "pools for changing tokens on Robinhood Chain",
+  "start": 192614,
+  "end": 203250
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 204210,
+  "end": 208984
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 215344,
+  "end": 243378
+ },
+ {
+  "stage": "0",
+  "what": "Initialize events on Base",
+  "start": 147064,
+  "end": 246798
+ },
+ {
+  "stage": "0",
+  "what": "second node on Base",
+  "start": 246798,
+  "end": 249532
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, factories",
+  "start": 302006,
+  "end": 320358
+ },
+ {
+  "stage": "check",
+  "what": "control reverts",
+  "start": 416168,
+  "end": 475648
+ },
+ {
+  "stage": "check",
+  "what": "control find",
+  "start": 452894,
+  "end": 480460
+ },
+ {
+  "stage": "check",
+  "what": "control find",
+  "start": 482596,
+  "end": 486720
+ },
+ {
+  "stage": "check",
+  "what": "control find",
+  "start": 490354,
+  "end": 497190
+ },
+ {
+  "stage": "0",
+  "what": "liquidity and swaps of new pools on Base",
+  "start": 529412,
+  "end": 584874
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 584874,
+  "end": 871288
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 876982,
+  "end": 928444
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 931148,
+  "end": 1013992
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 1022468,
+  "end": 1125748
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 529412,
+  "end": 1575304
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Robinhood Chain",
+  "start": 1134276,
+  "end": 1780294
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 1764590,
+  "end": 1792968
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 1851742,
+  "end": 1864282
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Base",
+  "start": 1780320,
+  "end": 1888242
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Base",
+  "start": 1891482,
+  "end": 1962038
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 1991348,
+  "end": 2010360
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 2012200,
+  "end": 2014932
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain",
+  "start": 1973796,
+  "end": 2040020
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 2052960,
+  "end": 2062070
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 2077810,
+  "end": 2079974
+ },
+ {
+  "stage": "0",
+  "what": "block hashes of Robinhood Chain",
+  "start": 2080026,
+  "end": 2081778
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 2116952,
+  "end": 2202904
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 2195582,
+  "end": 2275672
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain",
+  "start": 2337778,
+  "end": 2347512
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Robinhood Chain",
+  "start": 2508080,
+  "end": 2523260
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 2475756,
+  "end": 2591936
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + 0",
+  "start": 1575304,
+  "end": 2614476
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 2613164,
+  "end": 2619806
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, swaps",
+  "start": 2347590,
+  "end": 2757466
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + L",
+  "start": 2337752,
+  "end": 2838712
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, pools",
+  "start": 2838842,
+  "end": 3019848
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 3024252,
+  "end": 3037060
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 2337726,
+  "end": 3275192
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 3298596,
+  "end": 3418114
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 3446634,
+  "end": 3556034
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 3037172,
+  "end": 3585918
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Robinhood Chain",
+  "start": 3587786,
+  "end": 3596230
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 3587786,
+  "end": 3620446
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 3798016,
+  "end": 3804906
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 3845088,
+  "end": 3849862
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Robinhood Chain at F + 2L",
+  "start": 2614666,
+  "end": 3953558
+ },
+ {
+  "stage": "check",
+  "what": "whether anybody can pass the hooks on Robinhood Chain",
+  "start": 3765460,
+  "end": 3974226
+ },
+ {
+  "stage": "check",
+  "what": "whether anybody can pass the hooks on Robinhood Chain",
+  "start": 3975046,
+  "end": 3982720
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 3984540,
+  "end": 4005688
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 3586204,
+  "end": 4014468
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 4013148,
+  "end": 4018052
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 4025712,
+  "end": 4047042
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 3858398,
+  "end": 4115222
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4036514,
+  "end": 4117262
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 4129682,
+  "end": 4131302
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4128842,
+  "end": 4144382
+ },
+ {
+  "stage": "0",
+  "what": "first swaps on Base",
+  "start": 1965444,
+  "end": 4150082
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4145882,
+  "end": 4150742
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4152182,
+  "end": 4161962
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4162802,
+  "end": 4171562
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4172522,
+  "end": 4180442
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4181582,
+  "end": 4192082
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4193642,
+  "end": 4203602
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4 base.pocket back",
+  "start": 4150082,
+  "end": 4273142
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4",
+  "start": 4204502,
+  "end": 4338122
+ },
+ {
+  "stage": "0",
+  "what": "older pools on Base, v4 base.pocket back",
+  "start": 4274282,
+  "end": 4338122
+ },
+ {
+  "stage": "0",
+  "what": "comparison of older on Base with a second node",
+  "start": 4338122,
+  "end": 4339502
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4339502,
+  "end": 4343282
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4343282,
+  "end": 4347062
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4347062,
+  "end": 4350842
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4350842,
+  "end": 4366802
+ },
+ {
+  "stage": "0",
+  "what": "repair of events on Base",
+  "start": 4379762,
+  "end": 4393982
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4379762,
+  "end": 4452662
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4455962,
+  "end": 4476842
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4479962,
+  "end": 4491542
+ },
+ {
+  "stage": "0",
+  "what": "repair of swaps on Base",
+  "start": 4393982,
+  "end": 4495082
+ },
+ {
+  "stage": "0",
+  "what": "repair of swaps on Base",
+  "start": 4495442,
+  "end": 4501802
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4491722,
+  "end": 4502222
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4502222,
+  "end": 4506002
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4506002,
+  "end": 4509782
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4509782,
+  "end": 4513562
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4513562,
+  "end": 4517342
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4517342,
+  "end": 4521122
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4521122,
+  "end": 4524902
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4524902,
+  "end": 4528682
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4528682,
+  "end": 4532462
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4532462,
+  "end": 4536242
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4536242,
+  "end": 4540022
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4540022,
+  "end": 4543802
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4543802,
+  "end": 4556042
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4556042,
+  "end": 4562702
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4562702,
+  "end": 4573682
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4573682,
+  "end": 4577462
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4577462,
+  "end": 4581242
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4583582,
+  "end": 4593722
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, control",
+  "start": 4595222,
+  "end": 4595704
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4593722,
+  "end": 4634324
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, check",
+  "start": 4595704,
+  "end": 4644348
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, hooks",
+  "start": 4645908,
+  "end": 4660498
+ },
+ {
+  "stage": "0",
+  "what": "repair of older on Base",
+  "start": 4665360,
+  "end": 4669982
+ },
+ {
+  "stage": "1",
+  "what": "pools for changing tokens on Base",
+  "start": 4684052,
+  "end": 4698512
+ },
+ {
+  "stage": "0",
+  "what": "block hashes of Base",
+  "start": 4698538,
+  "end": 4703640
+ },
+ {
+  "stage": "0",
+  "what": "comparison of older on Base with a second node",
+  "start": 4685246,
+  "end": 4721248
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + L",
+  "start": 4706324,
+  "end": 4732640
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4684052,
+  "end": 4778168
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4786202,
+  "end": 4910544
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, all HOOK REFUSES",
+  "start": 4645548,
+  "end": 4925910
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4927132,
+  "end": 5077448
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5094322,
+  "end": 5224280
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5241102,
+  "end": 5383358
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5400154,
+  "end": 5548494
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5565316,
+  "end": 5672524
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5678634,
+  "end": 5758204
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5767694,
+  "end": 5853296
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5864008,
+  "end": 5956110
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, all NOT PROFITABLE",
+  "start": 4926040,
+  "end": 6011042
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6033232,
+  "end": 6036206
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6045660,
+  "end": 6045902
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6049282,
+  "end": 6202222
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6208332,
+  "end": 6371800
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, all NOT PROFITABLE",
+  "start": 6012584,
+  "end": 6619032
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6379470,
+  "end": 6619820
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 6620938,
+  "end": 6628530
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 6628582,
+  "end": 6634382
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + L",
+  "start": 4749076,
+  "end": 6757542
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain",
+  "start": 6645754,
+  "end": 6761412
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Base",
+  "start": 6758668,
+  "end": 6791396
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6631546,
+  "end": 6803816
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, swaps",
+  "start": 6761592,
+  "end": 6814076
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, pools",
+  "start": 6814076,
+  "end": 6962928
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 6963708,
+  "end": 6965208
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 6965268,
+  "end": 6970402
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6807836,
+  "end": 7010542
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Base, swaps",
+  "start": 6814076,
+  "end": 7064962
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Base, pools",
+  "start": 7064962,
+  "end": 7072498
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7072678,
+  "end": 7105032
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Base",
+  "start": 7105212,
+  "end": 7180374
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Base",
+  "start": 7181034,
+  "end": 7210094
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + 2L",
+  "start": 7181034,
+  "end": 7601110
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + 0",
+  "start": 7181034,
+  "end": 7601274
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7601334,
+  "end": 7606268
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7606268,
+  "end": 7608646
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 7609486,
+  "end": 7609966
+ },
+ {
+  "stage": "0",
+  "what": "comparison of events on Base with a second node",
+  "start": 7609966,
+  "end": 7610446
+ },
+ {
+  "stage": "0",
+  "what": "comparison of pieces of the lists of Base with the configured node",
+  "start": 7610446,
+  "end": 7742446
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 7742446,
+  "end": 7743330
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7743330,
+  "end": 7759724
+ },
+ {
+  "stage": "3",
+  "what": "the 20 best pools at F and F + 2L on Robinhood Chain",
+  "start": 7759904,
+  "end": 7763440
+ },
+ {
+  "stage": "3",
+  "what": "who made the largest round trips in block F on Robinhood Chain",
+  "start": 7763440,
+  "end": 7765980
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Robinhood Chain",
+  "start": 7766574,
+  "end": 7769736
+ },
+ {
+  "stage": "3",
+  "what": "real trades of a new and an older pool on Robinhood Chain",
+  "start": 7766574,
+  "end": 7770204
+ },
+ {
+  "stage": "3",
+  "what": "the 20 best pools at F and F + 2L on Base",
+  "start": 7763440,
+  "end": 7770556
+ }
+]

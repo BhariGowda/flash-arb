@@ -1,0 +1,5670 @@
+{
+ "chain": "base",
+ "blocksOfADay": 399600,
+ "olderPoolsWithAHook": 24998,
+ "olderPoolsThatRefuse": 2191,
+ "ofThemWithARealSwap": 123,
+ "looked": 990,
+ "notRead": 0,
+ "notProfitableWithAFailedSwap": {
+  "hook": 1568,
+  "gas": 608,
+  "emptied": 3452,
+  "pools": 5234
+ },
+ "newPools": 166,
+ "pools": {
+  "0x004db210ac66c2a1159adf798a2fc45ff09dc9f283e389e4a78ec60e7d1d77c1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.3872623115621714,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x1c924982aeb35c9b3f8d445b5e4a660d48c47b2714282be4035ccdb226c71c62",
+      "block": 60136619,
+      "blocksAway": -1407,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x898b70612fea1c8a618d183c8a2e45564dba8fd7101451f992dea83fce65e901",
+      "block": 60138858,
+      "blocksAway": 832,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xd17efb0d5dbd9a6aad2d017559a9a4af2bcc569a0f28ed8b2d24cdf6cbe34c79",
+      "block": 60137260,
+      "blocksAway": -766,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xf6cf636c80d5d9c44d27baf0bb19a4248d3913f5dc11907a246cee45915a2cd2",
+      "block": 60134760,
+      "blocksAway": -3266,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x7c0705e3690917e52f3e6f1f0cbf54d756f9eade6f24dcd6ecc998f32fb472fc",
+      "block": 60138948,
+      "blocksAway": 922,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x45f4fca3a788f612e3f138fa3dd5bbb4f6d24761cb94351b7bdaf23b3cc53d13",
+      "block": 60140213,
+      "blocksAway": 2187,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x008788c042d423f2908e4f5ed0d040287f63bc10f0e0ec266c9473f18c58e00a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 30.000000000054122,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x3d586f6baeecd916ee643e65564c68b1bdd51670b62ae3ae277e92616e8550da",
+      "block": 57942661,
+      "blocksAway": -157,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x01219cc83ebdca430d936a16b112051f1a0cef29a9834367d28c213b5b5529f2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 30143.732702032332,
+   "older": [
+    {
+     "pool": "0x8bcae0a075c3e9478b7d7ed0cac997780f855d532fd1c1451cc4209e508dc938",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": true,
+     "error": "0x",
+     "real": {
+      "tx": "0xd6b2c134862db34d6e79427e82d1b161c16cfd442447ff9b1aab5c6085ea64ab",
+      "block": 61274524,
+      "blocksAway": -6929,
+      "caller": "0x066047b8798b2769aef52ac1acb5fb1c9f4a1d81"
+     }
+    }
+   ]
+  },
+  "0x016a7143d75668539a1ae327e8f792f76b0d9817782d3c6d56a52f4cf3cadbc5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.18957053237892302,
+   "older": [
+    {
+     "pool": "0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573",
+     "hook": "0x3b90e73fd0344d6d455ac246abc62981fa3da145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x9c8f1b8b8385f762803f63800795cfb0153d8ebbf49ad3ee620c09f24e2a0f7f",
+      "block": 70149463,
+      "blocksAway": -12,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x02145caf152b9d17dfc8f0dd0c02704965cdd12e648a2bb59a13e725d7c653c2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 247.28261600042228,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x1af38c5faf301515752e2976c68427d6679099d7b553bf91fea4c3e4d6498893",
+      "block": 58330427,
+      "blocksAway": -242,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x043a54ff6789c8404a5d447cffc4c8cf9e7c6807ef05f51ecaa98e7f5662afc6": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2145.9742934932933,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x4e77e013d4da903c742d8b98d8ca3814548a6d020356ac703920b05a5323d481",
+      "block": 68622665,
+      "blocksAway": 117207,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0x04de67e14b4556d8982227a83a3c3ac14f04908a25d1e20e40544ded5dfe4da7": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.000395999999999205,
+   "older": [
+    {
+     "pool": "0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573",
+     "hook": "0x3b90e73fd0344d6d455ac246abc62981fa3da145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x0ab428b3531b9f1e9f570fbb98d924125af9ae212202328134d6d465ef7ecf0c",
+      "block": 70123391,
+      "blocksAway": -5,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x0642762d55b93e301c653b3954ffc2d19c6cd9df69ff2b825e1179a3d1db8f6b": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2038.1128870064497,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x37fc6abdb154ac412c25d60230fba9faf209824f30aa87f756bd2e5d01b38336",
+      "block": 71167800,
+      "blocksAway": 86786,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0x077685d225695914b75ad25be9aa2b1cb2d4c61ecaec415af9b36f9ccb9aa850": {
+   "cls": "NOT PROFITABLE",
+   "bound": 54140.72056259269,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 97539,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x483f80660f2132d583115bd279f8485c82c42ab0c8b346935f3a9fd903a4964c",
+      "block": 66427885,
+      "blocksAway": 19039,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x4d634e7fd760ca47d303e8ee44503d793a62fd54f19dec3a13b94f6167dbf3d3",
+      "block": 66408064,
+      "blocksAway": -782,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x75511f2b5d81cfd8395c02bdf0c84d1000a029a4e14efd6bfd49abbf15943815",
+      "block": 66408982,
+      "blocksAway": 136,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x03cb6ca78119511b81f3f8929cb882d50aef42ed953791193749fd27e674cef7",
+      "block": 66394744,
+      "blocksAway": -14102,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x30c91e4f49f58e5c60795a953db803201f076fb3166edfbc97b7d1094308134f",
+      "block": 66411714,
+      "blocksAway": 2868,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x0c548137ec0a5070f863092d15a091aa376fd548faab03178d954889647f6cbf": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.03065999999999818,
+   "older": [
+    {
+     "pool": "0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c",
+     "hook": "0xbe224bc5be849bee322e132f6e20a18869baa145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x162a858f3034174714f7c71945c458022bd38bcbed2bfe03b13c314a9cc3cb78",
+      "block": 70513209,
+      "blocksAway": -31,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x0cb236eb482057ca33e6177ff61068b768c236a440cd62d7ba8a924eba51e4a2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.4553029999999937,
+   "older": [
+    {
+     "pool": "0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c",
+     "hook": "0xbe224bc5be849bee322e132f6e20a18869baa145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x351b255e3df61648fdfd592457f72cb868f1671f195c8bf738a035cf202e1e3b",
+      "block": 70509832,
+      "blocksAway": 29,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x0cb3fa0739dad5ea811bc5d3a3525e42a1bcf308f586ef00488a8b81dd6c4d74": {
+   "cls": "NOT PROFITABLE",
+   "bound": 46251.16948783038,
+   "older": [
+    {
+     "pool": "0x8bcae0a075c3e9478b7d7ed0cac997780f855d532fd1c1451cc4209e508dc938",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": true,
+     "error": "0x",
+     "real": {
+      "tx": "0x784bdb97112862afc442ba32a98e8ee14a3233416a1408ad2748ce1823818a25",
+      "block": 62187425,
+      "blocksAway": 9939,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x0cd56e3d2e2bb665b04a1ad90b6329a9fb9f571a2665370bc6617770c6e399c8": {
+   "cls": "NOT PROFITABLE",
+   "bound": 14318281.677286703,
+   "older": [
+    {
+     "pool": "0x6cec76b5c78ad8361a9699061d579cc3758b49312b47f4cb934bd0e5438db508",
+     "hook": "0x26c51717320c4ceca144bb0b8d93458235e6a8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -362578,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -362578,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0x0ee60edf6ad12b198fcd0f89ec70d04acf92413c46eec7e0116ceb1d08602e0a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 6.524092063706646,
+   "older": [
+    {
+     "pool": "0x1c3fc3c43e05e710adf2617eb1cc0b12110b811aea3d6190ea0582f2d3c0ed54",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x209f514ec457aa154b0f08e8182ed9ae785b9b6eae865aa3e4f27d78df72e949",
+      "block": 76701352,
+      "blocksAway": -167714,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    },
+    {
+     "pool": "0x1c3fc3c43e05e710adf2617eb1cc0b12110b811aea3d6190ea0582f2d3c0ed54",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": false,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0xa066a537de89f43097c72064937209b749667f53a6bb449d1aa6d8fbe75df053",
+      "block": 76744430,
+      "blocksAway": -124636,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x0fb4bd226ca64e8700022a0daafb95790956169ee0acfd4dc2c144a62f3f37df": {
+   "cls": "NOT PROFITABLE",
+   "bound": 75.89074766745348,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x88f0364e31d968350dddd4e8961560bf1830f47f24e986de3830fa35b026d03a",
+      "block": 58336010,
+      "blocksAway": -113,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x0ff9b7e44dc037a1f7a7dd446dbe5d326214e2d5a333336312cf1b23f3fae434": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.02660599999998509,
+   "older": [
+    {
+     "pool": "0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573",
+     "hook": "0x3b90e73fd0344d6d455ac246abc62981fa3da145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xa4834efbf13f1b5b2c7039663a98523a158fc590451cee852c058f35b18b7ef7",
+      "block": 70123219,
+      "blocksAway": 25,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x11efc08ea43e2ebadb1c17c066094ba0ee7652163e31ff6edb68e40875f619f1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.4968425883189367,
+   "older": [
+    {
+     "pool": "0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x09dbcee78f16a52530caa59c37760a789542b3de0c016d092260dc10cf8b570f",
+      "block": 67303439,
+      "blocksAway": -26,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x140c19f1e0b60bcdb90b219afc9f47ba7c16dc463e924e02b3d53fb05c0f4589": {
+   "cls": "NOT PROFITABLE",
+   "bound": 21999.999996245013,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": -32547,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x5f6834ff04cac15088bb1e1880a83009daf92c7865ee9d557bb1d12185d4a8c5",
+      "block": 66428122,
+      "blocksAway": -110810,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x84f839b61cca93e45f2f98edeac1663ebce7954dbd012c8ef84412893e0848ca",
+      "block": 66539112,
+      "blocksAway": 180,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x10fd83e708b41d38cab7d9cafe318c1ac0679830f25a6eb32e52edda6dcad182",
+      "block": 66537386,
+      "blocksAway": -1546,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb0881744d92c51bbf5429d2ac48adaa828a78703684e1eefabb54ffc9ba1e06e",
+      "block": 66510754,
+      "blocksAway": -28178,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x54bf9d96eb568a1e96392342154464fd1762f9782bfe05f5b2d4c5a73d63a905",
+      "block": 66539929,
+      "blocksAway": 997,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x15feef5091cd06983efbb6b56074136439281000fd14e1baf0f74c11254b1118": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.003080492818656752,
+   "older": [
+    {
+     "pool": "0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368",
+     "hook": "0x1fb7e4e030b0f762d1380b8d3017e4db8938a145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xdfe285c486ea9c03476d5fb5aa5274795e4cb13b5933fe89f0f278df8d2a4076",
+      "block": 65885162,
+      "blocksAway": 26,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x167ae30153f81525d31b17152dce5d2850c1ee2fb768c6fe634f7a9e0e86c23f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.14436717107191574,
+   "older": [
+    {
+     "pool": "0x56435844da1f2cdb2e7c3a187b886a3ae09b25547e1b5c42d9849c6860964caf",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x0763972f560b90fa0897bc128edd682b0d374c48af610837dc0c2db52dabfd3d",
+      "block": 56898663,
+      "blocksAway": -225,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0x1a24cd481f1157ba67ae267649cc5a88e6feae967ee684297134977f2c34fdd7": {
+   "cls": "NOT PROFITABLE",
+   "bound": 3.1140461784015248,
+   "older": [
+    {
+     "pool": "0x451015c31d1de2f9f3b5a47e49763e7da73ec150aae61e0ea66716a553e870db",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0xdb029109b0c64d25ffc323c5edd91adf0b4b88b6e9f333c2af297903f2b6ae7f",
+      "block": 76873820,
+      "blocksAway": 8786,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    }
+   ]
+  },
+  "0x1bb0612fad10787482dd0320786185184763e608f939a588ba5c7f1f0a7efb52": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.431708402674279,
+   "older": [
+    {
+     "pool": "0x17a7f2b847947c8c6defd85eed499ca871570c0e4097f5db82d9c1620e6dc53d",
+     "hook": "0xb429d62f8f3bffb98cdb9569533ea23bf0ba28cc",
+     "zeroForOne": false,
+     "error": "0x7c9c6e8f",
+     "real": {
+      "tx": "0x68d2c772ae5b2647d24135a3e9cb0fc383b8db210896f7dce6f16c2329b11d99",
+      "block": 65979202,
+      "blocksAway": -4843,
+      "caller": "0xe6070bd5ed8776878759720a9dafc538ed854521"
+     }
+    }
+   ]
+  },
+  "0x1c7267e3db2380a5fecb5926486ee71bc0af6be2564b809ab870d74804be75bd": {
+   "cls": "NOT PROFITABLE",
+   "bound": 6605.48533744911,
+   "older": [
+    {
+     "pool": "0x326f2357fc9a991fd1f134c0977d96ae9b3857c4d938083b5944aaeaa2e2e0b7",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x7202e2e5a756d2eb6cd8ce50d90b92f45dabde9fcc375ed543480d270d1a6463",
+      "block": 60461856,
+      "blocksAway": -25729,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0x1d09fea9e1d0a538c8b1794b2894ff5af8142f82c5bd5142b2fa1d09464ee944": {
+   "cls": "NOT PROFITABLE",
+   "bound": 100.00000000010128,
+   "older": [
+    {
+     "pool": "0x99c7cec25ed9a7c6a9d2a2f065750e5e5bfe84c2ad06010e77a5c448ef67e0cb",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x0ba33732344a57e16c65f1606dcc8d9320e0ebf958618049c96fa00819ebc26b",
+      "block": 66176571,
+      "blocksAway": 796,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x99c7cec25ed9a7c6a9d2a2f065750e5e5bfe84c2ad06010e77a5c448ef67e0cb",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xd52c64a7fe2ca99ed638a44d6000a0cb1180d2490199fe66f21eb7f831d05590",
+      "block": 66174183,
+      "blocksAway": -1592,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xfdaa5e523b625db20966912750b92d01f0e87a7de4dc1a4d5c7cf462c107c56f",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb908c97735684ec01b96fc2777ac90dec89fe637a2e3ee9c8956dc7e8ffe52a3",
+      "block": 66176627,
+      "blocksAway": 852,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xfdaa5e523b625db20966912750b92d01f0e87a7de4dc1a4d5c7cf462c107c56f",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xf5b8d7c395bcc441f6d19e2e8ae11a8b8aa4d616c48c3b5ec20e27118f17e7ef",
+      "block": 66172653,
+      "blocksAway": -3122,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x1e7ce3a3dbdedeaffde22ff16f91f84817aaff6a2bb05c0075a9c9551e2b5ace": {
+   "cls": "NOT PROFITABLE",
+   "bound": 999.5719155993608,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0xb2e97a9fefa4df2e160fd527ce1528df9bdd393f086ad50889028e10e4f89761",
+      "block": 53347711,
+      "blocksAway": 806,
+      "caller": "0x873f42312eadc58e0dbd4aed3881c568d2242916"
+     }
+    }
+   ]
+  },
+  "0x218f216b97cdf003531a4dff4463ff2dc9eb73e4e91e8890aa9549ab9dd87103": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.17771894362523416,
+   "older": [
+    {
+     "pool": "0x33225ed1f228d8eb3b93313d7c9d81d1b32fc0a0e541939c40c5437693648884",
+     "hook": "0x15e5e7206c661a1e881f5cd33a94eaf2328fa8cc",
+     "zeroForOne": false,
+     "error": "0xcb7c20e6",
+     "real": {
+      "tx": "0x025160610b85e19cb5044720aebf374cbd71cc7f638828a94fd26aa46077b29a",
+      "block": 53520884,
+      "blocksAway": 434,
+      "caller": "0x253a6bf02dfc4e791121646cde73606d6d5c0bd6"
+     }
+    }
+   ]
+  },
+  "0x247db45285e2150baa3f6f1767804266c3a5a5a3f7384753fb2d4f4969c3210a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 557769.7954724805,
+   "older": [
+    {
+     "pool": "0x6cec76b5c78ad8361a9699061d579cc3758b49312b47f4cb934bd0e5438db508",
+     "hook": "0x26c51717320c4ceca144bb0b8d93458235e6a8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -359974,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -359974,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0x25a7a6eba7af0edbd15754b0c504c35115de3052052b74e5757228aa3414ee64": {
+   "cls": "NOT PROFITABLE",
+   "bound": 6.475169897470744,
+   "older": [
+    {
+     "pool": "0x4d71cf00d24c0a9d9a7627152868a654ec2b663c2fcda1511961dff59a4191ea",
+     "hook": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x83e4d40a207740c206b977b907d59e4e2636feb791d395c61e1e83d20a763677",
+      "block": 76499637,
+      "blocksAway": -261880,
+      "caller": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc"
+     }
+    },
+    {
+     "pool": "0x4d71cf00d24c0a9d9a7627152868a654ec2b663c2fcda1511961dff59a4191ea",
+     "hook": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x83e4d40a207740c206b977b907d59e4e2636feb791d395c61e1e83d20a763677",
+      "block": 76499637,
+      "blocksAway": -261880,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    },
+    {
+     "pool": "0x8e05f4444914d1f47f80d287a13819a4d681816aa343d84b170332ab0b82b14c",
+     "hook": "0x4ef3bcd45b0224fcfc2d0efb45110bf3e01628cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x05be4d84b0b44d69295cbaac39414ea82ae5dad7defd4181893700704f99335d",
+      "block": 76628994,
+      "blocksAway": -132523,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x8e05f4444914d1f47f80d287a13819a4d681816aa343d84b170332ab0b82b14c",
+     "hook": "0x4ef3bcd45b0224fcfc2d0efb45110bf3e01628cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xdca680832f05cac2be8af8eb8aa6b700ccd9374ed4c6e15db0517e708c4a997d",
+      "block": 76635912,
+      "blocksAway": -125605,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x25c959a220dbc4623deed4d80e9291a807d542d8da298b8a1d83d7d4eb8e1f6a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.19323352032550623,
+   "older": [
+    {
+     "pool": "0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce",
+     "hook": "0x6b9d4fafb166548e20c2d0d1fb180098a8808088",
+     "zeroForOne": false,
+     "error": "0xd39cf377",
+     "real": {
+      "tx": "0x271ecc8e728ce6f4ccafba3d043cab076b39e7e29f89728148ec5b65daf83cab",
+      "block": 70960079,
+      "blocksAway": -73340,
+      "caller": "0x6b9d4fafb166548e20c2d0d1fb180098a8808088"
+     }
+    }
+   ]
+  },
+  "0x260656d150f99d3f008e02e95ae329714c75e0175b7c9b75e01db3361b7a23ae": {
+   "cls": "NOT PROFITABLE",
+   "bound": 13690.377114619363,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 363480,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x5704ef624276606bdde26f9c6a62407d75b6c24fa322752ffb9829979a790170",
+      "block": 66099032,
+      "blocksAway": -43873,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x0d9cbb422ba7d408960d9ba5f0e1a742a40c16befaa905ff98e38bc91b2c9ce9",
+      "block": 66143597,
+      "blocksAway": 692,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x5e56936a45a391ae49d0cb8b6c4d73540944f4d3cbd0a1d9f624ec3a9caba5f1",
+      "block": 66142857,
+      "blocksAway": -48,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x90c8d9d14f6b2e2bec50894cc9a74e9c8fba000023e81b6b199e82d82188f552",
+      "block": 66183613,
+      "blocksAway": 40708,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x9e5433ed4553846476e536a706cd784bf5013e1e24f8d5d353fd7dea692b9a14",
+      "block": 66125196,
+      "blocksAway": -17709,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x76147790b05902212c497445bd4fefdbd40456487fd31606ee5b870d55084292",
+     "hook": "0x5e178bb3407f80f29f542129853244e7ef409040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xe6deaf30ff6a6742f3507f27d9b3e387ef958759e2ad11d43d4f66a4f46c80a1",
+      "block": 66084373,
+      "blocksAway": -58532,
+      "caller": "0x066047b8798b2769aef52ac1acb5fb1c9f4a1d81"
+     }
+    }
+   ]
+  },
+  "0x26068e10c5ca919d58c5fac0a6b963459e1998346af3b8b116cf0ada625d1485": {
+   "cls": "NOT PROFITABLE",
+   "bound": 3.143452785869697,
+   "older": [
+    {
+     "pool": "0x435e75ca8dca83b78d18efe05495ecfa40bc0feaa1dabbc492302f8a8171a039",
+     "hook": "0x27abb2dd88ac451aec50347c6953ce6b9eff68cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x5d1484ef7fb4efd2a2856585f27e9a5f01ba292ca4f303353c42c7bfaae99f79",
+      "block": 76630891,
+      "blocksAway": -265177,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x435e75ca8dca83b78d18efe05495ecfa40bc0feaa1dabbc492302f8a8171a039",
+     "hook": "0x27abb2dd88ac451aec50347c6953ce6b9eff68cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x10e8dbf8342f5c112be8ac330f5742558308a976210505d29c52ab291a3f4fab",
+      "block": 76550537,
+      "blocksAway": -345531,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x2800ff8d09dfcc448c6d43e063a52a64e57ee83f3e38e5ab093d758b547a54c6": {
+   "cls": "NOT PROFITABLE",
+   "bound": 19.15147037979795,
+   "older": [
+    {
+     "pool": "0x62019fcc1d431143d6a2d2a14e3b3bab0fab851221fefd60a8508dbaae29f061",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x385c07b7c1a01e26fb7dff84c14d31a58040c09c7514598cb8531f609451ea8b",
+      "block": 76518316,
+      "blocksAway": -253,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    }
+   ]
+  },
+  "0x2876e2287e977927def42df8a29a80fb93e327aa24eab0a13556f4ad69c493f1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 199.9999994437814,
+   "older": [
+    {
+     "pool": "0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4",
+     "hook": "0xd33398d46cb5749c7319ae1fabc498cdeb0f0fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x2709884f219c7f37d6fc1660650a4464834b70273958dd5d5faf92b91d1121a6",
+      "block": 74604705,
+      "blocksAway": -911,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4",
+     "hook": "0xd33398d46cb5749c7319ae1fabc498cdeb0f0fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x304e9147e77d62d8c69c9b5ff58a3f4a7b5ff312802e44bdc4ff0dd96cd94afe",
+      "block": 74596290,
+      "blocksAway": -9326,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x291d01befb8ea586a967b9bda6ad69e8cc7dcc8ef4d8a1487d4f99326a8eed50": {
+   "cls": "NOT PROFITABLE",
+   "bound": 8.491902115069703,
+   "older": [
+    {
+     "pool": "0xb2b03a532f1010a74d3646b79883307f55a49b73ef3acced1d378739fc643a76",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x12c9ba02c50a2485f9bcf5b22448507d0d9d944a74450d0ae900ace828359c15",
+      "block": 73087695,
+      "blocksAway": -43301,
+      "caller": "0xe169d2c2bd72d28a00c6502651986f88b46c8bbc"
+     }
+    },
+    {
+     "pool": "0x7be67333a4637b871cc2d6ef06ae66f146ebb250da3ac5e26db4ca7df6052056",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0xc51064dccfd8be79b2d32de629863a3dcc29c9a197d9d0051bfbf714955d1273",
+      "block": 73102338,
+      "blocksAway": -28658,
+      "caller": "0x0000000000b61d135217fce01572f6c7c063799a"
+     }
+    },
+    {
+     "pool": "0x8526a09c5f2eb8c97ddb17ed6e0df3e33e089546b0585fa78ad1d50cb5910e70",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x1593196e4899622b54ad34c89e587b1e9d49424011ef70913788111dad9d68da",
+      "block": 73102250,
+      "blocksAway": -28746,
+      "caller": "0x5cdc0f0fa28e0bb05893a4558c988e2bdce438e1"
+     }
+    },
+    {
+     "pool": "0x3649a1bc7e19f41a14e7c1d4b0cdf15fa81f281118c06f5f8682bf8d2cf3dd01",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": false,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x3979da89bf61025ed0df4e68c2e05f35b930ceacf940276901bbe240461e88fc",
+      "block": 73101797,
+      "blocksAway": -29199,
+      "caller": "0xe7665b68a80e05056914aa1819ad536da66260c5"
+     }
+    },
+    {
+     "pool": "0xc09b4c26614c825e798b36f0400decf699df6b366e9b2f9fe28725e120e3ffac",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0xfe21acae14d7d3392d39252c94775b27206596d594984d6333da188eab1604fd",
+      "block": 73101797,
+      "blocksAway": -29199,
+      "caller": "0xb0e8c11541904a0a6520d2bf73dc00c3a4334351"
+     }
+    }
+   ]
+  },
+  "0x297699d6ae2fb467874fef50e43c7a0e830b7d9432f58e2bac05b28c7f7a0b47": {
+   "cls": "NOT PROFITABLE",
+   "bound": 9.12606477313899,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xfeb96bb402c5e212065143c885d1cb585d6e674ef51b12ec6400ce92889b6a56",
+      "block": 56950931,
+      "blocksAway": -11,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x2a8a97123a27b349b94dcf50c096b32c12f4b5d465b15cc9420c79d52285ccc5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 452.67530913764233,
+   "older": [
+    {
+     "pool": "0x9225cc0ffcd853b35152850caeea413b2d3af5fea21e9db180eacc2fe6c4f81e",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xf2ebd153abc11a8fa82ed4712b2252f39462865509aa92a8e9f6942731253daa",
+      "block": 76665474,
+      "blocksAway": 88003,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9225cc0ffcd853b35152850caeea413b2d3af5fea21e9db180eacc2fe6c4f81e",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x1025c001ee56f9d57bb8e1358b89673ffa7b65a3c0e9e3a7d5a4696dff33abe5",
+      "block": 76670917,
+      "blocksAway": 93446,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x2b825ebb1369482688a7b682884c0485697230abb9936cf35db4eb451ed074da": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1751.9353395733374,
+   "older": [
+    {
+     "pool": "0xb33b65dc687447f40576306f29d196d85040b260b73f9dc049ecda864c52873f",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0xc579ce7186411ef369b140f2be5ba3c83d3b297593d0dc7744150477680733ca",
+      "block": 76473112,
+      "blocksAway": 19214,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    }
+   ]
+  },
+  "0x2c6245a97017e4909eaf25f80f54fc6285198d8f89feca775496eabfe143d000": {
+   "cls": "UNKNOWN",
+   "bound": 964.4414128515143,
+   "older": [
+    {
+     "pool": "0xb18fad93e3c5a5f932d901f0c22c5639a832d6f29a4392fff3393fb734dd0720",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xbf8cba3282b6cb4861bb22adf132fb06a2401910fd921cf40d95c97ed4d03d58",
+      "block": 65415227,
+      "blocksAway": -185610,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xb18fad93e3c5a5f932d901f0c22c5639a832d6f29a4392fff3393fb734dd0720",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x74fc749875008935abbea9d8056dd573ea959e7df42c6ac5c8a7af05a8837c4b",
+      "block": 65322156,
+      "blocksAway": -278681,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x2cd8afc3627d396321c6b53e5e100430c29bf47c3401163093db2e7b182643f2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 7.569560252475476,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xa09bcafa1f73ebbdca89f08719ae4523975ea043a800182701619cd54ec868f6",
+      "block": 53397418,
+      "blocksAway": 164,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x8b37239ad3ee127a0ea382c9abc841e74ab1646a6a860d1ee539064819dc9274",
+      "block": 53396915,
+      "blocksAway": -339,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x2f1b7ee6357e2ac93a1cde96f59e12cddd4099bc6cdab7752b796c67b303daeb": {
+   "cls": "NOT PROFITABLE",
+   "bound": 12371.932426656964,
+   "older": [
+    {
+     "pool": "0x263dd54f58cedff35c85a98a61fda06f3bba55a567de33fe9f884d851652e37a",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xfb76e22e733c2da78c7b42e1051e4934dcb15a43a3d398571e72138b88245275",
+      "block": 71266016,
+      "blocksAway": 298339,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x308c589046b00a0ff55fd40ec87992c4380b0c6f3b206d3e4a6d7787114f5673": {
+   "cls": "NOT PROFITABLE",
+   "bound": 53999.99738737948,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x47a30c3176367abba34dc408101ea5176b62747f0d7b9f96ba802473f38d7d1a",
+      "block": 75308416,
+      "blocksAway": -117498,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x685ea30e915a3f313bd105aded0dc8955a737b44e3662191ff5cc62a3590b92f",
+      "block": 75460484,
+      "blocksAway": 34570,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xba510769d9945c831d0aa3fc1091b1d27b1fdf2e813041c1647cb75092c753ca",
+      "block": 75418275,
+      "blocksAway": -7639,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x820e96a7695240d3b838ce349cc4b609c517692bce6c1560722731afc05aa806",
+      "block": 75397401,
+      "blocksAway": -28513,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xf3d58833ff5f894a2b69f9efd4d59248da8f63ad8855fbca16187ef1dec68643",
+      "block": 75466136,
+      "blocksAway": 40222,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x30c8e04c8475ff4a1f2f0a16c9d58915badc6e9726073ed123af162ab3ddadb9": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.003155603306111886,
+   "older": [
+    {
+     "pool": "0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368",
+     "hook": "0x1fb7e4e030b0f762d1380b8d3017e4db8938a145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xb7d0caa4dc378141c14f28c5d816122f1976d580ae1c5101a0d7a2c017f86afe",
+      "block": 65876260,
+      "blocksAway": -18,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x31961dfe3d29272e0c8ae204cbf34c7602f1d3eca9a3140559445f274622fa54": {
+   "cls": "NOT PROFITABLE",
+   "bound": 27135.734326389185,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 259709,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xc3403a21e9686d18478f9d956c99d62f5293f3274d4864113863e106be756b09",
+      "block": 66241126,
+      "blocksAway": -5550,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xecc539d2e5ad5957718806705b7cf5072fd6ee2be6edbf2e571d290f4acfd9d5",
+      "block": 66247818,
+      "blocksAway": 1142,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xc96cf967150a48ae9507cea2a167ca145de4c18557ee746b1f36a9c61df793f7",
+      "block": 66246538,
+      "blocksAway": -138,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xbf3e4b411213b46fa5396f908470f041b91a852c6bccee1100db972ac6ac0f4e",
+      "block": 66253540,
+      "blocksAway": 6864,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x487fd7b1084f34b895bdab04a7b637bb413a52d5239b71f1bf55545e86510d98",
+      "block": 66241857,
+      "blocksAway": -4819,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x76147790b05902212c497445bd4fefdbd40456487fd31606ee5b870d55084292",
+     "hook": "0x5e178bb3407f80f29f542129853244e7ef409040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xa174bf15a0d774ac82705bfb1944949b5d09f485feebf434b4b0232268dd4768",
+      "block": 66268584,
+      "blocksAway": 21908,
+      "caller": "0x79f630cc1f3b0c686913920b39c559a5d89229ba"
+     }
+    }
+   ]
+  },
+  "0x33884d0f3b970944dfc9a5248695d202df83a4b0b9e12892d3cc11d221edbe94": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.10789999999999894,
+   "older": [
+    {
+     "pool": "0x5cd448b6fa94816c260f3bc3f41f89a1dbfe8efbb720f529d797efbf84eda41b",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xdd90a45e209d7faf36f430f2e3e110676f5eb47151c52d274603e8bb13f402be",
+      "block": 57461843,
+      "blocksAway": -122,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0x339e8ed40fda1c72bb30fa4178046e545daca8f27c89893b51806a37ebd5a6ab": {
+   "cls": "NOT PROFITABLE",
+   "bound": 7400.000000003044,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0x6e9a5c1e20792baf793dd5556285069ae9ad46ee02ed5dd1a28264a1500f12b5",
+      "block": 53434625,
+      "blocksAway": 9096,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x34a75e0c9daf5bae66af6c54f20e785808c6e46a997e6094c5013ba15dc7178b": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.0490330636279028,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x2ac4bb88682850c9e0791d4900e0fa63849763edea68d5535bc603c102c92d08",
+      "block": 54033318,
+      "blocksAway": -7297,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x73568f16bf7b8c9d8ce9342cbd8ad2c3b31cbf9800accb8726cb0339cdaac138",
+      "block": 54044790,
+      "blocksAway": 4175,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x37544ccef2299b8bba17891b072040f1607a57ea93f4b8226b00a6e937c651ae": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1710.8147624308085,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x0eaba5bcc6c82a771e3e583cd361022cd3b8976532e0a61d6678b1be4eb84943",
+      "block": 73257960,
+      "blocksAway": 42733,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0x384f0e40e808c2a2400e8d7bb5a68dfc5fc26f03c9d9317a95ee2af458c7f12c": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.381721547337431,
+   "older": [
+    {
+     "pool": "0x99229a76b22c5842eec9d3a245911b36402581698ec7734a4aee952bc892d3be",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x0179e754410035bfda2a96dccfc41a5a5ad6d4dae1616b38b18658c7cd55db23",
+      "block": 60851561,
+      "blocksAway": -9251,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x99229a76b22c5842eec9d3a245911b36402581698ec7734a4aee952bc892d3be",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xd561d1ab88e190c1312a3c74fecfb1fe06dece6db322adc5fcaafe9db1b12eb9",
+      "block": 60854290,
+      "blocksAway": -6522,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x3a756719c8fdfca76e2fb0d8dd0d60961bb142e148d1acda677df21200154475": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.2345787131602128,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x5920499f6ecaaff8992a68383de3486fb5cf845c2dc963e6a633b29ed6eeec17",
+      "block": 55261117,
+      "blocksAway": -2844,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x175e416809f4acf6cec6286633b0bec3b431d0467c21463cfaebe89c2364ae33",
+      "block": 55255013,
+      "blocksAway": -8948,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x6e959df8dd08f0ea35bd7a61008e091c72b09d1ef0ea35ab6bfa3e4e90628dda",
+      "block": 55376407,
+      "blocksAway": 112446,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe6594474d0ad0f97e031ba9d56262dbd524ed19a4f1f6fc70f944652b843541b",
+      "block": 55441959,
+      "blocksAway": 177998,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x3b7f867b1f5b2b050e6a07fd00c5c62754809b6cca29b72ea53ef954d931a56b": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4.7187272209274544,
+   "older": [
+    {
+     "pool": "0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xf98cdf1f9d96f0fcad2b7f3bc6bc19274533396a2cdf52a3625d327a09f68170",
+      "block": 69036595,
+      "blocksAway": -13,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0x3ddb142a656840126aaa4395ee672333527639c2464a018a4c82ff40793c9e5d": {
+   "cls": "NOT PROFITABLE",
+   "bound": 3676936.2154809297,
+   "older": [
+    {
+     "pool": "0x263dd54f58cedff35c85a98a61fda06f3bba55a567de33fe9f884d851652e37a",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xff29b12c0c0ea3e8a9dda98758bdf313d407cc3ff79438419d81da529f26c652",
+      "block": 77041185,
+      "blocksAway": -18079,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x263dd54f58cedff35c85a98a61fda06f3bba55a567de33fe9f884d851652e37a",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xa2bc0f88e3e3a55e5079241bcbe15632ffe781bf1ee730e9081a5d41c6fbac2b",
+      "block": 77037492,
+      "blocksAway": -21772,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x44afa2431d98d3940e3c0c2bf9a80ee86b7d76b822cbd54ce2f97ddc64058897": {
+   "cls": "NOT PROFITABLE",
+   "bound": 8.494077875217638,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xce8202ba7882287788b377083196be76de0ccbfcbea008bd1336122e422b9a40",
+      "block": 57590149,
+      "blocksAway": 52,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x450b2ab2965ce70b267f31157dbcd4086a88226af98261cc64c87fbce6780d03": {
+   "cls": "NOT PROFITABLE",
+   "bound": 50386.15679113624,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 39607,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x5f6834ff04cac15088bb1e1880a83009daf92c7865ee9d557bb1d12185d4a8c5",
+      "block": 66428122,
+      "blocksAway": -38656,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xf3fe0b0eb1a65238a6fbfa28b28eb94e525f2d924e46d73ed0bb65c983b96b32",
+      "block": 66467661,
+      "blocksAway": 883,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x1953e7e5b5259f6899d8bf0006b0adfc93cc259c8fc00c182e154e93e7040dd1",
+      "block": 66466891,
+      "blocksAway": 113,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x93c4266885f7ff0f71392120ac5d146d0fd1c1684e9db28517acfb56e6cd3fa8",
+      "block": 66450865,
+      "blocksAway": -15913,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb65b912b3450d86e02f29199a10280b314dc9f25cc8ff4e50f6f65ef01cd6da5",
+      "block": 66474737,
+      "blocksAway": 7959,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x48cb3198a613270e782f89d0a31193f9354aeee894a8cbbbe2dc7f69cd1be8a4": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.3146860000035825,
+   "older": [
+    {
+     "pool": "0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x397f7aaad6c521b95b3b9e09b66e7ac3000ab090d3c9c524952a203b3a3dfe5a",
+      "block": 68807246,
+      "blocksAway": -161,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0x48d855e8c35cf81a6f189ecb475030a6169dc9b5fd1cd6bd7fe6269330253a14": {
+   "cls": "NOT PROFITABLE",
+   "bound": 18420.011015012908,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x1c5218907343fc90866ec1028e76b996df4d46459ba5ba973c7ee7c73a994411",
+      "block": 61099275,
+      "blocksAway": 23800,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0x49f881a8b127567b89247f61f27f3ea0fb4688584a4c822685994da982f288a2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 27.77822614760073,
+   "older": [
+    {
+     "pool": "0xbff8ce65480228cfc7b4c4e1b28e1e811c8bdf510d131c9028f3c4cb8271b7bd",
+     "hook": "0x59f39091fd6f47e9d0bcb466f74e305f1709bac4",
+     "zeroForOne": true,
+     "error": "0x8417d16e",
+     "real": {
+      "tx": "0xf3005e212974d7bfcd1026f5e91e2a637c5af44a0fa65cf3c2fec95bcda79318",
+      "block": 57623914,
+      "blocksAway": -3,
+      "caller": "0xe143175ee1e7aee3639c08f5e57dad0d9e964eb5"
+     }
+    },
+    {
+     "pool": "0xbff8ce65480228cfc7b4c4e1b28e1e811c8bdf510d131c9028f3c4cb8271b7bd",
+     "hook": "0x59f39091fd6f47e9d0bcb466f74e305f1709bac4",
+     "zeroForOne": false,
+     "error": "0x8417d16e",
+     "real": {
+      "tx": "0xa7fd5b6eaf75bc3bff5248bfafa9d4131c38e57f5e68ce2ffa02dec28ea33079",
+      "block": 57624008,
+      "blocksAway": 91,
+      "caller": "0x59f39091fd6f47e9d0bcb466f74e305f1709bac4"
+     }
+    }
+   ]
+  },
+  "0x4acc6a2b2b7bb22e310f49a559a4c76405980309a5cebdf70886f90bae0e3e91": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.52930566502915,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe42130cc3f6f84a0397f12ba47d330c2a0e13471a2d572a519a0f7e7243e06a7",
+      "block": 53470725,
+      "blocksAway": 337,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xd50aaac13e9c436a567dc548f25c52d9ac01784573b1144e5cb4df31ac603f88",
+      "block": 53470434,
+      "blocksAway": 46,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x4b90002d94d12dc87c7788330205a3bee89b006a9ac0fda2c956058bbedbd6c3": {
+   "cls": "NOT PROFITABLE",
+   "bound": 20481.601942535355,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xe27c9b4acfd8dd92a06a3e00d2807a786b4bde9bbb0d165790154914904eb2f5",
+      "block": 66089965,
+      "blocksAway": 69422,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x038b950b8996202ebcccb5c3dacb2cdcae23b3c07dff1284f4c0c835ed0f9200",
+      "block": 66019582,
+      "blocksAway": -961,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xc57420704e7566b41db70e223cd34aaa7e7a944a8bcd1d44dc5ca468297f3dba",
+      "block": 66021240,
+      "blocksAway": 697,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x09d61849581a9e8cc96a24b664b37cfc5015dd7cc10fa363705ab0b2e7c56505",
+      "block": 66007192,
+      "blocksAway": -13351,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xa325881067e12b6f63aec1b83b78bf21b145c48c7ac51ec0505e1c508e056bff",
+      "block": 66020724,
+      "blocksAway": 181,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x4bbb2da97181d8de8fdd2ee9fcc5942eac2fa339f4c3f94a004d0576a293a1de": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.658654400755626,
+   "older": [
+    {
+     "pool": "0x451015c31d1de2f9f3b5a47e49763e7da73ec150aae61e0ea66716a553e870db",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x6d99f1c10e5fae1873478ee1c095dc18a94530b32c3df1937c8dcf0e1dc1680d",
+      "block": 77287251,
+      "blocksAway": 23551,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    },
+    {
+     "pool": "0x451015c31d1de2f9f3b5a47e49763e7da73ec150aae61e0ea66716a553e870db",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": false,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x6d99f1c10e5fae1873478ee1c095dc18a94530b32c3df1937c8dcf0e1dc1680d",
+      "block": 77287251,
+      "blocksAway": 23551,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x4bea2096154610603a324d50f2c87a4de8ca2769861a4a3a3a74fefa81fca3c9": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.6575109999999714,
+   "older": [
+    {
+     "pool": "0xb7d105e1e1438a15080cfc48c983bc30a7ccfd77ce9da37c9a877466af3e713e",
+     "hook": "0x71624a43ca4c075b87832ef91d8e35347344a145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xe5b6d9f6ba56aa672a32150ee9130de83ad732157c19d1fbace3b1674d117198",
+      "block": 67790402,
+      "blocksAway": -14,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x4c3ea6352e2ff4a52605fc31442ee20a3dc977d30e912864a6e276d301923983": {
+   "cls": "NOT PROFITABLE",
+   "bound": 36911.149989313744,
+   "older": [
+    {
+     "pool": "0x6cec76b5c78ad8361a9699061d579cc3758b49312b47f4cb934bd0e5438db508",
+     "hook": "0x26c51717320c4ceca144bb0b8d93458235e6a8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -372266,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -372266,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0x4fdd0d036d7141eec736f49c0d522d5aeb3f032ddfdc19352b565b9e194fd019": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.4821663385433512,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xeb227a89fbf4b5a3afc70b97069965e78157473acbddc8db3ea4368f548feadd",
+      "block": 54375118,
+      "blocksAway": -1116,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x451d2b48a60d9e2cefc72c834e1d930df8fd4c985be827454c9a167f69df1129",
+      "block": 54381519,
+      "blocksAway": 5285,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x5050427b7c0fa1f6234e8bc7a0a86f599e3d075a7ecd59d4d427ea381c816d2a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 7420.000000002639,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0x1fb08680fc8930ca70d134798bcb9964ce53018b9d63308052e7bddd249d0e58",
+      "block": 53414876,
+      "blocksAway": -8548,
+      "caller": "0xdb7dfc2091531c5cbb04d4ddc5a630943c9882df"
+     }
+    }
+   ]
+  },
+  "0x562bce974865f273310089479182d8cb6595bbfe490fb421e9bc361fbf037c0f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.9673512266788845,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x138b8658516a97e9bce2a6e4562f686fa71b694e1a12b508a0a70ddae73ea5cb",
+      "block": 53359182,
+      "blocksAway": -308,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xb84e6e72404c168a43b9a71ae68be92d94c4f09dbb9cc4af86042e7d1699dcab",
+      "block": 53359461,
+      "blocksAway": -29,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x57c6fcded0c62bd0b45f840f029f3c3ef67f676e29c70c60ee0c3036fa2c42b9": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.047755999999805045,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x1076e352e473d8a55853751c729c5b547b678c423bd34fd62ddeb0ad4a5d8beb",
+      "block": 53522283,
+      "blocksAway": -417,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x7cd11c6c8d87bf4918b494688a3b589c88726f3461e945d0007b4472dcdf4cc2",
+      "block": 53522941,
+      "blocksAway": 241,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x58020296cc5ddf3aa48419936e2b1b79d7a0e8b0e371f88ef2ad21b6068979fc": {
+   "cls": "NOT PROFITABLE",
+   "bound": 9.317672214586946,
+   "older": [
+    {
+     "pool": "0x4d71cf00d24c0a9d9a7627152868a654ec2b663c2fcda1511961dff59a4191ea",
+     "hook": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x83e4d40a207740c206b977b907d59e4e2636feb791d395c61e1e83d20a763677",
+      "block": 76499637,
+      "blocksAway": -212362,
+      "caller": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc"
+     }
+    },
+    {
+     "pool": "0x4d71cf00d24c0a9d9a7627152868a654ec2b663c2fcda1511961dff59a4191ea",
+     "hook": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x83e4d40a207740c206b977b907d59e4e2636feb791d395c61e1e83d20a763677",
+      "block": 76499637,
+      "blocksAway": -212362,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    },
+    {
+     "pool": "0x8e05f4444914d1f47f80d287a13819a4d681816aa343d84b170332ab0b82b14c",
+     "hook": "0x4ef3bcd45b0224fcfc2d0efb45110bf3e01628cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x05be4d84b0b44d69295cbaac39414ea82ae5dad7defd4181893700704f99335d",
+      "block": 76628994,
+      "blocksAway": -83005,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x8e05f4444914d1f47f80d287a13819a4d681816aa343d84b170332ab0b82b14c",
+     "hook": "0x4ef3bcd45b0224fcfc2d0efb45110bf3e01628cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xdca680832f05cac2be8af8eb8aa6b700ccd9374ed4c6e15db0517e708c4a997d",
+      "block": 76635912,
+      "blocksAway": -76087,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x58920487851b98f2c10855dd7f30884ea0cd79b3f5f134ec02e57d283a9ba4ca": {
+   "cls": "NOT PROFITABLE",
+   "bound": 198.30326554160766,
+   "older": [
+    {
+     "pool": "0xe66e3fc16c25d4a46b7e330a0bb0a1707ee9d2d110af76912b2d707da1893ae8",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x81d139dadf2747c2198f3e190be79f4dd240623ee49dd8dcba781444792106df",
+      "block": 53344035,
+      "blocksAway": 412,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xe66e3fc16c25d4a46b7e330a0bb0a1707ee9d2d110af76912b2d707da1893ae8",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xfdbee008b384431034fa7de19d7ac0bd4ca383c90ff5f62a849711ff4bffc90b",
+      "block": 53365428,
+      "blocksAway": 21805,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x5b967c84eed68fd13130e27e7b64dd93eb91a2d51a4f6e8f2d1cde052447398a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 199.9999990863103,
+   "older": [
+    {
+     "pool": "0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4",
+     "hook": "0xd33398d46cb5749c7319ae1fabc498cdeb0f0fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xcbabc22867df6c60e506e481c6b5ed2b2be3f9cd0f3e0a1d947d93f45434257b",
+      "block": 74542178,
+      "blocksAway": -1424,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4",
+     "hook": "0xd33398d46cb5749c7319ae1fabc498cdeb0f0fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x1bcc2ada335a554ef99a917c3d677ace859527c7c17b83ae7d85d1baf6278aa1",
+      "block": 74541685,
+      "blocksAway": -1917,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x5cefc33671345b5eb9ff8772bb729550224badbad8a5d70531b77c61b2c772b2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 30.00000000005985,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x0ab1e2b7c493a2d3b82c3d6a1c2c6ccb2f8bfb75b87c266b3ef1d5b4a9563a20",
+      "block": 53394883,
+      "blocksAway": 47,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x5cdbd1994bcff8c445a9a2bee6afa5aab90d01b75808e109a502944ae0f6ec3c",
+      "block": 53394645,
+      "blocksAway": -191,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x630d9939e596c670421a816569c0b90bc1fbc96cd8892c40eb88843d1cc32a1d": {
+   "cls": "NOT PROFITABLE",
+   "bound": 13880.665012579599,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xd8d0026c0a9e8a2736c2c9bfcef1aba896dec1a455a5c50c792c3c7fa3da7ae5",
+      "block": 75914322,
+      "blocksAway": -106964,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0x66a30dd7f5240191f03fb2c15a243b1c63feca3de72efa810637f02946d55eb2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2000.000000002025,
+   "older": [
+    {
+     "pool": "0x8bcae0a075c3e9478b7d7ed0cac997780f855d532fd1c1451cc4209e508dc938",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": true,
+     "error": "0x",
+     "real": {
+      "tx": "0x612af0c946157478306a9e8a51f2b6ddca1165905582589624aabe540cad4766",
+      "block": 67144681,
+      "blocksAway": 269708,
+      "caller": "0x066047b8798b2769aef52ac1acb5fb1c9f4a1d81"
+     }
+    }
+   ]
+  },
+  "0x68f634232a02d64af97a0348a354a9d961c2ac9d71219345be163a59ba15a257": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.10373689740030659,
+   "older": [
+    {
+     "pool": "0xb20c492c7b3e7b66c540aa73f2f5e28f77e1e1e7332fc93744ed014f32540d6c",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x19fbc706631c3d7042f0bd1cc07fc2791f1c2c8f3acce54092d1693608dfc1db",
+      "block": 57087159,
+      "blocksAway": -162,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0x6ad95c62831b04cdee72c8c51b59df01c93c48602ffd80f535097e64aadbb035": {
+   "cls": "NOT PROFITABLE",
+   "bound": 13795.247925484375,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 371524,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x5704ef624276606bdde26f9c6a62407d75b6c24fa322752ffb9829979a790170",
+      "block": 66099032,
+      "blocksAway": -35829,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb693a6776ad4ee5eb081a9bfcd1701a7d09fc1a9d45441dd2412cd2fc79f15e0",
+      "block": 66134793,
+      "blocksAway": -68,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xe5f07315c1bb5b91207892ff4d27a9d5546ae25fd7d99739f86c2561b5df8b56",
+      "block": 66133704,
+      "blocksAway": -1157,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x90c8d9d14f6b2e2bec50894cc9a74e9c8fba000023e81b6b199e82d82188f552",
+      "block": 66183613,
+      "blocksAway": 48752,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x9e5433ed4553846476e536a706cd784bf5013e1e24f8d5d353fd7dea692b9a14",
+      "block": 66125196,
+      "blocksAway": -9665,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x76147790b05902212c497445bd4fefdbd40456487fd31606ee5b870d55084292",
+     "hook": "0x5e178bb3407f80f29f542129853244e7ef409040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xe6deaf30ff6a6742f3507f27d9b3e387ef958759e2ad11d43d4f66a4f46c80a1",
+      "block": 66084373,
+      "blocksAway": -50488,
+      "caller": "0x066047b8798b2769aef52ac1acb5fb1c9f4a1d81"
+     }
+    }
+   ]
+  },
+  "0x6e78e11a7c7bd9f1285b41221357266d77c2c348d1d3032564c722bc382d6992": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.39314085570329316,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x196dc479fe8c7c9bca7b7cee9f0285eba5502b069d479f1e5a7a3c4578d4560a",
+      "block": 61886481,
+      "blocksAway": -168,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x8c034fa052a09f3f7057fdaaddc1f7ed45c80996597ef077cf236b8b5b6c52de",
+      "block": 61884257,
+      "blocksAway": -2392,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x6f6b1463413a52d3a6f5fea79177e6cce540f2b12efd25f4e4b8bdb1c9106541": {
+   "cls": "NOT PROFITABLE",
+   "bound": 189.36886895105894,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x6b81045691cb8c8c88ebfbad2de79cbfb9080861540de43c6725c07420f6a0c5",
+      "block": 65484413,
+      "blocksAway": -291435,
+      "caller": "0x8bb01d7b56200cf3de76054dd2db30a5ced77e31"
+     }
+    }
+   ]
+  },
+  "0x6f89c493922824cde074bd4b74b9667787fef643db6df33cf9d0a056733bc32f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.09865413802611252,
+   "older": [
+    {
+     "pool": "0xaebb28af779ea5e173d73645679f52fcfe942feb8d4855b323b4f6507f3aae1a",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xa78317e9e720c8f42a381119aa0f9039227852fae57e78e52e39b299948edfc4",
+      "block": 57461464,
+      "blocksAway": -162,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0x71d5f85849c84ae69352e3c871f7bb991e75bef7528c6a45bb525a99e7d550a5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.13835399999974557,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x685e83069fc8fe15d27a9fd6f1e180e6c89169c2f51bbb6b439add3233054c5a",
+      "block": 60839233,
+      "blocksAway": -15082,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x607f2abba82f86de1be94b57b1e92aae6e34d853e3748b6d141971fd8ede190a",
+      "block": 60843280,
+      "blocksAway": -11035,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x67bb60281ed445a0fe9d94e8ba7fb673d809ba479456453cf570214ab37049bd",
+      "block": 60850862,
+      "blocksAway": -3453,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x7cfd47bdf4083200a603dd8f0ea56a1e26028f84ce4d96c1b80d872b71705364",
+      "block": 60849108,
+      "blocksAway": -5207,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xd68e3c8cb9e7e238eec747a7f49c5c3d93a2e8e0d096caf61e5e98d3ca8fe871",
+      "block": 60844028,
+      "blocksAway": -10287,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x4435aa27b37fdde3bd739d19a7fe0259cc22bfa6ab748ea711cb75bce99ffac8",
+      "block": 60850466,
+      "blocksAway": -3849,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x72470537772c59e8d47aab43721ae2f32eda66168ee075f1c3a71e9e0192ce83": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.7196279209093983,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x8a0df9d96984042a66b4e01df589dcb1e9f278d133e5de26b2f0a8a908d07de6",
+      "block": 54824298,
+      "blocksAway": 9522,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xc85962de267e25068f138880276cf838f019574b2c7a90ee8573998a47be8fe5",
+      "block": 54814545,
+      "blocksAway": -231,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x752b8c6f536ab703836c05bf3b46d3629e587143d8e09320368878013131aedd": {
+   "cls": "NOT PROFITABLE",
+   "bound": 40964.54083271449,
+   "older": [
+    {
+     "pool": "0x6cec76b5c78ad8361a9699061d579cc3758b49312b47f4cb934bd0e5438db508",
+     "hook": "0x26c51717320c4ceca144bb0b8d93458235e6a8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -372789,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -372789,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0x79911a8c8d7889462a2445a438a7cdbb25609ec93f059dac1fe1deb3b0011f02": {
+   "cls": "NOT PROFITABLE",
+   "bound": 256.07791392964447,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x2ab3aa8959c64842db8721ad319d250fb8729a67994f183bde3ec4b811431fe9",
+      "block": 69613625,
+      "blocksAway": 168326,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x9136d2408ad6eaae1e2ee5b88b395107b64440348630906b8bca9907ebe4157e",
+      "block": 69459366,
+      "blocksAway": 14067,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x8567e0c86eb77be145ccb263a23f4cb19ca262e895a42826b219fc7939ce3a3d",
+      "block": 69427435,
+      "blocksAway": -17864,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xd08168ed13588e53fe45f70f3d941bcdacddca827cf9b2bf31e77a17bd4a35b2",
+      "block": 69402633,
+      "blocksAway": -42666,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb9ddf7836387f0d334fd9f14bf2f1a4c6fb0be4a9a2dcce21779dab9976ac21e",
+      "block": 69238058,
+      "blocksAway": -207241,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x79de0420ceee7dc467eec3b3136f86de53041bbc0f51e1f722d8674b90c6f2aa": {
+   "cls": "NOT PROFITABLE",
+   "bound": 19432.970985119475,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xe27c9b4acfd8dd92a06a3e00d2807a786b4bde9bbb0d165790154914904eb2f5",
+      "block": 66089965,
+      "blocksAway": 39219,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xc2b93ee5318c71912b61ad70131f8e9cb0e11b040a62f9ab0d8349c61337860f",
+      "block": 66051580,
+      "blocksAway": 834,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x0d63f6d4ff57e53105dba589e82dd586ac6b2710386ac4417ab6ef35ebc1d93c",
+      "block": 66050926,
+      "blocksAway": 180,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x09d61849581a9e8cc96a24b664b37cfc5015dd7cc10fa363705ab0b2e7c56505",
+      "block": 66007192,
+      "blocksAway": -43554,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb8ac4eaed91ea6083972294738283544a348d750750a6bbf802598d43eae64af",
+      "block": 66038756,
+      "blocksAway": -11990,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x7a832bbfa5c02ebd2041395302b7f04e83d76ff1360aeaf7783b9edb2fb78ccf": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.8535984343190908,
+   "older": [
+    {
+     "pool": "0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x09dbcee78f16a52530caa59c37760a789542b3de0c016d092260dc10cf8b570f",
+      "block": 67303439,
+      "blocksAway": -42,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x7c358b6caa803c6a7e57f3aef8b14da866d3bdccf44670153d14c366ba7b716d": {
+   "cls": "NOT PROFITABLE",
+   "bound": 11.798661930747759,
+   "older": [
+    {
+     "pool": "0xb2b03a532f1010a74d3646b79883307f55a49b73ef3acced1d378739fc643a76",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x12c9ba02c50a2485f9bcf5b22448507d0d9d944a74450d0ae900ace828359c15",
+      "block": 73087695,
+      "blocksAway": -29121,
+      "caller": "0xe169d2c2bd72d28a00c6502651986f88b46c8bbc"
+     }
+    },
+    {
+     "pool": "0x7be67333a4637b871cc2d6ef06ae66f146ebb250da3ac5e26db4ca7df6052056",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0xc51064dccfd8be79b2d32de629863a3dcc29c9a197d9d0051bfbf714955d1273",
+      "block": 73102338,
+      "blocksAway": -14478,
+      "caller": "0x0000000000b61d135217fce01572f6c7c063799a"
+     }
+    },
+    {
+     "pool": "0x8526a09c5f2eb8c97ddb17ed6e0df3e33e089546b0585fa78ad1d50cb5910e70",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x1593196e4899622b54ad34c89e587b1e9d49424011ef70913788111dad9d68da",
+      "block": 73102250,
+      "blocksAway": -14566,
+      "caller": "0x5cdc0f0fa28e0bb05893a4558c988e2bdce438e1"
+     }
+    },
+    {
+     "pool": "0x3649a1bc7e19f41a14e7c1d4b0cdf15fa81f281118c06f5f8682bf8d2cf3dd01",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": false,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x3979da89bf61025ed0df4e68c2e05f35b930ceacf940276901bbe240461e88fc",
+      "block": 73101797,
+      "blocksAway": -15019,
+      "caller": "0xe7665b68a80e05056914aa1819ad536da66260c5"
+     }
+    },
+    {
+     "pool": "0xc09b4c26614c825e798b36f0400decf699df6b366e9b2f9fe28725e120e3ffac",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0xfe21acae14d7d3392d39252c94775b27206596d594984d6333da188eab1604fd",
+      "block": 73101797,
+      "blocksAway": -15019,
+      "caller": "0xb0e8c11541904a0a6520d2bf73dc00c3a4334351"
+     }
+    }
+   ]
+  },
+  "0x7dace880002f0ea584773340d0a6b18a2cadc181a08211c5d7e586857a6488ff": {
+   "cls": "NOT PROFITABLE",
+   "bound": 8.210764576323434,
+   "older": [
+    {
+     "pool": "0x99229a76b22c5842eec9d3a245911b36402581698ec7734a4aee952bc892d3be",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x8ca7192af411f2ebd0950aac353d43f3072938b6d2b24dd3142052574881fac8",
+      "block": 76087991,
+      "blocksAway": 8927,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x99229a76b22c5842eec9d3a245911b36402581698ec7734a4aee952bc892d3be",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x3e1c25697a36fd5f2095ff3964dd899e7470ecd4d576e0374351d0e611aae4af",
+      "block": 76077788,
+      "blocksAway": -1276,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x7e6bf58cd193786498b6e3a5172d1e4e447698d3b33b5eb6e43dd97dfcfb3708": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.14391386597599237,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x33d8b90c1e52a4f94ab2b7aefe2ab2043268e50fc9e4f99297af0175716b33ac",
+      "block": 58374352,
+      "blocksAway": 180,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x7f3f0b499e9b15341ad98cbaf2f91c93ac290a303fe7d5f424fc390b3d90ea6a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 5.991561542067623,
+   "older": [
+    {
+     "pool": "0x06dd937d3945caaf6973122757ab22b0a1822bdef977afd51f4440d836782a83",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": false,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x7f514f53950c30a479807706dfa18d96a2a9233cfb70558125d757a82154cd40",
+      "block": 76849303,
+      "blocksAway": 961,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    }
+   ]
+  },
+  "0x7f97405d309cb835ff59d423b939a9a9e4c374af9fb893170112eba11b2dafb1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 113.90468957986897,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x17798aee40e7312c97158af6d8aba566de6bfc566c11d2f5b666e85de084d413",
+      "block": 67470236,
+      "blocksAway": 324765,
+      "caller": "0x01272bbf993c403d65d8ad5505662a5df083fe34"
+     }
+    }
+   ]
+  },
+  "0x81c499f12d615a1acddf96b9f41645477e7e3801bce927326d51c0a3119f529a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 9.626115752156695,
+   "older": [
+    {
+     "pool": "0x4d71cf00d24c0a9d9a7627152868a654ec2b663c2fcda1511961dff59a4191ea",
+     "hook": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x83e4d40a207740c206b977b907d59e4e2636feb791d395c61e1e83d20a763677",
+      "block": 76499637,
+      "blocksAway": -212314,
+      "caller": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc"
+     }
+    },
+    {
+     "pool": "0x4d71cf00d24c0a9d9a7627152868a654ec2b663c2fcda1511961dff59a4191ea",
+     "hook": "0x9e9bb6fe03c47711e99db9b10a3361338d63e8cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x83e4d40a207740c206b977b907d59e4e2636feb791d395c61e1e83d20a763677",
+      "block": 76499637,
+      "blocksAway": -212314,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    },
+    {
+     "pool": "0x8e05f4444914d1f47f80d287a13819a4d681816aa343d84b170332ab0b82b14c",
+     "hook": "0x4ef3bcd45b0224fcfc2d0efb45110bf3e01628cc",
+     "zeroForOne": true,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x05be4d84b0b44d69295cbaac39414ea82ae5dad7defd4181893700704f99335d",
+      "block": 76628994,
+      "blocksAway": -82957,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x8e05f4444914d1f47f80d287a13819a4d681816aa343d84b170332ab0b82b14c",
+     "hook": "0x4ef3bcd45b0224fcfc2d0efb45110bf3e01628cc",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xdca680832f05cac2be8af8eb8aa6b700ccd9374ed4c6e15db0517e708c4a997d",
+      "block": 76635912,
+      "blocksAway": -76039,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x8463547701502c933ac96518b5efc8800b42f870536359004d164e74cb581dc3": {
+   "cls": "NOT PROFITABLE",
+   "bound": 299.999999713477,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 289580,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xe507366dc30b7654819108750d9fbda6e2d9c44b5987ca6d238911638166dcab",
+      "block": 66215679,
+      "blocksAway": -1126,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x7a30ffa81bc98de796cca45ad1827316b268c7d6e537dd1d5169706dc3dd6d73",
+      "block": 66217959,
+      "blocksAway": 1154,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x6b411c201e33dd6a693ba4f30fbecffaf70b34b04624a0a64cff60053fb89ec1",
+      "block": 66217364,
+      "blocksAway": 559,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x00409ad180dfd3cdd072d07426536449acd0e2a52eb92f7accf15a21b20aa55e",
+      "block": 66232625,
+      "blocksAway": 15820,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xa5007290ce6694f2515f739c2c6817ae90537cec9ec055f2ac123753a9d2d7e8",
+      "block": 66210265,
+      "blocksAway": -6540,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x76147790b05902212c497445bd4fefdbd40456487fd31606ee5b870d55084292",
+     "hook": "0x5e178bb3407f80f29f542129853244e7ef409040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xa174bf15a0d774ac82705bfb1944949b5d09f485feebf434b4b0232268dd4768",
+      "block": 66268584,
+      "blocksAway": 51779,
+      "caller": "0x79f630cc1f3b0c686913920b39c559a5d89229ba"
+     }
+    }
+   ]
+  },
+  "0x85cd7795e61cb4e667ae775bb8eb79e242cb5c8ba3550c15e019dc812cc0d74f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.14654770906070877,
+   "older": [
+    {
+     "pool": "0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573",
+     "hook": "0x3b90e73fd0344d6d455ac246abc62981fa3da145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x1ee1daf40e8c0db798d848ce97ca7cdd3e89b5087328a05dc943ff9bbe3f1ae9",
+      "block": 70150164,
+      "blocksAway": 65,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x87769437805c6eb89dd6cb851bd1780506a90bf73ff758325e92a50332dbcb41": {
+   "cls": "NOT PROFITABLE",
+   "bound": 24091.99999958006,
+   "older": [
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x91021e8c18447e29d0bb7f142d79e9fb71863bc0ba2fea095c4cd057ce3fe739",
+      "block": 65435252,
+      "blocksAway": -119392,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xc710703b5ecbea97cf02441c45826f526d36699d680e4c311378a12689f0b44e",
+      "block": 65265204,
+      "blocksAway": -289440,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xb858705c71b9c932047c117ec141a7ff7617a05c48b647caaf092802614b6a0c",
+      "block": 65604393,
+      "blocksAway": 49749,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x134793e52f6fc5b49e0e52dfd2264c2cc8e581102fc1bcc86f15116987b60112",
+      "block": 65550415,
+      "blocksAway": -4229,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xdf50bb78aca0e446209074cab3ce55143bb1f906a3966f26b82a99ee27d62bfa",
+      "block": 65558712,
+      "blocksAway": 4068,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xe8a26a9940c4a111be6ff45e2ea454e36feaec105607cb0001ffb38c70d1ed8f",
+      "block": 65557152,
+      "blocksAway": 2508,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xcc7788bd7284c122c9a4c87ca447f587787a2f42c1aea4e5b79916db4ae140de",
+      "block": 65550327,
+      "blocksAway": -4317,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x69e13226fc3d021542abf8391718d0f7897f5b9ed9a151b14545081002ce929e",
+      "block": 65558232,
+      "blocksAway": 3588,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x87c0558ac31c0baa251c7da877a6c1d1090839f186e83178c2804cc57df3f661": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.16983856653860738,
+   "older": [
+    {
+     "pool": "0x292ca36fd56808ee18e5103c7da642eaa52b000d7448a000ce480346fb34fbe8",
+     "hook": "0x15e5e7206c661a1e881f5cd33a94eaf2328fa8cc",
+     "zeroForOne": false,
+     "error": "0xcb7c20e6",
+     "real": {
+      "tx": "0x46e5c1c4b5994b4a08f034b12b4d63884e6b4439844249091a75a2e049009867",
+      "block": 53587854,
+      "blocksAway": 109,
+      "caller": "0x5b72fb06358327acc7657295e8f37e42cdad78b1"
+     }
+    }
+   ]
+  },
+  "0x87f729d58eb5564dfe88f804338046f4109d3eca2375af59fc91349532c85f0b": {
+   "cls": "NOT PROFITABLE",
+   "bound": 18387.138301541247,
+   "older": [
+    {
+     "pool": "0x263dd54f58cedff35c85a98a61fda06f3bba55a567de33fe9f884d851652e37a",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xfb76e22e733c2da78c7b42e1051e4934dcb15a43a3d398571e72138b88245275",
+      "block": 71266016,
+      "blocksAway": 297389,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x8a7f378a0ffc924058b963b06ed016baa7e324a33024a6cc77c3abe38ae5f087": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.7200771556384069,
+   "older": [
+    {
+     "pool": "0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x347546aa1391f7cecd1e49c417c97a03f4c6b5e8fa5d338fe5576c80e70f0dda",
+      "block": 69071411,
+      "blocksAway": -426,
+      "caller": "0x5cdc0f0fa28e0bb05893a4558c988e2bdce438e1"
+     }
+    }
+   ]
+  },
+  "0x8a9e6bae50b1020f6bc3bd6e4c2f277e5fe304334183f4ac42ac470438d72811": {
+   "cls": "NOT PROFITABLE",
+   "bound": 9999.986695193475,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 273119,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xc3403a21e9686d18478f9d956c99d62f5293f3274d4864113863e106be756b09",
+      "block": 66241126,
+      "blocksAway": 7860,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x9838b67adc6c74dfc35f67ca1c1be347cd954fd17e54c0008184f33b885f9a12",
+      "block": 66234001,
+      "blocksAway": 735,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xd8ce9615d467b364f511ac8203fa2900728849975f92a3ea0f1a672549cd196f",
+      "block": 66233747,
+      "blocksAway": 481,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x00409ad180dfd3cdd072d07426536449acd0e2a52eb92f7accf15a21b20aa55e",
+      "block": 66232625,
+      "blocksAway": -641,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x887a97c66efa090bb681230c4a0df9d42b4554056d0172a5c1f0421be658df15",
+      "block": 66236852,
+      "blocksAway": 3586,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x76147790b05902212c497445bd4fefdbd40456487fd31606ee5b870d55084292",
+     "hook": "0x5e178bb3407f80f29f542129853244e7ef409040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xa174bf15a0d774ac82705bfb1944949b5d09f485feebf434b4b0232268dd4768",
+      "block": 66268584,
+      "blocksAway": 35318,
+      "caller": "0x79f630cc1f3b0c686913920b39c559a5d89229ba"
+     }
+    }
+   ]
+  },
+  "0x8bfa362fdea7fadd8590d8e0f36c996f9f62573b49444dd26aa91aca58f904d1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 51.83385092750159,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x2a62e2e61add84961502117923b3a12bf1bdb872f06a37417b7fbd4e86387188",
+      "block": 53510346,
+      "blocksAway": 461,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x890b49ea20d9a4ce184503b1309696186cda00e57dce0f2c32ad7d22afe58986",
+      "block": 53510791,
+      "blocksAway": 906,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x90148ba7f9f3e7cded679140ddaf809bff60d8bffdd32cf1d403f37b10663457": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.1814181610094816,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x6ad48ee2a8b6db2d3ad00861ff40391492b288e19082d59538757764758ac156",
+      "block": 54420589,
+      "blocksAway": -3242,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xb4728d82e68c5d80c2ceca53125f907273135dbf53355c12545b0865a8ab4343",
+      "block": 54422280,
+      "blocksAway": -1551,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0x90afe01a376484088cc16d0121a462a610c851ab555c2d621532dc1d9496e66c": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.293217139445071,
+   "older": [
+    {
+     "pool": "0x1c3fc3c43e05e710adf2617eb1cc0b12110b811aea3d6190ea0582f2d3c0ed54",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x209f514ec457aa154b0f08e8182ed9ae785b9b6eae865aa3e4f27d78df72e949",
+      "block": 76701352,
+      "blocksAway": -169761,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    },
+    {
+     "pool": "0x1c3fc3c43e05e710adf2617eb1cc0b12110b811aea3d6190ea0582f2d3c0ed54",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": false,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0xa066a537de89f43097c72064937209b749667f53a6bb449d1aa6d8fbe75df053",
+      "block": 76744430,
+      "blocksAway": -126683,
+      "caller": "0x0005ea38eb0a69d1253508ebdbdb9ea8cb26b5ef"
+     }
+    }
+   ]
+  },
+  "0x920e92585f4e4b9d5d907c93d88505d55247eab767f8c93c83871cb3e8ad5542": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.09869165812221468,
+   "older": [
+    {
+     "pool": "0x25e2739932ce80645c5967701c2f9df74c68530f4c8892e8b278ac01800e98a4",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xc62384c227db515b5ca2a0e56e9af130a86c3a4ae075e31d3315fd6526387e31",
+      "block": 57461295,
+      "blocksAway": -121,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0x989e2b6c2d141782dc075dc2011761a472f5bb4857fcf824c042dbd6e9a203ff": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4.828990344570826,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x3c3124234958b1005e7743c0d9f6ca8c3841dd8236a945b0d347473af643c107",
+      "block": 56868624,
+      "blocksAway": -743,
+      "caller": "0x5cdc0f0fa28e0bb05893a4558c988e2bdce438e1"
+     }
+    }
+   ]
+  },
+  "0x9d40eda01a45c2c43300ab08d595787faa46dffeb1f8dc0269d185411c6263e5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 924.7497506507058,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x2efa64bdde13f22a7db65e1d9a77272820c0075c3f3e5e34175ce8bf82881ae3",
+      "block": 59184316,
+      "blocksAway": -1140,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xff44b0ac4837db56a5c19867a2e13e92e8839b7007eada4c7f2daae3fb771192",
+      "block": 59185559,
+      "blocksAway": 103,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x96df0a5c8ef0694e86d69a1ca9fc317a6aa58bde0f0cb582d4c6e616ef8addd9",
+      "block": 59184113,
+      "blocksAway": -1343,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x7465244e7e4f7b3c817512c95bed2733329330cf64dd7f107dd6a08e15052155",
+      "block": 59185462,
+      "blocksAway": 6,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x623021e0b0efd0b37f2641311cfc14532d113d016f404042fc8ed46384e8a06c",
+      "block": 59185072,
+      "blocksAway": -384,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x9b20c01c4bca9190b8d1e4738ae2332f589ffb32eba81382a5b16fa06cc6773c",
+      "block": 59181359,
+      "blocksAway": -4097,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xa11c80b3ac27523bb9aa81a32b5f22a94c008007590b2d510544d57eb985ed4a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.9780212454062919,
+   "older": [
+    {
+     "pool": "0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xaca8bc49c87b7227ad4c8c0d14c510ae73aea437b643515568484483eee05226",
+      "block": 68715399,
+      "blocksAway": -408,
+      "caller": "0x5cdc0f0fa28e0bb05893a4558c988e2bdce438e1"
+     }
+    }
+   ]
+  },
+  "0xa120cd4b53d484fec064a96a1928bd6dc9d9baaafb55f341f8657a6fb970b8c6": {
+   "cls": "NOT PROFITABLE",
+   "bound": 5.837759144850823,
+   "older": [
+    {
+     "pool": "0x06dd937d3945caaf6973122757ab22b0a1822bdef977afd51f4440d836782a83",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": false,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x7f514f53950c30a479807706dfa18d96a2a9233cfb70558125d757a82154cd40",
+      "block": 76849303,
+      "blocksAway": 917,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    }
+   ]
+  },
+  "0xa1570ee0ee13ac31a501392a8cf9474bf26da1a0e8fb1c7091f7a59b0253e72a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 19998.256699981506,
+   "older": [
+    {
+     "pool": "0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce",
+     "hook": "0x6b9d4fafb166548e20c2d0d1fb180098a8808088",
+     "zeroForOne": false,
+     "error": "0xd39cf377",
+     "real": {
+      "tx": "0x234619fe6c5c484d0243a7f2f011ab8f33f35c82d038228eb932097ac3836718",
+      "block": 70825216,
+      "blocksAway": 374601,
+      "caller": "0x6b9d4fafb166548e20c2d0d1fb180098a8808088"
+     }
+    }
+   ]
+  },
+  "0xa1637448bc49d83ce8f434e05f0100c330276f8a637b0706fb5bce6393c8271e": {
+   "cls": "NOT PROFITABLE",
+   "bound": 10.063382830536257,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x4b7fe1e9dbd072d580b08fdd9640e0214baaf7d18a30214c27d4a02cbce71550",
+      "block": 55335424,
+      "blocksAway": 2353,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xea5a0cf0e49d9e3c3a9f1b94fd986a66eeeaf7f9442f7a1e6e60c0fc4daf9fe6",
+      "block": 55335702,
+      "blocksAway": 2631,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xa527ef02dbc8801ded5ff84a04e0069ff666e9967f5fa78c617a60da6994742e": {
+   "cls": "NOT PROFITABLE",
+   "bound": 11301708.277818274,
+   "older": [
+    {
+     "pool": "0x6cec76b5c78ad8361a9699061d579cc3758b49312b47f4cb934bd0e5438db508",
+     "hook": "0x26c51717320c4ceca144bb0b8d93458235e6a8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -360471,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -360471,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0xa5f3b915cf27c0e222b5504522d3bea11422927377566e64e07bc68eab6b152a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4.999999999375007,
+   "older": [
+    {
+     "pool": "0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4",
+     "hook": "0xd33398d46cb5749c7319ae1fabc498cdeb0f0fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x60dbc19358ade584d950ba218d71a75bef719a8d0aad3218517d695d658779cf",
+      "block": 67886779,
+      "blocksAway": -319,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4",
+     "hook": "0xd33398d46cb5749c7319ae1fabc498cdeb0f0fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x7b4a85ab7f01fc1d23a6e72376535983fa5726a0aad126709d1989e873580d29",
+      "block": 67887488,
+      "blocksAway": 390,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xa6466467dccb6c4c420b56fb4ce444cc9943154fe53916a112499fbd0d266708": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.159004540422515,
+   "older": [
+    {
+     "pool": "0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573",
+     "hook": "0x3b90e73fd0344d6d455ac246abc62981fa3da145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x8dc5a81e8e65b3015a9d4705b4c212a1eb5360b9bc5a13ff8ee1310cff2341d6",
+      "block": 70215319,
+      "blocksAway": -18,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xa7627d34f56346f83603931cf4da7b5bec47b69e2c9998af042632fc79263506": {
+   "cls": "NOT PROFITABLE",
+   "bound": 8.190080480146237,
+   "older": [
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x0aa4e2c67f2e9c265ab170158e62b5289aae29196dfbfd117e332be34d520f75",
+      "block": 53481439,
+      "blocksAway": 50094,
+      "caller": "0x7d6839415693801e94cdc4a7d732c9a3fdbbd1d7"
+     }
+    },
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xb066dca8db3d078e2876c282081238835ac993b96b7d365ee5190ef31f97d750",
+      "block": 53451588,
+      "blocksAway": 20243,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xef4d43083641f444fe6d7a756e5e39f103bdcf2aeb1466efa4ccc12d2aeb49a1",
+      "block": 53455731,
+      "blocksAway": 24386,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x16f3737727e6b96bce5bccb650b5561829e7f1da1a51cf87614f484a04748e69",
+      "block": 53429775,
+      "blocksAway": -1570,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xcdd46e5813cf521e070644dc5fe8fcf8d319185855a35612eeb9115bca9e3af1",
+      "block": 53431097,
+      "blocksAway": -248,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xa0a1ac78f7401ac1f258adfbe49782b4aba859a9a730a3b9523fcf6ce38d7bcd",
+      "block": 53431748,
+      "blocksAway": 403,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb9922b33f9a096ad717e691ae0643d8de50c66ccf744e2ab755c7694b5b8effd",
+      "block": 53431517,
+      "blocksAway": 172,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb72d747fc8e69faac778b64c673a84f0b5f432e56d39ff8dfd41803423f39840",
+      "block": 53431337,
+      "blocksAway": -8,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xaae2a0df5fa2353852bebad354ef25620fa3214aee6653c2b7f04bc9f59a1361": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2541.0915259604626,
+   "older": [
+    {
+     "pool": "0xe66e3fc16c25d4a46b7e330a0bb0a1707ee9d2d110af76912b2d707da1893ae8",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xc0d5f8b7679fd9e950fe5f4c928ebe097a6998bd8c7a9df52274a2a7432eda72",
+      "block": 55147188,
+      "blocksAway": 377128,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xac4095c41f3cdf85a78c08700c03c2ac44d5879f41f5c2d1d9be95caa95143e1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.6055088658915135,
+   "older": [
+    {
+     "pool": "0x0a5821c1e05feaa1be9d3c7a384c597da4b109bdd222539020e2ef00320af0df",
+     "hook": "0x5dd64ed2390bd33d20ba778990f9568b4c5cd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x4bd94cea741a2a516a44327452c7e3a7ef999e0716d0b82bf0ef22e1fd6ad91c",
+      "block": 53552222,
+      "blocksAway": -333874,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0xac57916b6fdc0a076a616f3c0ec33f081c7837e3d92bf72eb8719da5fb69e28c": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.2028339624804797,
+   "older": [
+    {
+     "pool": "0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c",
+     "hook": "0xbe224bc5be849bee322e132f6e20a18869baa145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xea226041fffd2cda444d9d17b0ebc2847f4fcd782857ade91d8005705d5df2fc",
+      "block": 70514109,
+      "blocksAway": -13,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xaca5277174b1216885f28d5122ebaa38976a053896392ec095b11255d9ae00f5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 16.18232900593694,
+   "older": [
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe8091be438c3b18b5e86b43ed61e2582981d93948380782694cc195b77a04d11",
+      "block": 53396904,
+      "blocksAway": -207,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x9f3ba35afcef14df45625e1a8807c28474d2c93ea7b05f28e69cbac4c61008a1",
+      "block": 53396990,
+      "blocksAway": -121,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xad02b4476a891613c6976bf1c92d5f2dd08ffbc0b8ed852151a4786b19961424": {
+   "cls": "NOT PROFITABLE",
+   "bound": 6.570966480124052,
+   "older": [
+    {
+     "pool": "0xb18fad93e3c5a5f932d901f0c22c5639a832d6f29a4392fff3393fb734dd0720",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x09c14ac349ff4e4276a830832eef84bd82b9eec5650237ce7940661f289adc45",
+      "block": 53443452,
+      "blocksAway": -4321,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xb18fad93e3c5a5f932d901f0c22c5639a832d6f29a4392fff3393fb734dd0720",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x89de07f8c3e6bfb4ee1a8c5811dae996d5f1a725168ba8fb37d4f39f1d0ac5a4",
+      "block": 53450490,
+      "blocksAway": 2717,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xb0f39cc9b9674d2f9e43406de469bb967aa97876b7cf07fa6d532ae36f46806b": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4.7324720846329305,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x2906bea4893ed9b98e7ec8f7d1ef9d32fbee3cecdec0725a0d06bb5e501bd967",
+      "block": 57987162,
+      "blocksAway": 51,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xb0f6f4ef55dbdd04bcd5e683f87893b0a3b1dc58c19332c3097865c5f86ec459": {
+   "cls": "NOT PROFITABLE",
+   "bound": 50835.969038718715,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 99340,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x483f80660f2132d583115bd279f8485c82c42ab0c8b346935f3a9fd903a4964c",
+      "block": 66427885,
+      "blocksAway": 20840,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x4d634e7fd760ca47d303e8ee44503d793a62fd54f19dec3a13b94f6167dbf3d3",
+      "block": 66408064,
+      "blocksAway": 1019,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x71119f71911eef165ccc0eb410d127a832ab8ad3d1cd6f19312c78a1cb914e2e",
+      "block": 66406572,
+      "blocksAway": -473,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x03cb6ca78119511b81f3f8929cb882d50aef42ed953791193749fd27e674cef7",
+      "block": 66394744,
+      "blocksAway": -12301,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x30c91e4f49f58e5c60795a953db803201f076fb3166edfbc97b7d1094308134f",
+      "block": 66411714,
+      "blocksAway": 4669,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xb280cf316134fe4e663f7dffd2add1c8e3ad4ec2db7c6528aaf0279449aa2100": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2029.6772994644139,
+   "older": [
+    {
+     "pool": "0xb33b65dc687447f40576306f29d196d85040b260b73f9dc049ecda864c52873f",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x227d2fb1dca5d5170f8784f32d6df80c9d1c12a641ab3f86f1585b76b3593972",
+      "block": 76481074,
+      "blocksAway": 774,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    }
+   ]
+  },
+  "0xb34d3e1ecaafdff00a67f6cd42b69bf0cbd37019432fad6617563af4308fc6c2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 63.53907968217804,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x09d2d489bacd83d26c9e01e4ad220420a9790b2fad166ba5906f3b1bcd7c6b62",
+      "block": 68462640,
+      "blocksAway": -6513,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe97b788b9d88a709442495cfb0a682b544888af6268593796b93893b6f522fb2",
+      "block": 68468837,
+      "blocksAway": -316,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x1ff0e27de5bbe8054f647f4843ab89964453934ffc985769ef4746230f681ddb",
+      "block": 68470244,
+      "blocksAway": 1091,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x9aac1ff9f831bbd5ba4b605f1378e79e72fc8843a3a98e440e114cabfb1e5968",
+      "block": 68469432,
+      "blocksAway": 279,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x007df1f4694bf1799cb7107baf09cae5c0c30241f29d9307910932a5ed78cafa",
+      "block": 68472192,
+      "blocksAway": 3039,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x0c69b33ac19996feee6b2baff8d7c69165a208e736ff671667ca49332fca5836",
+      "block": 68465610,
+      "blocksAway": -3543,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xb383c4d9718df33dac20b116232ef01243bcbf5241a58391f6a49ce6cb60a123": {
+   "cls": "NOT PROFITABLE",
+   "bound": 3136.583419705897,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x27b03220f75db583fa7546c6a828b1998f363f8fa98b5d28e7c867a71719fdbb",
+      "block": 74258814,
+      "blocksAway": -169648,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0xb3be96240b869ea0623154a06659bee2d4fade25f0871891d42fbf1b0846868f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.14440955071465808,
+   "older": [
+    {
+     "pool": "0x8a44d6bed83d01829bcc831af461db83a14fedfe5817df5bf51327d56eb508ba",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x166b3773abca63bb57dc982c1928ab1e4e2ec6fba23db2ef47e534c4834a68e0",
+      "block": 56898341,
+      "blocksAway": -211,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0xb818e0669ea1e9b54ca826b70af42a7161f2ce4f485ce519b821d3077f9671c4": {
+   "cls": "NOT PROFITABLE",
+   "bound": 95.00000000001393,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0x584ef884caf511aee8a7707c4879a341afea4d9a1dfb37b77a9de3778fb0c69d",
+      "block": 53378525,
+      "blocksAway": 6529,
+      "caller": "0xdb7dfc2091531c5cbb04d4ddc5a630943c9882df"
+     }
+    }
+   ]
+  },
+  "0xb834339ee86de6696369c931cac3e8a98e7a2b2ae9ae6411756f07e5c5742021": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.9682534848983548,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xd5c0871ed4ca64b2d37c3a240b34ad46b22f328b1b5237ab58b26f0a458efd37",
+      "block": 57485049,
+      "blocksAway": 18,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xb868188216c5c8808390c8742de26e3f0c7d096edd95c743de8ebcee38230c63": {
+   "cls": "NOT PROFITABLE",
+   "bound": 3708733.075106097,
+   "older": [
+    {
+     "pool": "0x263dd54f58cedff35c85a98a61fda06f3bba55a567de33fe9f884d851652e37a",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xff29b12c0c0ea3e8a9dda98758bdf313d407cc3ff79438419d81da529f26c652",
+      "block": 77041185,
+      "blocksAway": -19246,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x263dd54f58cedff35c85a98a61fda06f3bba55a567de33fe9f884d851652e37a",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xa2bc0f88e3e3a55e5079241bcbe15632ffe781bf1ee730e9081a5d41c6fbac2b",
+      "block": 77037492,
+      "blocksAway": -22939,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xb992f6298971db7b29b428117ebcb4c5fb93b2491838e0f5c4b180bb11ce1ae8": {
+   "cls": "NOT PROFITABLE",
+   "bound": 45164.7057709023,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x3b01870da10948f48b69a6f0448d2d25c374c76454b48c399166f95fedf601d5",
+      "block": 66506385,
+      "blocksAway": 204208,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xc3403a21e9686d18478f9d956c99d62f5293f3274d4864113863e106be756b09",
+      "block": 66241126,
+      "blocksAway": -61051,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x36808a7a775ddba59a7aebcb7b73cbbd54914a1b4edf330123d86117908df174",
+      "block": 66300777,
+      "blocksAway": -1400,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xa9038aa620f83c7ec3e7f5b36dab35f0cb48db083926df0c20126f57d65f7f44",
+      "block": 66297954,
+      "blocksAway": -4223,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x3aae2c98e4e7477e25b029a54a6b687fdff9432a45e4edb2d682c813f9004ddc",
+      "block": 66316808,
+      "blocksAway": 14631,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x37884bb1de0c3cb04287183e5aaa02a940e45cddfe4df44cc250e25551d9a653",
+      "block": 66299923,
+      "blocksAway": -2254,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xbbe97c4538339308544b6015b674ea3af9e6d0ad1845a83a9f354586e8913f79": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4.999999999985978,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0x584ef884caf511aee8a7707c4879a341afea4d9a1dfb37b77a9de3778fb0c69d",
+      "block": 53378525,
+      "blocksAway": -12164,
+      "caller": "0xdb7dfc2091531c5cbb04d4ddc5a630943c9882df"
+     }
+    }
+   ]
+  },
+  "0xbe120e9a76da71f2e61ae114e7a7cc6e1751f2c2dec8bc10fe6e392b84dce07a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 53601.36155403402,
+   "older": [
+    {
+     "pool": "0x326f2357fc9a991fd1f134c0977d96ae9b3857c4d938083b5944aaeaa2e2e0b7",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xe0871b8e69cd7fb99278bdb923cfdf00849beed49c122f828b1b526779f17962",
+      "block": 61722890,
+      "blocksAway": -73433,
+      "caller": "0x066047b8798b2769aef52ac1acb5fb1c9f4a1d81"
+     }
+    }
+   ]
+  },
+  "0xbf1c08019327d84d65e9744828fe5eb06674187029a23fb61db9dc0c792212d1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 62215.01002492016,
+   "older": [
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x91021e8c18447e29d0bb7f142d79e9fb71863bc0ba2fea095c4cd057ce3fe739",
+      "block": 65435252,
+      "blocksAway": -115241,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xc710703b5ecbea97cf02441c45826f526d36699d680e4c311378a12689f0b44e",
+      "block": 65265204,
+      "blocksAway": -285289,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xb858705c71b9c932047c117ec141a7ff7617a05c48b647caaf092802614b6a0c",
+      "block": 65604393,
+      "blocksAway": 53900,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x134793e52f6fc5b49e0e52dfd2264c2cc8e581102fc1bcc86f15116987b60112",
+      "block": 65550415,
+      "blocksAway": -78,
+      "caller": "0x103502909141f7025a94b7b99a276dcd128e21a8"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x37051a552a5bc87413d1ff67631a64d96b58cef87f76959f6f65f5a222fada40",
+      "block": 65549270,
+      "blocksAway": -1223,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x431d2a5a53782c6b934d42160b61d114d594eea97f3ed63120763c0ef8b6e935",
+      "block": 65549955,
+      "blocksAway": -538,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xcc7788bd7284c122c9a4c87ca447f587787a2f42c1aea4e5b79916db4ae140de",
+      "block": 65550327,
+      "blocksAway": -166,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xd9ad1bd391a1a35463508612de072769d58b02b9fbcff9f2d8538ce91a5debb1",
+      "block": 65548108,
+      "blocksAway": -2385,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xbf377e32485538a09de6ba8f9693338a9af99cb765ec0b7c691620087c7d7d4c": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4.579742864535442,
+   "older": [
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x3839d72f4851b4aa81374cba69d73282cf5210e83a3ff04e8b21d7666aa0169d",
+      "block": 54034330,
+      "blocksAway": -122,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x91806583613e9f4d80d91768b64363b34d4d1ba130a16619d8ac28992588f9d2",
+      "block": 54032255,
+      "blocksAway": -2197,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xc2ccb8895013b54435fa0c4c76bcadb6d0698334c162b72e03338a22826db047": {
+   "cls": "NOT PROFITABLE",
+   "bound": 49998.056699935085,
+   "older": [
+    {
+     "pool": "0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce",
+     "hook": "0x6b9d4fafb166548e20c2d0d1fb180098a8808088",
+     "zeroForOne": false,
+     "error": "0xd39cf377",
+     "real": {
+      "tx": "0x234619fe6c5c484d0243a7f2f011ab8f33f35c82d038228eb932097ac3836718",
+      "block": 70825216,
+      "blocksAway": 337295,
+      "caller": "0x6b9d4fafb166548e20c2d0d1fb180098a8808088"
+     }
+    }
+   ]
+  },
+  "0xc58b94ce95fc28a584b12e9d9c1fadf152d84bbd312e93da6862a857f9cdb96d": {
+   "cls": "NOT PROFITABLE",
+   "bound": 142.72674944513446,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x6b81045691cb8c8c88ebfbad2de79cbfb9080861540de43c6725c07420f6a0c5",
+      "block": 65484413,
+      "blocksAway": -291368,
+      "caller": "0x8bb01d7b56200cf3de76054dd2db30a5ced77e31"
+     }
+    }
+   ]
+  },
+  "0xc6986d20b3f5ddd2c564849e04b64bbc851fb63da68cef13b652924dcd7c5e6c": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.4148439999793165,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xea30f3adb3c64eb1f00130a9544284365b729ab26a422a3414cca2b558548509",
+      "block": 71878472,
+      "blocksAway": -48081,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0xc8198dbb8eea94e5cd4c6fd3b5126ff88e45f8fd634c431b561b600863366b7a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 9480.000000002747,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0x1fb08680fc8930ca70d134798bcb9964ce53018b9d63308052e7bddd249d0e58",
+      "block": 53414876,
+      "blocksAway": 9307,
+      "caller": "0xdb7dfc2091531c5cbb04d4ddc5a630943c9882df"
+     }
+    }
+   ]
+  },
+  "0xc9374226f111bede490908a28f99c7e65d354dcaf143eedcb21ae9e15eea4b81": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.1437706263311414,
+   "older": [
+    {
+     "pool": "0x14825457273b9387a70540d52de3084034c6f3c69b8a7d75ce0d13324c5a7d70",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x28188f7dd055c9937896504081920e12e127ff62127ec2ebdbd23ab7dc465d40",
+      "block": 56896790,
+      "blocksAway": -252,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0xcb608186e23536dde83bdbda02d4d6f1e867de1c20bbd093c2dd63787a42b5c3": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.1484109999848059,
+   "older": [
+    {
+     "pool": "0xcfb4239a9541f217d34f764a6dbbdafabd523819c97d4300dde4a0e1e09dbc6c",
+     "hook": "0x15e5e7206c661a1e881f5cd33a94eaf2328fa8cc",
+     "zeroForOne": true,
+     "error": "0xcb7c20e6",
+     "real": {
+      "tx": "0x7097dac02d19ae04f1676500ea450f8b47858e4fc2c1706aa3f3dd145565861f",
+      "block": 53435418,
+      "blocksAway": -41,
+      "caller": "0xf849e0d4a7a1d74cb278361ff29967dfb5a22c67"
+     }
+    }
+   ]
+  },
+  "0xcbbbf4bf370d881b1367883bb13708e9e15338586b5259d6b60a7edc868b90f1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.004691999999784564,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xa316208d3ed9d86a2c4e7273cb88797e4bf1e0edb6f406f0c2feb944432912bf",
+      "block": 55414138,
+      "blocksAway": 5988,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x2eff1b5b714ea73c6c9c387f8c219e3273af5a96a903c64726f6a7f90c8ab18d",
+      "block": 55407259,
+      "blocksAway": -891,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x6e959df8dd08f0ea35bd7a61008e091c72b09d1ef0ea35ab6bfa3e4e90628dda",
+      "block": 55376407,
+      "blocksAway": -31743,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe6594474d0ad0f97e031ba9d56262dbd524ed19a4f1f6fc70f944652b843541b",
+      "block": 55441959,
+      "blocksAway": 33809,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xcc2ef20caeca11b4ce3399b198883c9f92c752e4ecf745abbe46660994a77212": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.4094909999999992,
+   "older": [
+    {
+     "pool": "0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c",
+     "hook": "0xbe224bc5be849bee322e132f6e20a18869baa145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0x534132b2aebf8c9be9c7ddb3254d62be41367599e8a7abef178c7b7d83f1bc47",
+      "block": 70511358,
+      "blocksAway": -23,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xcccb09965f699206c6d3897a89f38e643f2a870d5185e5dde29ef1b7a8836bd1": {
+   "cls": "NOT PROFITABLE",
+   "bound": 2.470668148197629,
+   "older": [
+    {
+     "pool": "0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0xd771af14295077c0c6afc274ec32cdc249fe7fe99683968a64f3dcf51c042e76",
+      "block": 57514902,
+      "blocksAway": -2,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xcce97fa42214cd101bc72557ab373722372dfc5aa98e6671a9ac49d7ce54de85": {
+   "cls": "UNKNOWN",
+   "bound": null,
+   "older": [
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe88475430fda74a6920cf3013916cb91904b9588a6a44970c8bbbcd75c21fc1e",
+      "block": 69765682,
+      "blocksAway": -26,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x886b0b96cfbfc7837940b0e6c05b6ba136fde0aaaa08472e8bbecb7415fb60c1",
+      "block": 69762980,
+      "blocksAway": -2728,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xd309af67b45ed672a5ec7e4fd72f604ab844b49e465f9d0b262c98dd92d273d4": {
+   "cls": "NOT PROFITABLE",
+   "bound": 38221.82816852789,
+   "older": [
+    {
+     "pool": "0x99c7cec25ed9a7c6a9d2a2f065750e5e5bfe84c2ad06010e77a5c448ef67e0cb",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x695b03863661df28cf1c9553dea06e3b0922f37b6c149e470b3f9d73612ef694",
+      "block": 66477578,
+      "blocksAway": 44826,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x99c7cec25ed9a7c6a9d2a2f065750e5e5bfe84c2ad06010e77a5c448ef67e0cb",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xd52c64a7fe2ca99ed638a44d6000a0cb1180d2490199fe66f21eb7f831d05590",
+      "block": 66174183,
+      "blocksAway": -258569,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xfdaa5e523b625db20966912750b92d01f0e87a7de4dc1a4d5c7cf462c107c56f",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xcd652053171882cfd5a1f06e0b37ab808fa2c66d9ec46547e557eaa96d67a872",
+      "block": 66181841,
+      "blocksAway": -250911,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xfdaa5e523b625db20966912750b92d01f0e87a7de4dc1a4d5c7cf462c107c56f",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x0a1623f4bdbfffe9d9e9f284ce163cfa2f0499a02d0bef77c2b56aecaed0f760",
+      "block": 66335562,
+      "blocksAway": -97190,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xd33c0b01b7332f648f69a86c8c4897c1a2cbaf68c5f17ffcf587c7cb38d5f746": {
+   "cls": "NOT PROFITABLE",
+   "bound": 137.2171223220423,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x6a546d8cfa70692df94ae41f8a5c8ca38b7db4e2c93c17363888072014505852",
+      "block": 61802161,
+      "blocksAway": -148294,
+      "caller": "0x278e1634a130b0eafb0e4615c55b59aedb1fcaf3"
+     }
+    }
+   ]
+  },
+  "0xd3526a0e9efeb11e7532f913bc6b7f0c3ae77b6cdc162d17c197407bcf41498f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 610228.8496542762,
+   "older": [
+    {
+     "pool": "0x4c3b9468826488691c7ffabdadccf1d3fe2641605959616e39e50669b7dd89ed",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x93ae97ba99eb36960d0476aaff9334fed8188f59a534c87642ffdec07ba77313",
+      "block": 68853367,
+      "blocksAway": 84426,
+      "caller": "0x0000000000b61d135217fce01572f6c7c063799a"
+     }
+    }
+   ]
+  },
+  "0xd4eb8caf1ea5a1259d2b3f6e9fdaa3179da125364b90f226633803d7ceeb25be": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.705578684255867,
+   "older": [
+    {
+     "pool": "0x62019fcc1d431143d6a2d2a14e3b3bab0fab851221fefd60a8508dbaae29f061",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": true,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x385c07b7c1a01e26fb7dff84c14d31a58040c09c7514598cb8531f609451ea8b",
+      "block": 76518316,
+      "blocksAway": -28043,
+      "caller": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc"
+     }
+    },
+    {
+     "pool": "0x62019fcc1d431143d6a2d2a14e3b3bab0fab851221fefd60a8508dbaae29f061",
+     "hook": "0x982c806c8bd5bf1d8812aae99ed5ae60fd4728cc",
+     "zeroForOne": false,
+     "error": "0xd887771b",
+     "real": {
+      "tx": "0x10e5672575499c9c6d5dd31ddb5490cc27489af135809b795dcc837b285546ed",
+      "block": 76521065,
+      "blocksAway": -25294,
+      "caller": "0x2897d365816faf9fc56da6a72110615544290592"
+     }
+    }
+   ]
+  },
+  "0xd861dcea59238e943e67567cb0e7ccc58711498632c9ff55e80783a6a1286da5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.01344347479388951,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x1e6d6ca199ca4dca2e50916ff9468d781ee492bfac457126022a85fa7634d749",
+      "block": 63102206,
+      "blocksAway": 1707,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x4711c4f8121d1466d0da736a0d49caf7da631f1d4dbbbde17ff68f972963c6c5",
+      "block": 63098937,
+      "blocksAway": -1562,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xd8819a3e688744e8d191fbfd148925455d756c3613dcb3ebe5fd151633e2afe9": {
+   "cls": "NOT PROFITABLE",
+   "bound": 80.00000000012521,
+   "older": [
+    {
+     "pool": "0x6cec76b5c78ad8361a9699061d579cc3758b49312b47f4cb934bd0e5438db508",
+     "hook": "0x26c51717320c4ceca144bb0b8d93458235e6a8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -387226,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x727b62ac8f3194c122380f5454847f69b2ece5d60dd7c9b3acdf274aed0dcf1c",
+      "block": 76839028,
+      "blocksAway": -387226,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0xd8a6d0824488318208d2d09c1029be2c0e3239e5c11a59d2274d50000d338bfb": {
+   "cls": "NOT PROFITABLE",
+   "bound": 46000.00000004761,
+   "older": [
+    {
+     "pool": "0x8bcae0a075c3e9478b7d7ed0cac997780f855d532fd1c1451cc4209e508dc938",
+     "hook": "0xeeee3da335342996ab288fbcf70fbe5f9ed81040",
+     "zeroForOne": true,
+     "error": "0x",
+     "real": {
+      "tx": "0x612af0c946157478306a9e8a51f2b6ddca1165905582589624aabe540cad4766",
+      "block": 67144681,
+      "blocksAway": 172217,
+      "caller": "0x066047b8798b2769aef52ac1acb5fb1c9f4a1d81"
+     }
+    }
+   ]
+  },
+  "0xdbc29b72b217e2140a21b903922bfae1bf1ee79b5314144b5b8b993eba332901": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.03802469515857877,
+   "older": [
+    {
+     "pool": "0x51fc82461b082bcbaf81794341926a67db41ea7de25eb9aa1b356a261c1bad55",
+     "hook": "0x05a25a06618011bc8679950adc2c58b6a6f7c080",
+     "zeroForOne": true,
+     "error": "0xbaeec742",
+     "real": {
+      "tx": "0xf77550e437a50a41271d65bf1e44fb63028a04a20809a2a2ea44ca487d0f2507",
+      "block": 69076885,
+      "blocksAway": -140234,
+      "caller": "0xe78076af0f0ec51a5978bd0c6f50b363adc3e4ca"
+     }
+    },
+    {
+     "pool": "0x51fc82461b082bcbaf81794341926a67db41ea7de25eb9aa1b356a261c1bad55",
+     "hook": "0x05a25a06618011bc8679950adc2c58b6a6f7c080",
+     "zeroForOne": false,
+     "error": "0xbaeec742",
+     "real": {
+      "tx": "0xb4080b05023218244300e0499179b47440fa743c271746aad8223902b9108fea",
+      "block": 69075010,
+      "blocksAway": -142109,
+      "caller": "0xe78076af0f0ec51a5978bd0c6f50b363adc3e4ca"
+     }
+    },
+    {
+     "pool": "0x35ddd2e754e8fcb8baf746573698dbedc807d44295a422fa5d005af551db0dda",
+     "hook": "0x05a25a06618011bc8679950adc2c58b6a6f7c080",
+     "zeroForOne": true,
+     "error": "0xbaeec742",
+     "real": {
+      "tx": "0x815d3316ea1736c3fbc0e09a605752e75910ebec501dee4651250d75f23d1e02",
+      "block": 69117361,
+      "blocksAway": -99758,
+      "caller": "0xe78076af0f0ec51a5978bd0c6f50b363adc3e4ca"
+     }
+    },
+    {
+     "pool": "0x35ddd2e754e8fcb8baf746573698dbedc807d44295a422fa5d005af551db0dda",
+     "hook": "0x05a25a06618011bc8679950adc2c58b6a6f7c080",
+     "zeroForOne": false,
+     "error": "0xbaeec742",
+     "real": {
+      "tx": "0x2a542d23a049bac134c45be52f8377002d9a203b9a1ee035fcd9dbaed6ef6f23",
+      "block": 69117339,
+      "blocksAway": -99780,
+      "caller": "0xe78076af0f0ec51a5978bd0c6f50b363adc3e4ca"
+     }
+    }
+   ]
+  },
+  "0xde09a80e6c106eafc5162d7e3cdbb4678d067b9c8c20e48b46ccbe6c463e0282": {
+   "cls": "NOT PROFITABLE",
+   "bound": 3.028961914964878,
+   "older": [
+    {
+     "pool": "0x259ae1554ab22f2ac9c8769f90b9330dae5f379b7fddd35547ecf20a36e29d53",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x4aad743b6f76bfab0fdb35049a60034c05d8f449dc59d10c54539b31ac0d1ae1",
+      "block": 77141685,
+      "blocksAway": -139000,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x259ae1554ab22f2ac9c8769f90b9330dae5f379b7fddd35547ecf20a36e29d53",
+     "hook": "0x72a610db01ce73a8a88dda24338370a3752de8cc",
+     "zeroForOne": false,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x01d60abd9f0afb03f4b16e02a0b29b0764cdbe13bd582f5800da7ec4b9e7c95f",
+      "block": 77141580,
+      "blocksAway": -139105,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0xbc9e9d3bca7353f45cbaed2b60ca7ef8e323e6b4f8a33e15846ac97ddb6904c8",
+     "hook": "0xc7baba2bfea9193b4d67f46c687c82caf28168cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x0b1d35e1f905bc447cafb411bea9e685e1a62145c287ec6f0a1b0ac3feac889f",
+      "block": 77179681,
+      "blocksAway": -101004,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0xbc9e9d3bca7353f45cbaed2b60ca7ef8e323e6b4f8a33e15846ac97ddb6904c8",
+     "hook": "0xc7baba2bfea9193b4d67f46c687c82caf28168cc",
+     "zeroForOne": false,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x053adfa795de2189157565909c0a2b530335fd479ba1e7499583f0eb75f99022",
+      "block": 77184944,
+      "blocksAway": -95741,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x04bb8d9a561300268779c3106e2ec1e6638f8faa1852b49c266bc3c0eb918bdb",
+     "hook": "0xc7baba2bfea9193b4d67f46c687c82caf28168cc",
+     "zeroForOne": true,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0x0b1d35e1f905bc447cafb411bea9e685e1a62145c287ec6f0a1b0ac3feac889f",
+      "block": 77179681,
+      "blocksAway": -101004,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x04bb8d9a561300268779c3106e2ec1e6638f8faa1852b49c266bc3c0eb918bdb",
+     "hook": "0xc7baba2bfea9193b4d67f46c687c82caf28168cc",
+     "zeroForOne": false,
+     "error": "0x6cb6fbf0",
+     "real": {
+      "tx": "0xd0d57e4eb54d128ea142fc98f20322a425bac272fb7ac994596ddfec34f6a9ce",
+      "block": 77165870,
+      "blocksAway": -114815,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    }
+   ]
+  },
+  "0xde249bdebd8572c8ef8d4f5344ebb6970779eb5fa22a843e25b4c6db13d5ec5f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.10307279067890987,
+   "older": [
+    {
+     "pool": "0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000",
+     "hook": "0xe778b16562835045bf1752b4359c9bb405cfe8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x7b07408dec4c48b9f7d165bd80c4034c79eec82928356d6573fc09cb922048c0",
+      "block": 67302723,
+      "blocksAway": -156,
+      "caller": "0xf849e0d4a7a1d74cb278361ff29967dfb5a22c67"
+     }
+    }
+   ]
+  },
+  "0xded31e76009c6b413c8ce39c5298c71408fa371a03694c2f0dda2599fdaf642f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 10806.646666635166,
+   "older": [
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xcd0f1bb8d7a46455a401fd3fe3f7477863566cbdb5cffb3f050059f483a691db",
+      "block": 57823525,
+      "blocksAway": -2396,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xf5415cc77c9fd77a5d7d6563d2d0b1f0f4dbb0714902fc3e4f7f0142679df789",
+      "block": 57824272,
+      "blocksAway": -1649,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xdef7c70a8e5ba30881410e4947fc060fab38e34017c33bee8c69a398873664f7": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.2345787131602086,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x5920499f6ecaaff8992a68383de3486fb5cf845c2dc963e6a633b29ed6eeec17",
+      "block": 55261117,
+      "blocksAway": -1130,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x175e416809f4acf6cec6286633b0bec3b431d0467c21463cfaebe89c2364ae33",
+      "block": 55255013,
+      "blocksAway": -7234,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x6e959df8dd08f0ea35bd7a61008e091c72b09d1ef0ea35ab6bfa3e4e90628dda",
+      "block": 55376407,
+      "blocksAway": 114160,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe6594474d0ad0f97e031ba9d56262dbd524ed19a4f1f6fc70f944652b843541b",
+      "block": 55441959,
+      "blocksAway": 179712,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xe0d24b38b8de2b222f201001aab5029a768f980f451296fee7996b4a0b37dbfd": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.07762443899883092,
+   "older": [
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x50e0f5d0e65ea3303e0eb49ad17d2204c34172eecdb0ca82be1dd3c4ccf63753",
+      "block": 61796348,
+      "blocksAway": 1398,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5210bc7561d139b79997f8c39b92066870c0ad913895b0d51141a0d3fb2f6616",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xbd56854561012d3de7d6b7f258cb0292728d15d2e0ea1278c0f5dfa381293e11",
+      "block": 61794513,
+      "blocksAway": -437,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xe1d91af7f5ea156bf0598361751c909e23bb4c3be8ed29bac97ad7ac1b24e152": {
+   "cls": "NOT PROFITABLE",
+   "bound": 364.06026136344116,
+   "older": [
+    {
+     "pool": "0x9225cc0ffcd853b35152850caeea413b2d3af5fea21e9db180eacc2fe6c4f81e",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x3f805e0775f464190518e09ba47776e029e1f2d2f7a7c090a85869ac29bbcf20",
+      "block": 53397464,
+      "blocksAway": 287,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9225cc0ffcd853b35152850caeea413b2d3af5fea21e9db180eacc2fe6c4f81e",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xff8ed20ed77ab01b5ddb734cbb3902eff827a682959586a07ccca5c01c7d6eba",
+      "block": 53397359,
+      "blocksAway": 182,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xe83c4bfcb95e5dd03db8ed2dfb701aa3a402c7c9ecb0ebbd33995449ad14840b": {
+   "cls": "NOT PROFITABLE",
+   "bound": 112.35414439434261,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x17798aee40e7312c97158af6d8aba566de6bfc566c11d2f5b666e85de084d413",
+      "block": 67470236,
+      "blocksAway": -289928,
+      "caller": "0x01272bbf993c403d65d8ad5505662a5df083fe34"
+     }
+    }
+   ]
+  },
+  "0xebae9c7f1802236b258cc4efc0fcc5b39421c3e1a85c9c499c847e5ae33e052d": {
+   "cls": "NOT PROFITABLE",
+   "bound": 182.89229010798792,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xb69cea2ec707d7d1005f66752f46148e9deecd4b5fd2da62c3ac00430fa4b383",
+      "block": 64675988,
+      "blocksAway": 99133,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  },
+  "0xed22539885f9b6e89bd8bbcc47826bece1408c1fdb68fa33bbed16f950983a18": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.007244573310922083,
+   "older": [
+    {
+     "pool": "0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573",
+     "hook": "0x3b90e73fd0344d6d455ac246abc62981fa3da145",
+     "zeroForOne": false,
+     "error": "0x90bfb865",
+     "real": {
+      "tx": "0xe4fc767b748329e802cc48c29f4cc07878b33d4c340f50c3f1797a3bf36c9597",
+      "block": 70127542,
+      "blocksAway": -2,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xed62cf3348d1a1659d76c1f987d347d9f4d9dc9efde42394ec7bd469b4faf74a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.19798883293209865,
+   "older": [
+    {
+     "pool": "0x325cca7b2c8cf267b071e9de14eee5b5df3d26aeb30a1f0d4382b3b07eb2257e",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": true,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x8e6ece51696707a2813a34d092bb7bd39c21d96c41bf50191a82cbb405a07cab",
+      "block": 56623693,
+      "blocksAway": -137,
+      "caller": "0xd8ba9d1a99fc21f0eca24e9b85737c28a194a4e2"
+     }
+    }
+   ]
+  },
+  "0xee64a1c81ebd2dc8fb504e8e4d8958c8f74d222285d4a68e6c22649051383a4a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 9.999999999941256,
+   "older": [
+    {
+     "pool": "0xd09f5edc985e13ead6278a19bbc39cac48e8cfccfe051ab5f8611da762d06c7d",
+     "hook": "0xcb3af3db848165720e07e0f24ff1c46466fed040",
+     "zeroForOne": false,
+     "error": "0xaefeb924",
+     "real": {
+      "tx": "0xb2e97a9fefa4df2e160fd527ce1528df9bdd393f086ad50889028e10e4f89761",
+      "block": 53347711,
+      "blocksAway": -1799,
+      "caller": "0x873f42312eadc58e0dbd4aed3881c568d2242916"
+     }
+    }
+   ]
+  },
+  "0xeeba87dbfb85c524935fb6d3ac6e618ddd419724559be003a24f87f96d37afdb": {
+   "cls": "NOT PROFITABLE",
+   "bound": 182.35366586103248,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0x6a546d8cfa70692df94ae41f8a5c8ca38b7db4e2c93c17363888072014505852",
+      "block": 61802161,
+      "blocksAway": -148306,
+      "caller": "0x278e1634a130b0eafb0e4615c55b59aedb1fcaf3"
+     }
+    }
+   ]
+  },
+  "0xef01401416f148863eb18c1be8e8e7ce47ef3d3ca27f95a20d0695b4c65e20ed": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.10590527736186299,
+   "older": [
+    {
+     "pool": "0x821d5d242c3ef026d2b3bb49177e9f15e9e67a511769ca471d7c499e2d378776",
+     "hook": "0x4391346ea263a8c25c00db7e284e329f5d03e8cc",
+     "zeroForOne": false,
+     "error": "0xf99866be",
+     "real": {
+      "tx": "0x43cdfd24299573a2576aa8f132d386d326f53069eb1538c576c15e8a591359fd",
+      "block": 57063741,
+      "blocksAway": -22,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xef0e77eee6b3ff85def9ea5a7f9a67ca3ecb9b06519772ce851c23f102c7d5b5": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1059.1583549371342,
+   "older": [
+    {
+     "pool": "0x9225cc0ffcd853b35152850caeea413b2d3af5fea21e9db180eacc2fe6c4f81e",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x053e9d5e580330cd1e27b08bc82a27d5ee10ed85582de5dcc0c949b35fa6db35",
+      "block": 57225415,
+      "blocksAway": -3301,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9225cc0ffcd853b35152850caeea413b2d3af5fea21e9db180eacc2fe6c4f81e",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xc3d60b9380a3cd49f0a67b164abefc3c7672cac4b9cd54c58fd406c151417bc2",
+      "block": 57232250,
+      "blocksAway": 3534,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xf17c1d62b795047cd8acca0406ee0e7c11e3820676ee3a2c5cd87415ba18a74f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 22940.14370304215,
+   "older": [
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x63be5e5b93827639d9f901aa9b84e3e35a8e4a576d3d1a401f701bcc912da9f2",
+      "block": 73256680,
+      "blocksAway": -249635,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xb7ed69b9400185f0aed94c0f2033b2871cca192ddfbab8edab8328d53be5e884",
+      "block": 73513751,
+      "blocksAway": 7436,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x0670a459bf02e90412988720b892010cb4df30366105abe0b071728ae95dd35b",
+      "block": 73507591,
+      "blocksAway": 1276,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xe4eeb87648be9d80a43e6c08cbeee3252481c3c6e5a27673ca6f175082a35c9a",
+      "block": 73596020,
+      "blocksAway": 89705,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x1debdcbdf1222fec23c309f96559b199e329dfbd4db3bee98f77d2ff186d2324",
+      "block": 73620351,
+      "blocksAway": 114036,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xf2b10a085a46f2205e9e800081b90c63ef8f33fdb7728b4df60ec54da5f113d6": {
+   "cls": "NOT PROFITABLE",
+   "bound": 1.3905381176423977,
+   "older": [
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x0767280c9c0686c7f6c3157282ed9cb347bc313d0a1d74fcc8206a2e11035ad6",
+      "block": 59660754,
+      "blocksAway": -9355,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0xe643c9c552a7593e76813f5d4b87aced33198174cd08395e7e8b9449804af7b2",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xadb2718b995f9728afc42617cd6e7d227f6941ec0c26335256e93faaef4819ba",
+      "block": 59666148,
+      "blocksAway": -3961,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0xe05f8fec0ac9f2a6bb1eee49a401299fdd9aba7b79864ff4bf2c4776e60b723b",
+      "block": 59669971,
+      "blocksAway": -138,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9",
+     "hook": "0x00b9072625b8c10d21066e39c6ac5f6d82320fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x35d194dbdb344e1c0d2f0f6f193898b33c7f9bbb1b39f3cf48d68a357002be2d",
+      "block": 59670334,
+      "blocksAway": 225,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": true,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x86859d2d42c81eeebc5957863fd154a7cd925c7780d28aa5c202de8c86f38eda",
+      "block": 59667222,
+      "blocksAway": -2887,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x9d7b623f722735224baebab0b3434763c529b792ef9d15d712ff9ecf015e31e6",
+     "hook": "0x117b211d81951e85a0f6ec0d10ce629030c38fc0",
+     "zeroForOne": false,
+     "error": "0x77efb076",
+     "real": {
+      "tx": "0x44760dcef97c48b1c6008142e4364a9e0ad69523550aa78eb441974c38fc1b01",
+      "block": 59662448,
+      "blocksAway": -7661,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    }
+   ]
+  },
+  "0xfb0d0fa92513b17cb6f2656d6e94a107438d8a0f42d0caba82ee4027fff63ced": {
+   "cls": "NOT PROFITABLE",
+   "bound": 22315.963238710247,
+   "older": [
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xa7ba61676bfce7f6c2f1d073b6b7e028fb281c85d5f09553125b64b5b9017b8b",
+      "block": 71867224,
+      "blocksAway": 232568,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x035769adf9044c7588541219b7a93ab16bfc0b49a504b01eca81da4f694b6aa0",
+      "block": 71680069,
+      "blocksAway": 45413,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xbae585708f404578b81eb3fd2d42ce6f29ace07d4ff7070e410c0568bf520673",
+      "block": 71585065,
+      "blocksAway": -49591,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x5ad5a94dc76e3a4ab4df237e510ee0063096e6683d6105a093bd58e7c38eadb0",
+      "block": 71855515,
+      "blocksAway": 220859,
+      "caller": "0x7130a552999c7e2cae6b38f9336e90c457abd47d"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x4c775f4bb5fe313758d3d264f9dfcf13a3c28a0801221bc090f60625723c9cb3",
+      "block": 71635253,
+      "blocksAway": 597,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xbe1a4e945f8e2ad9c2aa693d8630dbc04f60f308ba77efc0a80d02c5d41b9fbc",
+      "block": 71632600,
+      "blocksAway": -2056,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x8fcbb7fa6c7a7dbe51719b5841d1de313a0b0989b05baddc32071461f40f7148",
+      "block": 71684889,
+      "blocksAway": 50233,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x04dc0b4f7d118c4b9f5fcc9be511e23bc3295a3dc3337c6b21121a48bdb82adc",
+      "block": 71546089,
+      "blocksAway": -88567,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xfb9bf7e4f8ca94eb9330da5d9175e64c74dd6945b9f23fe4757e2921f68c3683": {
+   "cls": "NOT PROFITABLE",
+   "bound": 0.31275138996903984,
+   "older": [
+    {
+     "pool": "0xb2b03a532f1010a74d3646b79883307f55a49b73ef3acced1d378739fc643a76",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x12c9ba02c50a2485f9bcf5b22448507d0d9d944a74450d0ae900ace828359c15",
+      "block": 73087695,
+      "blocksAway": -94066,
+      "caller": "0xe169d2c2bd72d28a00c6502651986f88b46c8bbc"
+     }
+    },
+    {
+     "pool": "0x7be67333a4637b871cc2d6ef06ae66f146ebb250da3ac5e26db4ca7df6052056",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0xc51064dccfd8be79b2d32de629863a3dcc29c9a197d9d0051bfbf714955d1273",
+      "block": 73102338,
+      "blocksAway": -79423,
+      "caller": "0x0000000000b61d135217fce01572f6c7c063799a"
+     }
+    },
+    {
+     "pool": "0x8526a09c5f2eb8c97ddb17ed6e0df3e33e089546b0585fa78ad1d50cb5910e70",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x1593196e4899622b54ad34c89e587b1e9d49424011ef70913788111dad9d68da",
+      "block": 73102250,
+      "blocksAway": -79511,
+      "caller": "0x5cdc0f0fa28e0bb05893a4558c988e2bdce438e1"
+     }
+    },
+    {
+     "pool": "0x3649a1bc7e19f41a14e7c1d4b0cdf15fa81f281118c06f5f8682bf8d2cf3dd01",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": false,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0x3979da89bf61025ed0df4e68c2e05f35b930ceacf940276901bbe240461e88fc",
+      "block": 73101797,
+      "blocksAway": -79964,
+      "caller": "0xe7665b68a80e05056914aa1819ad536da66260c5"
+     }
+    },
+    {
+     "pool": "0xc09b4c26614c825e798b36f0400decf699df6b366e9b2f9fe28725e120e3ffac",
+     "hook": "0xbd53d10cc87127a6dcc38cbf285688e8dacf6acc",
+     "zeroForOne": true,
+     "error": "0xcb11d331",
+     "real": {
+      "tx": "0xfe21acae14d7d3392d39252c94775b27206596d594984d6333da188eab1604fd",
+      "block": 73101797,
+      "blocksAway": -79964,
+      "caller": "0xb0e8c11541904a0a6520d2bf73dc00c3a4334351"
+     }
+    }
+   ]
+  },
+  "0xfc89eab014dcea7332eef4c3ce3f9577257fd96ad022329fb06c2913152035c4": {
+   "cls": "NOT PROFITABLE",
+   "bound": 23.569105531235078,
+   "older": [
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x0aa4e2c67f2e9c265ab170158e62b5289aae29196dfbfd117e332be34d520f75",
+      "block": 53481439,
+      "blocksAway": 3419,
+      "caller": "0x7d6839415693801e94cdc4a7d732c9a3fdbbd1d7"
+     }
+    },
+    {
+     "pool": "0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0x52e7cf8854e13143d71971904053d85da6b3aec053f40a10e9a604c7a82edf9d",
+      "block": 53461634,
+      "blocksAway": -16386,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": true,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xbf05e4dcb8c77dea584f5b15112f4882bad683153e863355b1158158b1e3cdcd",
+      "block": 53470788,
+      "blocksAway": -7232,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x64f978ef116d3c2e1231cfd8b80a369dcd8e91b28037c9973b65b59fd2cbbb96",
+     "hook": "0x5cd525c621afca515bf58631d4733fba7b72aae4",
+     "zeroForOne": false,
+     "error": "0xc665406f",
+     "real": {
+      "tx": "0xe7fa92e8eec3e9379a6235f20aa2e0e0ff29c4f970b0da76755414c9850fae83",
+      "block": 53481136,
+      "blocksAway": 3116,
+      "caller": "0x6ff5693b99212da76ad316178a184ab56d299b43"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x087053cc1c0ce548d2e5fd372b749d75d56a9127481be83b641349ab929ecc9c",
+      "block": 53477590,
+      "blocksAway": -430,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x2db7b1f949c9bb7b937243047d1079e7c9ce88cbeae8bf398e60b697bef247fd",
+      "block": 53480442,
+      "blocksAway": 2422,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": true,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0x93027e92972267ebcbdc2bac85ab145f204598f3235bd630e2babb6f363ef04d",
+      "block": 53477438,
+      "blocksAway": -582,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    },
+    {
+     "pool": "0xd6a042cb94d7ee1c9db205655fabc46d3f1eeaf16f9a292137737e56d5d8f3d0",
+     "hook": "0x4440854b2d02c57a0dc5c58b7a884562d875c0c4",
+     "zeroForOne": false,
+     "error": "0x3b99b53d",
+     "real": {
+      "tx": "0xaec8bbe55f2c0a13152661b4ed7a0b572abecbd3398ddaa8ae219990826fb041",
+      "block": 53477419,
+      "blocksAway": -601,
+      "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0xff851a28438c0d8b80f2f406d42b03ac285d54455043a12fd2a009875e8f0e29": {
+   "cls": "NOT PROFITABLE",
+   "bound": 137.43665716560264,
+   "older": [
+    {
+     "pool": "0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026",
+     "hook": "0x4a0db7a21d0519a3cf86b457afde59d7c16fd040",
+     "zeroForOne": false,
+     "error": "0x",
+     "real": {
+      "tx": "0xb69cea2ec707d7d1005f66752f46148e9deecd4b5fd2da62c3ac00430fa4b383",
+      "block": 64675988,
+      "blocksAway": 99191,
+      "caller": "0x563203867b12cf2405f415042db11f6fa9fb937b"
+     }
+    }
+   ]
+  }
+ }
+}
