@@ -74,11 +74,15 @@ export const refusing = (looks) => [...new Set(looks.filter((x) => x.e.some((e) 
 const folder = (chain) => join(DIR, 'refused-swaps', chain);
 /// Every real swap in them: { p: pool, b: block, i: place in the block, x: transaction, s: who called the pool manager, a0, a1: what the trader got of both tokens }.
 export const realSwaps = (chain) => (existsSync(folder(chain)) ? readdirSync(folder(chain)) : []).filter((f) => f.endsWith('.gz')).flatMap((f) => gunzipSync(readFileSync(join(folder(chain), f))).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+export const hashOf = (ids) => createHash('sha256').update(ids.join()).digest('hex').slice(0, 8);
+/// The pools that are in none of the complete lists. lists: { hash: pools }.
+export const notYet = (ids, lists) => { const have = new Set(Object.values(lists).flat()); return ids.filter((id) => !have.has(id)); };
 async function swaps(chain) {
-  const c = CHAINS[chain], ids = refusing(refused(chain)), IDS = 990;
   mkdirSync(folder(chain), { recursive: true });
-  // The name of a part holds the hash of the list of pools, so parts of another list are never mixed in.
-  const key = createHash('sha256').update(ids.join()).digest('hex').slice(0, 8);
+  const c = CHAINS[chain], IDS = 990, lists = join(folder(chain), 'lists.json'), before = existsSync(lists) ? JSON.parse(readFileSync(lists, 'utf8')) : {}, ids = notYet(refusing(refused(chain)), before);
+  if (!ids.length) { console.log(`${chain}: the swaps of all pools are there`); return; }
+  // The name of a part holds the hash of the list of pools. Only a complete list is in lists.json, so a later list asks just for the pools that are new in it.
+  const key = hashOf(ids);
   let n = 0;
   const all = chunks(c.first, c.last, c.scan.size);
   for (const part of all) {
@@ -90,6 +94,7 @@ async function swaps(chain) {
     renameSync(`${f}.part`, f);
     if (++n % 20 === 0) console.log(`${chain}: ${n} parts of ${all.length}, ${ids.length} pools, ${got.length} swaps in the last one`);
   }
+  writeFileSync(lists, JSON.stringify({ ...before, [key]: ids }));
   console.log(`${chain}: the swaps of ${ids.length} pools are complete`);
 }
 /// Pools with a real swap in a direction (0: the first token goes in, 1: the second one) not further than `near` blocks away. swaps: what realSwaps gives.

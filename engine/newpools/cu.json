@@ -808,5 +808,11 @@
   "what": "round trips on Base at F + L",
   "start": 4749076,
   "end": 6757542
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain",
+  "start": 6645754,
+  "end": 6761412
  }
 ]

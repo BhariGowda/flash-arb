@@ -7,7 +7,7 @@ import { depth, impossible } from '../../engine/newpools/links.js';
 import { hit } from '../../engine/newpools/base-older.js';
 import { viem } from '../../engine/newpools/rpc.js';
 import { expected, small } from '../../engine/newpools/trial.js';
-import { index, inner, nearest } from '../../engine/newpools/refused.js';
+import { index, inner, nearest, notYet } from '../../engine/newpools/refused.js';
 import { latest } from '../../engine/newpools/run.js';
 import { linksAt, pack, paying, smaller, summary, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
@@ -152,4 +152,8 @@ test('a real swap only counts in its own direction and within the time', () => {
   assert.equal(nearest(m, 'a', 0, 200, 50), null);
   assert.equal(nearest(m, 'a', 1, 120, 50), null);
   assert.equal(nearest(m, 'b', 0, 120, 50), null);
+});
+test('the swaps are read only for pools that are in no complete list', () => {
+  assert.deepEqual(notYet(['a', 'b', 'c'], { one: ['a'], two: ['c', 'd'] }), ['b']);
+  assert.deepEqual(notYet(['a'], {}), ['a']);
 });
