@@ -91,6 +91,8 @@ Nothing is guessed. The bound is also calculated for every pool that pays, and m
 14. Who can pass the hooks that refuse us. **It was decided on 2027-01-02, after the verdict with all three bounds was known (INCONCLUSIVE on Robinhood Chain).** It changes no
     rule and no bound. It only measures pools that were UNKNOWN because a hook refused our contract: one attempt for each, at most 500,000 CU, and the result stays as it is. The
     section below says what was tried and what the answers mean.
+15. The sender of the simulations. **It was corrected on 2027-01-02, after the final result of Robinhood Chain was known** (INCONCLUSIVE, $42.73). It is a mistake in the
+    simulation and no rule change. All runs on Base have the right sender from the start. See "The sender of the simulations".
 
 ### The limit on what the pools hold, and its proof
 
@@ -174,9 +176,42 @@ to within a few cents, straight and through both routers. The fifth is explained
 **What the answers mean.** The swap passes and the round trip pays: the pool gets its net profit after gas. It passes and no round trip pays: NOT PROFITABLE. The new pool sells nothing
 in this direction: the trade does not exist, and the class from the other older pools stays. Only allowed addresses can pass, or it stays unclear: UNKNOWN, with the same bound as before.
 
-**A warning about the sender.** All earlier simulations were sent from the zero address. The fifth pool, `0x02147916`, pays $0.51 that way and loses with an ordinary
-sender, at every size that was tried. So at least one hook treats the zero address in another way. The classes from before are not changed here, because this step only
-measures pools that were UNKNOWN. So the profit on Robinhood Chain can be too high for pools with a hook.
+The fifth pool, `0x02147916`, pays $0.51 from the zero address and loses with an ordinary sender, at every size that was tried. That led to amendment 15.
+
+### The sender of the simulations
+
+**What was wrong.** A simulation names the address that sends the transaction. Ours named none, and a node then takes the zero address. A hook does not see it as the caller, but it can
+read it as the origin of the transaction. Nobody can send a transaction from the zero address, so what a hook does for it is not what a trader gets.
+
+**The sender now** is `0x843acD8BC703dDD9510ff152775d82948ced997e`, an address without a key, made from the hash of a text. On both chains it has no code and no balance at the last block
+of the window and on 2027-01-02, and it has never sent a transaction, so it cannot have given an approval.
+
+**Which hooks reacted.** The 94 round trips of the pools that changed in the check were sent from the zero address, from our sender and from a second ordinary address, with the same
+size at the same block. 76 of them changed, all in older pools with one of four hooks, and every one of these pays less for an ordinary sender. The two ordinary addresses got the
+same answer 94 times out of 94, so ours is not treated in a special way. The explorer gave no source for these hooks. The code of the first and the third one has the instruction
+that reads the origin of a transaction. The other two do not have it themselves, and why they react was not found out.
+
+| Hook | Round trips that changed | New pools | Loss against the zero address, middle value, share of the amount put in |
+| --- | ---: | ---: | ---: |
+| `0xc52fc52698479e42f0da9a8a75296ec3871454c0` | 66 of 66 | 42 | 36% |
+| `0x58a6ef29ddcdb064a72b550a78d84a8e065994c0` | 7 of 7 | 7 | 18% |
+| `0x958541c0ce2e1a158309f7d1b141963eda31c880` | 2 of 2 | 2 | 25% |
+| `0xb85138cbcae0f7dde777138392f44fd0c995d4c0` | 1 of 1 | 1 | 6% |
+
+**The check** (`sender.js`, seed 20270102, F + L). Each pool is looked at alone here, without the rule on shared pools.
+
+| Group | Pools | Looked at | Other class | Profit that counts moved by more than $0.01 | Only the profit before gas did |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PROFITABLE | 118 | 118 | 47, all to NOT PROFITABLE | 48 | 0 |
+| NOT SELLABLE | 17 | 17 | 0 | 0 | 0 |
+| NOT PROFITABLE | 21,592 | 300 | 0 | 0 | 3 |
+| NO OLDER ROUTE | 797 | 100 | 0 | 0 | 0 |
+| A hook refuses us | 3,087 | 200 | 0 | 0 | 1 |
+
+The PROFITABLE pools paid $42.53 together before and $29.97 after. In the four other pools the round trip stays under its gas, and it got worse each time. Because their profit before gas
+moved by more than a cent, all NOT PROFITABLE pools and all pools with a hook that refuses us are looked at again.
+
+**The positive control** gives the same three answers with the ordinary sender: $217.77, $0.00 and $3.91.
 
 ## Results
 
