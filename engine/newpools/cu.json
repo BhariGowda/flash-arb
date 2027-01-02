@@ -670,5 +670,17 @@
   "what": "block hashes of Base",
   "start": 4698538,
   "end": 4703640
+ },
+ {
+  "stage": "0",
+  "what": "comparison of older on Base with a second node",
+  "start": 4685246,
+  "end": 4721248
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + L",
+  "start": 4706324,
+  "end": 4732640
  }
 ]

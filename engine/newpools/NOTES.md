@@ -121,11 +121,11 @@ names for it. Every program goes on from what is saved.
 ## Still open, in this order
 
 1. Robinhood Chain: the correction of the sender, see above.
-2. Base, when both lists are finished and the comparison shows 20 of 20: `links.js base`, `reconcile.js base`, a trial of 200 pools (`run.js base L 7800000 200 1`, then
-   `trial.js base 200 1`), the compute units that are left against the expected ones, then `run.js base L` for all in the background, then `0` and `2L`.
-   After that `refused.js base` (three times), `results.js base`, `bounds.js base`. results.js checks that the older pool of every pool that pays had code at
-   block F - 1. Parts that differ in the comparison are deleted and read again.
-3. For Base: the limit for the gas of one transaction. Amendment 11 uses it, and it was only read on Robinhood Chain (32,000,000).
+2. Base: the three lists are repaired. New comparison, seed 20270103: older V4 pools 20 of 20; first swaps and liquidity events wait for base.thirdweb, which refuses often
+   (`check-lists.js swaps base.thirdweb 20270103`, then `events`; finished parts are kept). `links.js`, `reconcile.js` and the trial are done: 28,254 candidates, all 200 pools of the trial
+   have an answer, about 836,000 compute units for all. `run.js base L 7800000` runs since 2027-01-02, then `0` and `2L`. After that `refused.js base` (three times),
+   `results.js base`, `bounds.js base`. results.js checks that the older pool of every pool that pays had code at block F - 1. If a part of the liquidity differs, its pools run again.
+3. Done: a block on Base holds 40,000,000 gas, and 400,000,000 at the start of the window (read at five blocks). So "more than 400,000,000 gas" of amendment 11 is over the limit there too.
 4. For Base also `winners.js base`. `passing.js` and `real.js` know only the routers, the lending pools and the older list of Robinhood Chain.
 5. Done: all.sh ended on 2027-01-01 at 23:00:42 UTC, more.sh started the meter at 23:01:48. One meter runs, and the count went on from 4,150,082.
 6. `~/Downloads/newpools-report.md` again after each step.
