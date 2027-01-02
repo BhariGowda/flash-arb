@@ -104,9 +104,11 @@ names for it. Every program goes on from what is saved.
   `passing-robinhood.json`, and gives the same classes without the second one except that all 3,089 pools stay open.
 - `winners.js` reads who traded first, `real.js` the real round trips between F and F + 2L. Both are information only.
   The real traders earned $4,114.84, most of it inside block F behind the launch, which the state at the end of a block does not show.
-- **Open question for the user:** the simulations were sent from the zero address. Pool `0x02147916` pays $0.51 that way and loses with an ordinary sender. The other 111 PROFITABLE pools from before
-  the tries were not repeated with an ordinary sender, because the user limited the last step to UNKNOWN pools. It would cost about 3,000 CU. Do not do it, and do not change a class
-  for it, without an answer. The Base runs have the same sender.
+- **The sender was wrong.** Until 2027-01-02 every simulation except `passing.js` was sent from the zero address. The user decided on 2027-01-02 to correct that: it is a mistake
+  in the simulation and no rule change. `simulate.js` has one ordinary sender now, and new lines carry it as `from`. `sender.js check`: 47 of 118 PROFITABLE pools lose their profit, no class
+  changed in the samples of the other groups, but the gross profit of 3 of 300 NOT PROFITABLE pools and 1 of 200 hook pools moved by more than a cent, so both groups run
+  again completely (`sender.js all 'HOOK REFUSES' 6000000`, then `'NOT PROFITABLE'`). `sender.js hooks`: 4 hooks give the zero address a better price. After that: `results.js robinhood`,
+  `bounds.js robinhood`, `report.js`. The lines at F and F + 2L still have the zero address.
 
 - **The lists of Base had holes.** The comparison of 2027-01-02 gave 20 of 20 parts for the older V4 pools and 19 of 20 for the first swaps: one part was empty where the other
   node has 30. Some nodes behind base.pocket answer with an empty list and no error when they do not have the blocks. In the first swaps 192 of 2,398 parts are empty,
@@ -118,7 +120,7 @@ names for it. Every program goes on from what is saved.
 
 ## Still open, in this order
 
-1. Robinhood Chain is finished at F, F + L and F + 2L. Only the question about the sender is open.
+1. Robinhood Chain: the correction of the sender, see above.
 2. Base, when both lists are finished and the comparison shows 20 of 20: `links.js base`, `reconcile.js base`, a trial of 200 pools (`run.js base L 7800000 200 1`, then
    `trial.js base 200 1`), the compute units that are left against the expected ones, then `run.js base L` for all in the background, then `0` and `2L`.
    After that `refused.js base` (three times), `results.js base`, `bounds.js base`. results.js checks that the older pool of every pool that pays had code at

@@ -12,7 +12,7 @@ import { MIN_BOUND } from './calc.js';
 import { candidates } from './candidates.js';
 import { random } from './check.js';
 import { CHAINS } from './chains.js';
-import { codeHashes } from './simulate.js';
+import { codeHashes, SENDER } from './simulate.js';
 import { cu, DIR, spent } from './rpc.js';
 import { screen } from './screen.js';
 
@@ -49,7 +49,7 @@ export async function main(chain, point, budget, { only, n, seed = 1 } = {}) {
       if (next % 20 === 0 && await cu() > budget) { stop = true; break; }
       const r = await screen(chain, c, chain, p, p.older, links, block);
       calls += r.calls; // the counter of the meter also holds what other programs ask at the same time
-      lines.push(`${JSON.stringify({ id: p.id, block, code, olderAll: p.older.length, linksTried: true, ...r })}\n`);
+      lines.push(`${JSON.stringify({ id: p.id, block, code, from: SENDER, olderAll: p.older.length, linksTried: true, ...r })}\n`);
       if (++done % SAVE === 0) { save(); const s = (Date.now() - start) / 1000; console.log(`${chain} ${point}: ${done} done, ${list.length - done} left, ${Math.round(s)} s, ${calls * 26} CU`); }
     }
   };

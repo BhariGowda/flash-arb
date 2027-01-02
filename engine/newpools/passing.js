@@ -16,9 +16,8 @@ import { inner, refused } from './refused.js';
 import { ask, DIR, hex, RpcError, spent, viem } from './rpc.js';
 import { results } from './run.js';
 import { linksAt, minOf, roundTrips, sameToken } from './screen.js';
-import { at } from './simulate.js';
+import { at, SENDER } from './simulate.js';
 
-export const SENDER = viem.getAddress(`0x${viem.keccak256(viem.toHex('new pool study, an address without a key')).slice(26)}`);
 const ROUTERS = { robinhood: ['0x8876789976decbfcbbbe364623c63652db8c0904', '0x204faca1764b154221e35c0d20abb3c525710498'] };
 /// V3 pools that lend WETH and dollars, the cheapest first. One that the trip itself swaps in cannot lend at the same time.
 const LENDERS = { robinhood: ['0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca', '0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3', '0x62ab521f71431f78ac374cdbadc6cda3c8916b6c'] };

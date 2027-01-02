@@ -135,6 +135,61 @@
      ]
     ]
    }
+  ],
+  "ordinarySender": [
+   {
+    "tx": "0x4615bf288a3b4540b8c10a452fe67c81fde98113f9d7009e265fa9890d05a367",
+    "block": 108407356,
+    "real": 120.63527298421634,
+    "zeroAddress": 217.77114605557185,
+    "ours": 217.77114605557185,
+    "class": "PROFITABLE",
+    "trades": [
+     [
+      "buyOld",
+      "0x6707aeac7d0e519b083219d27bb427364363183a",
+      19120.61,
+      153.38
+     ],
+     [
+      "buyOld",
+      "0x1e8ba156af0343a50f8d6397c9799e61a3187b36223a154819ddcb4f872e38b4",
+      5214.26,
+      53.01
+     ],
+     [
+      "buyOld",
+      "0x007a13fa152f6dc383cad20a8eaab4e1e2538b606936eae2a424f8aa47d6db31",
+      3618.5,
+      11.44
+     ]
+    ]
+   },
+   {
+    "tx": "0xa787ce44c78f46f01677e7f168dcf532b5a57d8fb0f406199e4679e6b3f22140",
+    "block": 108407365,
+    "real": 7.5801959137233395,
+    "zeroAddress": 0,
+    "ours": 0,
+    "class": "NOT PROFITABLE",
+    "trades": []
+   },
+   {
+    "tx": "0x7c9e1044eb0cf6fa2922dc220b84ee1ca43bdce7736510240a50a79bf6a405b9",
+    "block": 108407367,
+    "real": 3.896841481809699,
+    "zeroAddress": 3.906113304740936,
+    "ours": 3.906113304740936,
+    "class": "PROFITABLE",
+    "trades": [
+     [
+      "buyOld",
+      "0x6707aeac7d0e519b083219d27bb427364363183a",
+      2553.72,
+      3.93
+     ]
+    ]
+   }
   ]
  }
 }
