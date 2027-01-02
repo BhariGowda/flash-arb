@@ -113,6 +113,8 @@ names for it. Every program goes on from what is saved.
   in the liquidity events 44 of 2,398 (this list had never been compared), in the older V4 pools 20 of 2,800. Some of them are really empty. No result used these lists yet.
   Robinhood Chain and the Initialize events have no empty part. `repair.js events`, then `swaps`, and `older` read every empty stretch again; the lists from
   before stay in folders that end in `-before`. Then `check-lists.js` for `older`, `swaps` and `events` with a new seed.
+- Result of the repair: the liquidity events were complete, all 44 empty parts are really empty. In the first swaps 83 of the 192 empty parts had swaps, and they are in the list now.
+  Each of these answers also had the first and the last pool creation of its blocks. The older V4 pools have no such proof for empty parts, so those come from base.thirdweb.
 
 ## Still open, in this order
 
