@@ -134,13 +134,16 @@ async function list(what) {
 }
 async function older() {
   const { now, before, done } = folders('older', 'base-v4'), want = wanted(), n = { empty: 0, pieces: 0, filled: 0, found: 0, tries };
-  for (const [i, f] of readdirSync(before).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y)).entries()) {
+  const names = readdirSync(before).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y));
+  // The parts without a known pool need the slow node, so they come last.
+  const slow = new Set(names.filter((f) => lines(join(before, f)).length === 1));
+  for (const [i, f] of [...names.filter((x) => !slow.has(x)), ...names.filter((x) => slow.has(x))].entries()) {
     const part = f.match(/\d+/g).slice(0, 2).map(Number), [{ all }, ...kept] = lines(join(before, f));
     // Only the kept pools have a block here, so an empty stretch can also be one with other pools. Reading the whole part again settles it.
     const again = all ? suspicious(part, kept.map((r) => r.block)) : [part], file = join(done, f);
     if (!again.length) continue;
     if (!existsSync(file)) {
-      const logs = await sure([INITIALIZE], part, undefined, kept.map((r) => ({ id: r.pool, block: r.block, log: r.log }))); // an empty part has nothing that could be a proof
+      const logs = await sure([INITIALIZE], part, undefined, kept.map((r) => ({ id: r.pool, block: r.block, log: r.log }))); // without a known pool there is no proof
       const got = logs ? logs.map((l) => parse(l, part, c.manager)) : await readChunk(c, part, GOOD), bad = got.find((r) => r.bad); if (bad) throw new Error(`${bad.id}: ${bad.bad}`); save(file, keep(got, want));
     }
     const [head, ...pools] = lines(file);
