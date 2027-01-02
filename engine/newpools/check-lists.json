@@ -549,5 +549,256 @@
     "same": true
    }
   ]
+ },
+ "pieces": {
+  "second": "the configured node",
+  "seed": 20270103,
+  "blocks": 1000,
+  "pieces": 11,
+  "same": 11,
+  "ranges": [
+   {
+    "part": [
+     54310127,
+     54320126
+    ],
+    "piece": [
+     54317127,
+     54318126
+    ],
+    "events": {
+     "first": 4,
+     "second": 4,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 2,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     54870127,
+     54880126
+    ],
+    "piece": [
+     54877127,
+     54878126
+    ],
+    "events": {
+     "first": 0,
+     "second": 0,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 0,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     55000127,
+     55010126
+    ],
+    "piece": [
+     55005127,
+     55006126
+    ],
+    "events": {
+     "first": 3,
+     "second": 3,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 2,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     55690127,
+     55700126
+    ],
+    "piece": [
+     55691127,
+     55692126
+    ],
+    "events": {
+     "first": 12,
+     "second": 12,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 2,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     55880127,
+     55890126
+    ],
+    "piece": [
+     55881127,
+     55882126
+    ],
+    "events": {
+     "first": 1,
+     "second": 1,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 1,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     56130127,
+     56140126
+    ],
+    "piece": [
+     56139127,
+     56140126
+    ],
+    "events": {
+     "first": 12,
+     "second": 12,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 2,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     57470127,
+     57480126
+    ],
+    "piece": [
+     57471127,
+     57472126
+    ],
+    "events": {
+     "first": 2,
+     "second": 2,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 2,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     58090127,
+     58100126
+    ],
+    "piece": [
+     58097127,
+     58098126
+    ],
+    "events": {
+     "first": 0,
+     "second": 0,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 0,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     58130127,
+     58140126
+    ],
+    "piece": [
+     58131127,
+     58132126
+    ],
+    "events": {
+     "first": 3,
+     "second": 3,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 1,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     60830127,
+     60840126
+    ],
+    "piece": [
+     60830127,
+     60831126
+    ],
+    "events": {
+     "first": 0,
+     "second": 0,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 0,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   },
+   {
+    "part": [
+     61290127,
+     61300126
+    ],
+    "piece": [
+     61297127,
+     61298126
+    ],
+    "events": {
+     "first": 3,
+     "second": 3,
+     "onlyFirst": 0,
+     "onlySecond": 0
+    },
+    "swaps": {
+     "first": 1,
+     "lost": 0,
+     "missing": 0
+    },
+    "same": true
+   }
+  ]
  }
 }

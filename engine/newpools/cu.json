@@ -922,5 +922,23 @@
   "what": "comparison of events on Base with a second node",
   "start": 7609966,
   "end": 7610446
+ },
+ {
+  "stage": "0",
+  "what": "comparison of pieces of the lists of Base with the configured node",
+  "start": 7610446,
+  "end": 7742446
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 7742446,
+  "end": 7743330
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7743330,
+  "end": 7759724
  }
 ]

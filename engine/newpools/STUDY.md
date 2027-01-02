@@ -247,7 +247,19 @@ The round trips at F and F + 2L on Robinhood Chain were not repeated and still h
 **Holes in the lists.** The node for the logs of Base sometimes answers a request for old blocks with an empty list and no error. The comparison of 20 random parts with another node found
 one such part in the first swaps. So every empty part and every empty stretch was read again, and an answer only counted when it also had the pool creations that are known in the same
 blocks. In the liquidity events all 44 empty parts are really empty. In the first swaps 83 of 192 had swaps, and they are in the list now. 20 empty parts of the older V4 pools are
-really empty. All this was done before the first simulation on Base. How many parts of the repaired lists were compared with another node is in `check-lists.json`.
+really empty. All this was done before the first simulation on Base.
+
+**The comparison of the repaired lists** (`check-lists.js`, seed 20270103, 20 random parts of 10,000 blocks of each list):
+
+| List | Parts compared in full | The same | Not checked in full |
+| --- | ---: | ---: | ---: |
+| older V4 pools | 20 | 20 | 0 |
+| first swaps | 9 | 9 | 11 |
+| liquidity | 9 | 9 | 11 |
+
+The 11 parts are the ones before block 62,500,000. The free nodes that have these blocks refused nearly every request. The configured node has them but gives only 10 blocks in one request. So
+it read one random piece of 1,000 blocks in each of the 11 parts, for both lists. All 11 pieces are the same, with 40 liquidity events and 13 first swaps. The rest of these 11 parts is NOT CHECKED
+by another node.
 
 **Hooks that refuse us.** The check is the same as on Robinhood Chain. The real swaps were read only within a day of a new pool, because the rule looks at no others. There was no attempt to
 pass the hooks on Base. Amendment 14 was for the pools of Robinhood Chain. Those pools of Base stay UNKNOWN.
@@ -258,6 +270,17 @@ pass the hooks on Base. Amendment 14 was for the pools of Robinhood Chain. Those
 different pools and count as such. All of them are NOT PROFITABLE.
 
 **What was not read on Base:** what real traders earned between F and F + 2L. That part exists only for Robinhood Chain.
+
+### Compute units and tests
+
+Limit 8,000,000, of which 200,000 were kept for the final checks. Used: 7,759,724, counted at the price of the paid provider also for the free nodes, so this is more than what was paid. What each
+program used is in `cu.json`. Programs ran next to each other, so the lines overlap.
+
+Tests on 2027-01-02, all passed: 92 JavaScript tests of this study, 182 of the scanner, 79 of the engine and the two earlier studies, and 78 Foundry tests. 49 Foundry tests need a fork of a
+chain and were skipped. They belong to earlier work and are skipped in the same way in CI.
+
+The classes and bounds of both chains at F + L, the verdict and the part below were made a second time from the saved simulations. Every file was identical. The simulations themselves were not run a
+second time.
 
 ## Results
 

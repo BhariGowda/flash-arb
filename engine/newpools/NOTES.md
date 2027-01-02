@@ -1,7 +1,7 @@
 # Handoff notes of the new pool study
 
 Branch `feat/new-pool-study`, started from master at `0a2b534`. Nothing was pushed. The task is in `~/Downloads/prompt-a-new-pools.md`, the amendments are
-in STUDY.md. The verdict is in STUDY.md under Results, preliminary until both chains are finished.
+in STUDY.md. The verdict is in STUDY.md under Results. Both chains are finished.
 
 ## The long runs
 
@@ -129,11 +129,14 @@ names for it. Every program goes on from what is saved.
 - The comparison of the lists of Base with other nodes: `check-lists.js swaps base.publicnode,base.blxr,base.thirdweb,base.tenderly 20270103`, then `events`. base.publicnode has the blocks from about
   66,000,000 on and base.blxr from about 63,000,000 on. The older ones are only at base.thirdweb and base.tenderly, which refuse most of the time.
 
-## Still open, in this order
+- Done: Base at F and F + 2L for 4,908 pools each, 18,253 are NOT CHECKED. Comparison of the lists of Base: 9 of 20 parts in full for first swaps and liquidity, all the same, and one piece of 1,000
+  blocks in each of the other 11 with the configured node (`check-lists.js pieces`), all the same.
+- Done: the final checks. All tests pass, the classes, bounds and verdict are identical when they are made again, and only new files in the two folders were added.
+- The meter keeps its answers in `answers.jsonl` and cannot start when that file is too large (3.9 GB was). Then move it into `old-answers/`, as the two scripts do. The count is not in it.
 
-1. Base at F and F + 2L (sample), then `results.js base 0`, `results.js base 2L`, `report.js`.
-2. The comparison of first swaps and liquidity on Base for the parts before block 63,000,000. Parts that no node answers are NOT CHECKED. If a part of the liquidity differs, its pools run again.
-3. The final checks of the prompt with `FINAL=1 node engine/newpools/meter.js`, with both scripts stopped, and `~/Downloads/newpools-report.md`.
+## Still open
+
+Nothing that the study needs. It is finished with INCONCLUSIVE for both chains. What stays UNKNOWN or NOT CHECKED is in STUDY.md. No rule, no bound and no further attempt.
 
 ## Limits to write into the report
 
