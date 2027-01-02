@@ -2,17 +2,17 @@
  "chain": "robinhood",
  "blocksOfADay": 786773,
  "olderPoolsWithAHook": 13227,
- "olderPoolsThatRefuse": 2782,
- "ofThemWithARealSwap": 896,
- "looked": 9758,
- "notRead": 2,
+ "olderPoolsThatRefuse": 2800,
+ "ofThemWithARealSwap": 897,
+ "looked": 9816,
+ "notRead": 0,
  "notProfitableWithAFailedSwap": {
-  "hook": 5422,
-  "gas": 1060,
-  "emptied": 7668,
-  "pools": 13265
+  "hook": 5439,
+  "gas": 1099,
+  "emptied": 7699,
+  "pools": 13313
  },
- "newPools": 3089,
+ "newPools": 3069,
  "pools": {
   "0x0005b4dbe702ba98148a978d209436fb9f6aade465aba66d89467aeefb76ce7a": {
    "cls": "NOT PROFITABLE",
@@ -752,24 +752,6 @@
     }
    ]
   },
-  "0x02ba9adc51b6cf408847aa107dc09639586f86d234e002b348b93ba5719495f3": {
-   "cls": "NOT PROFITABLE",
-   "bound": 10.797385999999728,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xb4e51ace814ca1174dc97560c7a93b57a2f5977371b77a73de76cb317d2e1645",
-      "block": 108145110,
-      "blocksAway": -47,
-      "caller": "0x7a9ed7101ae7531ed6f94f16a9e9d1965c0d96df"
-     }
-    }
-   ]
-  },
   "0x02c2dbfec1507487ae4950936e4c4e2b74a641273dfe9f8022511733507b82fd": {
    "cls": "NOT PROFITABLE",
    "bound": 0.2510728100762905,
@@ -838,24 +820,6 @@
       "block": 129256539,
       "blocksAway": -1854,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
-     }
-    }
-   ]
-  },
-  "0x0331f46c7267c9046ac9786eed749cd74af7f3b72d4b13eed5ed590e02cbca2c": {
-   "cls": "NOT PROFITABLE",
-   "bound": 238.88403634949734,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xc62174046760d4a3018b6b04436a3797a5d68847b3a47e222bda61fa1289a7a9",
-      "block": 127440137,
-      "blocksAway": 66,
-      "caller": "0xb38490860b59492b8e39d6b8881c2f96ca112e67"
      }
     }
    ]
@@ -1372,6 +1336,24 @@
       "block": 122523967,
       "blocksAway": -43,
       "caller": "0x65050a9b7e5075a2ba5ced7b1b64ee66262c40dc"
+     }
+    }
+   ]
+  },
+  "0x0529868df859c0490d3cf1fd1fda330eb0c67f4397032d97ebb29532a9b358f4": {
+   "cls": "NOT PROFITABLE",
+   "bound": 99.99999999956417,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x5b6f11fac2c70059c93dc7fc8c2fae697eba3285f303b344c7356791371642e8",
+      "block": 107201448,
+      "blocksAway": 11891,
+      "caller": "0xfe2d8976f600879ab2d886d6470ae6f9b9b07405"
      }
     }
    ]
@@ -2068,6 +2050,24 @@
       "block": 113691855,
       "blocksAway": -72,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
+     }
+    }
+   ]
+  },
+  "0x083630cc8e992035d41072e709216e5d77f42fbbd0587b6b1e81bd4e25874226": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4172.4123936320875,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0xe0753744eef0d2a4efbeee22755eef47f4f28bc85b1e17423423de5096d0cd42",
+      "block": 117957164,
+      "blocksAway": -1246,
+      "caller": "0x20e6404ff1f102cdee9b7acdaf8e3f0789f66e51"
      }
     }
    ]
@@ -3094,6 +3094,24 @@
       "block": 131805863,
       "blocksAway": 544,
       "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
+     }
+    }
+   ]
+  },
+  "0x0cbc0e9698c7930f7f5a11e2188f5ff04cfb9d360e94fe633a0c2c162b33619a": {
+   "cls": "NOT PROFITABLE",
+   "bound": 114.49999999983183,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x5b6f11fac2c70059c93dc7fc8c2fae697eba3285f303b344c7356791371642e8",
+      "block": 107201448,
+      "blocksAway": 14021,
+      "caller": "0xfe2d8976f600879ab2d886d6470ae6f9b9b07405"
      }
     }
    ]
@@ -5026,24 +5044,6 @@
       "block": 116805726,
       "blocksAway": -132,
       "caller": "0x64b0c90355123c5f518e8154b1f71add2ff3b18b"
-     }
-    }
-   ]
-  },
-  "0x15216e61e1bb082b14cbb5046b0d23cfa020025cf63e8e5377b14f15f97e6bdc": {
-   "cls": "NOT PROFITABLE",
-   "bound": 157.213181054919,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xffb3f94b65d6bf668949faea5f049a9c5bf708799e10b135f180087ddf8cc44b",
-      "block": 103158899,
-      "blocksAway": -571,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -7414,24 +7414,6 @@
       "block": 141879191,
       "blocksAway": 74,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
-     }
-    }
-   ]
-  },
-  "0x1ebef4c8953c2484def6d508fbea7081fc6837c1b25c90d893d0e5a7cc649335": {
-   "cls": "NOT PROFITABLE",
-   "bound": 0.4355485170616997,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xab5011b333363ae8fcc3e5a19ffc0b3369d1d835a8cb6e0d6bf8f843470a4860",
-      "block": 111862854,
-      "blocksAway": 28,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -12140,24 +12122,6 @@
     }
    ]
   },
-  "0x2f76c0dfdf7d0853b910c21a5679b1d5889e2e623648ad0a92cf74599c37cfc3": {
-   "cls": "NOT PROFITABLE",
-   "bound": 1941.1013400904537,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x656d61fa6f21bb0c3633b771205c693816a030522c90b575ebb8567034a78e41",
-      "block": 128596963,
-      "blocksAway": 16,
-      "caller": "0x6d19abe67564f89bcc840e53c227d6d8eb788826"
-     }
-    }
-   ]
-  },
   "0x2f7af8dab3d0398b7cd3c0dea63017704074ac699acf18b14dbfc35e6478d919": {
    "cls": "NOT PROFITABLE",
    "bound": 0.06941721997689267,
@@ -15518,24 +15482,6 @@
     }
    ]
   },
-  "0x3c61fab8e1304ba1c1351f88786e267321b030613705661b3836d849ec8a3c80": {
-   "cls": "NOT PROFITABLE",
-   "bound": 898.4145760807338,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xc64deee047aed62fd8de04ad92430fb28ac7074fe6405a875670645b19ee616c",
-      "block": 120837224,
-      "blocksAway": 134,
-      "caller": "0x499456f61c90c931ba259ae148dba8c26e2d4522"
-     }
-    }
-   ]
-  },
   "0x3c9887b6979601cfcbdf12eadf28d608caa7bcd1034a514d141ef12a0a8eaaa0": {
    "cls": "NOT PROFITABLE",
    "bound": 0.18362545757270382,
@@ -16820,24 +16766,6 @@
     }
    ]
   },
-  "0x42057ef36954f20d5e25f3d482edcf87b8d5124f0809fdc8a04b83ba0897f786": {
-   "cls": "NOT PROFITABLE",
-   "bound": 525.3223340009264,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x2bd91745e16933da890486152eccada2c7139aaad8681e6593c362b87b8f3804",
-      "block": 126252383,
-      "blocksAway": -635,
-      "caller": "0x08fc135e484405051ac839668a37ce3a60d2c05a"
-     }
-    }
-   ]
-  },
   "0x420c7c902168c071bd2a527ab4b0ce584e77f4582bbbe2bc8487669e34f8692c": {
    "cls": "NOT PROFITABLE",
    "bound": 12.221044407613121,
@@ -17246,6 +17174,24 @@
     }
    ]
   },
+  "0x43f8363ee3081868c0f5d290cc86d0d6afcf8dbff57ecbf2c4bee3f34fe65b53": {
+   "cls": "NOT PROFITABLE",
+   "bound": 4172.412393632082,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0xe0753744eef0d2a4efbeee22755eef47f4f28bc85b1e17423423de5096d0cd42",
+      "block": 117957164,
+      "blocksAway": -1274,
+      "caller": "0x20e6404ff1f102cdee9b7acdaf8e3f0789f66e51"
+     }
+    }
+   ]
+  },
   "0x43fd373fc0b60ca98228d6020eae3f3e18884452b97dcc532b65cfe7ec21f41a": {
    "cls": "NOT PROFITABLE",
    "bound": 0.3672714993909955,
@@ -17452,24 +17398,6 @@
       "block": 131995599,
       "blocksAway": 12,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
-     }
-    }
-   ]
-  },
-  "0x4496e23a298585203edde932d604e29e20be768dd2f9490224a3aaac38143836": {
-   "cls": "NOT PROFITABLE",
-   "bound": 304.0197273408948,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xcf09b7bfd43d7daa32b438c9b215fb548def58688edfb76de11ce1db3e6509e0",
-      "block": 127976907,
-      "blocksAway": 10,
-      "caller": "0x6d19abe67564f89bcc840e53c227d6d8eb788826"
      }
     }
    ]
@@ -18980,24 +18908,6 @@
     }
    ]
   },
-  "0x4c1f83ac5a4ebc25b39424893a3e4a53ea50872bff7f42fea80a8c1b53a38552": {
-   "cls": "NOT PROFITABLE",
-   "bound": 1561.66227611533,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x6ba3a955626693dec867a53e5009fcf60364ae040f40c43680c3ead8874fb744",
-      "block": 109775218,
-      "blocksAway": -27,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0x4c3961736c900bfc0102cf56838f2596d478c5bb1520896333b07b9881dbdf7e": {
    "cls": "NOT PROFITABLE",
    "bound": 0.18580703794414863,
@@ -19918,24 +19828,6 @@
       "block": 134433890,
       "blocksAway": -310421,
       "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
-     }
-    }
-   ]
-  },
-  "0x4ff73bf4109c377fb2d404bbba4a898817cb49d0a353eec974c52288839472ec": {
-   "cls": "NOT PROFITABLE",
-   "bound": 815.4500359036867,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x57a168023d62fcdc953a50cd3239ab3761508c3ed5e6d7ffc68fe09894554a18",
-      "block": 117207934,
-      "blocksAway": 32,
-      "caller": "0xf2ddd941f3afbf9d89af4d2543c394d37c769ea5"
      }
     }
    ]
@@ -23024,6 +22916,24 @@
     }
    ]
   },
+  "0x5bc37d95a56cbc165e8fa68f75b741f6f315ebd2e020aa6c5995628dd8de0035": {
+   "cls": "NOT PROFITABLE",
+   "bound": 7084.522987112991,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0xa51f86a82752be6d56fc227083dd39f406551569afe08d32663a46f5af7bc333",
+      "block": 110180471,
+      "blocksAway": 513994,
+      "caller": "0x91b3e797a6b46cf3e18105d223bf11628af0ad1a"
+     }
+    }
+   ]
+  },
   "0x5bf63808bd2812c51fe746f7568ca0ebf2a176c7599bb673ded233ce67a5c536": {
    "cls": "NOT PROFITABLE",
    "bound": 32.2101182334534,
@@ -24710,24 +24620,6 @@
     }
    ]
   },
-  "0x6389a9c8cb9647e2681beff9c0050617c740c10521fe6abd194cbc42fe0d7ec2": {
-   "cls": "NOT PROFITABLE",
-   "bound": 1571.6999197179362,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x9b0ff9ad22020e7fdd32bd90514004b13feeafcebc7ecb80e30d1d0ab5b118f1",
-      "block": 149721783,
-      "blocksAway": 115,
-      "caller": "0x0a7e1388d266b7280a5e476574212ed727166740"
-     }
-    }
-   ]
-  },
   "0x638eeab7025e055bc123588b584450fbc99fb5bc8170ff65dbbf0ca87ebb27f7": {
    "cls": "NOT PROFITABLE",
    "bound": 0.5272820966840739,
@@ -26186,6 +26078,24 @@
     }
    ]
   },
+  "0x68d5199b31ae85df9d8bb8da2bf1c673e94591dc6b741abb52aec9e09813be1f": {
+   "cls": "NOT PROFITABLE",
+   "bound": 184.91802999919003,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x654162cff99f45379d4398acf94c2abc06ac6f4d9e63cf252149caccca081062",
+      "block": 106161028,
+      "blocksAway": 487066,
+      "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
+     }
+    }
+   ]
+  },
   "0x691871c1b5ada17d9ca21a74f94265318caaae50fe6f39015f0f5480edabfe4b": {
    "cls": "NOT PROFITABLE",
    "bound": 0.28884628179721394,
@@ -26266,24 +26176,6 @@
       "block": 106326128,
       "blocksAway": -33,
       "caller": "0x9689992f5b5c09447f15906d8d11214944488341"
-     }
-    }
-   ]
-  },
-  "0x69ac4459cff77d6086554b272d6d9b005939b3db543ded19157dc2f627c74dd8": {
-   "cls": "NOT PROFITABLE",
-   "bound": 655.9999999858412,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x29fc9e89d32400bde15f303d2d7009508a03ded3cdfb39e14ab9ee0697a37479",
-      "block": 126972055,
-      "blocksAway": 589,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -27764,24 +27656,6 @@
     }
    ]
   },
-  "0x702a7c8adbbe8bba08d0b8f8510db87f7bfc6295424d2f5b101b66e7f564ba9f": {
-   "cls": "NOT PROFITABLE",
-   "bound": 95.30654269473347,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x1d86f40de4a67c651269a0f96b4b5b208dfe566982f61206e4415de888f46d0d",
-      "block": 133002277,
-      "blocksAway": 260,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0x702c4d0a45e0dc043054e701e77342f08ae03c740a3d5062b18f5ddfd114111d": {
    "cls": "NOT PROFITABLE",
    "bound": 0.48628199999999855,
@@ -28426,6 +28300,24 @@
       "block": 119005699,
       "blocksAway": 94635,
       "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     }
+    }
+   ]
+  },
+  "0x72b7702627181721838c424f951a31b8211e849eddd74feb7d14537111225e01": {
+   "cls": "NOT PROFITABLE",
+   "bound": 49.999999999780975,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x654162cff99f45379d4398acf94c2abc06ac6f4d9e63cf252149caccca081062",
+      "block": 106161028,
+      "blocksAway": 486874,
+      "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
      }
     }
    ]
@@ -29248,24 +29140,6 @@
       "block": 112328434,
       "blocksAway": -174,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
-     }
-    }
-   ]
-  },
-  "0x76dea557f692467935937bc2db16a138c89f80a86ddaa3ce1b49abdc2d9e2e76": {
-   "cls": "NOT PROFITABLE",
-   "bound": 0.8125063441019125,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x169977140efb6b3bde1b1fa1815fa135a85d42d6a093f3761769c6eb06ea7b87",
-      "block": 115757730,
-      "blocksAway": 389,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -30634,24 +30508,6 @@
       "block": 130883079,
       "blocksAway": -1628,
       "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
-     }
-    }
-   ]
-  },
-  "0x7bdad8b887495f7091d8f9f429bc8973ff4135d87cd7ed2f4ad9e3fe46225415": {
-   "cls": "NOT PROFITABLE",
-   "bound": 665.2082380011684,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xb4321101e0df02dcf08fadd561174c1cdd858acc36a14b2be67ef097aa66e03f",
-      "block": 127012956,
-      "blocksAway": 13,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -32120,24 +31976,6 @@
     }
    ]
   },
-  "0x814e37f90795751361e6d61e6ce29f3b419e1eb6aa5836ff07730c2bd5e89b3b": {
-   "cls": "NOT PROFITABLE",
-   "bound": 312.95903833236235,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x284fe89544e22c3c120d4cff40d42ede9d63f5d4230fefcaf9dd2e5d69b3dc0c",
-      "block": 132286172,
-      "blocksAway": -29,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0x8182cda5e766dedb5aed96f5d42fc5095710ff8403a85fca26f59f48ff123e65": {
    "cls": "NOT PROFITABLE",
    "bound": 0.26128083642687516,
@@ -33284,24 +33122,6 @@
     }
    ]
   },
-  "0x8669588afe173d2d2e5c8ac84e32fbcf1b9e22994ba2eb1c2a73995283be28d0": {
-   "cls": "NOT PROFITABLE",
-   "bound": 406.9979314232321,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x8f6555108577565a87331649243f96625540b6ecf1ebcf2d7fb48785e3d7edc4",
-      "block": 112611568,
-      "blocksAway": 86,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0x86758493fe7a54d307d1ff5270b93e241b1acff1d885be616e8ca1fc87b7cbd6": {
    "cls": "NOT PROFITABLE",
    "bound": 1024.3573667353403,
@@ -33550,24 +33370,6 @@
       "block": 113176961,
       "blocksAway": -365700,
       "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
-     }
-    }
-   ]
-  },
-  "0x874ee5ecadc3c63b5ad1f58b3e930ed45990772b6693252a708010a19743f93d": {
-   "cls": "NOT PROFITABLE",
-   "bound": 16.301929406517626,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x493f5dcf4f443e8ed660520bb8a4d642dde208eb108afbea8851fb7b106ea116",
-      "block": 108809065,
-      "blocksAway": -74,
-      "caller": "0x7a9ed7101ae7531ed6f94f16a9e9d1965c0d96df"
      }
     }
    ]
@@ -36602,24 +36404,6 @@
     }
    ]
   },
-  "0x94950768757c5ccdc4ee235e35bf4ae9bf902bc5aebaebe424b8f9ae2f1dc69b": {
-   "cls": "NOT PROFITABLE",
-   "bound": 1960.285898506608,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x041e337d0146586a5950b8bbd8088b3592a8ccd4b9ae0b59d5a06d17d464f0cb",
-      "block": 133955442,
-      "blocksAway": 9,
-      "caller": "0x0a7e1388d266b7280a5e476574212ed727166740"
-     }
-    }
-   ]
-  },
   "0x94976493a11a4142905acaac26f46f8926408693ae3fe6c1a0d6cc17ee86025f": {
    "cls": "NOT PROFITABLE",
    "bound": 94.23426372783702,
@@ -36682,24 +36466,6 @@
       "block": 149156823,
       "blocksAway": -719801,
       "caller": "0xd38287da64d1631c8c9fcb9a44bb6fa8457ee8cc"
-     }
-    }
-   ]
-  },
-  "0x94d43b7e96fc264b2af5522fb85b5524a28c72a0f30eab3b87b379244af9e45c": {
-   "cls": "NOT PROFITABLE",
-   "bound": 1567.315425100139,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x0e97dfb2a78a4ff2e8475644eba6733b2c23bb9b5e7b5c9f3452b5fe95d9a203",
-      "block": 149938638,
-      "blocksAway": 78,
-      "caller": "0x0a7e1388d266b7280a5e476574212ed727166740"
      }
     }
    ]
@@ -37484,24 +37250,6 @@
     }
    ]
   },
-  "0x9837b6c28b2a92c16f20d02907e4e3f289214c7c2f7b2e11dd91ad9f90350321": {
-   "cls": "NOT PROFITABLE",
-   "bound": 789.6819368996739,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x9b70513fcb0864d27a6005457bfdec89968987ac4dec878081c841c52e9fdce3",
-      "block": 144794431,
-      "blocksAway": -102,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0x98418368e6a3446895d93eddef8bcb03a054929c66d56361342044e232b365eb": {
    "cls": "NOT PROFITABLE",
    "bound": 0.06987545691659768,
@@ -37828,24 +37576,6 @@
       "block": 110778771,
       "blocksAway": -148876,
       "caller": "0x8f10b468b06c6fd214b65f87778827f7d113f996"
-     }
-    }
-   ]
-  },
-  "0x9987a18b9d920b2e9f786538594edcc80986a2b10bf4a3c9a9076cb82b543fa0": {
-   "cls": "NOT PROFITABLE",
-   "bound": 300.3484915856378,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x43e7f3721c6c5ff3c2dccbadb895f656c3e35b38b316edfdf059db632badcb08",
-      "block": 114200770,
-      "blocksAway": 608,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -38620,6 +38350,24 @@
       "block": 121484313,
       "blocksAway": -13,
       "caller": "0x41a0efd33ecd5cd5855164d192b467834c40185a"
+     }
+    }
+   ]
+  },
+  "0x9d9a53ffd63b11bce946af76ab984d6a683ebd783bb2dc546b87155f50209d78": {
+   "cls": "NOT PROFITABLE",
+   "bound": 95.9999999995816,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x5b6f11fac2c70059c93dc7fc8c2fae697eba3285f303b344c7356791371642e8",
+      "block": 107201448,
+      "blocksAway": 11881,
+      "caller": "0xfe2d8976f600879ab2d886d6470ae6f9b9b07405"
      }
     }
    ]
@@ -39494,6 +39242,24 @@
     }
    ]
   },
+  "0xa1b473fd1dc32b0edb3349f63af0ab53436d615eab58f5b1cf57087d5e1f0ef2": {
+   "cls": "NOT PROFITABLE",
+   "bound": 114.49999999983086,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x654162cff99f45379d4398acf94c2abc06ac6f4d9e63cf252149caccca081062",
+      "block": 106161028,
+      "blocksAway": 484291,
+      "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
+     }
+    }
+   ]
+  },
   "0xa1cd45ecf442db900a11f6e1d61c606c1db8073b256fd5bb8d7818c7efed3cbd": {
    "cls": "NOT PROFITABLE",
    "bound": 2.6413782203482397,
@@ -39664,6 +39430,24 @@
       "block": 115045111,
       "blocksAway": -33197,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
+     }
+    }
+   ]
+  },
+  "0xa2beb1b45d35d931bf5c9e0d3224d373b3f9a438cb47e649ea09d83dd1983c84": {
+   "cls": "NOT PROFITABLE",
+   "bound": 27.717797999898703,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0xe0753744eef0d2a4efbeee22755eef47f4f28bc85b1e17423423de5096d0cd42",
+      "block": 117957164,
+      "blocksAway": -1771,
+      "caller": "0x20e6404ff1f102cdee9b7acdaf8e3f0789f66e51"
      }
     }
    ]
@@ -40100,24 +39884,6 @@
     }
    ]
   },
-  "0xa455283a022bf19dd096743b45082d23d6a15daa80d31fc1918c89197857ce28": {
-   "cls": "NOT PROFITABLE",
-   "bound": 0.15000000000025773,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x0defa2b246274c8431468c390ce6004caa5219375931424a084e563725a83238",
-      "block": 113021919,
-      "blocksAway": -14,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0xa4563521d523818ce1bf7d658edce2dd0faf9eb6f20430b81356f122b5da4d6c": {
    "cls": "NOT PROFITABLE",
    "bound": 0.00045902273123776767,
@@ -40402,24 +40168,6 @@
       "block": 118078761,
       "blocksAway": -335431,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
-     }
-    }
-   ]
-  },
-  "0xa5aa3c616d0a3d4dfca790866d9967cf7f70e34b27bffc8ed099f1f588dfd696": {
-   "cls": "NOT PROFITABLE",
-   "bound": 10.000000000017929,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x578e092eef73440a3ea16a8267ce33afe0e8bbab806ac6ad3654353ee5e71837",
-      "block": 103142539,
-      "blocksAway": -648,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -43090,6 +42838,24 @@
       "block": 131256610,
       "blocksAway": -51,
       "caller": "0x64b0c90355123c5f518e8154b1f71add2ff3b18b"
+     }
+    }
+   ]
+  },
+  "0xafed07180be7c0890f5fee7f7be8cc3f0d53cb241d9c678b40cde963c6759ffd": {
+   "cls": "NOT PROFITABLE",
+   "bound": 47.99999999979078,
+   "older": [
+    {
+     "pool": "0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39",
+     "hook": "0x65efdf8cce99b53c925df878df275df21cb6e8cc",
+     "zeroForOne": false,
+     "error": "0x08c379a0",
+     "real": {
+      "tx": "0x5b6f11fac2c70059c93dc7fc8c2fae697eba3285f303b344c7356791371642e8",
+      "block": 107201448,
+      "blocksAway": 11865,
+      "caller": "0xfe2d8976f600879ab2d886d6470ae6f9b9b07405"
      }
     }
    ]
@@ -48272,24 +48038,6 @@
     }
    ]
   },
-  "0xc53d1e00cb6496e395a1c323c70fe7a92388b505042e1bf6ca0ddd94b3e2f2a7": {
-   "cls": "NOT PROFITABLE",
-   "bound": 460.7519099580555,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x46c18a678325f65d763e48ae831e2fddc79a73137245fae447ba5cf1aa2bdc6a",
-      "block": 140169557,
-      "blocksAway": -114,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0xc546a46e45199d7ebf63d7993e91c7ee20a4225d89cb5853e2bf89550871abe7": {
    "cls": "NOT PROFITABLE",
    "bound": 0.4153389999999991,
@@ -49874,24 +49622,6 @@
     }
    ]
   },
-  "0xcbb828df046451c81a8a985e1b6edb9b55bba88ff2d54486f662723788268c8a": {
-   "cls": "NOT PROFITABLE",
-   "bound": 66.2120490489029,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x511904f384d58eab5c21470f017c21b23b475e641ae61b187b773926ef1440ea",
-      "block": 148536405,
-      "blocksAway": 205,
-      "caller": "0x6d19abe67564f89bcc840e53c227d6d8eb788826"
-     }
-    }
-   ]
-  },
   "0xcbc4a01b046b980b946c31141700f7b231bcda5819eb9af59bdd1715845dbcbe": {
    "cls": "NOT PROFITABLE",
    "bound": 2.489618597411353,
@@ -50026,24 +49756,6 @@
       "block": 119775625,
       "blocksAway": 189907,
       "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
-     }
-    }
-   ]
-  },
-  "0xcbf74bade2304cb8ed937fea52a3a865576e5cc365f456ad7c7acabbfef3cc87": {
-   "cls": "NOT PROFITABLE",
-   "bound": 233.23005680687265,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xbf2a83f445ec93802c6c40f270b34608be16ee988ae3f650d5b1c5e8d6ecfabf",
-      "block": 108387280,
-      "blocksAway": 10,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -55436,24 +55148,6 @@
     }
    ]
   },
-  "0xe1a9a63c34e51f47eefb00e3422fa593112d856b87afe96ecfa3b08ff89c4886": {
-   "cls": "NOT PROFITABLE",
-   "bound": 567.3980703739741,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0xf9b3a827aebdd157afa9d36f90b621484e2470146b8d15df970deab016062673",
-      "block": 114612815,
-      "blocksAway": 7,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
-     }
-    }
-   ]
-  },
   "0xe1b001b34cb069892cb549a32ca0382125a69ccfa37c313f36d9937e63ff1d7a": {
    "cls": "NOT PROFITABLE",
    "bound": 25.582550182194968,
@@ -56313,20 +56007,8 @@
     {
      "pool": "0x50c7448f332ad17fa42d872def6186fe41ba6f76bc041d25d0541ecb0768b00f",
      "hook": "0x5b50988003953577dd2aa6ae04c34bb226128a80",
-     "zeroForOne": true,
-     "error": "not read",
-     "real": {
-      "tx": "0xfa32af5a5895c763dc5359ebfd3d142216a8c5c28240b55915a96dffec5f8563",
-      "block": 126302634,
-      "blocksAway": -16850,
-      "caller": "0x64b0c90355123c5f518e8154b1f71add2ff3b18b"
-     }
-    },
-    {
-     "pool": "0x50c7448f332ad17fa42d872def6186fe41ba6f76bc041d25d0541ecb0768b00f",
-     "hook": "0x5b50988003953577dd2aa6ae04c34bb226128a80",
      "zeroForOne": false,
-     "error": "not read",
+     "error": "0x6570f956",
      "real": {
       "tx": "0xbdab2b69ccbd43192ec86565049ea6499a07cebac7093ecf4c802d8e74562e16",
       "block": 126302681,
@@ -57422,24 +57104,6 @@
     }
    ]
   },
-  "0xe8efb5a2d4ef711f3a4395ed02c103da02b2dc1d1a923c242481e6a108db00ef": {
-   "cls": "NOT PROFITABLE",
-   "bound": 1.4599002345085335,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x9a25ab0964fbbb824b0c929643960dd75eaacb78158e7024fd9f5684555d5308",
-      "block": 116668929,
-      "blocksAway": -14,
-      "caller": "0x6d19abe67564f89bcc840e53c227d6d8eb788826"
-     }
-    }
-   ]
-  },
   "0xe907987e1f1e08117abf6e818dec5f4c1dbb896167bd5037d50607c19185e704": {
    "cls": "NOT PROFITABLE",
    "bound": 0.4666020885545856,
@@ -58354,24 +58018,6 @@
       "block": 132723495,
       "blocksAway": 0,
       "caller": "0x8876789976decbfcbbbe364623c63652db8c0904"
-     }
-    }
-   ]
-  },
-  "0xec854060a7b8ad5768dd1024b98b0860b074475e20ab64a30547bc3e5c15c326": {
-   "cls": "NOT PROFITABLE",
-   "bound": 0.15000000000026378,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x3848f8b181a3e732dc1c466061c02b96f32fae6402a129e34bd570caecde1d88",
-      "block": 113021479,
-      "blocksAway": 122,
-      "caller": "0xda753f6c941a7da5b1b1bbf50fa74fc4d554a81b"
      }
     }
    ]
@@ -61654,24 +61300,6 @@
       "block": 104229088,
       "blocksAway": -261597,
       "caller": "0x204faca1764b154221e35c0d20abb3c525710498"
-     }
-    }
-   ]
-  },
-  "0xf96c2a02129f42dee74ffaa422d97dd36b452960310673f39365ca53b7706f3b": {
-   "cls": "NOT PROFITABLE",
-   "bound": 56.85718622653109,
-   "older": [
-    {
-     "pool": "0xa8f330994e5832b499e1c82921846f423a20ba7601fe9b42340715d2f81c8bd0",
-     "hook": "0xbef9c77ec3c1a0d92c4cb6264f8923b37a63eae0",
-     "zeroForOne": true,
-     "error": "0xe488230d",
-     "real": {
-      "tx": "0x436463835b651f62965ebb818d39d33f88477be3da550a5c5a8c6d40e8300e18",
-      "block": 130687442,
-      "blocksAway": 896,
-      "caller": "0x6d19abe67564f89bcc840e53c227d6d8eb788826"
      }
     }
    ]

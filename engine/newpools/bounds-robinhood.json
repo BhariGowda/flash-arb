@@ -11,9 +11,9 @@
    "smallestRatio": 1.2014633235424783
   }
  },
- "unknown": 2204,
+ "unknown": 2215,
  "tighter": 1109,
- "limited": 1127,
+ "limited": 1138,
  "pools": {
   "0x000af35023f39a276705cce5189a3c7f57722f60c5abfc24000a77b9a9ee13f7": {
    "usd": null,
@@ -425,6 +425,16 @@
     "why": "the hook of 0x1e9325542978cfeeb1c848c875b0feeceb1089f67977ae9f6b4b943f74ad9a42 changes the amounts, so what it can pay cannot be read"
    }
   },
+  "0x0529868df859c0490d3cf1fd1fda330eb0c67f4397032d97ebb29532a9b358f4": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 99.99999999956417,
+    "why": null,
+    "newPool": 99.99999999956417,
+    "olderPools": 0
+   }
+  },
   "0x053d666ca1ac12283dfc0951b34a694a79598bc4f970ac1ee1969b18aa347c6d": {
    "usd": null,
    "why": "the price of 0xc56adf3868ecf322bb32865de5c1378c00d4bd549075db52a4ef0889a865e20b cannot be read",
@@ -619,6 +629,16 @@
    "holds": {
     "usd": null,
     "why": "the hook of 0xa7f644f846574aff0f663e58a5bc1d93702eebb6ab1b396107ac7c8bd6338d95 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x083630cc8e992035d41072e709216e5d77f42fbbd0587b6b1e81bd4e25874226": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 4172.4123936320875,
+    "why": null,
+    "newPool": 4172.4123936320875,
+    "olderPools": 0
    }
   },
   "0x08421c8fbaaa10efe8f1aeb9528dc539ee188e437f87ca2dd9344f301b861e08": {
@@ -967,6 +987,16 @@
    "holds": {
     "usd": null,
     "why": "the hook of 0x841599e0ed8ffa3d2d194f21dfc158c41fdecb81764761c3b0ccd5058e905b73 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0cbc0e9698c7930f7f5a11e2188f5ff04cfb9d360e94fe633a0c2c162b33619a": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 114.49999999983183,
+    "why": null,
+    "newPool": 114.49999999983183,
+    "olderPools": 0
    }
   },
   "0x0ce73cbd2182ad072c21dffc929482c78d692a8b7f63dd049a5037897e9fe9c3": {
@@ -5273,6 +5303,16 @@
     "olderPools": 10786.528576614419
    }
   },
+  "0x43f8363ee3081868c0f5d290cc86d0d6afcf8dbff57ecbf2c4bee3f34fe65b53": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 4172.412393632082,
+    "why": null,
+    "newPool": 4172.412393632082,
+    "olderPools": 0
+   }
+  },
   "0x43fd373fc0b60ca98228d6020eae3f3e18884452b97dcc532b65cfe7ec21f41a": {
    "usd": 0,
    "why": null,
@@ -7023,6 +7063,16 @@
     "olderPools": 15202.999244644225
    }
   },
+  "0x5bc37d95a56cbc165e8fa68f75b741f6f315ebd2e020aa6c5995628dd8de0035": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 7084.522987112991,
+    "why": null,
+    "newPool": 7084.522987112991,
+    "olderPools": 0
+   }
+  },
   "0x5bf63808bd2812c51fe746f7568ca0ebf2a176c7599bb673ded233ce67a5c536": {
    "usd": null,
    "why": "the price of 0x73d3fe481a092e8dd756ee61039a12c3855e825894680ff6a06408d4dfc9ef02 cannot be read",
@@ -8055,6 +8105,16 @@
     "why": "the hook of 0x084cee4d5edcd028175abb3a04bce5ce95b1ec2b432e6365a924c98deb78d886 changes the amounts, so what it can pay cannot be read"
    }
   },
+  "0x68d5199b31ae85df9d8bb8da2bf1c673e94591dc6b741abb52aec9e09813be1f": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 184.91802999919003,
+    "why": null,
+    "newPool": 184.91802999919003,
+    "olderPools": 0
+   }
+  },
   "0x691871c1b5ada17d9ca21a74f94265318caaae50fe6f39015f0f5480edabfe4b": {
    "usd": 0.8435614638145595,
    "why": null,
@@ -8811,6 +8871,16 @@
    "holds": {
     "usd": null,
     "why": "the hook of 0xa7f644f846574aff0f663e58a5bc1d93702eebb6ab1b396107ac7c8bd6338d95 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x72b7702627181721838c424f951a31b8211e849eddd74feb7d14537111225e01": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 49.999999999780975,
+    "why": null,
+    "newPool": 49.999999999780975,
+    "olderPools": 0
    }
   },
   "0x72c7d47ebef72093425091c9e405fa110fc5c5569041ce3600cbee8b859e6004": {
@@ -12027,6 +12097,16 @@
     "olderPools": 73137.50713669296
    }
   },
+  "0x9d9a53ffd63b11bce946af76ab984d6a683ebd783bb2dc546b87155f50209d78": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 95.9999999995816,
+    "why": null,
+    "newPool": 95.9999999995816,
+    "olderPools": 0
+   }
+  },
   "0x9dc7be563dd633778bea054b904933bc6b91bd7e139df9c0becb7ddaef29402d": {
    "usd": 0.07903496745988811,
    "why": null,
@@ -12305,6 +12385,16 @@
     "olderPools": 19463.864359055366
    }
   },
+  "0xa1b473fd1dc32b0edb3349f63af0ab53436d615eab58f5b1cf57087d5e1f0ef2": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 114.49999999983086,
+    "why": null,
+    "newPool": 114.49999999983086,
+    "olderPools": 0
+   }
+  },
   "0xa1cd45ecf442db900a11f6e1d61c606c1db8073b256fd5bb8d7818c7efed3cbd": {
    "usd": 0.6954382727195528,
    "why": null,
@@ -12379,6 +12469,16 @@
    "holds": {
     "usd": null,
     "why": "the hook of 0x19da143b02a13ccebf3c1c8aadaae2f8afc7cab005957dd56c60b5611f59ad7e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa2beb1b45d35d931bf5c9e0d3224d373b3f9a438cb47e649ea09d83dd1983c84": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 27.717797999898703,
+    "why": null,
+    "newPool": 27.717797999898703,
+    "olderPools": 0
    }
   },
   "0xa2c70caff7c07a3d3c492444ed48c94eef5098a99d5cd3cb50af6e915aa7f07a": {
@@ -13437,6 +13537,16 @@
     "why": null,
     "newPool": 0.3528819999999998,
     "olderPools": 7360.824893606958
+   }
+  },
+  "0xafed07180be7c0890f5fee7f7be8cc3f0d53cb241d9c678b40cde963c6759ffd": {
+   "usd": null,
+   "why": "the price of 0x0e98811a0d844581ff8d9930e16df61251f9fdec4e544874bb8a995979de8f39 cannot be read",
+   "holds": {
+    "usd": 47.99999999979078,
+    "why": null,
+    "newPool": 47.99999999979078,
+    "olderPools": 0
    }
   },
   "0xafef61464d1171e21db91c45f58a5f70851b758f9393d9182b46806f1cb186ff": {

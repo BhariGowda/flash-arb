@@ -832,5 +832,23 @@
   "what": "hooks that refuse a swap on Robinhood Chain, swaps",
   "start": 6761592,
   "end": 6814076
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, pools",
+  "start": 6814076,
+  "end": 6962928
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 6963708,
+  "end": 6965208
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 6965268,
+  "end": 6970402
  }
 ]

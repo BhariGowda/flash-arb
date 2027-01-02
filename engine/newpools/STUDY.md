@@ -219,6 +219,26 @@ moved by more than a cent, all NOT PROFITABLE pools and all pools with a hook th
 The one pool was NOT PROFITABLE only because of the rule on shared pools. Looked at alone it had paid $0.59.
 
 Some older pools let one sender pass and not the other. The list of hooks that refuse us was made with the zero address, so it is made again with the ordinary sender and the same rule.
+There, 2,800 older pools refuse us, before it were 2,782: 19 are new and 1 is gone. 11 new pools came on the list of new pools that this leaves open, all 11 are UNKNOWN now. 31 left it, and none
+of these was UNKNOWN. The one attempt to pass the hooks was made with the list from before, so the 11 were not in it, and it is not repeated.
+
+**Before and after**, Robinhood Chain at F + L, with the rule on shared pools:
+
+| | Zero address | Ordinary sender |
+| --- | ---: | ---: |
+| PROFITABLE | 118 | 71 |
+| NOT PROFITABLE | 22,481 | 22,517 |
+| UNKNOWN | 2,204 | 2,215 |
+| NO OLDER ROUTE | 801 | 801 |
+| NOT SELLABLE | 17 | 17 |
+| Net profit in the whole window | $42.73 | $30.16 |
+| Calm period without the largest event, a month | $13.96 | $7.34 |
+| November | $16.94 | $10.18 |
+| December | $9.57 | $3.77 |
+| Calm pools open with a bound of $5 or more, or without one | 759 | 770 |
+| Verdict | INCONCLUSIVE | INCONCLUSIVE |
+
+The round trips at F and F + 2L on Robinhood Chain were not repeated and still have the zero address. They are information only and decide nothing in the gate. They can show too much profit.
 
 **The positive control** gives the same three answers with the ordinary sender: $217.77, $0.00 and $3.91.
 
@@ -228,7 +248,7 @@ Written by `node engine/newpools/report.js` from the saved results. No number be
 
 **Verdict: INCONCLUSIVE, preliminary: only Robinhood Chain.** In the calm period, without the largest event: $7.34 a month, $10.18 in November, $3.77 in December. The bar is $300 for each of the three.
 
-759 calm pools are open with a bound of $5 or more, or without one (14 without). If every open and dropped pool had earned its full bound, the three numbers would be no limit, no limit and no limit. That is no profit, only what cannot be ruled out.
+770 calm pools are open with a bound of $5 or more, or without one (14 without). If every open and dropped pool had earned its full bound, the three numbers would be no limit, no limit and no limit. That is no profit, only what cannot be ruled out.
 
 ### The verdict with all three bounds
 
@@ -236,13 +256,13 @@ The second and the third bound were added after the preliminary result was known
 
 | Bound of the open pools | Verdict | open pools at $5 or more, or without a bound | a month if all open pools paid their bound | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| the first one | INCONCLUSIVE, preliminary: only Robinhood Chain | 759 | no limit | no limit | no limit |
-| the tighter one, an endless older pool | INCONCLUSIVE, preliminary: only Robinhood Chain | 712 | $53,902,845,399,846,700,000.00 | $102,038,496,816,039,400,000.00 | $376,909,443,669,395,650.00 |
-| also the limit on what the pools hold | INCONCLUSIVE, preliminary: only Robinhood Chain | 709 | $198,374,063,976,683,140.00 | $1,277,886,609,056.59 | $376,909,443,669,090,300.00 |
+| the first one | INCONCLUSIVE, preliminary: only Robinhood Chain | 770 | no limit | no limit | no limit |
+| the tighter one, an endless older pool | INCONCLUSIVE, preliminary: only Robinhood Chain | 723 | $53,902,845,399,846,700,000.00 | $102,038,496,816,039,400,000.00 | $376,909,443,669,395,650.00 |
+| also the limit on what the pools hold | INCONCLUSIVE, preliminary: only Robinhood Chain | 720 | $198,374,063,976,691,650.00 | $1,277,886,625,221.57 | $376,909,443,669,090,300.00 |
 
-A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $543,864.13 a month, $1,030,554.93 in November and $2,786.91 in December.
+A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $552,372.01 a month, $1,046,719.91 in November and $2,786.91 in December.
 
-Robinhood Chain: 2,204 unknown pools, 1,109 of them with a tighter bound, the others keep the first one. Test on the 81 pools that pay: 0 have a tighter bound under their profit before gas, for 57 a price cannot be read, and the smallest bound is 1.001 times the profit. The limit on what the pools hold could be read for 1,127 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 40 it cannot be read, and the smallest limit is 1.201 times the profit.
+Robinhood Chain: 2,215 unknown pools, 1,109 of them with a tighter bound, the others keep the first one. Test on the 81 pools that pay: 0 have a tighter bound under their profit before gas, for 57 a price cannot be read, and the smallest bound is 1.001 times the profit. The limit on what the pools hold could be read for 1,138 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 40 it cannot be read, and the smallest limit is 1.201 times the profit.
 
 ### The verdict of each chain
 
@@ -250,9 +270,9 @@ The same gate, for the pools of one chain alone. Only the gate over both chains 
 
 | Chain | Bound of the open pools | Verdict | a month | November | December | open pools at $5 or more, or without a bound | a month if all open pools paid their bound |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | the first one | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 759 | no limit |
-| Robinhood Chain | the tighter one, an endless older pool | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 712 | $53,902,845,399,846,700,000.00 |
-| Robinhood Chain | also the limit on what the pools hold | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 709 | $198,374,063,976,683,140.00 |
+| Robinhood Chain | the first one | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 770 | no limit |
+| Robinhood Chain | the tighter one, an endless older pool | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 723 | $53,902,845,399,846,700,000.00 |
+| Robinhood Chain | also the limit on what the pools hold | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 720 | $198,374,063,976,691,650.00 |
 
 Base is not measured yet, so there is no verdict for Base and none for both chains together.
 
@@ -270,11 +290,11 @@ All profits are an upper limit. They come from the state at the end of a block, 
 | Class | Both chains | Robinhood Chain |
 | --- | ---: | ---: |
 | PROFITABLE | 71 | 71 |
-| NOT PROFITABLE | 22,528 | 22,528 |
+| NOT PROFITABLE | 22,517 | 22,517 |
 | DROPPED | 0 | 0 |
 | NO OLDER ROUTE | 801 | 801 |
 | NOT SELLABLE | 17 | 17 |
-| UNKNOWN | 2,204 | 2,204 |
+| UNKNOWN | 2,215 | 2,215 |
 | NOT CHECKED | 0 | 0 |
 | all | 25,621 | 25,621 |
 
@@ -354,7 +374,7 @@ Robinhood Chain: of 102 pools that pay, the transaction of the first swap was re
 
 | Chain | older pools with a hook that acts on swaps | refuse us | of them with a real swap | new pools left open | NOT PROFITABLE with a swap of $5 that failed | of them a hook | out of gas | emptied |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | 13,227 | 2,782 | 896 | 3,089 | 13,265 | 5,422 | 1,060 | 7,668 |
+| Robinhood Chain | 13,227 | 2,800 | 897 | 3,069 | 13,313 | 5,439 | 1,099 | 7,699 |
 
 ### Can anybody pass the hooks on Robinhood Chain?
 
@@ -425,6 +445,7 @@ Robinhood Chain, all transactions by kind: round trip 1,980, one pool 536, unkno
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | UNKNOWN | only allowed addresses can pass the hook of an older pool | 2,010 | 1,829 | 678 | 9 |
 | Robinhood Chain | UNKNOWN | the hook of an older pool refuses us, and it is not clear who can pass | 184 | 179 | 127 | 5 |
+| Robinhood Chain | UNKNOWN | the hook of an older pool refuses our contract, and real traders swapped there within a day | 11 | 11 | 11 | 0 |
 | Robinhood Chain | UNKNOWN | our own trades used up an older pool within 24 hours | 9 | 9 | 9 | 0 |
 | Robinhood Chain | UNKNOWN | what an older pool of two of our trades held could not be read | 1 | 1 | 1 | 0 |
 
