@@ -38,6 +38,12 @@ async function piece(nodes, part, topic, some, used) {
   used.add(pieces.get(key).node);
   return pieces.get(key).got;
 }
+/// Reads the parts one after the other, the newest first, because most nodes have those. When no node answers, the parts that are left are named and not compared.
+export async function inTurn(tasks) {
+  const out = [], list = [...tasks].sort((a, b) => b.part[0] - a.part[0]);
+  for (const [i, t] of list.entries()) try { out.push(await t.run()); } catch (e) { return { out, left: list.slice(i).map((x) => x.part), error: e }; }
+  return { out, left: [] };
+}
 const lines = (f) => gunzipSync(readFileSync(f)).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 /// What two lists of keys have in common.
 export const compare = (a, b) => { const [x, y] = [new Set(a), new Set(b)]; return { first: x.size, second: y.size, onlyFirst: [...x].filter((k) => !y.has(k)).length, onlySecond: [...y].filter((k) => !x.has(k)).length }; };
@@ -59,35 +65,40 @@ async function swaps(second) {
   const asked = [];
   let waiting = [];
   for (const [i, p] of all.entries()) { waiting = waitingList(waiting, born[i]); asked.push(waiting); const first = firstOf(lines(file(p))); waiting = waiting.filter((id) => !first.has(id)); }
-  const out = [];
-  for (const i of sample([...all.keys()], N, SEED)) {
-    if (had.has(all[i].join())) { out.push(had.get(all[i].join())); continue; }
+  return inTurn(sample([...all.keys()], N, SEED).map((i) => ({ part: all[i], run: async () => {
+    const out = [];
+    if (had.has(all[i].join())) return had.get(all[i].join());
     const got = [], used = new Set();
     for (const p of chunks(all[i][0], all[i][1], 1000)) for (let k = 0; k < asked[i].length; k += 990) { const some = asked[i].slice(k, k + 990); got.push(...await piece(second, p, SWAP, some, used)); }
     const key = (e) => `${e.p}|${e.b}|${e.l}`, r = compare(lines(file(all[i])).map(key), [...firstOf(got).values()].map(key));
     keep(out, { part: all[i], nodes: [...used], ...r, same: !r.onlyFirst && !r.onlySecond });
-  }
-  return out;
+    return out[0];
+  } })));
 }
 async function liquidity(second) {
-  const dir = join(DIR, 'events', 'base'), all = chunks(c.first, c.last, c.scan.size), born = all.map(() => []), out = [];
+  const dir = join(DIR, 'events', 'base'), all = chunks(c.first, c.last, c.scan.size), born = all.map(() => []), tasks = [];
   for (const r of rows('base')) if (!staticReason(r, c)) born[Math.floor((r.block - c.first) / c.scan.size)].push(r.id);
   const a = asker('events', born), picked = new Set(sample([...all.keys()], N, SEED));
   for (const [i, p] of all.entries()) {
-    const ids = a.ask(i), kept = lines(join(dir, `${p[0]}-${p[1]}.jsonl.gz`)), set = new Set(ids), got = [], used = new Set();
+    const ids = a.ask(i), kept = lines(join(dir, `${p[0]}-${p[1]}.jsonl.gz`));
     a.take(i, kept);
     if (!picked.has(i)) continue;
-    if (had.has(p.join())) { out.push(had.get(p.join())); continue; }
+    tasks.push({ part: p, run: async () => {
+    const out = [], set = new Set(ids), got = [], used = new Set();
+    if (had.has(p.join())) return had.get(p.join());
     for (const q of chunks(p[0], p[1], 1000)) for (let k = 0; k < ids.length; k += 990) { const some = ids.slice(k, k + 990); got.push(...await piece(second, q, MODIFY, some, used)); }
     const key = (e) => `${e.p}|${e.b}|${e.l}|${e.d}`, r = compare(kept.filter((e) => set.has(e.p)).map(key), got.map(key));
     keep(out, { part: p, nodes: [...used], ...r, same: !r.onlyFirst && !r.onlySecond });
+    return out[0];
+    } });
   }
-  return out;
+  return inTurn(tasks);
 }
 const what = process.argv[2], second = process.argv[3] ?? { older: 'base.pocket', swaps: 'base.thirdweb', events: 'base.thirdweb' }[what];
 if (['older', 'swaps', 'events'].includes(what)) await spent('0', `comparison of ${what} on Base with a second node`, async () => {
-  const parts = await { older, swaps, events: liquidity }[what](second), old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
-  old[what] = { second, seed: SEED, parts: parts.length, events: parts.reduce((s, p) => s + p.first, 0), same: parts.filter((p) => p.same).length, ranges: parts };
+  const read = await { older, swaps, events: liquidity }[what](second), { out: parts, left, error } = Array.isArray(read) ? { out: read, left: [] } : read, old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
+  old[what] = { second, seed: SEED, parts: parts.length, events: parts.reduce((s, p) => s + p.first, 0), same: parts.filter((p) => p.same).length, notChecked: left, ranges: parts };
   writeFileSync(OUT, `${JSON.stringify(old, null, 1)}\n`);
   console.log(what, JSON.stringify({ ...old[what], ranges: parts.filter((p) => !p.same) }));
+  if (error) throw error;
 });

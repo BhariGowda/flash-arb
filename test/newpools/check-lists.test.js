@@ -1,7 +1,7 @@
 // The comparison of the lists of Base with other nodes.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compare, firstAnswer } from '../../engine/newpools/check-lists.js';
+import { compare, firstAnswer, inTurn } from '../../engine/newpools/check-lists.js';
 
 test('a node that refuses is passed over, and the name of the one that answers is kept', async () => {
   const asked = [], ask = async (n) => { asked.push(n); if (n !== 'c') throw new Error('pruned history unavailable'); return [1]; };
@@ -16,4 +16,10 @@ test('when all nodes refuse there is no answer, and the limit of the meter stops
 });
 test('an empty answer is a difference when the list has events', () => {
   assert.deepEqual(compare(['x', 'y'], []), { first: 2, second: 0, onlyFirst: 2, onlySecond: 0 });
+});
+test('the newest parts come first, and parts without an answer are named', async () => {
+  const t = (n, ok) => ({ part: [n, n + 9], run: async () => { if (!ok) throw new Error('refused'); return n; } });
+  const r = await inTurn([t(10, true), t(30, true), t(20, false)]);
+  assert.deepEqual([r.out, r.left, r.error.message], [[30], [[20, 29], [10, 19]], 'refused']);
+  assert.deepEqual(await inTurn([t(10, true), t(20, true)]), { out: [20, 10], left: [] });
 });

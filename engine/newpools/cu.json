@@ -850,5 +850,23 @@
   "what": "tighter bounds on Robinhood Chain",
   "start": 6965268,
   "end": 6970402
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6807836,
+  "end": 7010542
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Base, swaps",
+  "start": 6814076,
+  "end": 7064962
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Base, pools",
+  "start": 7064962,
+  "end": 7072498
  }
 ]
