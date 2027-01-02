@@ -113,15 +113,23 @@ async function swapsNear(chain) {
   mkdirSync(folder(chain), { recursive: true });
   for (const r of rows(chain)) made[at1(r.block)].push({ id: r.id, block: r.block, log: r.log });
   const news = candidates(chain).pools.map((p) => ({ block: pointBlock(p, c, 'L'), olds: p.older.filter((o) => bad.has(o.pool)).map((o) => o.pool) })).filter((x) => x.olds.length), want = partsOf(news, all, dayOf(c));
-  let n = 0;
-  for (const [i, part] of all.entries()) {
-    const ids = want[i], f = join(folder(chain), `${part[0]}-${part[1]}-${hashOf(ids)}.jsonl.gz`);
-    if (!ids.length || existsSync(f)) continue;
-    const got = await stretch(SWAP, part, ids, made[i]);
+  let n = 0, from = 0, to = all.length;
+  // One worker starts at the oldest part. The other one starts at the newest, with a faster node that has only the newer blocks, and stops where that one has no more.
+  const one = async (i, node) => {
+    const part = all[i], ids = want[i], f = join(folder(chain), `${part[0]}-${part[1]}-${hashOf(ids)}.jsonl.gz`);
+    if (!ids.length || existsSync(f)) return true;
+    const got = await stretch(SWAP, part, ids, made[i], node);
+    if (!got) return false;
     writeFileSync(`${f}.part`, gzipSync(got.map((e) => JSON.stringify({ p: e.p, b: e.b, i: e.i, x: e.x, s: e.s, a0: e.a0, a1: e.a1 })).join('\n')));
     renameSync(`${f}.part`, f);
     if (++n % 50 === 0) console.log(`${chain}: part ${i + 1} of ${all.length}, ${ids.length} pools, ${got.length} swaps in the last one`);
-  }
+    return true;
+  };
+  const old = async () => { while (from < to) await one(from++); };
+  const recent = async () => { while (from < to) { const i = --to; if (!await one(i, 'base.publicnode').catch((e) => { if (/limit of \d+ CU/.test(e.message)) throw e; return false; })) { left.push(i); return; } } };
+  const left = [];
+  await Promise.all([old(), recent()]);
+  for (const i of left) await one(i);
   console.log(`${chain}: the swaps of ${bad.size} pools are complete`);
 }
 /// Pools with a real swap in a direction (0: the first token goes in, 1: the second one) not further than `near` blocks away. swaps: what realSwaps gives.

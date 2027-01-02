@@ -820,5 +820,17 @@
   "what": "hooks that refuse a swap on Base",
   "start": 6758668,
   "end": 6791396
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6631546,
+  "end": 6803816
+ },
+ {
+  "stage": "check",
+  "what": "hooks that refuse a swap on Robinhood Chain, swaps",
+  "start": 6761592,
+  "end": 6814076
  }
 ]

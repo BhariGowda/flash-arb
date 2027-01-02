@@ -62,19 +62,19 @@ export const proofs = ([a, b], known) => { const k = known.filter((r) => r.block
 export const proven = (logs, want) => want.length > 0 && want.every((r) => logs.some((l) => Number(l.blockNumber) === r.block && Number(l.logIndex) === r.log && l.topics[1] === r.id));
 const tries = { proven: 0, refused: 0, cut: 0, good: 0 };
 /// The raw logs of a stretch from a node that showed that it has the blocks. Undefined when no such answer came.
-async function sure(topics, [a, b], ids, known) {
+async function sure(topics, [a, b], ids, known, node = FAST) {
   const want = proofs([a, b], known);
   if (!want.length) return undefined;
   for (let n = 0; n < 12; n++) {
     try {
-      const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [topics, ids && [...new Set([...ids, ...want.map((r) => r.id)])]].filter(Boolean), fromBlock: hex(a), toBlock: hex(b) }], FAST, { keep: false });
+      const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [topics, ids && [...new Set([...ids, ...want.map((r) => r.id)])]].filter(Boolean), fromBlock: hex(a), toBlock: hex(b) }], node, { keep: false });
       if (Array.isArray(logs) && proven(logs, want)) { tries.proven++; return logs; }
       tries.refused++;
     } catch (e) {
       if (/limit of \d+ CU/.test(e.message)) throw e;
       if (/too many|more than|exceed|size|timeout|large|aborted/i.test(e.message) && !RATE.test(e.message) && b > a) { // too much for one answer. Each half needs its own proof
         tries.cut++;
-        const m = Math.floor((a + b) / 2), x = await sure(topics, [a, m], ids, known), y = x && await sure(topics, [m + 1, b], ids, known);
+        const m = Math.floor((a + b) / 2), x = await sure(topics, [a, m], ids, known, node), y = x && await sure(topics, [m + 1, b], ids, known, node);
         return y && [...x, ...y];
       }
       tries.refused++;
@@ -86,12 +86,14 @@ async function atLeast([a, b], n) {
   for (let k = 0; k < 12; k++) try { const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [INITIALIZE], fromBlock: hex(a), toBlock: hex(b) }], FAST, { keep: false }); if (logs.length >= Math.max(n, 1)) { tries.proven++; return logs; } tries.refused++; } catch (e) { if (/limit of \d+ CU/.test(e.message)) throw e; tries.refused++; }
   return undefined;
 }
-/// The events of some pools in a stretch of Base, from an answer that is proven by known: { id, block, log } of pool creations there.
-export async function stretch(topic, part, ids, known) {
+/// The events of some pools in a stretch of Base, from an answer that is proven by known: { id, block, log } of pool creations there. With a node only that one is
+/// asked, and the answer is undefined when it cannot prove that it has the blocks.
+export async function stretch(topic, part, ids, known, node) {
   const out = [];
   for (let k = 0; k < ids.length; k += IDS) {
-    const some = ids.slice(k, k + IDS), set = new Set(some), logs = await sure([topic, INITIALIZE], part, some, known);
+    const some = ids.slice(k, k + IDS), set = new Set(some), logs = await sure([topic, INITIALIZE], part, some, known, node);
     if (logs) out.push(...logs.filter((l) => l.topics[0] === topic && set.has(l.topics[1])).map((l) => parseEvent(l, part, c.manager, set)));
+    else if (node) return undefined;
     else { tries.good++; out.push(...await good(topic, part, some)); }
   }
   return out;
