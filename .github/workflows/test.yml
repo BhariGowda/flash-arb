@@ -35,3 +35,5 @@ jobs:
         run: node --test 'test/unwind/*.test.js'
       - name: New market study tests
         run: node --test 'test/newmarkets/*.test.js'
+      - name: New pool study tests
+        run: node --test 'test/newpools/*.test.js'

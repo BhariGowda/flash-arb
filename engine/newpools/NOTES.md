@@ -1,6 +1,6 @@
 # Handoff notes of the new pool study
 
-Branch `feat/new-pool-study`, started from master at `0a2b534`. Nothing was pushed. The task is in `~/Downloads/prompt-a-new-pools.md`, the amendments are
+Branch `feat/new-pool-study`, started from master at `0a2b534`. The task is in `~/Downloads/prompt-a-new-pools.md`, the amendments are
 in STUDY.md. The verdict is in STUDY.md under Results. Both chains are finished.
 
 ## The long runs

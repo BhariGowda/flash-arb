@@ -300,7 +300,7 @@ different pools and count as such. All of them are NOT PROFITABLE.
 
 ### Compute units and tests
 
-Limit 8,000,000, of which 200,000 were kept for the final checks. Used: 7,770,556, counted at the price of the paid provider also for the free nodes, so this is more than what was paid. What each
+Limit 8,000,000, of which 200,000 were kept for the final checks. Used: 7,770,868, counted at the price of the paid provider also for the free nodes, so this is more than what was paid. What each
 program used is in `cu.json`. Programs ran next to each other, so the lines overlap.
 
 Tests on 2027-01-02, all passed: 96 JavaScript tests of this study, 182 of the scanner, 79 of the engine and the two earlier studies, and 78 Foundry tests. 49 Foundry tests need a fork of a
@@ -348,7 +348,7 @@ The same gate, for the pools of one chain alone. Only the gate over both chains 
 | Both chains | the tighter one, an endless older pool | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 820 | no limit |
 | Both chains | also the limit on what the pools hold | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 817 | no limit |
 
-All profits are an upper limit. They come from the state at the end of a block, without anybody who bids against us.
+The simulated profits are an upper limit for a trade at the end of block F + L, because nobody bids against us there. Gaps before or after that block are not counted, and some of them were larger.
 
 ### All events of the window
 
@@ -392,6 +392,8 @@ The calm period, without December 3, 4 and 5. November and December are here wit
 ### The 20 pools with the most profit
 
 \* Simulated again on 2027-01-02 from the ordinary sender, each pool alone. $0.00 means that no round trip pays there.
+
+`0xf1aabdc9` shows $22.03 at F + 2L because somebody bought its token in the older pool `0xb0a65b3a` in that same block, which raised the price there, and the gate does not count this because it only uses the state at the end of block F + L.
 
 | Pool | Chain | First liquidity (UTC) | Transaction | F | F + L | F + 2L | goes in | older pool |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -543,7 +545,7 @@ Is the trader linked to who made the pool or added its first liquidity? Looked a
 | `0xf067553b` | `0xddfdaa65` | $67.50 | 1 | `0xa916e371` | `0x1c3841cc` | `0xc25ccea9` | no link found |
 | `0x59c6ad8c` | `0xb925d6d5` | $56.42 | 1 | `0xb4864f7f` | `0xed1c3dea` | `0x0a2d2a4f` | no link found |
 
-"No link found" only means that none of these three was seen. Money that went through another address or an exchange would not be seen. 7 of the ten trades went through the same contract, `0x1c3841cc`, which 26 senders used in all round trips. The first liquidity of the ten pools came from 6 addresses.
+"No link found" only means that none of these three was seen. Money that went through another address or an exchange would not be seen. 7 of the ten largest trades in block F went through the same contract, `0x1c3841cc`. They made $2,579.91, 80% of the profit in that block. 26 senders used this contract in all round trips. The first liquidity of the ten pools came from 6 addresses.
 
 ### How many operators are behind the real round trips?
 
