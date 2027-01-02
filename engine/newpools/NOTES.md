@@ -118,18 +118,22 @@ names for it. Every program goes on from what is saved.
 - Result of the repair: the liquidity events were complete, all 44 empty parts are really empty. In the first swaps 83 of the 192 empty parts had swaps, and they are in the list now.
   Each of these answers also had the first and the last pool creation of its blocks. The older V4 pools have no such proof for empty parts, so those come from base.thirdweb.
 
+- **Done after that (2027-01-02):** both groups of Robinhood Chain again, the hook list again with the ordinary sender (19 older pools refuse it that let the zero address pass; `lists.json` in
+  `refused-swaps/robinhood/` names the lists whose swaps are complete), final classes. The old hook answers are in `scout/robinhood-refused-zero-address.jsonl.bak`.
+- **Base at F + L is complete:** 28,254 pools, 1,004,900 compute units. The hook check reads only the real swaps within a day of a new pool (`partsOf` in refused.js), each answer with the
+  proof of repair.js. There was no attempt to pass the hooks on Base, so its 166 pools stay UNKNOWN. `passing.js` and `real.js` know only Robinhood Chain.
+- Four pool IDs are on both chains, because the ID holds no chain. The gate counts them as different pools now.
+- **The verdict for both chains is INCONCLUSIVE with all three bounds.**
+- Base at F and F + 2L: all 23,161 pools with a bound of $5 or more would cost about 875,000 compute units for each state, more than what was left. So `run.js base 0 7700000 6000 1` and the same
+  for `2L` look at the ones among 6,000 random pools. The same seed with a larger number goes on from there. The others are NOT CHECKED. This decides nothing in the gate.
+- The comparison of the lists of Base with other nodes: `check-lists.js swaps base.publicnode,base.blxr,base.thirdweb,base.tenderly 20270103`, then `events`. base.publicnode has the blocks from about
+  66,000,000 on and base.blxr from about 63,000,000 on. The older ones are only at base.thirdweb and base.tenderly, which refuse most of the time.
+
 ## Still open, in this order
 
-1. Robinhood Chain: the correction of the sender, see above.
-2. Base: the three lists are repaired. New comparison, seed 20270103: older V4 pools 20 of 20; first swaps and liquidity events wait for base.thirdweb, which refuses often
-   (`check-lists.js swaps base.thirdweb 20270103`, then `events`; finished parts are kept). `links.js`, `reconcile.js` and the trial are done: 28,254 candidates, all 200 pools of the trial
-   have an answer, about 836,000 compute units for all. `run.js base L 7800000` runs since 2027-01-02, then `0` and `2L`. After that `refused.js base` (three times),
-   `results.js base`, `bounds.js base`. results.js checks that the older pool of every pool that pays had code at block F - 1. If a part of the liquidity differs, its pools run again.
-3. Done: a block on Base holds 40,000,000 gas, and 400,000,000 at the start of the window (read at five blocks). So "more than 400,000,000 gas" of amendment 11 is over the limit there too.
-4. For Base also `winners.js base`. `passing.js` and `real.js` know only the routers, the lending pools and the older list of Robinhood Chain.
-5. Done: all.sh ended on 2027-01-01 at 23:00:42 UTC, more.sh started the meter at 23:01:48. One meter runs, and the count went on from 4,150,082.
-6. `~/Downloads/newpools-report.md` again after each step.
-7. The final verdict, and the final checks of the prompt with `FINAL=1 node engine/newpools/meter.js`, with both scripts stopped.
+1. Base at F and F + 2L (sample), then `results.js base 0`, `results.js base 2L`, `report.js`.
+2. The comparison of first swaps and liquidity on Base for the parts before block 63,000,000. Parts that no node answers are NOT CHECKED. If a part of the liquidity differs, its pools run again.
+3. The final checks of the prompt with `FINAL=1 node engine/newpools/meter.js`, with both scripts stopped, and `~/Downloads/newpools-report.md`.
 
 ## Limits to write into the report
 
