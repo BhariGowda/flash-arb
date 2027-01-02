@@ -682,5 +682,125 @@
   "what": "round trips on Base at F + L",
   "start": 4706324,
   "end": 4732640
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4684052,
+  "end": 4778168
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4786202,
+  "end": 4910544
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, all HOOK REFUSES",
+  "start": 4645548,
+  "end": 4925910
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 4927132,
+  "end": 5077448
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5094322,
+  "end": 5224280
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5241102,
+  "end": 5383358
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5400154,
+  "end": 5548494
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5565316,
+  "end": 5672524
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5678634,
+  "end": 5758204
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5767694,
+  "end": 5853296
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 5864008,
+  "end": 5956110
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, all NOT PROFITABLE",
+  "start": 4926040,
+  "end": 6011042
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6033232,
+  "end": 6036206
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6045660,
+  "end": 6045902
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6049282,
+  "end": 6202222
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6208332,
+  "end": 6371800
+ },
+ {
+  "stage": "check",
+  "what": "the ordinary sender on Robinhood Chain, all NOT PROFITABLE",
+  "start": 6012584,
+  "end": 6619032
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 6379470,
+  "end": 6619820
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Robinhood Chain",
+  "start": 6620938,
+  "end": 6628530
+ },
+ {
+  "stage": "4",
+  "what": "tighter bounds on Robinhood Chain",
+  "start": 6628582,
+  "end": 6634382
  }
 ]

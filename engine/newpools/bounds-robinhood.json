@@ -1,13 +1,13 @@
 {
  "chain": "robinhood",
  "testOnPoolsThatPay": {
-  "pools": 129,
+  "pools": 81,
   "below": [],
-  "notRead": 105,
+  "notRead": 57,
   "smallestRatio": 1.0012416704986213,
   "holds": {
    "below": [],
-   "notRead": 55,
+   "notRead": 40,
    "smallestRatio": 1.2014633235424783
   }
  },
