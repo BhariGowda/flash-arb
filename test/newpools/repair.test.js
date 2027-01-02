@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { asker, merged, nearest, reach, suspicious } from '../../engine/newpools/repair.js';
+import { asker, merged, proofs, proven, suspicious } from '../../engine/newpools/repair.js';
 
 test('an empty part, an empty half and an empty quarter of a full part are read again', () => {
   assert.deepEqual(suspicious([0, 99], []), [[0, 99]]);
@@ -8,13 +8,14 @@ test('an empty part, an empty half and an empty quarter of a full part are read 
   assert.deepEqual(suspicious([0, 99], [10, 60]), []); // too few events to expect one in every quarter
   assert.deepEqual(suspicious([0, 99], [1, 2, 3, 4, 5, 6, 30, 31, 32, 33, 60, 61]), [[75, 99]]);
 });
-test('a known event only helps when one request reaches it', () => {
-  assert.deepEqual(reach([100, 199], { b: 40 }, 180), [40, 199]);
-  assert.deepEqual(reach([100, 199], { b: 250 }, 180), [100, 250]);
-  assert.equal(reach([100, 199], { b: 0 }, 180), undefined);
-  assert.equal(reach([100, 199], undefined, 180), undefined);
-  assert.equal(nearest([100, 199], [{ b: 10 }, { b: 90 }, { b: 260 }]).b, 90);
-  assert.equal(nearest([100, 199], []), undefined);
+test('an answer only counts when the first and the last known creation in these blocks are in it', () => {
+  const made = [{ id: 'z', block: 9, log: 1 }, { id: 'b', block: 90, log: 2 }, { id: 'a', block: 10, log: 5 }, { id: 'm', block: 50, log: 0 }], want = proofs([10, 99], made);
+  assert.deepEqual(want.map((r) => r.id), ['a', 'b']);
+  const log = (r) => ({ blockNumber: `0x${r.block.toString(16)}`, logIndex: `0x${r.log.toString(16)}`, topics: ['t', r.id] });
+  assert.equal(proven(want.map(log), want), true);
+  assert.equal(proven([log(want[0])], want), false);
+  assert.equal(proven([], want), false);
+  assert.equal(proven([], proofs([200, 300], made)), false); // nothing known there proves nothing
 });
 test('a pool that was found too late is no longer asked for, and the other way round', () => {
   const born = [['a', 'b'], [], ['x']], was = asker('swaps', born), is = asker('swaps', born);
