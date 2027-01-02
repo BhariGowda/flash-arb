@@ -82,6 +82,10 @@ async function sure(topics, [a, b], ids, known) {
   }
   return undefined;
 }
+async function atLeast([a, b], n) {
+  for (let k = 0; k < 12; k++) try { const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [INITIALIZE], fromBlock: hex(a), toBlock: hex(b) }], FAST, { keep: false }); if (logs.length >= Math.max(n, 1)) { tries.proven++; return logs; } tries.refused++; } catch (e) { if (/limit of \d+ CU/.test(e.message)) throw e; tries.refused++; }
+  return undefined;
+}
 async function stretch(topic, part, ids, known) {
   const out = [];
   for (let k = 0; k < ids.length; k += IDS) {
@@ -143,7 +147,8 @@ async function older() {
     const again = all ? suspicious(part, kept.map((r) => r.block)) : [part], file = join(done, f);
     if (!again.length) continue;
     if (!existsSync(file)) {
-      const logs = await sure([INITIALIZE], part, undefined, kept.map((r) => ({ id: r.pool, block: r.block, log: r.log }))); // without a known pool there is no proof
+      // Without a known pool the proof is weaker: one answer for the whole part that is not empty and has at least as many pools as the first one.
+      const logs = kept.length ? await sure([INITIALIZE], part, undefined, kept.map((r) => ({ id: r.pool, block: r.block, log: r.log }))) : all ? await atLeast(part, all) : undefined;
       const got = logs ? logs.map((l) => parse(l, part, c.manager)) : await readChunk(c, part, GOOD), bad = got.find((r) => r.bad); if (bad) throw new Error(`${bad.id}: ${bad.bad}`); save(file, keep(got, want));
     }
     const [head, ...pools] = lines(file);

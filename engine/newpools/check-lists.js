@@ -5,7 +5,7 @@
 //   node --max-old-space-size=3000 engine/newpools/check-lists.js events     # the liquidity of the new pools
 //
 // After the name come, if wanted, the other node and the seed of the random parts. Writes into check-lists.json. Parts that differ are named, and their files have to be deleted and read again.
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { chunks, readChunk, rows } from './census.js';
@@ -18,16 +18,21 @@ import { sample } from './run.js';
 import { firstOf, waitingList } from './swaps.js';
 
 const c = CHAINS.base, SEED = Number(process.argv[4] ?? 20270102), N = 20, OUT = new URL('check-lists.json', import.meta.url);
+/// The parts that were compared already, so that a node that refuses for a while does not start it all again. file: one line for each part.
+const DONE = join(DIR, `check-${process.argv[2]}-${SEED}.jsonl`), had = new Map(existsSync(DONE) ? readFileSync(DONE, 'utf8').split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return [r.part.join(), r]; }) : []);
+const keep = (out, r) => { out.push(r); if (!had.has(r.part.join())) appendFileSync(DONE, `${JSON.stringify(r)}\n`); };
 const lines = (f) => gunzipSync(readFileSync(f)).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 /// What two lists of keys have in common.
 export const compare = (a, b) => { const [x, y] = [new Set(a), new Set(b)]; return { first: x.size, second: y.size, onlyFirst: [...x].filter((k) => !y.has(k)).length, onlySecond: [...y].filter((k) => !x.has(k)).length }; };
 async function older(second) {
   const dir = join(DIR, 'older', 'base-v4'), out = [];
   for (const f of sample(readdirSync(dir).filter((x) => x.endsWith('.gz')).sort((x, y) => parseInt(x) - parseInt(y)), N, SEED)) {
-    const part = f.match(/\d+/g).slice(0, 2).map(Number), [{ all }, ...kept] = lines(join(dir, f)), got = new Map((await readChunk(c, part, second)).map((r) => [r.id, r]));
+    const part = f.match(/\d+/g).slice(0, 2).map(Number);
+    if (had.has(part.join())) { out.push(had.get(part.join())); continue; }
+    const [{ all }, ...kept] = lines(join(dir, f)), got = new Map((await readChunk(c, part, second)).map((r) => [r.id, r]));
     // The file holds only the pools of tokens that matter and the number of all of them. So the numbers must agree, and every kept pool must be there.
     const missing = kept.filter((r) => got.get(r.pool)?.hooks !== r.hooks).length;
-    out.push({ part, first: all, second: got.size, same: all === got.size && !missing });
+    keep(out, { part, first: all, second: got.size, same: all === got.size && !missing });
   }
   return out;
 }
@@ -39,10 +44,11 @@ async function swaps(second) {
   for (const [i, p] of all.entries()) { waiting = waitingList(waiting, born[i]); asked.push(waiting); const first = firstOf(lines(file(p))); waiting = waiting.filter((id) => !first.has(id)); }
   const out = [];
   for (const i of sample([...all.keys()], N, SEED)) {
+    if (had.has(all[i].join())) { out.push(had.get(all[i].join())); continue; }
     const got = [];
     for (const p of chunks(all[i][0], all[i][1], 1000)) for (let k = 0; k < asked[i].length; k += 990) { const some = asked[i].slice(k, k + 990); got.push(...await get({ ...c, scan: { ...c.scan, logs: second } }, p, [SWAP], some, new Set(some))); }
     const key = (e) => `${e.p}|${e.b}|${e.l}`, r = compare(lines(file(all[i])).map(key), [...firstOf(got).values()].map(key));
-    out.push({ part: all[i], ...r, same: !r.onlyFirst && !r.onlySecond });
+    keep(out, { part: all[i], ...r, same: !r.onlyFirst && !r.onlySecond });
   }
   return out;
 }
@@ -54,9 +60,10 @@ async function liquidity(second) {
     const ids = a.ask(i), kept = lines(join(dir, `${p[0]}-${p[1]}.jsonl.gz`)), set = new Set(ids), got = [];
     a.take(i, kept);
     if (!picked.has(i)) continue;
+    if (had.has(p.join())) { out.push(had.get(p.join())); continue; }
     for (const q of chunks(p[0], p[1], 1000)) for (let k = 0; k < ids.length; k += 990) { const some = ids.slice(k, k + 990); got.push(...await get({ ...c, scan: { ...c.scan, logs: second } }, q, [MODIFY], some, new Set(some))); }
     const key = (e) => `${e.p}|${e.b}|${e.l}|${e.d}`, r = compare(kept.filter((e) => set.has(e.p)).map(key), got.map(key));
-    out.push({ part: p, ...r, same: !r.onlyFirst && !r.onlySecond });
+    keep(out, { part: p, ...r, same: !r.onlyFirst && !r.onlySecond });
   }
   return out;
 }

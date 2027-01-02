@@ -29,5 +29,36 @@
   },
   "candidatesWithLiquidityInTheSameTransaction": 23867,
   "sha256OfAllRows": "9684fd90ff6c02e973c9415a21dc4086c641dd20bf8df601f47992bbc59ed406"
+ },
+ "base": {
+  "chainId": 8453,
+  "endpoint": "base.tenderly",
+  "blocks": [
+   {
+    "number": 53340127,
+    "hash": "0xc01345af995fc7a17e975b7b5ebb7b18fe3a0e1fedbb9e07d3bbf298dd468394",
+    "time": "2026-10-31T18:00:01Z"
+   },
+   {
+    "number": 77316121,
+    "hash": "0x62d740de4b1ec6ae995056cdd707286b34fa28331303e1c979f44319446bcfd4",
+    "time": "2026-12-30T17:59:59Z"
+   }
+  ],
+  "chunks": 2398,
+  "holes": [],
+  "events": 415131,
+  "poolIds": 415131,
+  "twice": 0,
+  "reasons": {
+   "hooks": 360238,
+   "candidate": 28254,
+   "noOlder": 16073,
+   "quote": 10151,
+   "noRoute": 340,
+   "noLiquidity": 75
+  },
+  "candidatesWithLiquidityInTheSameTransaction": 27068,
+  "sha256OfAllRows": "e503adc44315cb4ae535a41b3e41d7e0f423629d6b660391ee11517594904304"
  }
 }
