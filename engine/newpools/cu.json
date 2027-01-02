@@ -868,5 +868,11 @@
   "what": "hooks that refuse a swap on Base, pools",
   "start": 7064962,
   "end": 7072498
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7072678,
+  "end": 7105032
  }
 ]
