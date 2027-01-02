@@ -886,5 +886,41 @@
   "what": "first traders on Base",
   "start": 7181034,
   "end": 7210094
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + 2L",
+  "start": 7181034,
+  "end": 7601110
+ },
+ {
+  "stage": "1 to 3",
+  "what": "round trips on Base at F + 0",
+  "start": 7181034,
+  "end": 7601274
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7601334,
+  "end": 7606268
+ },
+ {
+  "stage": "4",
+  "what": "shared liquidity and gas on Base",
+  "start": 7606268,
+  "end": 7608646
+ },
+ {
+  "stage": "0",
+  "what": "comparison of swaps on Base with a second node",
+  "start": 7609486,
+  "end": 7609966
+ },
+ {
+  "stage": "0",
+  "what": "comparison of events on Base with a second node",
+  "start": 7609966,
+  "end": 7610446
  }
 ]

@@ -1,7 +1,7 @@
 // The comparison of the lists of Base with other nodes.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compare, firstAnswer, inTurn } from '../../engine/newpools/check-lists.js';
+import { compare, firstAnswer, firstsIn, inTurn } from '../../engine/newpools/check-lists.js';
 
 test('a node that refuses is passed over, and the name of the one that answers is kept', async () => {
   const asked = [], ask = async (n) => { asked.push(n); if (n !== 'c') throw new Error('pruned history unavailable'); return [1]; };
@@ -22,4 +22,9 @@ test('the newest parts come first, and parts without an answer are named', async
   const r = await inTurn([t(10, true), t(30, true), t(20, false)]);
   assert.deepEqual([r.out, r.left, r.error.message], [[30], [[20, 29], [10, 19]], 'refused']);
   assert.deepEqual(await inTurn([t(10, true), t(20, true)]), { out: [20, 10], left: [] });
+});
+test('a piece finds a first swap that is not saved, and does not count a later swap', () => {
+  const e = (p, b, l = 0) => ({ p, b, l }), kept = [e('a', 105), e('b', 112), e('c', 118)];
+  assert.deepEqual(firstsIn(kept, [e('b', 112), e('a', 113), e('c', 118)], [110, 119]), { first: 2, lost: 0, missing: 0 });
+  assert.deepEqual(firstsIn(kept, [e('b', 111), e('d', 115)], [110, 119]), { first: 2, lost: 2, missing: 2 });
 });

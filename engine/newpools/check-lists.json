@@ -189,93 +189,121 @@
   ]
  },
  "swaps": {
-  "second": "base.thirdweb",
-  "seed": 20270102,
-  "parts": 20,
-  "events": 581,
-  "same": 19,
+  "second": "base.publicnode,base.blxr",
+  "seed": 20270103,
+  "parts": 9,
+  "events": 117,
+  "same": 9,
+  "notChecked": [
+   [
+    61290127,
+    61300126
+   ],
+   [
+    60830127,
+    60840126
+   ],
+   [
+    58130127,
+    58140126
+   ],
+   [
+    58090127,
+    58100126
+   ],
+   [
+    57470127,
+    57480126
+   ],
+   [
+    56130127,
+    56140126
+   ],
+   [
+    55880127,
+    55890126
+   ],
+   [
+    55690127,
+    55700126
+   ],
+   [
+    55000127,
+    55010126
+   ],
+   [
+    54870127,
+    54880126
+   ],
+   [
+    54310127,
+    54320126
+   ]
+  ],
   "ranges": [
    {
     "part": [
-     63060127,
-     63070126
+     77080127,
+     77090126
     ],
-    "first": 7,
-    "second": 7,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 23,
+    "second": 23,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     53970127,
-     53980126
+     72660127,
+     72670126
     ],
-    "first": 4,
-    "second": 4,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 25,
+    "second": 25,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     70800127,
-     70810126
+     69310127,
+     69320126
     ],
-    "first": 29,
-    "second": 29,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 28,
+    "second": 28,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     54720127,
-     54730126
+     68100127,
+     68110126
     ],
-    "first": 5,
-    "second": 5,
+    "nodes": [
+     "base.blxr"
+    ],
+    "first": 19,
+    "second": 19,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     58870127,
-     58880126
+     67170127,
+     67180126
     ],
-    "first": 7,
-    "second": 7,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     69020127,
-     69030126
-    ],
-    "first": 21,
-    "second": 21,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     65610127,
-     65620126
-    ],
-    "first": 7,
-    "second": 7,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     56070127,
-     56080126
+    "nodes": [
+     "base.publicnode"
     ],
     "first": 6,
     "second": 6,
@@ -285,8 +313,39 @@
    },
    {
     "part": [
-     59070127,
-     59080126
+     65520127,
+     65530126
+    ],
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 9,
+    "second": 9,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     64550127,
+     64560126
+    ],
+    "nodes": [
+     "base.blxr"
+    ],
+    "first": 2,
+    "second": 2,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     64350127,
+     64360126
+    ],
+    "nodes": [
+     "base.blxr"
     ],
     "first": 5,
     "second": 5,
@@ -296,121 +355,195 @@
    },
    {
     "part": [
-     67990127,
-     68000126
+     63010127,
+     63020126
     ],
-    "first": 7,
-    "second": 7,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     61860127,
-     61870126
-    ],
-    "first": 1,
-    "second": 1,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     64770127,
-     64780126
-    ],
-    "first": 115,
-    "second": 115,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     65810127,
-     65820126
-    ],
-    "first": 8,
-    "second": 8,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     53470127,
-     53480126
-    ],
-    "first": 89,
-    "second": 89,
-    "onlyFirst": 0,
-    "onlySecond": 0,
-    "same": true
-   },
-   {
-    "part": [
-     76710127,
-     76720126
+    "nodes": [
+     "base.blxr"
     ],
     "first": 0,
-    "second": 30,
+    "second": 0,
     "onlyFirst": 0,
-    "onlySecond": 30,
-    "same": false
-   },
+    "onlySecond": 0,
+    "same": true
+   }
+  ]
+ },
+ "events": {
+  "second": "base.publicnode,base.blxr",
+  "seed": 20270103,
+  "parts": 9,
+  "events": 345,
+  "same": 9,
+  "notChecked": [
+   [
+    61290127,
+    61300126
+   ],
+   [
+    60830127,
+    60840126
+   ],
+   [
+    58130127,
+    58140126
+   ],
+   [
+    58090127,
+    58100126
+   ],
+   [
+    57470127,
+    57480126
+   ],
+   [
+    56130127,
+    56140126
+   ],
+   [
+    55880127,
+    55890126
+   ],
+   [
+    55690127,
+    55700126
+   ],
+   [
+    55000127,
+    55010126
+   ],
+   [
+    54870127,
+    54880126
+   ],
+   [
+    54310127,
+    54320126
+   ]
+  ],
+  "ranges": [
    {
     "part": [
-     64950127,
-     64960126
+     77080127,
+     77090126
     ],
-    "first": 111,
-    "second": 111,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 46,
+    "second": 46,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     71140127,
-     71150126
+     72660127,
+     72670126
     ],
-    "first": 31,
-    "second": 31,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 53,
+    "second": 53,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     53520127,
-     53530126
+     69310127,
+     69320126
     ],
-    "first": 75,
-    "second": 75,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 49,
+    "second": 49,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     71090127,
-     71100126
+     68100127,
+     68110126
     ],
-    "first": 21,
-    "second": 21,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 147,
+    "second": 147,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true
    },
    {
     "part": [
-     73900127,
-     73910126
+     67170127,
+     67180126
     ],
-    "first": 32,
-    "second": 32,
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 17,
+    "second": 17,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     65520127,
+     65530126
+    ],
+    "nodes": [
+     "base.publicnode"
+    ],
+    "first": 15,
+    "second": 15,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     64550127,
+     64560126
+    ],
+    "nodes": [
+     "base.blxr"
+    ],
+    "first": 3,
+    "second": 3,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     64350127,
+     64360126
+    ],
+    "nodes": [
+     "base.blxr"
+    ],
+    "first": 13,
+    "second": 13,
+    "onlyFirst": 0,
+    "onlySecond": 0,
+    "same": true
+   },
+   {
+    "part": [
+     63010127,
+     63020126
+    ],
+    "nodes": [
+     "base.blxr"
+    ],
+    "first": 2,
+    "second": 2,
     "onlyFirst": 0,
     "onlySecond": 0,
     "same": true

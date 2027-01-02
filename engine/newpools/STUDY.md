@@ -352,13 +352,13 @@ The calm period, without December 3, 4 and 5. November and December are here wit
 | `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | $0.00 | $1.73 | $0.00 | $3.78 | `0x090b3b17` `0x75c3014d` |
 | `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | $0.02 | $1.55 | $0.00 | $35.77 | `0xe2c12a73` |
 | `0x4e1fdb42` | Base | 2026-12-03 20:14 | `0xd3922d26` | not simulated | $1.51 | not simulated | $12.57 | `0xa0eb27da` |
-| `0x1b7a010c` | Base | 2026-12-09 12:03 | `0xc6dcff6a` | not simulated | $1.10 | not simulated | $609.06 | `0xc3cbfbaa` |
+| `0x1b7a010c` | Base | 2026-12-09 12:03 | `0xc6dcff6a` | $0.66 | $1.10 | $0.03 | $609.06 | `0xc3cbfbaa` |
 | `0x3eb338f1` | Base | 2026-11-18 17:49 | `0x8e8dcc34` | not simulated | $0.68 | not simulated | $15.99 | `0xc61407f2` `0x71d931cd` `0x2d7e531e` |
 | `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | $0.68 | $0.68 | $0.71 | $166.53 | `0xbb07552a` |
 | `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | $0.68 | $0.67 | $0.68 | $5.41 | `0x6961fee6` |
 | `0xf1aabdc9` | Base | 2026-11-18 17:55 | `0x15f7fb92` | not simulated | $0.62 | not simulated | $20.01 | `0x3eb338f1` `0x2d7e531e` `0xb0a65b3a` |
-| `0x805b9979` | Base | 2026-12-20 15:52 | `0x6c4a06df` | not simulated | $0.59 | not simulated | $44.80 | `0xf65d8d39` |
-| `0x045985c0` | Base | 2026-12-03 20:16 | `0x56d0fee7` | not simulated | $0.45 | not simulated | $2.66 | `0x5ce3100f` |
+| `0x805b9979` | Base | 2026-12-20 15:52 | `0x6c4a06df` | $0.00 | $0.59 | $0.00 | $44.80 | `0xf65d8d39` |
+| `0x045985c0` | Base | 2026-12-03 20:16 | `0x56d0fee7` | $4.83 | $0.45 | $0.03 | $2.66 | `0x5ce3100f` |
 | `0xef73c80b` | Base | 2026-12-12 21:13 | `0x60e3a3dc` | not simulated | $0.40 | not simulated | $0.02 | `0x64a27fe5` |
 | `0xeeb9ad70` | Base | 2026-12-30 12:36 | `0xd05c28c2` | not simulated | $0.34 | not simulated | $236.50 | `0xeff37055` |
 | `0xe0c76282` | Robinhood Chain | 2026-11-19 17:02 | `0x84d9c41c` | $0.33 | $0.33 | $0.33 | $0.03 | `0xdaee2416` |
@@ -366,12 +366,14 @@ The calm period, without December 3, 4 and 5. November and December are here wit
 
 ### At F and at F + 2L
 
-Only pools with a bound of $5 or more at F + L, or without one, are simulated there.
+Only pools with a bound of $5 or more at F + L, or without one, are simulated there. Where the compute units were not enough for all of them, a random part was simulated, and the others are NOT CHECKED. The sums are only for the simulated ones. Nothing here counts in the gate.
 
-| Chain | State | simulated | events | net | largest | without the largest |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Robinhood Chain | F | 8988 | 584 | $666.25 | $217.77 | $448.48 |
-| Robinhood Chain | F + 2L | 8988 | 88 | $20.11 | $2.90 | $17.21 |
+| Chain | State | simulated | not checked | events | net | largest | without the largest |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Robinhood Chain | F | 8988 | 18 | 584 | $666.25 | $217.77 | $448.48 |
+| Base | F | 4908 | 18253 | 102 | $190.20 | $142.21 | $47.99 |
+| Robinhood Chain | F + 2L | 8988 | 18 | 88 | $20.11 | $2.90 | $17.21 |
+| Base | F + 2L | 4908 | 18253 | 20 | $0.19 | $0.03 | $0.16 |
 
 ### Sensitivity, calm period without the largest event
 
@@ -392,8 +394,11 @@ Information only, it changes no class. When the first swap in a new pool came, c
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | all candidates | 7 | 154 | 1,614 | 9,774 | 14,072 |
 | Robinhood Chain | PROFITABLE | 1 | 6 | 23 | 72 | 14 |
+| Base | all candidates | 25 | 198 | 8,524 | 13,326 | 6,181 |
+| Base | PROFITABLE | 0 | 17 | 82 | 102 | 1 |
 
 Robinhood Chain: of 102 pools that pay, the transaction of the first swap was read. 85 of these transactions also traded an older pool of the same token, and 7 paid more than the base fee. They come from 72 senders. A payment to whoever makes the block inside a transaction is not visible here, so none is claimed.
+Base: of 199 pools that pay, the transaction of the first swap was read. 173 of these transactions also traded an older pool of the same token, and 198 paid more than the base fee. They come from 115 senders. A payment to whoever makes the block inside a transaction is not visible here, so none is claimed.
 
 ### Hooks that refuse a swap
 
