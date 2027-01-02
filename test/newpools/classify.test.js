@@ -7,7 +7,7 @@ import { depth, impossible } from '../../engine/newpools/links.js';
 import { hit } from '../../engine/newpools/base-older.js';
 import { viem } from '../../engine/newpools/rpc.js';
 import { expected, small } from '../../engine/newpools/trial.js';
-import { index, inner, nearest, notYet } from '../../engine/newpools/refused.js';
+import { index, inner, nearest, notYet, partsOf } from '../../engine/newpools/refused.js';
 import { latest } from '../../engine/newpools/run.js';
 import { linksAt, pack, paying, smaller, summary, together } from '../../engine/newpools/screen.js';
 import { CHAINS } from '../../engine/newpools/chains.js';
@@ -156,4 +156,9 @@ test('a real swap only counts in its own direction and within the time', () => {
 test('the swaps are read only for pools that are in no complete list', () => {
   assert.deepEqual(notYet(['a', 'b', 'c'], { one: ['a'], two: ['c', 'd'] }), ['b']);
   assert.deepEqual(notYet(['a'], {}), ['a']);
+});
+test('a part asks for the older pools of every new pool that is near enough, and for no others', () => {
+  const parts = [[100, 109], [110, 119], [120, 129], [130, 135]];
+  assert.deepEqual(partsOf([{ block: 115, olds: ['b', 'a'] }, { block: 134, olds: ['a', 'c'] }], parts, 5), [[], ['a', 'b'], ['a', 'b', 'c'], ['a', 'c']]);
+  assert.deepEqual(partsOf([{ block: 100, olds: ['a'] }], parts, 500), [['a'], ['a'], ['a'], ['a']]);
 });

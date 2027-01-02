@@ -86,7 +86,8 @@ async function atLeast([a, b], n) {
   for (let k = 0; k < 12; k++) try { const logs = await ask('eth_getLogs', [{ address: c.manager, topics: [INITIALIZE], fromBlock: hex(a), toBlock: hex(b) }], FAST, { keep: false }); if (logs.length >= Math.max(n, 1)) { tries.proven++; return logs; } tries.refused++; } catch (e) { if (/limit of \d+ CU/.test(e.message)) throw e; tries.refused++; }
   return undefined;
 }
-async function stretch(topic, part, ids, known) {
+/// The events of some pools in a stretch of Base, from an answer that is proven by known: { id, block, log } of pool creations there.
+export async function stretch(topic, part, ids, known) {
   const out = [];
   for (let k = 0; k < ids.length; k += IDS) {
     const some = ids.slice(k, k + IDS), set = new Set(some), logs = await sure([topic, INITIALIZE], part, some, known);

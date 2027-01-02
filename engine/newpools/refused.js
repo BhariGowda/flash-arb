@@ -14,9 +14,10 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { candidates } from './candidates.js';
-import { chunks } from './census.js';
+import { chunks, rows } from './census.js';
 import { get, SWAP } from './pool-events.js';
 import { CHAINS, ZERO } from './chains.js';
+import { stretch } from './repair.js';
 import { DIR, RpcError, spent } from './rpc.js';
 import { classify } from './classify.js';
 import { pointBlock, results } from './run.js';
@@ -97,6 +98,32 @@ async function swaps(chain) {
   writeFileSync(lists, JSON.stringify({ ...before, [key]: ids }));
   console.log(`${chain}: the swaps of ${ids.length} pools are complete`);
 }
+/// How far a real swap may be from the new pool, in blocks. One day.
+const dayOf = (c) => Math.round((c.last - c.first) / 60);
+/// For every part the older pools whose swaps matter there: the ones of a new pool not further than `near` blocks away. news: [{ block, olds }], parts: [[first, last]] of one size.
+export function partsOf(news, parts, near) {
+  const [[first, end]] = parts, size = end - first + 1, out = parts.map(() => new Set());
+  for (const { block, olds } of news) for (let i = Math.max(0, Math.floor((block - near - first) / size)); i <= Math.min(parts.length - 1, Math.floor((block + near - first) / size)); i++) for (const o of olds) out[i].add(o);
+  return out.map((s) => [...s].sort());
+}
+/// The same for Base. Its free node can answer old blocks with an empty list, so every answer has to prove itself like in repair.js. To need fewer requests,
+/// a part asks only for the pools that matter there. The rule looks at no swap further away, so nothing is lost.
+async function swapsNear(chain) {
+  const c = CHAINS[chain], bad = new Set(refusing(refused(chain))), all = chunks(c.first, c.last, c.scan.size), made = all.map(() => []), at1 = (b) => Math.floor((b - c.first) / c.scan.size);
+  mkdirSync(folder(chain), { recursive: true });
+  for (const r of rows(chain)) made[at1(r.block)].push({ id: r.id, block: r.block, log: r.log });
+  const news = candidates(chain).pools.map((p) => ({ block: pointBlock(p, c, 'L'), olds: p.older.filter((o) => bad.has(o.pool)).map((o) => o.pool) })).filter((x) => x.olds.length), want = partsOf(news, all, dayOf(c));
+  let n = 0;
+  for (const [i, part] of all.entries()) {
+    const ids = want[i], f = join(folder(chain), `${part[0]}-${part[1]}-${hashOf(ids)}.jsonl.gz`);
+    if (!ids.length || existsSync(f)) continue;
+    const got = await stretch(SWAP, part, ids, made[i]);
+    writeFileSync(`${f}.part`, gzipSync(got.map((e) => JSON.stringify({ p: e.p, b: e.b, i: e.i, x: e.x, s: e.s, a0: e.a0, a1: e.a1 })).join('\n')));
+    renameSync(`${f}.part`, f);
+    if (++n % 50 === 0) console.log(`${chain}: part ${i + 1} of ${all.length}, ${ids.length} pools, ${got.length} swaps in the last one`);
+  }
+  console.log(`${chain}: the swaps of ${bad.size} pools are complete`);
+}
 /// Pools with a real swap in a direction (0: the first token goes in, 1: the second one) not further than `near` blocks away. swaps: what realSwaps gives.
 export function index(swaps) {
   const m = new Map();
@@ -113,7 +140,7 @@ export function nearest(m, pool, d, block, near) {
   return Math.abs(x.b - block) <= near ? x : null;
 }
 async function open(chain) {
-  const c = CHAINS[chain], looks = refused(chain), bad = new Set(refusing(looks)), real = index(realSwaps(chain)), day = Math.round((c.last - c.first) / 60), by = new Map(results(chain, 'L').map((r) => [r.id, r]));
+  const c = CHAINS[chain], looks = refused(chain), bad = new Set(refusing(looks)), real = index(realSwaps(chain)), day = dayOf(c), by = new Map(results(chain, 'L').map((r) => [r.id, r]));
   const q = new Map(looks.map((x) => [x.pool, x.q])), out = {}, count = { looked: 0, notRead: 0 }, causes = { hook: 0, gas: 0, emptied: 0, pools: 0 }, todo = [];
   const baseFee = 0n; // only asks for the class, which the gas price of Base can only change from PROFITABLE to NOT PROFITABLE
   const { pools } = candidates(chain);
@@ -145,4 +172,4 @@ async function open(chain) {
   writeFileSync(new URL(`hooks-${chain}.json`, import.meta.url), `${JSON.stringify({ chain, blocksOfADay: day, olderPoolsWithAHook: new Set(looks.map((x) => x.pool)).size, olderPoolsThatRefuse: bad.size, ofThemWithARealSwap: [...bad].filter((p) => real.has(`${p}|0`) || real.has(`${p}|1`)).length, ...count, notProfitableWithAFailedSwap: causes, newPools: ids.length, pools: Object.fromEntries(ids.map((k) => [k, out[k]])) }, null, 1)}\n`);
   console.log(`${ids.length} new pools stay open, ${ids.filter((k) => !(out[k].bound < 5)).length} of them with a bound of $5 or more or without one`, JSON.stringify(causes), JSON.stringify(count));
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('check', `hooks that refuse a swap on ${CHAINS[process.argv[2]].name}${process.argv[3] ? `, ${process.argv[3]}` : ''}`, () => (({ swaps, pools: open })[process.argv[3]] ?? main)(process.argv[2]));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await spent('check', `hooks that refuse a swap on ${CHAINS[process.argv[2]].name}${process.argv[3] ? `, ${process.argv[3]}` : ''}`, () => (({ swaps: process.argv[2] === 'base' ? swapsNear : swaps, pools: open })[process.argv[3]] ?? main)(process.argv[2]));
