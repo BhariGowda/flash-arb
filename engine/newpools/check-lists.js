@@ -4,7 +4,7 @@
 //   node --max-old-space-size=3000 engine/newpools/check-lists.js swaps      # the first swaps of the new pools
 //   node --max-old-space-size=3000 engine/newpools/check-lists.js events     # the liquidity of the new pools
 //
-// After the name come, if wanted, the other node and the seed of the random parts. Writes into check-lists.json. Parts that differ are named, and their files have to be deleted and read again.
+// After the name come, if wanted, the other node (or several with commas, asked in this order) and the seed of the random parts. Writes into check-lists.json. Parts that differ are named, and their files have to be deleted and read again.
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -21,6 +21,23 @@ const c = CHAINS.base, SEED = Number(process.argv[4] ?? 20270102), N = 20, OUT =
 /// The parts that were compared already, so that a node that refuses for a while does not start it all again. file: one line for each part.
 const DONE = join(DIR, `check-${process.argv[2]}-${SEED}.jsonl`), had = new Map(existsSync(DONE) ? readFileSync(DONE, 'utf8').split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return [r.part.join(), r]; }) : []);
 const keep = (out, r) => { out.push(r); if (!had.has(r.part.join())) appendFileSync(DONE, `${JSON.stringify(r)}\n`); };
+/// One piece of a part from the first of the other nodes that has it. Most free nodes refuse old blocks, and the ones that have them refuse often for a while, so every
+/// piece is kept with the name of its node. nodes: names with a comma between them.
+const PIECES = join(DIR, `check-${process.argv[2]}-${SEED}-pieces.jsonl`), pieces = new Map(existsSync(PIECES) ? readFileSync(PIECES, 'utf8').split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return [r.key, r]; }) : []);
+export async function firstAnswer(nodes, asks) {
+  let last;
+  for (const node of nodes.split(',')) try { return { node, got: await asks(node) }; } catch (e) { last = e; if (/limit of \d+ CU/.test(e.message)) throw e; }
+  throw last;
+}
+async function piece(nodes, part, topic, some, used) {
+  const key = [...part, some.length, some[0]].join();
+  if (!pieces.has(key)) {
+    const r = { key, ...await firstAnswer(nodes, (node) => get({ ...c, scan: { ...c.scan, logs: node } }, part, [topic], some, new Set(some))) };
+    pieces.set(key, r); appendFileSync(PIECES, `${JSON.stringify(r)}\n`);
+  }
+  used.add(pieces.get(key).node);
+  return pieces.get(key).got;
+}
 const lines = (f) => gunzipSync(readFileSync(f)).toString().split('\n').filter(Boolean).map((l) => JSON.parse(l));
 /// What two lists of keys have in common.
 export const compare = (a, b) => { const [x, y] = [new Set(a), new Set(b)]; return { first: x.size, second: y.size, onlyFirst: [...x].filter((k) => !y.has(k)).length, onlySecond: [...y].filter((k) => !x.has(k)).length }; };
@@ -45,10 +62,10 @@ async function swaps(second) {
   const out = [];
   for (const i of sample([...all.keys()], N, SEED)) {
     if (had.has(all[i].join())) { out.push(had.get(all[i].join())); continue; }
-    const got = [];
-    for (const p of chunks(all[i][0], all[i][1], 1000)) for (let k = 0; k < asked[i].length; k += 990) { const some = asked[i].slice(k, k + 990); got.push(...await get({ ...c, scan: { ...c.scan, logs: second } }, p, [SWAP], some, new Set(some))); }
+    const got = [], used = new Set();
+    for (const p of chunks(all[i][0], all[i][1], 1000)) for (let k = 0; k < asked[i].length; k += 990) { const some = asked[i].slice(k, k + 990); got.push(...await piece(second, p, SWAP, some, used)); }
     const key = (e) => `${e.p}|${e.b}|${e.l}`, r = compare(lines(file(all[i])).map(key), [...firstOf(got).values()].map(key));
-    keep(out, { part: all[i], ...r, same: !r.onlyFirst && !r.onlySecond });
+    keep(out, { part: all[i], nodes: [...used], ...r, same: !r.onlyFirst && !r.onlySecond });
   }
   return out;
 }
@@ -57,13 +74,13 @@ async function liquidity(second) {
   for (const r of rows('base')) if (!staticReason(r, c)) born[Math.floor((r.block - c.first) / c.scan.size)].push(r.id);
   const a = asker('events', born), picked = new Set(sample([...all.keys()], N, SEED));
   for (const [i, p] of all.entries()) {
-    const ids = a.ask(i), kept = lines(join(dir, `${p[0]}-${p[1]}.jsonl.gz`)), set = new Set(ids), got = [];
+    const ids = a.ask(i), kept = lines(join(dir, `${p[0]}-${p[1]}.jsonl.gz`)), set = new Set(ids), got = [], used = new Set();
     a.take(i, kept);
     if (!picked.has(i)) continue;
     if (had.has(p.join())) { out.push(had.get(p.join())); continue; }
-    for (const q of chunks(p[0], p[1], 1000)) for (let k = 0; k < ids.length; k += 990) { const some = ids.slice(k, k + 990); got.push(...await get({ ...c, scan: { ...c.scan, logs: second } }, q, [MODIFY], some, new Set(some))); }
+    for (const q of chunks(p[0], p[1], 1000)) for (let k = 0; k < ids.length; k += 990) { const some = ids.slice(k, k + 990); got.push(...await piece(second, q, MODIFY, some, used)); }
     const key = (e) => `${e.p}|${e.b}|${e.l}|${e.d}`, r = compare(kept.filter((e) => set.has(e.p)).map(key), got.map(key));
-    keep(out, { part: p, ...r, same: !r.onlyFirst && !r.onlySecond });
+    keep(out, { part: p, nodes: [...used], ...r, same: !r.onlyFirst && !r.onlySecond });
   }
   return out;
 }

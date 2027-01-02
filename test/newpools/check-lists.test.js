@@ -1,0 +1,19 @@
+// The comparison of the lists of Base with other nodes.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { compare, firstAnswer } from '../../engine/newpools/check-lists.js';
+
+test('a node that refuses is passed over, and the name of the one that answers is kept', async () => {
+  const asked = [], ask = async (n) => { asked.push(n); if (n !== 'c') throw new Error('pruned history unavailable'); return [1]; };
+  assert.deepEqual(await firstAnswer('a,c,d', ask), { node: 'c', got: [1] });
+  assert.deepEqual(asked, ['a', 'c']);
+});
+test('when all nodes refuse there is no answer, and the limit of the meter stops at once', async () => {
+  await assert.rejects(firstAnswer('a,b', async (n) => { throw new Error(`refused by ${n}`); }), /refused by b/);
+  let n = 0;
+  await assert.rejects(firstAnswer('a,b', async () => { n++; throw new Error('limit of 7800000 CU reached'); }));
+  assert.equal(n, 1);
+});
+test('an empty answer is a difference when the list has events', () => {
+  assert.deepEqual(compare(['x', 'y'], []), { first: 2, second: 0, onlyFirst: 2, onlySecond: 0 });
+});
