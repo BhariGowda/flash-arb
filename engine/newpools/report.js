@@ -58,6 +58,9 @@ function write() {
   const have = ['robinhood', 'base'].filter((c) => existsSync(here(`results-${c}.json.gz`))), chains = have.map((c) => gz(`results-${c}.json.gz`));
   const points = Object.fromEntries(have.flatMap((c) => ['0', '2L'].map((k) => [`${c}-${k}`, gz(`results-${c}-${k}.json.gz`)]).filter(([, b]) => b).map(([k, b]) => [k, new Map(b.pools.map((p) => [p.id, p]))])));
   const census = json('census.json'), v = verdict(chains), w = verdict(chains, { alone: true }), B = Object.fromEntries(have.map((c) => [c, json(`bounds-${c}.json`)]).filter(([, b]) => b)), tighter = Object.keys(B).length ? Object.assign({}, ...Object.values(B).map((b) => b.pools)) : null, u = tighter ? verdict(chains, { bounds: tighter }) : null, h = tighter ? verdict(chains, { bounds: tighter, rule: third }) : null, zero = tighter ? verdict(chains, { bounds: withoutHooks(tighter), rule: third }) : null, all = chains.flatMap((c) => c.pools), done = have.length === 2;
+  // The bounds are found by the pool ID alone, so none may belong to an ID that is on both chains.
+  const seen = new Set(), both = new Set(); for (const p of all) (seen.has(p.id) ? both : seen).add(p.id);
+  for (const id of both) if (tighter?.[id]) throw new Error(`${id}: a bound for a pool ID that is on both chains`);
   const word = (x) => (done ? x : `${x}, preliminary: only ${have.map((c) => NAMES[c]).join(' and ')}`), say = word(v.gate.verdict);
   const open = all.filter((p) => p.calm && OPEN.includes(p.cls) && (p.bound === null || p.bound >= MIN_BOUND));
   const inputs = Object.fromEntries(have.map((c) => [`results-${c}.json.gz`, createHash('sha256').update(gunzipSync(readFileSync(here(`results-${c}.json.gz`)))).digest('hex')]));

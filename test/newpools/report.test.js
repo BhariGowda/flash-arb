@@ -58,5 +58,8 @@ test('each chain has its own gate, and the one over both chains stays the same',
   const chains = [list('robinhood', [win2('z', 'robinhood', nov, 1)]), list('base', many)], got = byChain(chains, [['first', {}]]);
   assert.deepEqual(got.map((x) => [x.chain, x.verdict]), [['robinhood', 'NO-GO'], ['base', 'GO'], ['both', 'GO']]);
   assert.deepEqual(got[2].now, verdict(chains).gate.now);
+  const same = { ...chains[0].pools[0], chain: 'one' }; // one pool ID on two chains is two pools, and twice on one chain is a mistake
+  assert.equal(verdict([{ chain: 'one', pools: [same] }, { chain: 'two', pools: [{ ...same, chain: 'two' }] }]).both.pools, 2);
+  assert.throws(() => verdict([{ chain: 'one', pools: [same, same] }]), /twice/);
   assert.deepEqual(byChain(chains.slice(0, 1), [['first', {}]]).map((x) => x.chain), ['robinhood']);
 });

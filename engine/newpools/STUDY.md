@@ -246,9 +246,9 @@ The round trips at F and F + 2L on Robinhood Chain were not repeated and still h
 
 Written by `node engine/newpools/report.js` from the saved results. No number below is typed by hand.
 
-**Verdict: INCONCLUSIVE, preliminary: only Robinhood Chain.** In the calm period, without the largest event: $7.34 a month, $10.18 in November, $3.77 in December. The bar is $300 for each of the three.
+**Verdict: INCONCLUSIVE.** In the calm period, without the largest event: $13.71 a month, $13.07 in November, $12.99 in December. The bar is $300 for each of the three.
 
-770 calm pools are open with a bound of $5 or more, or without one (14 without). If every open and dropped pool had earned its full bound, the three numbers would be no limit, no limit and no limit. That is no profit, only what cannot be ruled out.
+887 calm pools are open with a bound of $5 or more, or without one (27 without). If every open and dropped pool had earned its full bound, the three numbers would be no limit, no limit and no limit. That is no profit, only what cannot be ruled out.
 
 ### The verdict with all three bounds
 
@@ -256,13 +256,14 @@ The second and the third bound were added after the preliminary result was known
 
 | Bound of the open pools | Verdict | open pools at $5 or more, or without a bound | a month if all open pools paid their bound | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| the first one | INCONCLUSIVE, preliminary: only Robinhood Chain | 770 | no limit | no limit | no limit |
-| the tighter one, an endless older pool | INCONCLUSIVE, preliminary: only Robinhood Chain | 723 | $53,902,845,399,846,700,000.00 | $102,038,496,816,039,400,000.00 | $376,909,443,669,395,650.00 |
-| also the limit on what the pools hold | INCONCLUSIVE, preliminary: only Robinhood Chain | 720 | $198,374,063,976,691,650.00 | $1,277,886,625,221.57 | $376,909,443,669,090,300.00 |
+| the first one | INCONCLUSIVE | 887 | no limit | no limit | no limit |
+| the tighter one, an endless older pool | INCONCLUSIVE | 820 | no limit | $102,038,496,816,039,560,000.00 | no limit |
+| also the limit on what the pools hold | INCONCLUSIVE | 817 | no limit | $1,277,886,813,790.57 | no limit |
 
-A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $552,372.01 a month, $1,046,719.91 in November and $2,786.91 in December.
+A hook that changes the amounts of a swap has no limit here, because one of them pays with money from another place. To see what this choice does: if every pool with such a hook counted as zero, the verdict with the third bound would be INCONCLUSIVE, with $8,561,843.96 a month, $3,679,130.40 in November and $12,587,363.56 in December.
 
 Robinhood Chain: 2,215 unknown pools, 1,109 of them with a tighter bound, the others keep the first one. Test on the 81 pools that pay: 0 have a tighter bound under their profit before gas, for 57 a price cannot be read, and the smallest bound is 1.001 times the profit. The limit on what the pools hold could be read for 1,138 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 40 it cannot be read, and the smallest limit is 1.201 times the profit.
+Base: 206 unknown pools, 44 of them with a tighter bound, the others keep the first one. Test on the 208 pools that pay: 0 have a tighter bound under their profit before gas, for 156 a price cannot be read, and the smallest bound is 1.059 times the profit. The limit on what the pools hold could be read for 60 of the unknown pools. Of the pools that pay, 0 have a limit under their profit before gas, for 129 it cannot be read, and the smallest limit is 1.059 times the profit.
 
 ### The verdict of each chain
 
@@ -273,8 +274,12 @@ The same gate, for the pools of one chain alone. Only the gate over both chains 
 | Robinhood Chain | the first one | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 770 | no limit |
 | Robinhood Chain | the tighter one, an endless older pool | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 723 | $53,902,845,399,846,700,000.00 |
 | Robinhood Chain | also the limit on what the pools hold | INCONCLUSIVE | $7.34 | $10.18 | $3.77 | 720 | $198,374,063,976,691,650.00 |
-
-Base is not measured yet, so there is no verdict for Base and none for both chains together.
+| Base | the first one | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 117 | no limit |
+| Base | the tighter one, an endless older pool | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 97 | $32,266,396.77 |
+| Base | also the limit on what the pools hold | INCONCLUSIVE | $4.74 | $2.88 | $6.12 | 97 | $32,266,328.08 |
+| Both chains | the first one | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 887 | no limit |
+| Both chains | the tighter one, an endless older pool | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 820 | no limit |
+| Both chains | also the limit on what the pools hold | INCONCLUSIVE | $13.71 | $13.07 | $12.99 | 817 | no limit |
 
 All profits are an upper limit. They come from the state at the end of a block, without anybody who bids against us.
 
@@ -287,57 +292,60 @@ All profits are an upper limit. They come from the state at the end of a block, 
 
 ### Classes at F + L, with the rule on shared pools
 
-| Class | Both chains | Robinhood Chain |
-| --- | ---: | ---: |
-| PROFITABLE | 71 | 71 |
-| NOT PROFITABLE | 22,517 | 22,517 |
-| DROPPED | 0 | 0 |
-| NO OLDER ROUTE | 801 | 801 |
-| NOT SELLABLE | 17 | 17 |
-| UNKNOWN | 2,215 | 2,215 |
-| NOT CHECKED | 0 | 0 |
-| all | 25,621 | 25,621 |
+| Class | Both chains | Robinhood Chain | Base |
+| --- | ---: | ---: | ---: |
+| PROFITABLE | 273 | 71 | 202 |
+| NOT PROFITABLE | 49,776 | 22,517 | 27,259 |
+| DROPPED | 6 | 0 | 6 |
+| NO OLDER ROUTE | 1,377 | 801 | 576 |
+| NOT SELLABLE | 22 | 17 | 5 |
+| UNKNOWN | 2,421 | 2,215 | 206 |
+| NOT CHECKED | 0 | 0 | 0 |
+| all | 53,875 | 25,621 | 28,254 |
 
 ### Net profit at F + L
 
 |  | events | net | largest | without the largest | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Both chains | 71 | $30.16 | $16.20 | $13.96 | $26.38 | $3.78 |
+| Both chains | 273 | $62.48 | $16.20 | $46.28 | $29.27 | $33.22 |
 | Robinhood Chain | 71 | $30.16 | $16.20 | $13.96 | $26.38 | $3.78 |
-| Both chains, without the rule on shared pools | 81 | $32.23 | $16.20 | $16.03 | $28.38 | $3.85 |
+| Base | 202 | $32.32 | $15.48 | $16.84 | $2.88 | $29.43 |
+| Both chains, without the rule on shared pools | 289 | $64.65 | $16.20 | $48.45 | $31.26 | $33.39 |
 | Robinhood Chain, without the rule on shared pools | 81 | $32.23 | $16.20 | $16.03 | $28.38 | $3.85 |
+| Base, without the rule on shared pools | 208 | $32.42 | $15.48 | $16.94 | $2.88 | $29.53 |
 
 The calm period, without December 3, 4 and 5. November and December are here without the largest event, and not scaled.
 
 |  | events | net | largest | without the largest | a month | November | December |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Both chains | 70 | $30.15 | $16.20 | $13.95 | $7.34 | $10.18 | $3.77 |
+| Both chains | 249 | $42.25 | $16.20 | $26.05 | $13.71 | $13.07 | $12.99 |
 | Robinhood Chain | 70 | $30.15 | $16.20 | $13.95 | $7.34 | $10.18 | $3.77 |
+| Base | 179 | $12.10 | $3.09 | $9.01 | $4.74 | $2.88 | $6.12 |
 
 ### The 20 pools with the most profit
 
 | Pool | Chain | First liquidity (UTC) | Transaction | F | F + L | F + 2L | goes in | older pool |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `0xc43e88fb` | Robinhood Chain | 2026-11-07 12:29 | `0x4affbfbd` | $217.77 | $16.20 | $0.03 | $5,534.86 | `0x6707aeac` `0x982af6ff` |
+| `0xbaa9879b` | Base | 2026-12-03 12:16 | `0x7273f0cd` | not simulated | $15.48 | not simulated | $2,226.28 | `0xd56da2b7` `0x2dbe0e26` `0xd92e0767` |
 | `0x83c59f2c` | Robinhood Chain | 2026-11-23 02:56 | `0xc819a316` | $5.00 | $3.99 | $0.00 | $4.13 | `0x8adceeee` |
+| `0x601ee159` | Base | 2026-12-21 05:50 | `0x40e90a0b` | not simulated | $3.09 | not simulated | $70.93 | `0x548debab` |
 | `0xcb77939e` | Robinhood Chain | 2026-11-15 14:58 | `0xcaac0bdb` | $2.90 | $2.90 | $2.90 | $2.62 | `0x2fcc657c` |
+| `0x3f2b99ea` | Base | 2026-12-03 14:06 | `0x72538121` | not simulated | $2.10 | not simulated | $47.86 | `0xa9b03430` |
 | `0x7c8843f6` | Robinhood Chain | 2026-12-20 21:29 | `0xa7e848da` | $0.00 | $1.73 | $0.00 | $3.78 | `0x090b3b17` `0x75c3014d` |
 | `0x00fe1f93` | Robinhood Chain | 2026-12-07 04:10 | `0x6edd9bd8` | $0.02 | $1.55 | $0.00 | $35.77 | `0xe2c12a73` |
+| `0x4e1fdb42` | Base | 2026-12-03 20:14 | `0xd3922d26` | not simulated | $1.51 | not simulated | $12.57 | `0xa0eb27da` |
+| `0x1b7a010c` | Base | 2026-12-09 12:03 | `0xc6dcff6a` | not simulated | $1.10 | not simulated | $609.06 | `0xc3cbfbaa` |
+| `0x3eb338f1` | Base | 2026-11-18 17:49 | `0x8e8dcc34` | not simulated | $0.68 | not simulated | $15.99 | `0xc61407f2` `0x71d931cd` `0x2d7e531e` |
 | `0x2469e734` | Robinhood Chain | 2026-11-06 02:33 | `0x6414fe2d` | $0.68 | $0.68 | $0.71 | $166.53 | `0xbb07552a` |
 | `0xf6ab41dc` | Robinhood Chain | 2026-11-02 02:31 | `0xa9f7c74a` | $0.68 | $0.67 | $0.68 | $5.41 | `0x6961fee6` |
+| `0xf1aabdc9` | Base | 2026-11-18 17:55 | `0x15f7fb92` | not simulated | $0.62 | not simulated | $20.01 | `0x3eb338f1` `0x2d7e531e` `0xb0a65b3a` |
+| `0x805b9979` | Base | 2026-12-20 15:52 | `0x6c4a06df` | not simulated | $0.59 | not simulated | $44.80 | `0xf65d8d39` |
+| `0x045985c0` | Base | 2026-12-03 20:16 | `0x56d0fee7` | not simulated | $0.45 | not simulated | $2.66 | `0x5ce3100f` |
+| `0xef73c80b` | Base | 2026-12-12 21:13 | `0x60e3a3dc` | not simulated | $0.40 | not simulated | $0.02 | `0x64a27fe5` |
+| `0xeeb9ad70` | Base | 2026-12-30 12:36 | `0xd05c28c2` | not simulated | $0.34 | not simulated | $236.50 | `0xeff37055` |
 | `0xe0c76282` | Robinhood Chain | 2026-11-19 17:02 | `0x84d9c41c` | $0.33 | $0.33 | $0.33 | $0.03 | `0xdaee2416` |
 | `0x18cd9fe4` | Robinhood Chain | 2026-12-29 22:25 | `0x9ea52c83` | $0.33 | $0.33 | $0.33 | $27.51 | `0xcd09d66a` |
-| `0x08f88b5d` | Robinhood Chain | 2026-11-02 19:37 | `0xcdb1486a` | $0.20 | $0.20 | $0.20 | $0.52 | `0xfd0f7dd9` |
-| `0x9a5c6698` | Robinhood Chain | 2026-11-03 20:23 | `0x9de88c68` | $0.02 | $0.20 | $0.10 | $70.06 | `0x3396a9f2` `0x76159260` |
-| `0xacc0991e` | Robinhood Chain | 2026-11-28 14:20 | `0xf4e9a178` | not simulated | $0.19 | not simulated | $0.08 | `0xb517ee45` |
-| `0x6c8125ba` | Robinhood Chain | 2026-11-08 14:13 | `0x5a04afc3` | not simulated | $0.16 | not simulated | $0.04 | `0x99796a19` |
-| `0xf6287e83` | Robinhood Chain | 2026-11-09 17:49 | `0x7805cc05` | not simulated | $0.09 | not simulated | $0.12 | `0x0b06cfad` |
-| `0x93bd148a` | Robinhood Chain | 2026-11-09 17:48 | `0x1f85b8a1` | not simulated | $0.07 | not simulated | $0.14 | `0x0b06cfad` |
-| `0x0d1bca14` | Robinhood Chain | 2026-11-27 06:56 | `0x50b54b90` | not simulated | $0.07 | not simulated | $0.20 | `0x53442695` |
-| `0xef82e76b` | Robinhood Chain | 2026-11-10 15:14 | `0x078afef5` | $0.06 | $0.06 | $0.06 | $0.90 | `0xa1d76d31` |
-| `0x484b4b23` | Robinhood Chain | 2026-11-02 00:15 | `0x4bb95463` | not simulated | $0.06 | not simulated | $0.14 | `0xa40339f0` |
-| `0xfefe3849` | Robinhood Chain | 2026-11-28 01:07 | `0x9378bec6` | $0.00 | $0.05 | $0.00 | $1.65 | `0x2378e625` |
-| `0xf8765530` | Robinhood Chain | 2026-12-29 01:51 | `0xa4e07293` | $0.06 | $0.05 | $0.06 | $0.03 | `0xcb724259` |
 
 ### At F and at F + 2L
 
@@ -352,12 +360,12 @@ Only pools with a bound of $5 or more at F + L, or without one, are simulated th
 
 |  | a month | November | December |
 | --- | ---: | ---: | ---: |
-| as measured | $7.34 | $10.18 | $3.77 |
-| gas costs twice as much | $6.87 | $9.47 | $3.59 |
-| gas costs ten times as much | $5.43 | $7.27 | $3.05 |
-| the loan costs 0.05 percent | $7.24 | $10.01 | $3.74 |
-| half of the profit goes to somebody else | $3.67 | $5.09 | $1.89 |
-| 90 percent of the profit goes to somebody else | $0.73 | $1.02 | $0.38 |
+| as measured | $13.71 | $13.07 | $12.99 |
+| gas costs twice as much | $12.82 | $12.17 | $12.19 |
+| gas costs ten times as much | $9.85 | $9.14 | $9.57 |
+| the loan costs 0.05 percent | $12.10 | $12.45 | $10.53 |
+| half of the profit goes to somebody else | $6.86 | $6.53 | $6.49 |
+| 90 percent of the profit goes to somebody else | $1.37 | $1.31 | $1.30 |
 
 ### Who traded first
 
@@ -375,6 +383,7 @@ Robinhood Chain: of 102 pools that pay, the transaction of the first swap was re
 | Chain | older pools with a hook that acts on swaps | refuse us | of them with a real swap | new pools left open | NOT PROFITABLE with a swap of $5 that failed | of them a hook | out of gas | emptied |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | 13,227 | 2,800 | 897 | 3,069 | 13,313 | 5,439 | 1,099 | 7,699 |
+| Base | 24,998 | 2,191 | 123 | 166 | 5,234 | 1,568 | 608 | 3,452 |
 
 ### Can anybody pass the hooks on Robinhood Chain?
 
@@ -445,8 +454,14 @@ Robinhood Chain, all transactions by kind: round trip 1,980, one pool 536, unkno
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Robinhood Chain | UNKNOWN | only allowed addresses can pass the hook of an older pool | 2,010 | 1,829 | 678 | 9 |
 | Robinhood Chain | UNKNOWN | the hook of an older pool refuses us, and it is not clear who can pass | 184 | 179 | 127 | 5 |
+| Base | UNKNOWN | the hook of an older pool refuses our contract, and real traders swapped there within a day | 166 | 144 | 96 | 1 |
+| Base | UNKNOWN | no older pool passed, and the pool that changes its token into the quote asset did not work at this block | 18 | 18 | 6 | 12 |
+| Base | UNKNOWN | the search did not finish | 16 | 15 | 16 | 0 |
 | Robinhood Chain | UNKNOWN | the hook of an older pool refuses our contract, and real traders swapped there within a day | 11 | 11 | 11 | 0 |
 | Robinhood Chain | UNKNOWN | our own trades used up an older pool within 24 hours | 9 | 9 | 9 | 0 |
+| Base | UNKNOWN | what an older pool of two of our trades held could not be read | 6 | 6 | 6 | 0 |
+| Base | DROPPED | the bound is under $5, and the search did not finish | 3 | 3 | 0 | 0 |
+| Base | DROPPED | the bound is under $5, and no older pool passed, and the pool that changes its token into the quote asset did not work at this block | 3 | 3 | 0 | 0 |
 | Robinhood Chain | UNKNOWN | what an older pool of two of our trades held could not be read | 1 | 1 | 1 | 0 |
 
-Every pool with its class, bound and cause is in `results-robinhood.json.gz`.
+Every pool with its class, bound and cause is in `results-robinhood.json.gz` and `results-base.json.gz`.

@@ -61,7 +61,8 @@ export function gate(pools) {
     if (p.cls === 'PROFITABLE' && !(p.net > 0)) throw new Error(`${p.id}: profitable without a profit`);
     if (p.cls === 'DROPPED' && !(Number.isFinite(p.bound) && p.bound < MIN_BOUND)) throw new Error(`${p.id}: dropped with a bound of ${p.bound}`);
   }
-  if (new Set(pools.map((p) => p.id)).size !== pools.length) throw new Error('a pool is there twice');
+  // The ID is a hash of both tokens, the fee, the spacing and the hooks, so pools on two chains can have the same one.
+  if (new Set(pools.map((p) => `${p.chain}|${p.id}`)).size !== pools.length) throw new Error('a pool is there twice');
   const calm = pools.filter((p) => isCalm(p.ts));
   const now = three(calm.map((p) => ({ ts: p.ts, usd: counted(p) })));
   const best = three(calm.map((p) => ({ ts: p.ts, usd: p.cls === 'DROPPED' || OPEN.includes(p.cls) ? p.bound ?? Infinity : counted(p) })));

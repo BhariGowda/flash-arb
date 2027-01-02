@@ -1,0 +1,1787 @@
+{
+ "chain": "base",
+ "testOnPoolsThatPay": {
+  "pools": 208,
+  "below": [],
+  "notRead": 156,
+  "smallestRatio": 1.0592029580515128,
+  "holds": {
+   "below": [],
+   "notRead": 129,
+   "smallestRatio": 1.0592029580515123
+  }
+ },
+ "unknown": 206,
+ "tighter": 44,
+ "limited": 60,
+ "pools": {
+  "0x004db210ac66c2a1159adf798a2fc45ff09dc9f283e389e4a78ec60e7d1d77c1": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0x008788c042d423f2908e4f5ed0d040287f63bc10f0e0ec266c9473f18c58e00a": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": 30.000000000054122,
+    "why": null,
+    "newPool": 30.000000000054122,
+    "olderPools": 0
+   }
+  },
+  "0x01219cc83ebdca430d936a16b112051f1a0cef29a9834367d28c213b5b5529f2": {
+   "usd": null,
+   "why": "the price of 0x3548029694fbb241d45fb24ba0cd9c9d4e745f16 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02f2fbdb8041f055ee8a364ab6d26aa1b7c454cda7368b1f3a19ded9c44c3868 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x016a7143d75668539a1ae327e8f792f76b0d9817782d3c6d56a52f4cf3cadbc5": {
+   "usd": null,
+   "why": "the price of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x02145caf152b9d17dfc8f0dd0c02704965cdd12e648a2bb59a13e725d7c653c2": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": 247.28261600042228,
+    "why": null,
+    "newPool": 247.28261600042228,
+    "olderPools": 0
+   }
+  },
+  "0x043a54ff6789c8404a5d447cffc4c8cf9e7c6807ef05f51ecaa98e7f5662afc6": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x04de67e14b4556d8982227a83a3c3ac14f04908a25d1e20e40544ded5dfe4da7": {
+   "usd": null,
+   "why": "the price of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0642762d55b93e301c653b3954ffc2d19c6cd9df69ff2b825e1179a3d1db8f6b": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x06e09b05b15d3c0716b8a7ebbe453be0504f20467f79e71fb4503c7c1fe48c0b": {
+   "usd": null,
+   "why": "an older pool could not be looked at",
+   "holds": {
+    "usd": null,
+    "why": "an older pool could not be looked at"
+   }
+  },
+  "0x077685d225695914b75ad25be9aa2b1cb2d4c61ecaec415af9b36f9ccb9aa850": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0c548137ec0a5070f863092d15a091aa376fd548faab03178d954889647f6cbf": {
+   "usd": null,
+   "why": "the price of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0cb236eb482057ca33e6177ff61068b768c236a440cd62d7ba8a924eba51e4a2": {
+   "usd": null,
+   "why": "the price of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0cb3fa0739dad5ea811bc5d3a3525e42a1bcf308f586ef00488a8b81dd6c4d74": {
+   "usd": null,
+   "why": "the price of 0x3548029694fbb241d45fb24ba0cd9c9d4e745f16 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02f2fbdb8041f055ee8a364ab6d26aa1b7c454cda7368b1f3a19ded9c44c3868 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0cd56e3d2e2bb665b04a1ad90b6329a9fb9f571a2665370bc6617770c6e399c8": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x219a96604fd5f3db2b839b73c42906a03fe9d88719f7bc76bfd4e4fa3d3b0bd2 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0d36722a4e90b94388171de1b18c4e9bf48836eb1c07ac660e6bc6508c918593": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0e1a90eded041a911b2e506c9c5c7b929a985fa70d125f59993bf58504c0148a": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 2000.000000002901,
+    "olderPools": 0
+   }
+  },
+  "0x0ee60edf6ad12b198fcd0f89ec70d04acf92413c46eec7e0116ceb1d08602e0a": {
+   "usd": null,
+   "why": "the price of 0x1be4feb39ad2f85cf482969e8896fe3939967227f2b791f2e4c453fe07d0991c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1be4feb39ad2f85cf482969e8896fe3939967227f2b791f2e4c453fe07d0991c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0fb4bd226ca64e8700022a0daafb95790956169ee0acfd4dc2c144a62f3f37df": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x0ff9b7e44dc037a1f7a7dd446dbe5d326214e2d5a333336312cf1b23f3fae434": {
+   "usd": null,
+   "why": "the price of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x11efc08ea43e2ebadb1c17c066094ba0ee7652163e31ff6edb68e40875f619f1": {
+   "usd": null,
+   "why": "the price of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x140c19f1e0b60bcdb90b219afc9f47ba7c16dc463e924e02b3d53fb05c0f4589": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x15feef5091cd06983efbb6b56074136439281000fd14e1baf0f74c11254b1118": {
+   "usd": null,
+   "why": "the price of 0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x167ae30153f81525d31b17152dce5d2850c1ee2fb768c6fe634f7a9e0e86c23f": {
+   "usd": null,
+   "why": "the price of 0x56435844da1f2cdb2e7c3a187b886a3ae09b25547e1b5c42d9849c6860964caf cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x56435844da1f2cdb2e7c3a187b886a3ae09b25547e1b5c42d9849c6860964caf changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x1a24cd481f1157ba67ae267649cc5a88e6feae967ee684297134977f2c34fdd7": {
+   "usd": null,
+   "why": "the price of 0x1fe3251c79c32c893906925a649de9b79159840d790044519da6df920b8dec51 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1fe3251c79c32c893906925a649de9b79159840d790044519da6df920b8dec51 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x1bb0612fad10787482dd0320786185184763e608f939a588ba5c7f1f0a7efb52": {
+   "usd": null,
+   "why": "the price of 0x17a7f2b847947c8c6defd85eed499ca871570c0e4097f5db82d9c1620e6dc53d cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x17a7f2b847947c8c6defd85eed499ca871570c0e4097f5db82d9c1620e6dc53d changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x1c7267e3db2380a5fecb5926486ee71bc0af6be2564b809ab870d74804be75bd": {
+   "usd": null,
+   "why": "the price of 0x9b36959cae9943cc4859d34ec5d918d195a73267 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0a54fd95f3af63c2e178fb997b48f4d3cd37f7a4cbc102757d9b17d388922c76 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x1d09fea9e1d0a538c8b1794b2894ff5af8142f82c5bd5142b2fa1d09464ee944": {
+   "usd": null,
+   "why": "the price of 0x1e9282580bc3713a9b258c17be4ca3f320ab70af cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x99c7cec25ed9a7c6a9d2a2f065750e5e5bfe84c2ad06010e77a5c448ef67e0cb changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x1e7ce3a3dbdedeaffde22ff16f91f84817aaff6a2bb05c0075a9c9551e2b5ace": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 1777.2335376510946,
+    "why": null,
+    "newPool": 999.5719155993608,
+    "olderPools": 777.6616220517338
+   }
+  },
+  "0x218f216b97cdf003531a4dff4463ff2dc9eb73e4e91e8890aa9549ab9dd87103": {
+   "usd": null,
+   "why": "the price of 0x33225ed1f228d8eb3b93313d7c9d81d1b32fc0a0e541939c40c5437693648884 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x33225ed1f228d8eb3b93313d7c9d81d1b32fc0a0e541939c40c5437693648884 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x247db45285e2150baa3f6f1767804266c3a5a5a3f7384753fb2d4f4969c3210a": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x219a96604fd5f3db2b839b73c42906a03fe9d88719f7bc76bfd4e4fa3d3b0bd2 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x259edb8dd3999bfc28bc4d25088412d3c55118d0242ee5874878930ffb318756": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 6.737128999998457,
+    "olderPools": 0
+   }
+  },
+  "0x25a7a6eba7af0edbd15754b0c504c35115de3052052b74e5757228aa3414ee64": {
+   "usd": null,
+   "why": "the price of 0x70abe69895a607a60d8369a8272f310c8d0a963ae62d642288084c839cb05453 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0b10a4a169d328232d6703015423a45659108ac8713b41150e367a110c514861 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x25c959a220dbc4623deed4d80e9291a807d542d8da298b8a1d83d7d4eb8e1f6a": {
+   "usd": null,
+   "why": "the price of 0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce is worth is not known"
+   }
+  },
+  "0x260656d150f99d3f008e02e95ae329714c75e0175b7c9b75e01db3361b7a23ae": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x26068e10c5ca919d58c5fac0a6b963459e1998346af3b8b116cf0ada625d1485": {
+   "usd": null,
+   "why": "the price of 0xdd67f57b0484ebbc94fe60146e22f454fc01ed56088099342b43dfa741deae28 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x03f7032754dfa7624e08dfb334b07b1dbe36f08f7467a01e2988434bb9030da8 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x2800ff8d09dfcc448c6d43e063a52a64e57ee83f3e38e5ab093d758b547a54c6": {
+   "usd": null,
+   "why": "the price of 0xde5e5afa61f47d819ead5da92b4f8bba130a4e9b6dcab37c8dabdef3995dfbed cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x62019fcc1d431143d6a2d2a14e3b3bab0fab851221fefd60a8508dbaae29f061 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x2876e2287e977927def42df8a29a80fb93e327aa24eab0a13556f4ad69c493f1": {
+   "usd": null,
+   "why": "the price of 0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4 is worth is not known"
+   }
+  },
+  "0x291d01befb8ea586a967b9bda6ad69e8cc7dcc8ef4d8a1487d4f99326a8eed50": {
+   "usd": null,
+   "why": "the price of 0xb2b03a532f1010a74d3646b79883307f55a49b73ef3acced1d378739fc643a76 cannot be read",
+   "holds": {
+    "usd": 117.5276096335742,
+    "why": null,
+    "newPool": 1.295412597656868,
+    "olderPools": 116.23219703591734
+   }
+  },
+  "0x297699d6ae2fb467874fef50e43c7a0e830b7d9432f58e2bac05b28c7f7a0b47": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x2a8a97123a27b349b94dcf50c096b32c12f4b5d465b15cc9420c79d52285ccc5": {
+   "usd": 181458594249752.34,
+   "why": null,
+   "holds": {
+    "usd": 538.3603389686398,
+    "why": null,
+    "newPool": 7.171926999999986,
+    "olderPools": 531.1884119686398
+   }
+  },
+  "0x2b825ebb1369482688a7b682884c0485697230abb9936cf35db4eb451ed074da": {
+   "usd": null,
+   "why": "the price of 0x480984f565004fd077dfdf5a33bfc6546d4d6202 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5261b4b646063e1721538b82bc2aad83b7fbbb1a76f67bd638e83a08b8f4d44d changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x2c6245a97017e4909eaf25f80f54fc6285198d8f89feca775496eabfe143d000": {
+   "usd": null,
+   "why": "the price of 0xa9c88f08401f9530f0ad54233d71c948ac487999 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0xb18fad93e3c5a5f932d901f0c22c5639a832d6f29a4392fff3393fb734dd0720 is worth is not known"
+   }
+  },
+  "0x2cd8afc3627d396321c6b53e5e100430c29bf47c3401163093db2e7b182643f2": {
+   "usd": 1756.0975206799633,
+   "why": null,
+   "holds": {
+    "usd": 2969.688212,
+    "why": null,
+    "newPool": 4.819191999999988,
+    "olderPools": 2964.86902
+   }
+  },
+  "0x2f1b7ee6357e2ac93a1cde96f59e12cddd4099bc6cdab7752b796c67b303daeb": {
+   "usd": null,
+   "why": "the price of 0x08f900eda65f2ccb273a840694a034acc921c1f5 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x071cc5baa2c888f42896adcf66a0cc8e8bb2a1bf4f30711a67201153dfb30169 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x308c589046b00a0ff55fd40ec87992c4380b0c6f3b206d3e4a6d7787114f5673": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x30c8e04c8475ff4a1f2f0a16c9d58915badc6e9726073ed123af162ab3ddadb9": {
+   "usd": null,
+   "why": "the price of 0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xbf79e268e271f42936e51a37fa32f1eb0ce2259b1d63a14965c8d755fd450368 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x3141169560cb204182fd5bb804e7615de777489aaa9fe7e9174d0faad8031411": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x31961dfe3d29272e0c8ae204cbf34c7602f1d3eca9a3140559445f274622fa54": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x32c66746870fef5b5cf553655da64ccd7429ad5f73cac4b3baf6dc9b4ca4161e": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x33884d0f3b970944dfc9a5248695d202df83a4b0b9e12892d3cc11d221edbe94": {
+   "usd": null,
+   "why": "the price of 0x5cd448b6fa94816c260f3bc3f41f89a1dbfe8efbb720f529d797efbf84eda41b cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5cd448b6fa94816c260f3bc3f41f89a1dbfe8efbb720f529d797efbf84eda41b changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x339e8ed40fda1c72bb30fa4178046e545daca8f27c89893b51806a37ebd5a6ab": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 7421.073555003044,
+    "why": null,
+    "newPool": 7400.000000003044,
+    "olderPools": 21.073555
+   }
+  },
+  "0x34a75e0c9daf5bae66af6c54f20e785808c6e46a997e6094c5013ba15dc7178b": {
+   "usd": 64.05347441303765,
+   "why": null,
+   "holds": {
+    "usd": 3648.805663150037,
+    "why": null,
+    "newPool": 0.44420296980493085,
+    "olderPools": 3648.3614601802324
+   }
+  },
+  "0x37544ccef2299b8bba17891b072040f1607a57ea93f4b8226b00a6e937c651ae": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x384f0e40e808c2a2400e8d7bb5a68dfc5fc26f03c9d9317a95ee2af458c7f12c": {
+   "usd": 196.47287409637616,
+   "why": null,
+   "holds": {
+    "usd": 725.782304,
+    "why": null,
+    "newPool": 0.34641699999999676,
+    "olderPools": 725.435887
+   }
+  },
+  "0x3a756719c8fdfca76e2fb0d8dd0d60961bb142e148d1acda677df21200154475": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0x3b7f867b1f5b2b050e6a07fd00c5c62754809b6cca29b72ea53ef954d931a56b": {
+   "usd": null,
+   "why": "the price of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x3ddb142a656840126aaa4395ee672333527639c2464a018a4c82ff40793c9e5d": {
+   "usd": null,
+   "why": "the price of 0x08f900eda65f2ccb273a840694a034acc921c1f5 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x071cc5baa2c888f42896adcf66a0cc8e8bb2a1bf4f30711a67201153dfb30169 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x426bbcf5f444ea67ee89673174ef751d1e4d428712b9f42c3bcfece1e67785b3": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 0.6286949980074596,
+    "olderPools": 0
+   }
+  },
+  "0x43b4c74ea4da9cb7e748f93abcb736af0cfb4db1df9812c739883345814d198d": {
+   "usd": null,
+   "why": "an older pool could not be looked at",
+   "holds": {
+    "usd": null,
+    "why": "an older pool could not be looked at"
+   }
+  },
+  "0x440136f84fbba2ba730307e0995f2f7d14101b0cf4328acf0487404411f2bb91": {
+   "usd": null,
+   "why": "the price of 0x3117409cdf836ea057ca5356369ce36fcef67950 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x7be6fd695f159e109faf9c54babb350b82e5a314d1518658bd379d93f2994616 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x44afa2431d98d3940e3c0c2bf9a80ee86b7d76b822cbd54ce2f97ddc64058897": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x450b2ab2965ce70b267f31157dbcd4086a88226af98261cc64c87fbce6780d03": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x48cb3198a613270e782f89d0a31193f9354aeee894a8cbbbe2dc7f69cd1be8a4": {
+   "usd": null,
+   "why": "the price of 0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x48d855e8c35cf81a6f189ecb475030a6169dc9b5fd1cd6bd7fe6269330253a14": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x49f881a8b127567b89247f61f27f3ea0fb4688584a4c822685994da982f288a2": {
+   "usd": null,
+   "why": "the price of 0xbff8ce65480228cfc7b4c4e1b28e1e811c8bdf510d131c9028f3c4cb8271b7bd cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xbff8ce65480228cfc7b4c4e1b28e1e811c8bdf510d131c9028f3c4cb8271b7bd changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x4acc6a2b2b7bb22e310f49a559a4c76405980309a5cebdf70886f90bae0e3e91": {
+   "usd": 16.573077798677566,
+   "why": null,
+   "holds": {
+    "usd": 1991.9764855234412,
+    "why": null,
+    "newPool": 0.000001999566899617226,
+    "olderPools": 1991.9764835238743
+   }
+  },
+  "0x4b90002d94d12dc87c7788330205a3bee89b006a9ac0fda2c956058bbedbd6c3": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x04f0577d91b38b85642623c0d619b2f4be1685f461722c6f28044af9ab40bcc9 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x4bbb2da97181d8de8fdd2ee9fcc5942eac2fa339f4c3f94a004d0576a293a1de": {
+   "usd": null,
+   "why": "the price of 0x1fe3251c79c32c893906925a649de9b79159840d790044519da6df920b8dec51 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1fe3251c79c32c893906925a649de9b79159840d790044519da6df920b8dec51 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x4bea2096154610603a324d50f2c87a4de8ca2769861a4a3a3a74fefa81fca3c9": {
+   "usd": null,
+   "why": "the price of 0xb7d105e1e1438a15080cfc48c983bc30a7ccfd77ce9da37c9a877466af3e713e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xb7d105e1e1438a15080cfc48c983bc30a7ccfd77ce9da37c9a877466af3e713e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x4c3ea6352e2ff4a52605fc31442ee20a3dc977d30e912864a6e276d301923983": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x4fdd0d036d7141eec736f49c0d522d5aeb3f032ddfdc19352b565b9e194fd019": {
+   "usd": 0.000047506039172484445,
+   "why": null,
+   "holds": {
+    "usd": 3486.1522655146086,
+    "why": null,
+    "newPool": 0.000047534363124552314,
+    "olderPools": 3486.1522179802455
+   }
+  },
+  "0x5050427b7c0fa1f6234e8bc7a0a86f599e3d075a7ecd59d4d427ea381c816d2a": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 7441.073555002639,
+    "why": null,
+    "newPool": 7420.000000002639,
+    "olderPools": 21.073555
+   }
+  },
+  "0x540c73b295a135feb19de731fed7146b314b32cbcd643444b486536e87e1b392": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 1000.0000000013792,
+    "olderPools": 0
+   }
+  },
+  "0x562bce974865f273310089479182d8cb6595bbfe490fb421e9bc361fbf037c0f": {
+   "usd": 78410458376583500,
+   "why": null,
+   "holds": {
+    "usd": 2482.039733096591,
+    "why": null,
+    "newPool": 0.15321458689556275,
+    "olderPools": 2481.8865185096956
+   }
+  },
+  "0x57c6fcded0c62bd0b45f840f029f3c3ef67f676e29c70c60ee0c3036fa2c42b9": {
+   "usd": 285701108870.4721,
+   "why": null,
+   "holds": {
+    "usd": 2211.6347594008826,
+    "why": null,
+    "newPool": 0.047755999999805045,
+    "olderPools": 2211.5870034008826
+   }
+  },
+  "0x58020296cc5ddf3aa48419936e2b1b79d7a0e8b0e371f88ef2ad21b6068979fc": {
+   "usd": null,
+   "why": "the price of 0x70abe69895a607a60d8369a8272f310c8d0a963ae62d642288084c839cb05453 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0b10a4a169d328232d6703015423a45659108ac8713b41150e367a110c514861 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x582c2a44ee4b79732d358f5a2f6d6c7283db6a13fe5c5b16a7c168e99e917269": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 373.56613,
+    "olderPools": 0
+   }
+  },
+  "0x58920487851b98f2c10855dd7f30884ea0cd79b3f5f134ec02e57d283a9ba4ca": {
+   "usd": null,
+   "why": "the price of 0x995985c9027e8a90c823a5e0a9112fea72d1f4dd cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xe66e3fc16c25d4a46b7e330a0bb0a1707ee9d2d110af76912b2d707da1893ae8 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x5b967c84eed68fd13130e27e7b64dd93eb91a2d51a4f6e8f2d1cde052447398a": {
+   "usd": null,
+   "why": "the price of 0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4 is worth is not known"
+   }
+  },
+  "0x5cefc33671345b5eb9ff8772bb729550224badbad8a5d70531b77c61b2c772b2": {
+   "usd": 118571.21054436307,
+   "why": null,
+   "holds": {
+    "usd": 275.4181960000598,
+    "why": null,
+    "newPool": 30.00000000005985,
+    "olderPools": 245.418196
+   }
+  },
+  "0x630d9939e596c670421a816569c0b90bc1fbc96cd8892c40eb88843d1cc32a1d": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x65c0a1d5df9361d9a492c4c98ed93cd0c505dd77561d8cdfe42d1b9c55b037ef": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 49.800000000070426,
+    "olderPools": 0
+   }
+  },
+  "0x66a30dd7f5240191f03fb2c15a243b1c63feca3de72efa810637f02946d55eb2": {
+   "usd": null,
+   "why": "the price of 0x3548029694fbb241d45fb24ba0cd9c9d4e745f16 cannot be read",
+   "holds": {
+    "usd": 2256.378889002025,
+    "why": null,
+    "newPool": 2000.000000002025,
+    "olderPools": 256.378889
+   }
+  },
+  "0x67bfd7f9591dc0d26bf5d09bc156313682dae0c6a0dea09f5f22f8b386872a64": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 0,
+    "olderPools": 0
+   }
+  },
+  "0x68f634232a02d64af97a0348a354a9d961c2ac9d71219345be163a59ba15a257": {
+   "usd": null,
+   "why": "the price of 0xb20c492c7b3e7b66c540aa73f2f5e28f77e1e1e7332fc93744ed014f32540d6c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xb20c492c7b3e7b66c540aa73f2f5e28f77e1e1e7332fc93744ed014f32540d6c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x6ad95c62831b04cdee72c8c51b59df01c93c48602ffd80f535097e64aadbb035": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x6e78e11a7c7bd9f1285b41221357266d77c2c348d1d3032564c722bc382d6992": {
+   "usd": 1930204674013.0781,
+   "why": null,
+   "holds": {
+    "usd": 4254.237087271173,
+    "why": null,
+    "newPool": 0.09317599999989487,
+    "olderPools": 4254.143911271172
+   }
+  },
+  "0x6f6b1463413a52d3a6f5fea79177e6cce540f2b12efd25f4e4b8bdb1c9106541": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x6f89c493922824cde074bd4b74b9667787fef643db6df33cf9d0a056733bc32f": {
+   "usd": null,
+   "why": "the price of 0xaebb28af779ea5e173d73645679f52fcfe942feb8d4855b323b4f6507f3aae1a cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xaebb28af779ea5e173d73645679f52fcfe942feb8d4855b323b4f6507f3aae1a changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x71d5f85849c84ae69352e3c871f7bb991e75bef7528c6a45bb525a99e7d550a5": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0x72470537772c59e8d47aab43721ae2f32eda66168ee075f1c3a71e9e0192ce83": {
+   "usd": 5346991029385.868,
+   "why": null,
+   "holds": {
+    "usd": 3366.896398900982,
+    "why": null,
+    "newPool": 0.21916399999997607,
+    "olderPools": 3366.677234900982
+   }
+  },
+  "0x752b8c6f536ab703836c05bf3b46d3629e587143d8e09320368878013131aedd": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x784ccd7d1e18c557f53a7bc2eed4e0826fef571c06d0d19a9e8ce46cb68b7b83": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x219a96604fd5f3db2b839b73c42906a03fe9d88719f7bc76bfd4e4fa3d3b0bd2 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x78f91cd0e8ddd70dcb180dbcfbb4af83b20b28162e949967fef790ab205463e1": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x79911a8c8d7889462a2445a438a7cdbb25609ec93f059dac1fe1deb3b0011f02": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x03dff41a2c64331fba4a5b5322eb58678b77994742ed38c3d5ee14c8db4d2e45 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x79de0420ceee7dc467eec3b3136f86de53041bbc0f51e1f722d8674b90c6f2aa": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x04f0577d91b38b85642623c0d619b2f4be1685f461722c6f28044af9ab40bcc9 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x7a832bbfa5c02ebd2041395302b7f04e83d76ff1360aeaf7783b9edb2fb78ccf": {
+   "usd": null,
+   "why": "the price of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x7c358b6caa803c6a7e57f3aef8b14da866d3bdccf44670153d14c366ba7b716d": {
+   "usd": null,
+   "why": "the price of 0xb2b03a532f1010a74d3646b79883307f55a49b73ef3acced1d378739fc643a76 cannot be read",
+   "holds": {
+    "usd": 111.78227616338307,
+    "why": null,
+    "newPool": 0.6971639999984797,
+    "olderPools": 111.0851121633846
+   }
+  },
+  "0x7dace880002f0ea584773340d0a6b18a2cadc181a08211c5d7e586857a6488ff": {
+   "usd": 1018.0267551117148,
+   "why": null,
+   "holds": {
+    "usd": 662.8539354983577,
+    "why": null,
+    "newPool": 0,
+    "olderPools": 662.8539354983577
+   }
+  },
+  "0x7e6bf58cd193786498b6e3a5172d1e4e447698d3b33b5eb6e43dd97dfcfb3708": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x7f3f0b499e9b15341ad98cbaf2f91c93ac290a303fe7d5f424fc390b3d90ea6a": {
+   "usd": null,
+   "why": "the price of 0x919154bc9fabce1c6ea8abe8f35e2a68e58a8cc53639e31661ca1292410bdbfd cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06dd937d3945caaf6973122757ab22b0a1822bdef977afd51f4440d836782a83 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x7f97405d309cb835ff59d423b939a9a9e4c374af9fb893170112eba11b2dafb1": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x81c499f12d615a1acddf96b9f41645477e7e3801bce927326d51c0a3119f529a": {
+   "usd": null,
+   "why": "the price of 0x70abe69895a607a60d8369a8272f310c8d0a963ae62d642288084c839cb05453 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0b10a4a169d328232d6703015423a45659108ac8713b41150e367a110c514861 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x829396591fb4568f86cc6d9d9438eb6abdf152daa9257e6521a10ef019ac79ad": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 150.0000000002224,
+    "olderPools": 0
+   }
+  },
+  "0x8463547701502c933ac96518b5efc8800b42f870536359004d164e74cb581dc3": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x85cd7795e61cb4e667ae775bb8eb79e242cb5c8ba3550c15e019dc812cc0d74f": {
+   "usd": null,
+   "why": "the price of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x87769437805c6eb89dd6cb851bd1780506a90bf73ff758325e92a50332dbcb41": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x87c0558ac31c0baa251c7da877a6c1d1090839f186e83178c2804cc57df3f661": {
+   "usd": null,
+   "why": "the price of 0x292ca36fd56808ee18e5103c7da642eaa52b000d7448a000ce480346fb34fbe8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x292ca36fd56808ee18e5103c7da642eaa52b000d7448a000ce480346fb34fbe8 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x87f729d58eb5564dfe88f804338046f4109d3eca2375af59fc91349532c85f0b": {
+   "usd": null,
+   "why": "the price of 0x08f900eda65f2ccb273a840694a034acc921c1f5 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x071cc5baa2c888f42896adcf66a0cc8e8bb2a1bf4f30711a67201153dfb30169 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x8a7f378a0ffc924058b963b06ed016baa7e324a33024a6cc77c3abe38ae5f087": {
+   "usd": null,
+   "why": "the price of 0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x8a9e6bae50b1020f6bc3bd6e4c2f277e5fe304334183f4ac42ac470438d72811": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x04f0577d91b38b85642623c0d619b2f4be1685f461722c6f28044af9ab40bcc9 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x8ba436eec1d38536d28733bc37317422309f4705b130b9140ff84cb2c2d10bf4": {
+   "usd": null,
+   "why": "the price of 0x33a4bc65edba5f6e836baadbb557b4d68e540c73c0f0647dfeb9675de2c213a7 cannot be read",
+   "holds": {
+    "usd": 600.0000000008548,
+    "why": null,
+    "newPool": 600.0000000008548,
+    "olderPools": 0
+   }
+  },
+  "0x8bfa362fdea7fadd8590d8e0f36c996f9f62573b49444dd26aa91aca58f904d1": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 2643.134166818412,
+    "why": null,
+    "newPool": 0,
+    "olderPools": 2643.134166818412
+   }
+  },
+  "0x90148ba7f9f3e7cded679140ddaf809bff60d8bffdd32cf1d403f37b10663457": {
+   "usd": 157.52476309819497,
+   "why": null,
+   "holds": {
+    "usd": 3640.437482614013,
+    "why": null,
+    "newPool": 0.29941459163349843,
+    "olderPools": 3640.1380680223792
+   }
+  },
+  "0x90afe01a376484088cc16d0121a462a610c851ab555c2d621532dc1d9496e66c": {
+   "usd": null,
+   "why": "the price of 0x1be4feb39ad2f85cf482969e8896fe3939967227f2b791f2e4c453fe07d0991c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1be4feb39ad2f85cf482969e8896fe3939967227f2b791f2e4c453fe07d0991c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x920e92585f4e4b9d5d907c93d88505d55247eab767f8c93c83871cb3e8ad5542": {
+   "usd": null,
+   "why": "the price of 0x25e2739932ce80645c5967701c2f9df74c68530f4c8892e8b278ac01800e98a4 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x25e2739932ce80645c5967701c2f9df74c68530f4c8892e8b278ac01800e98a4 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x96ad80b807683d8aa2651c38456d403c566f271682c3d42e48842b7016ed75ea": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 250.00005000035858,
+    "olderPools": 0
+   }
+  },
+  "0x989e2b6c2d141782dc075dc2011761a472f5bb4857fcf824c042dbd6e9a203ff": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0x9a9ba7fd02274bc840f2ea47b367f917a53b199baa4c2372390cc7ce140de392": {
+   "usd": 1245.9109163500536,
+   "why": null,
+   "holds": {
+    "usd": 451516.9390391998,
+    "why": null,
+    "newPool": 1979.6054612863938,
+    "olderPools": 449537.3335779134
+   }
+  },
+  "0x9d40eda01a45c2c43300ab08d595787faa46dffeb1f8dc0269d185411c6263e5": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0x9ec85e1f3e4c83e440055c1dfb19dd2818cffd7876e928c90bb6aee4a11bc101": {
+   "usd": 987.8676397838184,
+   "why": null,
+   "holds": {
+    "usd": 458761.69376477366,
+    "why": null,
+    "newPool": 2608.6812748602274,
+    "olderPools": 456153.01248991344
+   }
+  },
+  "0xa11c80b3ac27523bb9aa81a32b5f22a94c008007590b2d510544d57eb985ed4a": {
+   "usd": null,
+   "why": "the price of 0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xeebf57c31df590861c59c764e9b6218d84ce72077518e3c47a43a25889af7f67 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa120cd4b53d484fec064a96a1928bd6dc9d9baaafb55f341f8657a6fb970b8c6": {
+   "usd": null,
+   "why": "the price of 0x919154bc9fabce1c6ea8abe8f35e2a68e58a8cc53639e31661ca1292410bdbfd cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06dd937d3945caaf6973122757ab22b0a1822bdef977afd51f4440d836782a83 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa1570ee0ee13ac31a501392a8cf9474bf26da1a0e8fb1c7091f7a59b0253e72a": {
+   "usd": null,
+   "why": "the price of 0xb14ce3c5f006dbc724ff899219ce7f86bd778af6889edcb31ef9a04856703dad cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa1637448bc49d83ce8f434e05f0100c330276f8a637b0706fb5bce6393c8271e": {
+   "usd": 6281.372486920727,
+   "why": null,
+   "holds": {
+    "usd": 3084.6452802307253,
+    "why": null,
+    "newPool": 1.845987999999682,
+    "olderPools": 3082.7992922307258
+   }
+  },
+  "0xa3f9469f93296c499e53ea1ac2bdf1a963222d8c1a6d85dc35e49d64b2ad1bb6": {
+   "usd": null,
+   "why": "an older pool could not be looked at",
+   "holds": {
+    "usd": null,
+    "why": "an older pool could not be looked at"
+   }
+  },
+  "0xa527ef02dbc8801ded5ff84a04e0069ff666e9967f5fa78c617a60da6994742e": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x219a96604fd5f3db2b839b73c42906a03fe9d88719f7bc76bfd4e4fa3d3b0bd2 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa5f3b915cf27c0e222b5504522d3bea11422927377566e64e07bc68eab6b152a": {
+   "usd": null,
+   "why": "the price of 0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0xb516da46d74f72137eb285c1d15909c79d6da357bdca99d17fab4f7d9a26b2b4 is worth is not known"
+   }
+  },
+  "0xa6466467dccb6c4c420b56fb4ce444cc9943154fe53916a112499fbd0d266708": {
+   "usd": null,
+   "why": "the price of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa7627d34f56346f83603931cf4da7b5bec47b69e2c9998af042632fc79263506": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x032367554eaccdee694eb2d0509b8aeff3d6b1797ea6babe680ec5f7f84b306b changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xa814d7fcab812fa08298ef9f1c6d15f507c90c8a631a618109069cacfc39cdf9": {
+   "usd": null,
+   "why": "an older pool could not be looked at",
+   "holds": {
+    "usd": null,
+    "why": "an older pool could not be looked at"
+   }
+  },
+  "0xaae2a0df5fa2353852bebad354ef25620fa3214aee6653c2b7f04bc9f59a1361": {
+   "usd": null,
+   "why": "the price of 0x995985c9027e8a90c823a5e0a9112fea72d1f4dd cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xe66e3fc16c25d4a46b7e330a0bb0a1707ee9d2d110af76912b2d707da1893ae8 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xac4095c41f3cdf85a78c08700c03c2ac44d5879f41f5c2d1d9be95caa95143e1": {
+   "usd": null,
+   "why": "the price of 0x2426dc0a657bd481ab48f86c1616431905901238 cannot be read",
+   "holds": {
+    "usd": 12.596034068623318,
+    "why": null,
+    "newPool": 2.4894769999992414,
+    "olderPools": 10.106557068624076
+   }
+  },
+  "0xac57916b6fdc0a076a616f3c0ec33f081c7837e3d92bf72eb8719da5fb69e28c": {
+   "usd": null,
+   "why": "the price of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xaca5277174b1216885f28d5122ebaa38976a053896392ec095b11255d9ae00f5": {
+   "usd": 875.5228503245036,
+   "why": null,
+   "holds": {
+    "usd": 482.7675151554175,
+    "why": null,
+    "newPool": 4.152334998898623,
+    "olderPools": 478.61518015651893
+   }
+  },
+  "0xad02b4476a891613c6976bf1c92d5f2dd08ffbc0b8ed852151a4786b19961424": {
+   "usd": null,
+   "why": "the price of 0x487262421cf2d60d3ea0aaa0b774c4ca5f561b1f cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x056bc84b0d093d493fb799549bed5d505f871dacfe553d679aef41e01e56c100 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xaf3823392d5225796f4c3471e9baca2bf11455227de3772ab28541aadb2b5ed6": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 0.6510409993110727,
+    "olderPools": 0
+   }
+  },
+  "0xb0f39cc9b9674d2f9e43406de469bb967aa97876b7cf07fa6d532ae36f46806b": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb0f6f4ef55dbdd04bcd5e683f87893b0a3b1dc58c19332c3097865c5f86ec459": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb280cf316134fe4e663f7dffd2add1c8e3ad4ec2db7c6528aaf0279449aa2100": {
+   "usd": null,
+   "why": "the price of 0x480984f565004fd077dfdf5a33bfc6546d4d6202 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5261b4b646063e1721538b82bc2aad83b7fbbb1a76f67bd638e83a08b8f4d44d changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb34d3e1ecaafdff00a67f6cd42b69bf0cbd37019432fad6617563af4308fc6c2": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0xb383c4d9718df33dac20b116232ef01243bcbf5241a58391f6a49ce6cb60a123": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb3be96240b869ea0623154a06659bee2d4fade25f0871891d42fbf1b0846868f": {
+   "usd": null,
+   "why": "the price of 0x8a44d6bed83d01829bcc831af461db83a14fedfe5817df5bf51327d56eb508ba cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x8a44d6bed83d01829bcc831af461db83a14fedfe5817df5bf51327d56eb508ba changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb4a5f388e82db127b8404422e53b71de788519c1e269829641b3d019090bc6ee": {
+   "usd": null,
+   "why": "an older pool could not be looked at",
+   "holds": {
+    "usd": null,
+    "why": "an older pool could not be looked at"
+   }
+  },
+  "0xb818e0669ea1e9b54ca826b70af42a7161f2ce4f485ce519b821d3077f9671c4": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 115.72260800001392,
+    "why": null,
+    "newPool": 95.00000000001393,
+    "olderPools": 20.722607999999997
+   }
+  },
+  "0xb834339ee86de6696369c931cac3e8a98e7a2b2ae9ae6411756f07e5c5742021": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb868188216c5c8808390c8742de26e3f0c7d096edd95c743de8ebcee38230c63": {
+   "usd": null,
+   "why": "the price of 0x08f900eda65f2ccb273a840694a034acc921c1f5 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x071cc5baa2c888f42896adcf66a0cc8e8bb2a1bf4f30711a67201153dfb30169 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb992f6298971db7b29b428117ebcb4c5fb93b2491838e0f5c4b180bb11ce1ae8": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x32b055229bfd88e72fb7a855ba394541a72b8a6f6d21300008d4384721189969 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xb9fa51edd00b0ae02d3c0dd34716e98018af0096054bc292d4d1b3edd24d90ce": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xbbe97c4538339308544b6015b674ea3af9e6d0ad1845a83a9f354586e8913f79": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 25.830251999985975,
+    "why": null,
+    "newPool": 4.999999999985978,
+    "olderPools": 20.830251999999998
+   }
+  },
+  "0xbd57f3063c7c6900aa95b05f049f85a9c8f78d3cd53d2ba9e77903279918ceaf": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 0,
+    "olderPools": 0
+   }
+  },
+  "0xbe120e9a76da71f2e61ae114e7a7cc6e1751f2c2dec8bc10fe6e392b84dce07a": {
+   "usd": null,
+   "why": "the price of 0x9b36959cae9943cc4859d34ec5d918d195a73267 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0a54fd95f3af63c2e178fb997b48f4d3cd37f7a4cbc102757d9b17d388922c76 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xbf1c08019327d84d65e9744828fe5eb06674187029a23fb61db9dc0c792212d1": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x2c9ba05f9226dcd6ec6442ed22907dd8d50ebc3cacfb9b67cad10e90636f1a73 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xbf377e32485538a09de6ba8f9693338a9af99cb765ec0b7c691620087c7d7d4c": {
+   "usd": 153.64397921354924,
+   "why": null,
+   "holds": {
+    "usd": 1271.103660065876,
+    "why": null,
+    "newPool": 1.4387629986316643,
+    "olderPools": 1269.6648970672443
+   }
+  },
+  "0xc2ccb8895013b54435fa0c4c76bcadb6d0698334c162b72e03338a22826db047": {
+   "usd": null,
+   "why": "the price of 0xb14ce3c5f006dbc724ff899219ce7f86bd778af6889edcb31ef9a04856703dad cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x4a020d441cf6ffc2a3cc27a06d5850fda7d3eb061356409706db39bd0f05ddce changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xc58b94ce95fc28a584b12e9d9c1fadf152d84bbd312e93da6862a857f9cdb96d": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xc6986d20b3f5ddd2c564849e04b64bbc851fb63da68cef13b652924dcd7c5e6c": {
+   "usd": null,
+   "why": "the price of 0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0xb086012a2410e4fe8bc4339bae170cace5acc61157adfbc8f589b65c9020c026 is worth is not known"
+   }
+  },
+  "0xc8198dbb8eea94e5cd4c6fd3b5126ff88e45f8fd634c431b561b600863366b7a": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 9501.857733002747,
+    "why": null,
+    "newPool": 9480.000000002747,
+    "olderPools": 21.857733
+   }
+  },
+  "0xc8f6a53834ac52aea6a5b04e34166bd9d7f6e83b5f7cb8ddb6067a5081d24f65": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 57.064677133185334,
+    "olderPools": 0
+   }
+  },
+  "0xc9374226f111bede490908a28f99c7e65d354dcaf143eedcb21ae9e15eea4b81": {
+   "usd": null,
+   "why": "the price of 0x14825457273b9387a70540d52de3084034c6f3c69b8a7d75ce0d13324c5a7d70 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x14825457273b9387a70540d52de3084034c6f3c69b8a7d75ce0d13324c5a7d70 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xcb608186e23536dde83bdbda02d4d6f1e867de1c20bbd093c2dd63787a42b5c3": {
+   "usd": null,
+   "why": "the price of 0xcfb4239a9541f217d34f764a6dbbdafabd523819c97d4300dde4a0e1e09dbc6c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xcfb4239a9541f217d34f764a6dbbdafabd523819c97d4300dde4a0e1e09dbc6c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xcbbbf4bf370d881b1367883bb13708e9e15338586b5259d6b60a7edc868b90f1": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0xcc2ef20caeca11b4ce3399b198883c9f92c752e4ecf745abbe46660994a77212": {
+   "usd": null,
+   "why": "the price of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xc33b5c0ae1112adafc58a1192fac66798c209e61cb684211a9fb57657380cd9c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xcccb09965f699206c6d3897a89f38e643f2a870d5185e5dde29ef1b7a8836bd1": {
+   "usd": null,
+   "why": "the price of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x5d020084793dddb8c5270ce450ff8c9fd08809889b529d23180badebf7da098e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xcce97fa42214cd101bc72557ab373722372dfc5aa98e6671a9ac49d7ce54de85": {
+   "usd": null,
+   "why": "the price of 0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x884839c3e3d9a21f3b2e75d7a7f6426d6d3a17e931f8d91a4ad666cdb6371acc is worth is not known"
+   }
+  },
+  "0xce1a271e60a0738ab0b20e3f4349228b6d46c71b01a95c5c4dc5f0a5c1d51617": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 12.233503999890484,
+    "olderPools": 0
+   }
+  },
+  "0xd1449a21cd19c8ef853192667febc63c5de9b6d96ec7cbac2d349fc5939ecd66": {
+   "usd": null,
+   "why": "the price of 0x3117409cdf836ea057ca5356369ce36fcef67950 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x7be6fd695f159e109faf9c54babb350b82e5a314d1518658bd379d93f2994616 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xd14ef3306ca5bd51bbc8b2fa58e927e2efdf13c4d1a234d1f131d29bd153b72d": {
+   "usd": null,
+   "why": "an older pool could not be looked at",
+   "holds": {
+    "usd": null,
+    "why": "an older pool could not be looked at"
+   }
+  },
+  "0xd309af67b45ed672a5ec7e4fd72f604ab844b49e465f9d0b262c98dd92d273d4": {
+   "usd": null,
+   "why": "the price of 0x1e9282580bc3713a9b258c17be4ca3f320ab70af cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x99c7cec25ed9a7c6a9d2a2f065750e5e5bfe84c2ad06010e77a5c448ef67e0cb changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xd33c0b01b7332f648f69a86c8c4897c1a2cbaf68c5f17ffcf587c7cb38d5f746": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xd3526a0e9efeb11e7532f913bc6b7f0c3ae77b6cdc162d17c197407bcf41498f": {
+   "usd": null,
+   "why": "the price of 0x2e39a9018330c8784956998185d23d9db503d1f7 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x05f3e74c638537f7df185ebcbeacb499571a4aa893e4555eb6e6cf421558b138 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xd3529509923ccb4629de13469ae24827dd5285fe24f7e1e72d0e1a085df72e04": {
+   "usd": 671.8953143445633,
+   "why": null,
+   "holds": {
+    "usd": 387876.74616073596,
+    "why": null,
+    "newPool": 1172.3564036355428,
+    "olderPools": 386704.38975710043
+   }
+  },
+  "0xd4eb8caf1ea5a1259d2b3f6e9fdaa3179da125364b90f226633803d7ceeb25be": {
+   "usd": null,
+   "why": "the price of 0xde5e5afa61f47d819ead5da92b4f8bba130a4e9b6dcab37c8dabdef3995dfbed cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x62019fcc1d431143d6a2d2a14e3b3bab0fab851221fefd60a8508dbaae29f061 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xd861dcea59238e943e67567cb0e7ccc58711498632c9ff55e80783a6a1286da5": {
+   "usd": 77754529104.88402,
+   "why": null,
+   "holds": {
+    "usd": 4384.4215757591155,
+    "why": null,
+    "newPool": 0.005775999999829746,
+    "olderPools": 4384.4157997591155
+   }
+  },
+  "0xd8819a3e688744e8d191fbfd148925455d756c3613dcb3ebe5fd151633e2afe9": {
+   "usd": null,
+   "why": "the price of 0x35fa9038f5cda1b4e1cb3c65b4759f7abaa12235fbeefaeb82645ccf8062a8e8 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x3a89f08485320544498d2d02e2adb95ed0e4ff258684b04c4e02d3ab10578b1c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xd8a6d0824488318208d2d09c1029be2c0e3239e5c11a59d2274d50000d338bfb": {
+   "usd": null,
+   "why": "the price of 0x3548029694fbb241d45fb24ba0cd9c9d4e745f16 cannot be read",
+   "holds": {
+    "usd": 46427.062240047606,
+    "why": null,
+    "newPool": 46000.00000004761,
+    "olderPools": 427.06224
+   }
+  },
+  "0xd985e0712fc5eedd4f16a02c8c00e79f0529780207631d340089b6a8042b0ffa": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 5.02898248761114,
+    "olderPools": 0
+   }
+  },
+  "0xdbc29b72b217e2140a21b903922bfae1bf1ee79b5314144b5b8b993eba332901": {
+   "usd": 25.5546398583201,
+   "why": null,
+   "holds": {
+    "usd": 0.002036,
+    "why": null,
+    "newPool": 0,
+    "olderPools": 0.002036
+   }
+  },
+  "0xde09a80e6c106eafc5162d7e3cdbb4678d067b9c8c20e48b46ccbe6c463e0282": {
+   "usd": null,
+   "why": "the price of 0xdd67f57b0484ebbc94fe60146e22f454fc01ed56088099342b43dfa741deae28 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x03f7032754dfa7624e08dfb334b07b1dbe36f08f7467a01e2988434bb9030da8 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xde249bdebd8572c8ef8d4f5344ebb6970779eb5fa22a843e25b4c6db13d5ec5f": {
+   "usd": null,
+   "why": "the price of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x1a3fdc40971dd5cd690c5e1ce33553c123b9b3ab52e243b4552c4882300ae000 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xded31e76009c6b413c8ce39c5298c71408fa371a03694c2f0dda2599fdaf642f": {
+   "usd": 495.84507109119954,
+   "why": null,
+   "holds": {
+    "usd": 1107.12821017446,
+    "why": null,
+    "newPool": 1.0472381300300647e-7,
+    "olderPools": 1107.1282100697363
+   }
+  },
+  "0xdef7c70a8e5ba30881410e4947fc060fab38e34017c33bee8c69a398873664f7": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0xe0bfb3040e32b0bcb25954ed4611f56aa43efa5ce393db33d70b61898204832e": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 44.99861799999999,
+    "olderPools": 0
+   }
+  },
+  "0xe0d24b38b8de2b222f201001aab5029a768f980f451296fee7996b4a0b37dbfd": {
+   "usd": 655006065190.6619,
+   "why": null,
+   "holds": {
+    "usd": 4141.9795155778975,
+    "why": null,
+    "newPool": 0.06899844261451123,
+    "olderPools": 4141.910517135283
+   }
+  },
+  "0xe0f47175b8690edf859dfc52efd04f182c0f06e388b6c936fa7567ae698037e2": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xe1d91af7f5ea156bf0598361751c909e23bb4c3be8ed29bac97ad7ac1b24e152": {
+   "usd": 1937.7598955875815,
+   "why": null,
+   "holds": {
+    "usd": 233.58079344714844,
+    "why": null,
+    "newPool": 4.6833399999999985,
+    "olderPools": 228.89745344714845
+   }
+  },
+  "0xe83c4bfcb95e5dd03db8ed2dfb701aa3a402c7c9ecb0ebbd33995449ad14840b": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xe94518ab70e13333c28900ab3bd1b7b3842219ccaba78f83a327aafb90f127ea": {
+   "usd": null,
+   "why": "the price of 0x63ca3f82221066e01632099dfa6f93cb2ddda36e5fef0fc1e59cdd23c5cfc762 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x99cadfdc75f0d3278f1205fa9345ec2c84ed79f553e6de20e93e4d81151cfdca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xe98666540ead648cc84887f79059dfcc8cd71058efecda7b14fa5a305a7b98f5": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 0,
+    "olderPools": 0
+   }
+  },
+  "0xebae9c7f1802236b258cc4efc0fcc5b39421c3e1a85c9c499c847e5ae33e052d": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xec86127a29631fb1b83a40bb5cf6c640dedc338e42e25c29bcb92c7ca35096ee": {
+   "usd": null,
+   "why": "the price of 0x63ca3f82221066e01632099dfa6f93cb2ddda36e5fef0fc1e59cdd23c5cfc762 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x99cadfdc75f0d3278f1205fa9345ec2c84ed79f553e6de20e93e4d81151cfdca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xed22539885f9b6e89bd8bbcc47826bece1408c1fdb68fa33bbed16f950983a18": {
+   "usd": null,
+   "why": "the price of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x06e01e912878c22316433959e7ca14d6796cf0217124b6fc907b6b1b10432573 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xed62cf3348d1a1659d76c1f987d347d9f4d9dc9efde42394ec7bd469b4faf74a": {
+   "usd": null,
+   "why": "the price of 0x325cca7b2c8cf267b071e9de14eee5b5df3d26aeb30a1f0d4382b3b07eb2257e cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x325cca7b2c8cf267b071e9de14eee5b5df3d26aeb30a1f0d4382b3b07eb2257e changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xee64a1c81ebd2dc8fb504e8e4d8958c8f74d222285d4a68e6c22649051383a4a": {
+   "usd": null,
+   "why": "the price of 0xf6a5df32c2187ffe92020cf1f09f573737300301 cannot be read",
+   "holds": {
+    "usd": 31.856244999941254,
+    "why": null,
+    "newPool": 9.999999999941256,
+    "olderPools": 21.856244999999998
+   }
+  },
+  "0xeeba87dbfb85c524935fb6d3ac6e618ddd419724559be003a24f87f96d37afdb": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x0314eb0975ca19446477060d5b3a26b30b832d70574d56ba7737cedf0f98b2ca changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xef01401416f148863eb18c1be8e8e7ce47ef3d3ca27f95a20d0695b4c65e20ed": {
+   "usd": null,
+   "why": "the price of 0x821d5d242c3ef026d2b3bb49177e9f15e9e67a511769ca471d7c499e2d378776 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x821d5d242c3ef026d2b3bb49177e9f15e9e67a511769ca471d7c499e2d378776 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xef0e77eee6b3ff85def9ea5a7f9a67ca3ecb9b06519772ce851c23f102c7d5b5": {
+   "usd": 1.7041929902303756,
+   "why": null,
+   "holds": {
+    "usd": 197.9261417495038,
+    "why": null,
+    "newPool": 5.719738453660908e-8,
+    "olderPools": 197.92614169230643
+   }
+  },
+  "0xf17c1d62b795047cd8acca0406ee0e7c11e3820676ee3a2c5cd87415ba18a74f": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x03dff41a2c64331fba4a5b5322eb58678b77994742ed38c3d5ee14c8db4d2e45 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xf198c8ecebd21352e049034a9a4624280c7b80d21038eebc4dd4caadbdd517ab": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 0.22019299995708624,
+    "olderPools": 0
+   }
+  },
+  "0xf2b10a085a46f2205e9e800081b90c63ef8f33fdb7728b4df60ec54da5f113d6": {
+   "usd": null,
+   "why": "the price of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "what the other token of 0x5e58d50804c0839025ef0962d1697a2a4a0df0eaeec2554c4bbe1ac2ed8ca7a9 is worth is not known"
+   }
+  },
+  "0xf84970936a5ed15591bc12de95b80da6a301dce4a9b415497e5f5d515982570a": {
+   "usd": null,
+   "why": "the price of 0xc79b827463c02bcd9578f189e55aa71f2241732f2eeab5ea3a80bdcd4033885c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0xc79b827463c02bcd9578f189e55aa71f2241732f2eeab5ea3a80bdcd4033885c changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xfb0d0fa92513b17cb6f2656d6e94a107438d8a0f42d0caba82ee4027fff63ced": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x03dff41a2c64331fba4a5b5322eb58678b77994742ed38c3d5ee14c8db4d2e45 changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xfb619c7e24b994a8248df14518661cd2fad7fc9c2c69563378f5140ed5ca3560": {
+   "usd": 0,
+   "why": null,
+   "holds": {
+    "usd": 0,
+    "why": null,
+    "newPool": 359.3916239361619,
+    "olderPools": 0
+   }
+  },
+  "0xfb9bf7e4f8ca94eb9330da5d9175e64c74dd6945b9f23fe4757e2921f68c3683": {
+   "usd": null,
+   "why": "the price of 0xb2b03a532f1010a74d3646b79883307f55a49b73ef3acced1d378739fc643a76 cannot be read",
+   "holds": {
+    "usd": 175.57268632854246,
+    "why": null,
+    "newPool": 0.05560501898852381,
+    "olderPools": 175.51708130955393
+   }
+  },
+  "0xfc89eab014dcea7332eef4c3ce3f9577257fd96ad022329fb06c2913152035c4": {
+   "usd": null,
+   "why": "the price of 0x1244264aec147f26b056d00d265eea0bc46db83c cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x032367554eaccdee694eb2d0509b8aeff3d6b1797ea6babe680ec5f7f84b306b changes the amounts, so what it can pay cannot be read"
+   }
+  },
+  "0xff851a28438c0d8b80f2f406d42b03ac285d54455043a12fd2a009875e8f0e29": {
+   "usd": null,
+   "why": "the price of 0x01784ef301d79e4b2df3a21ad9a536d4cf09a5ce cannot be read",
+   "holds": {
+    "usd": null,
+    "why": "the hook of 0x02076bff5c086dad18b968afafc2dd7d2f2cd4cfbd1392a0d9fc7ad41b499f48 changes the amounts, so what it can pay cannot be read"
+   }
+  }
+ }
+}

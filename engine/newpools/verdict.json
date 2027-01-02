@@ -3,15 +3,15 @@
  "verdictWithTheTighterBound": "INCONCLUSIVE",
  "verdictWithTheLimitOnWhatThePoolsHold": "INCONCLUSIVE",
  "ifAllOpenPoolsPaidTheThirdBound": {
-  "events": 1711,
+  "events": 2058,
   "all": "no limit",
   "largest": "no limit",
-  "rest": 376910721555714100,
-  "a": 198374063976691650,
-  "b": 1277886625221.5686,
-  "c": 376909443669090300
+  "rest": "no limit",
+  "a": "no limit",
+  "b": 1277886813790.5654,
+  "c": "no limit"
  },
- "complete": false,
+ "complete": true,
  "eachChain": [
   {
    "chain": "robinhood",
@@ -57,19 +57,109 @@
     "c": 3.772008646970911
    },
    "open": 720
+  },
+  {
+   "chain": "base",
+   "bound": "the first one",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 179,
+    "all": 12.099654045343936,
+    "largest": 3.0901285569448618,
+    "rest": 9.009525488399067,
+    "a": 4.741855520210035,
+    "b": 2.884919783624083,
+    "c": 6.12460570477497
+   },
+   "open": 117
+  },
+  {
+   "chain": "base",
+   "bound": "the tighter one, an endless older pool",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 179,
+    "all": 12.099654045343936,
+    "largest": 3.0901285569448618,
+    "rest": 9.009525488399067,
+    "a": 4.741855520210035,
+    "b": 2.884919783624083,
+    "c": 6.12460570477497
+   },
+   "open": 97
+  },
+  {
+   "chain": "base",
+   "bound": "also the limit on what the pools hold",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 179,
+    "all": 12.099654045343936,
+    "largest": 3.0901285569448618,
+    "rest": 9.009525488399067,
+    "a": 4.741855520210035,
+    "b": 2.884919783624083,
+    "c": 6.12460570477497
+   },
+   "open": 97
+  },
+  {
+   "chain": "both",
+   "bound": "the first one",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 249,
+    "all": 42.25196498864478,
+    "largest": 16.198445949037566,
+    "rest": 26.053519039607178,
+    "a": 13.712378441898514,
+    "b": 13.06677613091644,
+    "c": 12.986742908690752
+   },
+   "open": 887
+  },
+  {
+   "chain": "both",
+   "bound": "the tighter one, an endless older pool",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 249,
+    "all": 42.25196498864478,
+    "largest": 16.198445949037566,
+    "rest": 26.053519039607178,
+    "a": 13.712378441898514,
+    "b": 13.06677613091644,
+    "c": 12.986742908690752
+   },
+   "open": 820
+  },
+  {
+   "chain": "both",
+   "bound": "also the limit on what the pools hold",
+   "verdict": "INCONCLUSIVE",
+   "now": {
+    "events": 249,
+    "all": 42.25196498864478,
+    "largest": 16.198445949037566,
+    "rest": 26.053519039607178,
+    "a": 13.712378441898514,
+    "b": 13.06677613091644,
+    "c": 12.986742908690752
+   },
+   "open": 817
   }
  ],
  "now": {
-  "events": 70,
-  "all": 30.152310943300833,
+  "events": 249,
+  "all": 42.25196498864478,
   "largest": 16.198445949037566,
-  "rest": 13.95386499426326,
-  "a": 7.3441394706648735,
-  "b": 10.18185634729235,
-  "c": 3.772008646970911
+  "rest": 26.053519039607178,
+  "a": 13.712378441898514,
+  "b": 13.06677613091644,
+  "c": 12.986742908690752
  },
  "ifAllOpenPoolsPaidTheirBound": {
-  "events": 2098,
+  "events": 2464,
   "all": "no limit",
   "largest": "no limit",
   "rest": "no limit",
@@ -77,45 +167,45 @@
   "b": "no limit",
   "c": "no limit"
  },
- "openPools": 770,
+ "openPools": 887,
  "earlyStop": {
   "stop": false,
-  "perMonth": 27113983212709057000,
-  "sum": 130084423011444820000,
+  "perMonth": 64930643204194450000,
+  "sum": 201936076995121500000,
   "largest": 78567854907298280000,
-  "without": 733
+  "without": 1050
  },
  "both": {
-  "pools": 25621,
+  "pools": 53875,
   "classes": {
-   "PROFITABLE": 71,
-   "NOT PROFITABLE": 22517,
-   "DROPPED": 0,
-   "NO OLDER ROUTE": 801,
-   "NOT SELLABLE": 17,
-   "UNKNOWN": 2215,
+   "PROFITABLE": 273,
+   "NOT PROFITABLE": 49776,
+   "DROPPED": 6,
+   "NO OLDER ROUTE": 1377,
+   "NOT SELLABLE": 22,
+   "UNKNOWN": 2421,
    "NOT CHECKED": 0
   },
-  "events": 71,
-  "net": 30.162756271087332,
+  "events": 273,
+  "net": 62.482446452338834,
   "largest": 16.198445949037566,
-  "rest": 13.96431032204976,
-  "november": 26.380302296329916,
-  "december": 3.782453974757411,
+  "rest": 46.28400050330127,
+  "november": 29.26522207995399,
+  "december": 33.21722437238483,
   "calm": {
-   "events": 70,
-   "net": 30.152310943300833,
+   "events": 249,
+   "net": 42.25196498864478,
    "largest": 16.198445949037566,
-   "rest": 13.95386499426326,
-   "perMonth": 7.3441394706648735,
-   "november": 10.18185634729235,
-   "december": 3.772008646970911
+   "rest": 26.053519039607178,
+   "perMonth": 13.712378441898514,
+   "november": 13.06677613091644,
+   "december": 12.986742908690752
   },
-  "open": 2215,
-  "openWithoutBound": 14,
-  "openBounds": 102415407485293870000,
-  "dropped": 0,
-  "droppedBounds": 0
+  "open": 2421,
+  "openWithoutBound": 27,
+  "openBounds": 102415407485355540000,
+  "dropped": 6,
+  "droppedBounds": 2.632386726013804
  },
  "chains": {
   "robinhood": {
@@ -149,44 +239,77 @@
    "openBounds": 102415407485293870000,
    "dropped": 0,
    "droppedBounds": 0
+  },
+  "base": {
+   "pools": 28254,
+   "classes": {
+    "PROFITABLE": 202,
+    "NOT PROFITABLE": 27259,
+    "DROPPED": 6,
+    "NO OLDER ROUTE": 576,
+    "NOT SELLABLE": 5,
+    "UNKNOWN": 206,
+    "NOT CHECKED": 0
+   },
+   "events": 202,
+   "net": 32.319690181251495,
+   "largest": 15.479971183034028,
+   "rest": 16.83971899821747,
+   "november": 2.884919783624084,
+   "december": 29.434770397627418,
+   "calm": {
+    "events": 179,
+    "net": 12.099654045343936,
+    "largest": 3.0901285569448618,
+    "rest": 9.009525488399067,
+    "perMonth": 4.741855520210035,
+    "november": 2.884919783624083,
+    "december": 6.12460570477497
+   },
+   "open": 206,
+   "openWithoutBound": 13,
+   "openBounds": 61777761.49721686,
+   "dropped": 6,
+   "droppedBounds": 2.632386726013804
   }
  },
  "withoutTheSharedRule": {
   "verdict": "INCONCLUSIVE",
   "both": {
-   "pools": 25621,
+   "pools": 53875,
    "classes": {
-    "PROFITABLE": 81,
-    "NOT PROFITABLE": 22517,
-    "DROPPED": 0,
-    "NO OLDER ROUTE": 801,
-    "NOT SELLABLE": 17,
-    "UNKNOWN": 2205,
+    "PROFITABLE": 289,
+    "NOT PROFITABLE": 49776,
+    "DROPPED": 6,
+    "NO OLDER ROUTE": 1377,
+    "NOT SELLABLE": 22,
+    "UNKNOWN": 2405,
     "NOT CHECKED": 0
    },
-   "events": 81,
-   "net": 32.22784027734799,
+   "events": 289,
+   "net": 64.64741930281676,
    "largest": 16.198445949037566,
-   "rest": 16.029394328310424,
-   "november": 28.375373365094063,
-   "december": 3.8524669122539184,
+   "rest": 48.44897335377919,
+   "november": 31.260293148718137,
+   "december": 33.38712615409859,
    "calm": {
-    "events": 80,
-    "net": 32.21739494956149,
+    "events": 265,
+    "net": 44.41693783912268,
     "largest": 16.198445949037566,
-    "rest": 16.018949000523918,
-    "perMonth": 8.43102578974943,
-    "november": 12.176927416056499,
-    "december": 3.8420215844674184
+    "rest": 28.218491890085094,
+    "perMonth": 14.851837836886892,
+    "november": 15.06184719968059,
+    "december": 13.156644690404521
    },
-   "open": 2205,
-   "openWithoutBound": 14,
-   "openBounds": 376911947032497340,
-   "dropped": 0,
-   "droppedBounds": 0
+   "open": 2405,
+   "openWithoutBound": 27,
+   "openBounds": 376911947081739200,
+   "dropped": 6,
+   "droppedBounds": 2.632386726013804
   }
  },
  "inputs": {
-  "results-robinhood.json.gz": "ddc67781b18311c6cfc740f0c4d35598551a8399e03962bc7b60be1a506f3117"
+  "results-robinhood.json.gz": "ddc67781b18311c6cfc740f0c4d35598551a8399e03962bc7b60be1a506f3117",
+  "results-base.json.gz": "eab2dbfc76c7d96f0dc1ea1c82f5f11416c7a5497e8adb4224b31e6482d37f8b"
  }
 }
