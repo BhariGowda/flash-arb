@@ -242,6 +242,23 @@ The round trips at F and F + 2L on Robinhood Chain were not repeated and still h
 
 **The positive control** gives the same three answers with the ordinary sender: $217.77, $0.00 and $3.91.
 
+### The data of Base
+
+**Holes in the lists.** The node for the logs of Base sometimes answers a request for old blocks with an empty list and no error. The comparison of 20 random parts with another node found
+one such part in the first swaps. So every empty part and every empty stretch was read again, and an answer only counted when it also had the pool creations that are known in the same
+blocks. In the liquidity events all 44 empty parts are really empty. In the first swaps 83 of 192 had swaps, and they are in the list now. 20 empty parts of the older V4 pools are
+really empty. All this was done before the first simulation on Base. How many parts of the repaired lists were compared with another node is in `check-lists.json`.
+
+**Hooks that refuse us.** The check is the same as on Robinhood Chain. The real swaps were read only within a day of a new pool, because the rule looks at no others. There was no attempt to
+pass the hooks on Base. Amendment 14 was for the pools of Robinhood Chain. Those pools of Base stay UNKNOWN.
+
+**F and F + 2L.** The compute units were not enough for all pools. The ones among 6,000 random candidates (seed 1) were simulated, the others are NOT CHECKED there.
+
+**The same pool ID on two chains.** The ID is a hash of both tokens, the fee, the spacing and the hooks, without the chain. Four candidates have the same ID on both chains. They are
+different pools and count as such. All of them are NOT PROFITABLE.
+
+**What was not read on Base:** what real traders earned between F and F + 2L. That part exists only for Robinhood Chain.
+
 ## Results
 
 Written by `node engine/newpools/report.js` from the saved results. No number below is typed by hand.

@@ -880,5 +880,11 @@
   "what": "tighter bounds on Base",
   "start": 7105212,
   "end": 7180374
+ },
+ {
+  "stage": "3",
+  "what": "first traders on Base",
+  "start": 7181034,
+  "end": 7210094
  }
 ]
